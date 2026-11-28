@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.13.1](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.13.0...v3.13.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* list archestra_tools from the registry's light tool listings ([#310](https://github.com/archestra-ai/terraform-provider-archestra/issues/310)) ([510a48d](https://github.com/archestra-ai/terraform-provider-archestra/commit/510a48d38c07c92f47fb919e45850041abb7e6ff))
+
+
+### Dependencies
+
+* bump the github-actions-dependencies group across 2 directories with 5 updates ([#308](https://github.com/archestra-ai/terraform-provider-archestra/issues/308)) ([8f08449](https://github.com/archestra-ai/terraform-provider-archestra/commit/8f0844975ffe0a0b778a73d030ae0def568fd5de))
+* **terraform:** bump the terraform-go-dependencies group with 3 updates ([#307](https://github.com/archestra-ai/terraform-provider-archestra/issues/307)) ([3ac3427](https://github.com/archestra-ai/terraform-provider-archestra/commit/3ac3427d2c4713f145263b0bae031519d548d00f))
+
 ## [3.13.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.12.0...v3.13.0) (2026-11-28)
 
 
