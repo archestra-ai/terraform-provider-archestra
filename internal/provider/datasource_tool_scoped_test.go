@@ -32,10 +32,17 @@ func TestAccToolDataSourceScoped(t *testing.T) {
 						knownvalue.StringRegexp(regexp.MustCompile(`__list_directory$`)),
 					),
 				},
-				// The installation's data source maps the same name to the same ID.
-				Check: resource.TestCheckResourceAttrPair(
-					"data.archestra_mcp_server.test", "tool_id_by_name.test-mcp-server-for-tool-datasource__list_directory",
-					"data.archestra_tool.test", "id",
+				// The installation's and the registry entry's listings map the
+				// same name to the same ID.
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttrPair(
+						"data.archestra_mcp_server.test", "tool_id_by_name.test-mcp-server-for-tool-datasource__list_directory",
+						"data.archestra_tool.test", "id",
+					),
+					resource.TestCheckResourceAttrPair(
+						"data.archestra_tools.entry", "tool_id_by_name.test-mcp-server-for-tool-datasource__list_directory",
+						"data.archestra_tool.test", "id",
+					),
 				),
 			},
 		},
@@ -72,6 +79,10 @@ data "archestra_tool" "test" {
 # A personal installation's stored name carries its owner, so find it by
 # its registry entry.
 data "archestra_mcp_server" "test" {
+  catalog_id = archestra_mcp_server.test.catalog_id
+}
+
+data "archestra_tools" "entry" {
   catalog_id = archestra_mcp_server.test.catalog_id
 }
 `

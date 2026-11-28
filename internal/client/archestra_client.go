@@ -18438,6 +18438,96 @@ func (e CreateInternalMcpCatalogItem500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
+// Defines values for GetInternalMcpCatalogToolsBatch400JSONResponseBodyErrorType.
+const (
+	GetInternalMcpCatalogToolsBatch400JSONResponseBodyErrorTypeApiValidationError GetInternalMcpCatalogToolsBatch400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the GetInternalMcpCatalogToolsBatch400JSONResponseBodyErrorType enum.
+func (e GetInternalMcpCatalogToolsBatch400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetInternalMcpCatalogToolsBatch400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetInternalMcpCatalogToolsBatch401JSONResponseBodyErrorType.
+const (
+	GetInternalMcpCatalogToolsBatch401JSONResponseBodyErrorTypeApiAuthenticationError GetInternalMcpCatalogToolsBatch401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the GetInternalMcpCatalogToolsBatch401JSONResponseBodyErrorType enum.
+func (e GetInternalMcpCatalogToolsBatch401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetInternalMcpCatalogToolsBatch401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetInternalMcpCatalogToolsBatch403JSONResponseBodyErrorType.
+const (
+	GetInternalMcpCatalogToolsBatch403JSONResponseBodyErrorTypeApiAuthorizationError GetInternalMcpCatalogToolsBatch403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the GetInternalMcpCatalogToolsBatch403JSONResponseBodyErrorType enum.
+func (e GetInternalMcpCatalogToolsBatch403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetInternalMcpCatalogToolsBatch403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetInternalMcpCatalogToolsBatch404JSONResponseBodyErrorType.
+const (
+	GetInternalMcpCatalogToolsBatch404JSONResponseBodyErrorTypeApiNotFoundError GetInternalMcpCatalogToolsBatch404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the GetInternalMcpCatalogToolsBatch404JSONResponseBodyErrorType enum.
+func (e GetInternalMcpCatalogToolsBatch404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetInternalMcpCatalogToolsBatch404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetInternalMcpCatalogToolsBatch409JSONResponseBodyErrorType.
+const (
+	GetInternalMcpCatalogToolsBatch409JSONResponseBodyErrorTypeApiConflictError GetInternalMcpCatalogToolsBatch409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the GetInternalMcpCatalogToolsBatch409JSONResponseBodyErrorType enum.
+func (e GetInternalMcpCatalogToolsBatch409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetInternalMcpCatalogToolsBatch409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetInternalMcpCatalogToolsBatch500JSONResponseBodyErrorType.
+const (
+	GetInternalMcpCatalogToolsBatch500JSONResponseBodyErrorTypeApiInternalServerError GetInternalMcpCatalogToolsBatch500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the GetInternalMcpCatalogToolsBatch500JSONResponseBodyErrorType enum.
+func (e GetInternalMcpCatalogToolsBatch500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetInternalMcpCatalogToolsBatch500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DeleteInternalMcpCatalogItem400JSONResponseBodyErrorType.
 const (
 	DeleteInternalMcpCatalogItem400JSONResponseBodyErrorTypeApiValidationError DeleteInternalMcpCatalogItem400JSONResponseBodyErrorType = "api_validation_error"
@@ -19770,6 +19860,114 @@ const (
 func (e UpdateInternalMcpCatalogItem500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
 	case UpdateInternalMcpCatalogItem500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetInternalMcpCatalogToolsParamsView.
+const (
+	Full   GetInternalMcpCatalogToolsParamsView = "full"
+	Picker GetInternalMcpCatalogToolsParamsView = "picker"
+)
+
+// Valid indicates whether the value is a known member of the GetInternalMcpCatalogToolsParamsView enum.
+func (e GetInternalMcpCatalogToolsParamsView) Valid() bool {
+	switch e {
+	case Full:
+		return true
+	case Picker:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetInternalMcpCatalogTools400JSONResponseBodyErrorType.
+const (
+	GetInternalMcpCatalogTools400JSONResponseBodyErrorTypeApiValidationError GetInternalMcpCatalogTools400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the GetInternalMcpCatalogTools400JSONResponseBodyErrorType enum.
+func (e GetInternalMcpCatalogTools400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetInternalMcpCatalogTools400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetInternalMcpCatalogTools401JSONResponseBodyErrorType.
+const (
+	GetInternalMcpCatalogTools401JSONResponseBodyErrorTypeApiAuthenticationError GetInternalMcpCatalogTools401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the GetInternalMcpCatalogTools401JSONResponseBodyErrorType enum.
+func (e GetInternalMcpCatalogTools401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetInternalMcpCatalogTools401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetInternalMcpCatalogTools403JSONResponseBodyErrorType.
+const (
+	GetInternalMcpCatalogTools403JSONResponseBodyErrorTypeApiAuthorizationError GetInternalMcpCatalogTools403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the GetInternalMcpCatalogTools403JSONResponseBodyErrorType enum.
+func (e GetInternalMcpCatalogTools403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetInternalMcpCatalogTools403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetInternalMcpCatalogTools404JSONResponseBodyErrorType.
+const (
+	GetInternalMcpCatalogTools404JSONResponseBodyErrorTypeApiNotFoundError GetInternalMcpCatalogTools404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the GetInternalMcpCatalogTools404JSONResponseBodyErrorType enum.
+func (e GetInternalMcpCatalogTools404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetInternalMcpCatalogTools404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetInternalMcpCatalogTools409JSONResponseBodyErrorType.
+const (
+	GetInternalMcpCatalogTools409JSONResponseBodyErrorTypeApiConflictError GetInternalMcpCatalogTools409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the GetInternalMcpCatalogTools409JSONResponseBodyErrorType enum.
+func (e GetInternalMcpCatalogTools409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetInternalMcpCatalogTools409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetInternalMcpCatalogTools500JSONResponseBodyErrorType.
+const (
+	GetInternalMcpCatalogTools500JSONResponseBodyErrorTypeApiInternalServerError GetInternalMcpCatalogTools500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the GetInternalMcpCatalogTools500JSONResponseBodyErrorType enum.
+func (e GetInternalMcpCatalogTools500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetInternalMcpCatalogTools500JSONResponseBodyErrorTypeApiInternalServerError:
 		return true
 	default:
 		return false
@@ -53979,6 +54177,24 @@ type CreateInternalMcpCatalogItem409JSONResponseBodyErrorType string
 // CreateInternalMcpCatalogItem500JSONResponseBodyErrorType defines parameters for CreateInternalMcpCatalogItem.
 type CreateInternalMcpCatalogItem500JSONResponseBodyErrorType string
 
+// GetInternalMcpCatalogToolsBatch400JSONResponseBodyErrorType defines parameters for GetInternalMcpCatalogToolsBatch.
+type GetInternalMcpCatalogToolsBatch400JSONResponseBodyErrorType string
+
+// GetInternalMcpCatalogToolsBatch401JSONResponseBodyErrorType defines parameters for GetInternalMcpCatalogToolsBatch.
+type GetInternalMcpCatalogToolsBatch401JSONResponseBodyErrorType string
+
+// GetInternalMcpCatalogToolsBatch403JSONResponseBodyErrorType defines parameters for GetInternalMcpCatalogToolsBatch.
+type GetInternalMcpCatalogToolsBatch403JSONResponseBodyErrorType string
+
+// GetInternalMcpCatalogToolsBatch404JSONResponseBodyErrorType defines parameters for GetInternalMcpCatalogToolsBatch.
+type GetInternalMcpCatalogToolsBatch404JSONResponseBodyErrorType string
+
+// GetInternalMcpCatalogToolsBatch409JSONResponseBodyErrorType defines parameters for GetInternalMcpCatalogToolsBatch.
+type GetInternalMcpCatalogToolsBatch409JSONResponseBodyErrorType string
+
+// GetInternalMcpCatalogToolsBatch500JSONResponseBodyErrorType defines parameters for GetInternalMcpCatalogToolsBatch.
+type GetInternalMcpCatalogToolsBatch500JSONResponseBodyErrorType string
+
 // DeleteInternalMcpCatalogItem400JSONResponseBodyErrorType defines parameters for DeleteInternalMcpCatalogItem.
 type DeleteInternalMcpCatalogItem400JSONResponseBodyErrorType string
 
@@ -54375,6 +54591,33 @@ type UpdateInternalMcpCatalogItem409JSONResponseBodyErrorType string
 
 // UpdateInternalMcpCatalogItem500JSONResponseBodyErrorType defines parameters for UpdateInternalMcpCatalogItem.
 type UpdateInternalMcpCatalogItem500JSONResponseBodyErrorType string
+
+// GetInternalMcpCatalogToolsParams defines parameters for GetInternalMcpCatalogTools.
+type GetInternalMcpCatalogToolsParams struct {
+	// View Picker metadata excludes parameter bodies and assigned-agent lists.
+	View *GetInternalMcpCatalogToolsParamsView `form:"view,omitempty" json:"view,omitempty"`
+}
+
+// GetInternalMcpCatalogToolsParamsView defines parameters for GetInternalMcpCatalogTools.
+type GetInternalMcpCatalogToolsParamsView string
+
+// GetInternalMcpCatalogTools400JSONResponseBodyErrorType defines parameters for GetInternalMcpCatalogTools.
+type GetInternalMcpCatalogTools400JSONResponseBodyErrorType string
+
+// GetInternalMcpCatalogTools401JSONResponseBodyErrorType defines parameters for GetInternalMcpCatalogTools.
+type GetInternalMcpCatalogTools401JSONResponseBodyErrorType string
+
+// GetInternalMcpCatalogTools403JSONResponseBodyErrorType defines parameters for GetInternalMcpCatalogTools.
+type GetInternalMcpCatalogTools403JSONResponseBodyErrorType string
+
+// GetInternalMcpCatalogTools404JSONResponseBodyErrorType defines parameters for GetInternalMcpCatalogTools.
+type GetInternalMcpCatalogTools404JSONResponseBodyErrorType string
+
+// GetInternalMcpCatalogTools409JSONResponseBodyErrorType defines parameters for GetInternalMcpCatalogTools.
+type GetInternalMcpCatalogTools409JSONResponseBodyErrorType string
+
+// GetInternalMcpCatalogTools500JSONResponseBodyErrorType defines parameters for GetInternalMcpCatalogTools.
+type GetInternalMcpCatalogTools500JSONResponseBodyErrorType string
 
 // GetKnowledgeBasesParams defines parameters for GetKnowledgeBases.
 type GetKnowledgeBasesParams struct {
@@ -68180,6 +68423,9 @@ type ClientInterface interface {
 
 	CreateInternalMcpCatalogItem(ctx context.Context, body CreateInternalMcpCatalogItemJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetInternalMcpCatalogToolsBatch request
+	GetInternalMcpCatalogToolsBatch(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteInternalMcpCatalogItem request
 	DeleteInternalMcpCatalogItem(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -68190,6 +68436,9 @@ type ClientInterface interface {
 	UpdateInternalMcpCatalogItemWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	UpdateInternalMcpCatalogItem(ctx context.Context, id openapi_types.UUID, body UpdateInternalMcpCatalogItemJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetInternalMcpCatalogTools request
+	GetInternalMcpCatalogTools(ctx context.Context, id openapi_types.UUID, params *GetInternalMcpCatalogToolsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetKnowledgeBases request
 	GetKnowledgeBases(ctx context.Context, params *GetKnowledgeBasesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -70519,6 +70768,18 @@ func (c *Client) CreateInternalMcpCatalogItem(ctx context.Context, body CreateIn
 	return c.Client.Do(req)
 }
 
+func (c *Client) GetInternalMcpCatalogToolsBatch(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetInternalMcpCatalogToolsBatchRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) DeleteInternalMcpCatalogItem(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteInternalMcpCatalogItemRequest(c.Server, id)
 	if err != nil {
@@ -70557,6 +70818,18 @@ func (c *Client) UpdateInternalMcpCatalogItemWithBody(ctx context.Context, id op
 
 func (c *Client) UpdateInternalMcpCatalogItem(ctx context.Context, id openapi_types.UUID, body UpdateInternalMcpCatalogItemJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateInternalMcpCatalogItemRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetInternalMcpCatalogTools(ctx context.Context, id openapi_types.UUID, params *GetInternalMcpCatalogToolsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetInternalMcpCatalogToolsRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -77526,6 +77799,33 @@ func NewCreateInternalMcpCatalogItemRequestWithBody(server string, contentType s
 	return req, nil
 }
 
+// NewGetInternalMcpCatalogToolsBatchRequest generates requests for GetInternalMcpCatalogToolsBatch
+func NewGetInternalMcpCatalogToolsBatchRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/internal_mcp_catalog/tools")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewDeleteInternalMcpCatalogItemRequest generates requests for DeleteInternalMcpCatalogItem
 func NewDeleteInternalMcpCatalogItemRequest(server string, id openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -77664,6 +77964,67 @@ func NewUpdateInternalMcpCatalogItemRequestWithBody(server string, id openapi_ty
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetInternalMcpCatalogToolsRequest generates requests for GetInternalMcpCatalogTools
+func NewGetInternalMcpCatalogToolsRequest(server string, id openapi_types.UUID, params *GetInternalMcpCatalogToolsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/internal_mcp_catalog/%s/tools", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.View != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "view", *params.View, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -84710,6 +85071,9 @@ type ClientWithResponsesInterface interface {
 
 	CreateInternalMcpCatalogItemWithResponse(ctx context.Context, body CreateInternalMcpCatalogItemJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateInternalMcpCatalogItemResponse, error)
 
+	// GetInternalMcpCatalogToolsBatchWithResponse request
+	GetInternalMcpCatalogToolsBatchWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetInternalMcpCatalogToolsBatchResponse, error)
+
 	// DeleteInternalMcpCatalogItemWithResponse request
 	DeleteInternalMcpCatalogItemWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteInternalMcpCatalogItemResponse, error)
 
@@ -84720,6 +85084,9 @@ type ClientWithResponsesInterface interface {
 	UpdateInternalMcpCatalogItemWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateInternalMcpCatalogItemResponse, error)
 
 	UpdateInternalMcpCatalogItemWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateInternalMcpCatalogItemJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateInternalMcpCatalogItemResponse, error)
+
+	// GetInternalMcpCatalogToolsWithResponse request
+	GetInternalMcpCatalogToolsWithResponse(ctx context.Context, id openapi_types.UUID, params *GetInternalMcpCatalogToolsParams, reqEditors ...RequestEditorFn) (*GetInternalMcpCatalogToolsResponse, error)
 
 	// GetKnowledgeBasesWithResponse request
 	GetKnowledgeBasesWithResponse(ctx context.Context, params *GetKnowledgeBasesParams, reqEditors ...RequestEditorFn) (*GetKnowledgeBasesResponse, error)
@@ -95579,6 +95946,83 @@ func (r CreateInternalMcpCatalogItemResponse) ContentType() string {
 	return ""
 }
 
+type GetInternalMcpCatalogToolsBatchResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *[]struct {
+		CatalogId string `json:"catalogId"`
+		Id        string `json:"id"`
+		Name      string `json:"name"`
+	}
+	JSON400 *struct {
+		Error struct {
+			InternalCode *string                                                     `json:"internal_code,omitempty"`
+			Message      string                                                      `json:"message"`
+			Type         GetInternalMcpCatalogToolsBatch400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                                                     `json:"internal_code,omitempty"`
+			Message      string                                                      `json:"message"`
+			Type         GetInternalMcpCatalogToolsBatch401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]interface{}                                     `json:"details,omitempty"`
+			InternalCode *string                                                     `json:"internal_code,omitempty"`
+			Message      string                                                      `json:"message"`
+			Type         GetInternalMcpCatalogToolsBatch403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                                                     `json:"internal_code,omitempty"`
+			Message      string                                                      `json:"message"`
+			Type         GetInternalMcpCatalogToolsBatch404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                                                     `json:"internal_code,omitempty"`
+			Message      string                                                      `json:"message"`
+			Type         GetInternalMcpCatalogToolsBatch409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                                                     `json:"internal_code,omitempty"`
+			Message      string                                                      `json:"message"`
+			Type         GetInternalMcpCatalogToolsBatch500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// Status returns HTTPResponse.Status
+func (r GetInternalMcpCatalogToolsBatchResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetInternalMcpCatalogToolsBatchResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetInternalMcpCatalogToolsBatchResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type DeleteInternalMcpCatalogItemResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -96092,6 +96536,79 @@ func (r UpdateInternalMcpCatalogItemResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateInternalMcpCatalogItemResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetInternalMcpCatalogToolsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *interface{}
+	JSON400      *struct {
+		Error struct {
+			InternalCode *string                                                `json:"internal_code,omitempty"`
+			Message      string                                                 `json:"message"`
+			Type         GetInternalMcpCatalogTools400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                                                `json:"internal_code,omitempty"`
+			Message      string                                                 `json:"message"`
+			Type         GetInternalMcpCatalogTools401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]interface{}                                `json:"details,omitempty"`
+			InternalCode *string                                                `json:"internal_code,omitempty"`
+			Message      string                                                 `json:"message"`
+			Type         GetInternalMcpCatalogTools403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                                                `json:"internal_code,omitempty"`
+			Message      string                                                 `json:"message"`
+			Type         GetInternalMcpCatalogTools404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                                                `json:"internal_code,omitempty"`
+			Message      string                                                 `json:"message"`
+			Type         GetInternalMcpCatalogTools409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                                                `json:"internal_code,omitempty"`
+			Message      string                                                 `json:"message"`
+			Type         GetInternalMcpCatalogTools500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// Status returns HTTPResponse.Status
+func (r GetInternalMcpCatalogToolsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetInternalMcpCatalogToolsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetInternalMcpCatalogToolsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -111917,6 +112434,15 @@ func (c *ClientWithResponses) CreateInternalMcpCatalogItemWithResponse(ctx conte
 	return ParseCreateInternalMcpCatalogItemResponse(rsp)
 }
 
+// GetInternalMcpCatalogToolsBatchWithResponse request returning *GetInternalMcpCatalogToolsBatchResponse
+func (c *ClientWithResponses) GetInternalMcpCatalogToolsBatchWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetInternalMcpCatalogToolsBatchResponse, error) {
+	rsp, err := c.GetInternalMcpCatalogToolsBatch(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetInternalMcpCatalogToolsBatchResponse(rsp)
+}
+
 // DeleteInternalMcpCatalogItemWithResponse request returning *DeleteInternalMcpCatalogItemResponse
 func (c *ClientWithResponses) DeleteInternalMcpCatalogItemWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteInternalMcpCatalogItemResponse, error) {
 	rsp, err := c.DeleteInternalMcpCatalogItem(ctx, id, reqEditors...)
@@ -111950,6 +112476,15 @@ func (c *ClientWithResponses) UpdateInternalMcpCatalogItemWithResponse(ctx conte
 		return nil, err
 	}
 	return ParseUpdateInternalMcpCatalogItemResponse(rsp)
+}
+
+// GetInternalMcpCatalogToolsWithResponse request returning *GetInternalMcpCatalogToolsResponse
+func (c *ClientWithResponses) GetInternalMcpCatalogToolsWithResponse(ctx context.Context, id openapi_types.UUID, params *GetInternalMcpCatalogToolsParams, reqEditors ...RequestEditorFn) (*GetInternalMcpCatalogToolsResponse, error) {
+	rsp, err := c.GetInternalMcpCatalogTools(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetInternalMcpCatalogToolsResponse(rsp)
 }
 
 // GetKnowledgeBasesWithResponse request returning *GetKnowledgeBasesResponse
@@ -127311,6 +127846,115 @@ func ParseCreateInternalMcpCatalogItemResponse(rsp *http.Response) (*CreateInter
 	return response, nil
 }
 
+// ParseGetInternalMcpCatalogToolsBatchResponse parses an HTTP response from a GetInternalMcpCatalogToolsBatchWithResponse call
+func ParseGetInternalMcpCatalogToolsBatchResponse(rsp *http.Response) (*GetInternalMcpCatalogToolsBatchResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetInternalMcpCatalogToolsBatchResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []struct {
+			CatalogId string `json:"catalogId"`
+			Id        string `json:"id"`
+			Name      string `json:"name"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                     `json:"internal_code,omitempty"`
+				Message      string                                                      `json:"message"`
+				Type         GetInternalMcpCatalogToolsBatch400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                     `json:"internal_code,omitempty"`
+				Message      string                                                      `json:"message"`
+				Type         GetInternalMcpCatalogToolsBatch401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]interface{}                                     `json:"details,omitempty"`
+				InternalCode *string                                                     `json:"internal_code,omitempty"`
+				Message      string                                                      `json:"message"`
+				Type         GetInternalMcpCatalogToolsBatch403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                     `json:"internal_code,omitempty"`
+				Message      string                                                      `json:"message"`
+				Type         GetInternalMcpCatalogToolsBatch404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                     `json:"internal_code,omitempty"`
+				Message      string                                                      `json:"message"`
+				Type         GetInternalMcpCatalogToolsBatch409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                     `json:"internal_code,omitempty"`
+				Message      string                                                      `json:"message"`
+				Type         GetInternalMcpCatalogToolsBatch500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseDeleteInternalMcpCatalogItemResponse parses an HTTP response from a DeleteInternalMcpCatalogItemWithResponse call
 func ParseDeleteInternalMcpCatalogItemResponse(rsp *http.Response) (*DeleteInternalMcpCatalogItemResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -127914,6 +128558,111 @@ func ParseUpdateInternalMcpCatalogItemResponse(rsp *http.Response) (*UpdateInter
 				InternalCode *string                                                  `json:"internal_code,omitempty"`
 				Message      string                                                   `json:"message"`
 				Type         UpdateInternalMcpCatalogItem500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetInternalMcpCatalogToolsResponse parses an HTTP response from a GetInternalMcpCatalogToolsWithResponse call
+func ParseGetInternalMcpCatalogToolsResponse(rsp *http.Response) (*GetInternalMcpCatalogToolsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetInternalMcpCatalogToolsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                `json:"internal_code,omitempty"`
+				Message      string                                                 `json:"message"`
+				Type         GetInternalMcpCatalogTools400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                `json:"internal_code,omitempty"`
+				Message      string                                                 `json:"message"`
+				Type         GetInternalMcpCatalogTools401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]interface{}                                `json:"details,omitempty"`
+				InternalCode *string                                                `json:"internal_code,omitempty"`
+				Message      string                                                 `json:"message"`
+				Type         GetInternalMcpCatalogTools403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                `json:"internal_code,omitempty"`
+				Message      string                                                 `json:"message"`
+				Type         GetInternalMcpCatalogTools404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                `json:"internal_code,omitempty"`
+				Message      string                                                 `json:"message"`
+				Type         GetInternalMcpCatalogTools409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                `json:"internal_code,omitempty"`
+				Message      string                                                 `json:"message"`
+				Type         GetInternalMcpCatalogTools500JSONResponseBodyErrorType `json:"type"`
 			} `json:"error"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
