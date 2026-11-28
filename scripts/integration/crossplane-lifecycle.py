@@ -138,13 +138,21 @@ def main():
     def save():
         args.evidence.write_text(json.dumps(evidence, indent=2) + '\n')
 
+    # Errors the Kind API server returns while etcd is briefly overloaded. The
+    # script only applies, patches and reads, so a retry is safe.
+    transient_kube_errors = ('etcdserver: request timed out', 'etcdserver: leader changed',
+                             'the server was unable to return a response', 'TLS handshake timeout')
+
     def kube(*parts, payload=None):
-        result = subprocess.run(['kubectl', *parts], env=env, text=True,
-                                input=json.dumps(payload) if payload is not None else None,
-                                capture_output=True, timeout=90)
-        if result.returncode:
-            raise RuntimeError('kubectl failed: ' + result.stderr[:700])
-        return result.stdout
+        for attempt in range(3):
+            result = subprocess.run(['kubectl', *parts], env=env, text=True,
+                                    input=json.dumps(payload) if payload is not None else None,
+                                    capture_output=True, timeout=90)
+            if not result.returncode:
+                return result.stdout
+            if attempt == 2 or not any(error in result.stderr for error in transient_kube_errors):
+                raise RuntimeError('kubectl failed: ' + result.stderr[:700])
+            time.sleep(2 * (attempt + 1))
 
     context = kube('config', 'current-context').strip()
     if not context.startswith('kind-'):
@@ -874,9 +882,14 @@ def main():
                 wait('Knowledge file rename, label and directory clear', lambda: condition(document, 'True')
                      and knowledge_row(identifier)['filename'] == renamed and not knowledge_row(identifier)['labels']
                      and knowledge_row(identifier)['directoryId'] is None)
-                code, policy = api(policy_path)
-                if code != 200 or any(g['subject'] == {'type': 'organization', 'id': '*'} for g in policy['grants']):
-                    raise RuntimeError('Knowledge file sharing was not cleared')
+
+                def sharing_cleared():
+                    code, policy = api(policy_path)
+                    return code == 200 and not any(g['subject'] == {'type': 'organization', 'id': '*'} for g in policy['grants'])
+
+                # The file's fields and its sharing are written in separate
+                # calls, so the fields can be observed before the sharing.
+                wait('Knowledge file sharing clear', sharing_cleared)
                 if api('/api/knowledge-files/' + identifier, {'filename': 'out-of-band-' + filename, 'labels': [{'key': 'stage', 'value': 'drift'}]})[0] != 200:
                     raise RuntimeError('Unable to inject owned Knowledge metadata drift')
                 wait('Knowledge file metadata drift repair', lambda: knowledge_row(identifier)['filename'] == renamed and not knowledge_row(identifier)['labels'])
