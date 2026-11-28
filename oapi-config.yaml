@@ -6,6 +6,8 @@ output: internal/client/archestra_client.go
 output-options:
   include-operation-ids:
     - getInternalMcpCatalog
+    - getInternalMcpCatalogTools
+    - getInternalMcpCatalogToolsBatch
     - getRoles
     - getKnowledgeBases
     - getProjects
