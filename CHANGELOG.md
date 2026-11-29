@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.14.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.13.1...v3.14.0) (2026-11-29)
+
+
+### Features
+
+* **schedule:** make project_id optional on archestra_schedule ([#312](https://github.com/archestra-ai/terraform-provider-archestra/issues/312)) ([022777d](https://github.com/archestra-ai/terraform-provider-archestra/commit/022777d2015251b354da95c234bff6b4e596bf2d))
+
 ## [3.13.1](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.13.0...v3.13.1) (2026-11-28)
 
 
