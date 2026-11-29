@@ -63,6 +63,39 @@ func TestAccScheduleTriggerResource(t *testing.T) {
 
 // TestAccScheduleTriggerResource_InvalidCronRejected verifies the
 // backend rejects malformed cron expressions at apply.
+// Without project_id the platform creates a private project named after the
+// trigger, and the provider reads its ID back and keeps it across plans.
+func TestAccScheduleTriggerResource_WithoutProject(t *testing.T) {
+	config := `
+resource "archestra_agent" "test" {
+  name = "schedule-trigger-no-project-agent"
+}
+
+resource "archestra_schedule" "test" {
+  name             = "schedule-without-project"
+  agent_id         = archestra_agent.test.id
+  message_template = "Generate the report."
+  cron_expression  = "0 9 * * *"
+  timezone         = "UTC"
+}
+`
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: config,
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestMatchResourceAttr("archestra_schedule.test", "project_id", uuidRegexp),
+					resource.TestCheckResourceAttrSet("archestra_schedule.test", "actor_user_id"),
+				),
+			},
+			// The created project stays: no diff on the next plan.
+			{Config: config, PlanOnly: true},
+		},
+	})
+}
+
 func TestAccScheduleTriggerResource_InvalidCronRejected(t *testing.T) {
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
