@@ -32,6 +32,7 @@ var useStateForUnknownAllowlist = map[string]map[string]string{
 	"archestra_chatops_slack":           {"app_id": chatOpsKeepsOmitted, "connection_mode": chatOpsKeepsOmitted},
 	"archestra_chatops_slack_agent_bot": {"app_id": chatOpsKeepsOmitted, "connection_mode": chatOpsKeepsOmitted},
 	"archestra_chatops_ms_teams":        {"app_id": chatOpsKeepsOmitted, "tenant_id": chatOpsKeepsOmitted, "group_chat_file_sign_in": chatOpsKeepsOmitted},
+	"archestra_schedule":                {"project_id": "A schedule always has a project and the API has no way to detach it; omission keeps the project it is in, including the one the platform created for it."},
 	"archestra_app":                     {"permissions": "Omission preserves sharing; [] clears additional grants without changing ownership."},
 	"archestra_knowledge_file":          {"permissions": "Omission preserves additional sharing; explicit empty clears it while retaining ownership."},
 	"archestra_environment":             {"permissions": "Omission preserves sharing; explicit empty clears it without changing ownership."},

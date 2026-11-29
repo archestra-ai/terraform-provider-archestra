@@ -25,3 +25,14 @@ resource "archestra_schedule" "incident_drill" {
   timezone         = "UTC"
   enabled          = false
 }
+
+# Without `project_id`, the platform creates a private project named after
+# the schedule, owned by the identity that applies, and `project_id` reads
+# its ID back.
+resource "archestra_schedule" "nightly_sweep" {
+  name             = "Nightly sweep"
+  agent_id         = archestra_agent.support.id
+  message_template = "Run the nightly sweep."
+  cron_expression  = "0 3 * * *"
+  timezone         = "UTC"
+}
