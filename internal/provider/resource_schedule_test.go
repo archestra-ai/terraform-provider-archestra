@@ -63,9 +63,19 @@ func TestAccScheduleTriggerResource(t *testing.T) {
 
 // TestAccScheduleTriggerResource_InvalidCronRejected verifies the
 // backend rejects malformed cron expressions at apply.
+// The first release after archestra-ai/archestra#11384, which made projectId
+// optional on schedule creation.
+const scheduleWithoutProjectMinimumAPIVersion = "1.5.0-rc.47"
+
 // Without project_id the platform creates a private project named after the
 // trigger, and the provider reads its ID back and keeps it across plans.
 func TestAccScheduleTriggerResource_WithoutProject(t *testing.T) {
+	if os.Getenv("TF_ACC") == "" {
+		t.Skip("acceptance tests are disabled")
+	}
+	if !testAccAPIVersionAtLeast(t, scheduleWithoutProjectMinimumAPIVersion) {
+		t.Skip("A schedule without a project requires API " + scheduleWithoutProjectMinimumAPIVersion)
+	}
 	config := `
 resource "archestra_agent" "test" {
   name = "schedule-trigger-no-project-agent"
