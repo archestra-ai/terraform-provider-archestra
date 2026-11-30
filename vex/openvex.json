@@ -3,12 +3,56 @@
   "@id": "https://github.com/archestra-ai/terraform-provider-archestra/blob/main/vex/openvex.json",
   "author": "Archestra (https://archestra.ai)",
   "role": "Document Creator",
-  "timestamp": "2026-11-23T07:39:00Z",
-  "version": 19,
+  "timestamp": "2026-11-30T07:41:45Z",
+  "version": 24,
   "statements": [
     {
       "vulnerability": {
         "name": "CVE-2026-107493"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/provider-archestra",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/libcrypto3@3.5.9-r2?arch=x86_64&distro=alpine-3.23&upstream=openssl"
+            },
+            {
+              "@id": "pkg:apk/alpine/libssl3@3.5.9-r2?arch=x86_64&distro=alpine-3.23&upstream=openssl"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "timestamp": "2026-11-23T07:39:00Z",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The image's entrypoint /usr/local/bin/provider (upjet CLI mode) only executes /usr/local/bin/terraform (OpenTofu), which only executes the mirrored terraform-provider-archestra plugin; all three are static Go binaries (no PT_INTERP, no DT_NEEDED) that use Go's crypto/tls, so they never load libssl.so.3 or libcrypto.so.3. OpenSSL is linked only by apk (libapk), c_rehash and busybox's ssl_client, which no process in the image invokes."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-107493"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/provider-archestra",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/libcrypto3@3.5.9-r3?arch=x86_64&distro=alpine-3.23&upstream=openssl"
+            },
+            {
+              "@id": "pkg:apk/alpine/libssl3@3.5.9-r3?arch=x86_64&distro=alpine-3.23&upstream=openssl"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "timestamp": "2026-11-30T07:41:45Z",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The image's entrypoint /usr/local/bin/provider (upjet CLI mode) only executes /usr/local/bin/terraform (OpenTofu), which only executes the mirrored terraform-provider-archestra plugin; all three are static Go binaries (no PT_INTERP, no DT_NEEDED) that use Go's crypto/tls, so they never load libssl.so.3 or libcrypto.so.3. OpenSSL is linked only by apk (libapk), c_rehash and busybox's ssl_client, which no process in the image invokes; the only caller of PEM_X509_INFO_read_bio in the image, c_rehash, passes a NULL stack, which the advisory states is safe."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-107494"
       },
       "products": [
         {
@@ -37,18 +81,18 @@
           "@id": "pkg:oci/provider-archestra",
           "subcomponents": [
             {
-              "@id": "pkg:apk/alpine/libcrypto3@3.5.9-r2?arch=x86_64&distro=alpine-3.23&upstream=openssl"
+              "@id": "pkg:apk/alpine/libcrypto3@3.5.9-r3?arch=x86_64&distro=alpine-3.23&upstream=openssl"
             },
             {
-              "@id": "pkg:apk/alpine/libssl3@3.5.9-r2?arch=x86_64&distro=alpine-3.23&upstream=openssl"
+              "@id": "pkg:apk/alpine/libssl3@3.5.9-r3?arch=x86_64&distro=alpine-3.23&upstream=openssl"
             }
           ]
         }
       ],
       "status": "not_affected",
-      "timestamp": "2026-11-23T07:39:00Z",
+      "timestamp": "2026-11-30T07:41:45Z",
       "justification": "vulnerable_code_not_in_execute_path",
-      "impact_statement": "The image's entrypoint /usr/local/bin/provider (upjet CLI mode) only executes /usr/local/bin/terraform (OpenTofu), which only executes the mirrored terraform-provider-archestra plugin; all three are static Go binaries (no PT_INTERP, no DT_NEEDED) that use Go's crypto/tls, so they never load libssl.so.3 or libcrypto.so.3. OpenSSL is linked only by apk (libapk), c_rehash and busybox's ssl_client, which no process in the image invokes."
+      "impact_statement": "The image's entrypoint /usr/local/bin/provider (upjet CLI mode) only executes /usr/local/bin/terraform (OpenTofu), which only executes the mirrored terraform-provider-archestra plugin; all three are static Go binaries (no PT_INTERP, no DT_NEEDED) that use Go's crypto/tls, so they never load libssl.so.3 or libcrypto.so.3. OpenSSL is linked only by apk (libapk), c_rehash and busybox's ssl_client, which no process in the image invokes; none of them imports an OSSL_QUIC_* method, so the QUIC stack is never used."
     },
     {
       "vulnerability": {
@@ -118,6 +162,28 @@
     },
     {
       "vulnerability": {
+        "name": "CVE-2026-121482"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/provider-archestra",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/libcrypto3@3.5.9-r3?arch=x86_64&distro=alpine-3.23&upstream=openssl"
+            },
+            {
+              "@id": "pkg:apk/alpine/libssl3@3.5.9-r3?arch=x86_64&distro=alpine-3.23&upstream=openssl"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "timestamp": "2026-11-30T07:41:45Z",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The image's entrypoint /usr/local/bin/provider (upjet CLI mode) only executes /usr/local/bin/terraform (OpenTofu), which only executes the mirrored terraform-provider-archestra plugin; all three are static Go binaries (no PT_INTERP, no DT_NEEDED) that use Go's crypto/tls, so they never load libssl.so.3 or libcrypto.so.3. OpenSSL is linked only by apk (libapk), c_rehash and busybox's ssl_client, which no process in the image invokes; none of them imports CMS_verify or PKCS7_verify."
+    },
+    {
+      "vulnerability": {
         "name": "CVE-2026-124709"
       },
       "products": [
@@ -137,6 +203,28 @@
       "timestamp": "2026-11-23T07:39:00Z",
       "justification": "vulnerable_code_not_in_execute_path",
       "impact_statement": "The image's entrypoint /usr/local/bin/provider (upjet CLI mode) only executes /usr/local/bin/terraform (OpenTofu), which only executes the mirrored terraform-provider-archestra plugin; all three are static Go binaries (no PT_INTERP, no DT_NEEDED) that use Go's crypto/tls, so they never load libssl.so.3 or libcrypto.so.3. OpenSSL is linked only by apk (libapk), c_rehash and busybox's ssl_client, which no process in the image invokes."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-124709"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/provider-archestra",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/libcrypto3@3.5.9-r3?arch=x86_64&distro=alpine-3.23&upstream=openssl"
+            },
+            {
+              "@id": "pkg:apk/alpine/libssl3@3.5.9-r3?arch=x86_64&distro=alpine-3.23&upstream=openssl"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "timestamp": "2026-11-30T07:41:45Z",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The image's entrypoint /usr/local/bin/provider (upjet CLI mode) only executes /usr/local/bin/terraform (OpenTofu), which only executes the mirrored terraform-provider-archestra plugin; all three are static Go binaries (no PT_INTERP, no DT_NEEDED) that use Go's crypto/tls, so they never load libssl.so.3 or libcrypto.so.3. OpenSSL is linked only by apk (libapk), c_rehash and busybox's ssl_client, which no process in the image invokes; none of them imports an OSSL_QUIC_* method or runs a QUIC server."
     },
     {
       "vulnerability": {
@@ -288,6 +376,28 @@
       "timestamp": "2026-11-23T07:39:00Z",
       "justification": "vulnerable_code_not_in_execute_path",
       "impact_statement": "The image's entrypoint /usr/local/bin/provider (upjet CLI mode) only executes /usr/local/bin/terraform (OpenTofu), which only executes the mirrored terraform-provider-archestra plugin; all three are static Go binaries (no PT_INTERP, no DT_NEEDED) that use Go's crypto/tls, so they never load libssl.so.3 or libcrypto.so.3. OpenSSL is linked only by apk (libapk), c_rehash and busybox's ssl_client, which no process in the image invokes."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-84786"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/provider-archestra",
+          "subcomponents": [
+            {
+              "@id": "pkg:apk/alpine/libcrypto3@3.5.9-r3?arch=x86_64&distro=alpine-3.23&upstream=openssl"
+            },
+            {
+              "@id": "pkg:apk/alpine/libssl3@3.5.9-r3?arch=x86_64&distro=alpine-3.23&upstream=openssl"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "timestamp": "2026-11-30T07:41:45Z",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The image's entrypoint /usr/local/bin/provider (upjet CLI mode) only executes /usr/local/bin/terraform (OpenTofu), which only executes the mirrored terraform-provider-archestra plugin; all three are static Go binaries (no PT_INTERP, no DT_NEEDED) that use Go's crypto/tls, so they never load libssl.so.3 or libcrypto.so.3. OpenSSL is linked only by apk (libapk), c_rehash and busybox's ssl_client, which no process in the image invokes; none of them imports SSL_dane_enable or any DANE API."
     },
     {
       "vulnerability": {
