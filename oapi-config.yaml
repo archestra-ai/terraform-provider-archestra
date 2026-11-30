@@ -190,6 +190,7 @@ output-options:
     - deleteOauthClientFederatedCredential
     - getMcpRuntimeTiers
     - updateMcpRuntimeTiers
+    - getAgentRuntimeTiers
     - updateEnvironmentResourceDefaults
     - createA2aRemoteAgent
     - getA2aRemoteAgent

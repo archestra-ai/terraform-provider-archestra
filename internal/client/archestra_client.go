@@ -31725,6 +31725,96 @@ func (e GetOrganization500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
+// Defines values for GetAgentRuntimeTiers400JSONResponseBodyErrorType.
+const (
+	GetAgentRuntimeTiers400JSONResponseBodyErrorTypeApiValidationError GetAgentRuntimeTiers400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the GetAgentRuntimeTiers400JSONResponseBodyErrorType enum.
+func (e GetAgentRuntimeTiers400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetAgentRuntimeTiers400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAgentRuntimeTiers401JSONResponseBodyErrorType.
+const (
+	GetAgentRuntimeTiers401JSONResponseBodyErrorTypeApiAuthenticationError GetAgentRuntimeTiers401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the GetAgentRuntimeTiers401JSONResponseBodyErrorType enum.
+func (e GetAgentRuntimeTiers401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetAgentRuntimeTiers401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAgentRuntimeTiers403JSONResponseBodyErrorType.
+const (
+	GetAgentRuntimeTiers403JSONResponseBodyErrorTypeApiAuthorizationError GetAgentRuntimeTiers403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the GetAgentRuntimeTiers403JSONResponseBodyErrorType enum.
+func (e GetAgentRuntimeTiers403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetAgentRuntimeTiers403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAgentRuntimeTiers404JSONResponseBodyErrorType.
+const (
+	GetAgentRuntimeTiers404JSONResponseBodyErrorTypeApiNotFoundError GetAgentRuntimeTiers404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the GetAgentRuntimeTiers404JSONResponseBodyErrorType enum.
+func (e GetAgentRuntimeTiers404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetAgentRuntimeTiers404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAgentRuntimeTiers409JSONResponseBodyErrorType.
+const (
+	GetAgentRuntimeTiers409JSONResponseBodyErrorTypeApiConflictError GetAgentRuntimeTiers409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the GetAgentRuntimeTiers409JSONResponseBodyErrorType enum.
+func (e GetAgentRuntimeTiers409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetAgentRuntimeTiers409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAgentRuntimeTiers500JSONResponseBodyErrorType.
+const (
+	GetAgentRuntimeTiers500JSONResponseBodyErrorTypeApiInternalServerError GetAgentRuntimeTiers500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the GetAgentRuntimeTiers500JSONResponseBodyErrorType enum.
+func (e GetAgentRuntimeTiers500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetAgentRuntimeTiers500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UpdateAgentSettings200JSONResponseBodyConnectionClientProviderKeysProvider.
 const (
 	UpdateAgentSettings200JSONResponseBodyConnectionClientProviderKeysProviderAnthropic           UpdateAgentSettings200JSONResponseBodyConnectionClientProviderKeysProvider = "anthropic"
@@ -48533,13 +48623,13 @@ func (e GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope) Vali
 
 // Defines values for GetToolsWithAssignments400JSONResponseBodyErrorType.
 const (
-	ApiValidationError GetToolsWithAssignments400JSONResponseBodyErrorType = "api_validation_error"
+	GetToolsWithAssignments400JSONResponseBodyErrorTypeApiValidationError GetToolsWithAssignments400JSONResponseBodyErrorType = "api_validation_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments400JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments400JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case ApiValidationError:
+	case GetToolsWithAssignments400JSONResponseBodyErrorTypeApiValidationError:
 		return true
 	default:
 		return false
@@ -48548,13 +48638,13 @@ func (e GetToolsWithAssignments400JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetToolsWithAssignments401JSONResponseBodyErrorType.
 const (
-	ApiAuthenticationError GetToolsWithAssignments401JSONResponseBodyErrorType = "api_authentication_error"
+	GetToolsWithAssignments401JSONResponseBodyErrorTypeApiAuthenticationError GetToolsWithAssignments401JSONResponseBodyErrorType = "api_authentication_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments401JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments401JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case ApiAuthenticationError:
+	case GetToolsWithAssignments401JSONResponseBodyErrorTypeApiAuthenticationError:
 		return true
 	default:
 		return false
@@ -48563,13 +48653,13 @@ func (e GetToolsWithAssignments401JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetToolsWithAssignments403JSONResponseBodyErrorType.
 const (
-	ApiAuthorizationError GetToolsWithAssignments403JSONResponseBodyErrorType = "api_authorization_error"
+	GetToolsWithAssignments403JSONResponseBodyErrorTypeApiAuthorizationError GetToolsWithAssignments403JSONResponseBodyErrorType = "api_authorization_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments403JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments403JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case ApiAuthorizationError:
+	case GetToolsWithAssignments403JSONResponseBodyErrorTypeApiAuthorizationError:
 		return true
 	default:
 		return false
@@ -48578,13 +48668,13 @@ func (e GetToolsWithAssignments403JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetToolsWithAssignments404JSONResponseBodyErrorType.
 const (
-	ApiNotFoundError GetToolsWithAssignments404JSONResponseBodyErrorType = "api_not_found_error"
+	GetToolsWithAssignments404JSONResponseBodyErrorTypeApiNotFoundError GetToolsWithAssignments404JSONResponseBodyErrorType = "api_not_found_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments404JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments404JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case ApiNotFoundError:
+	case GetToolsWithAssignments404JSONResponseBodyErrorTypeApiNotFoundError:
 		return true
 	default:
 		return false
@@ -48593,13 +48683,13 @@ func (e GetToolsWithAssignments404JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetToolsWithAssignments409JSONResponseBodyErrorType.
 const (
-	ApiConflictError GetToolsWithAssignments409JSONResponseBodyErrorType = "api_conflict_error"
+	GetToolsWithAssignments409JSONResponseBodyErrorTypeApiConflictError GetToolsWithAssignments409JSONResponseBodyErrorType = "api_conflict_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments409JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments409JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case ApiConflictError:
+	case GetToolsWithAssignments409JSONResponseBodyErrorTypeApiConflictError:
 		return true
 	default:
 		return false
@@ -48608,13 +48698,13 @@ func (e GetToolsWithAssignments409JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetToolsWithAssignments500JSONResponseBodyErrorType.
 const (
-	ApiInternalServerError GetToolsWithAssignments500JSONResponseBodyErrorType = "api_internal_server_error"
+	GetToolsWithAssignments500JSONResponseBodyErrorTypeApiInternalServerError GetToolsWithAssignments500JSONResponseBodyErrorType = "api_internal_server_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments500JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case ApiInternalServerError:
+	case GetToolsWithAssignments500JSONResponseBodyErrorTypeApiInternalServerError:
 		return true
 	default:
 		return false
@@ -57058,6 +57148,24 @@ type GetOrganization409JSONResponseBodyErrorType string
 
 // GetOrganization500JSONResponseBodyErrorType defines parameters for GetOrganization.
 type GetOrganization500JSONResponseBodyErrorType string
+
+// GetAgentRuntimeTiers400JSONResponseBodyErrorType defines parameters for GetAgentRuntimeTiers.
+type GetAgentRuntimeTiers400JSONResponseBodyErrorType string
+
+// GetAgentRuntimeTiers401JSONResponseBodyErrorType defines parameters for GetAgentRuntimeTiers.
+type GetAgentRuntimeTiers401JSONResponseBodyErrorType string
+
+// GetAgentRuntimeTiers403JSONResponseBodyErrorType defines parameters for GetAgentRuntimeTiers.
+type GetAgentRuntimeTiers403JSONResponseBodyErrorType string
+
+// GetAgentRuntimeTiers404JSONResponseBodyErrorType defines parameters for GetAgentRuntimeTiers.
+type GetAgentRuntimeTiers404JSONResponseBodyErrorType string
+
+// GetAgentRuntimeTiers409JSONResponseBodyErrorType defines parameters for GetAgentRuntimeTiers.
+type GetAgentRuntimeTiers409JSONResponseBodyErrorType string
+
+// GetAgentRuntimeTiers500JSONResponseBodyErrorType defines parameters for GetAgentRuntimeTiers.
+type GetAgentRuntimeTiers500JSONResponseBodyErrorType string
 
 // UpdateAgentSettingsJSONBody defines parameters for UpdateAgentSettings.
 type UpdateAgentSettingsJSONBody struct {
@@ -68641,6 +68749,9 @@ type ClientInterface interface {
 	// GetOrganization request
 	GetOrganization(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetAgentRuntimeTiers request
+	GetAgentRuntimeTiers(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// UpdateAgentSettingsWithBody request with any body
 	UpdateAgentSettingsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -71718,6 +71829,18 @@ func (c *Client) UpdateOpenappaBatteryInstall(ctx context.Context, id openapi_ty
 
 func (c *Client) GetOrganization(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOrganizationRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetAgentRuntimeTiers(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAgentRuntimeTiersRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -80810,6 +80933,33 @@ func NewGetOrganizationRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewGetAgentRuntimeTiersRequest generates requests for GetAgentRuntimeTiers
+func NewGetAgentRuntimeTiersRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organization/agent-runtime-tiers")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewUpdateAgentSettingsRequest calls the generic UpdateAgentSettings builder with application/json body
 func NewUpdateAgentSettingsRequest(server string, body UpdateAgentSettingsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -85288,6 +85438,9 @@ type ClientWithResponsesInterface interface {
 
 	// GetOrganizationWithResponse request
 	GetOrganizationWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetOrganizationResponse, error)
+
+	// GetAgentRuntimeTiersWithResponse request
+	GetAgentRuntimeTiersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetAgentRuntimeTiersResponse, error)
 
 	// UpdateAgentSettingsWithBodyWithResponse request with any body
 	UpdateAgentSettingsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAgentSettingsResponse, error)
@@ -101978,6 +102131,104 @@ func (r GetOrganizationResponse) ContentType() string {
 	return ""
 }
 
+type GetAgentRuntimeTiersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		DefaultTier string `json:"defaultTier"`
+
+		// DefaultWorkspaceGiB The deployment's workspace volume size in GiB, which a tier that sets none gives its runs
+		DefaultWorkspaceGiB float32 `json:"defaultWorkspaceGiB"`
+		Tiers               []struct {
+			CpuLimit       *float32 `json:"cpuLimit"`
+			CpuRequest     float32  `json:"cpuRequest"`
+			MemoryLimitMiB int      `json:"memoryLimitMiB"`
+
+			// MemoryLimitMiBOverride Explicit memory limit in MiB; absent when the limit follows CPU
+			MemoryLimitMiBOverride *int `json:"memoryLimitMiBOverride,omitempty"`
+			MemoryRequestMiB       int  `json:"memoryRequestMiB"`
+
+			// MemoryRequestMiBOverride Explicit memory request in MiB; absent when the request follows CPU
+			MemoryRequestMiBOverride *int   `json:"memoryRequestMiBOverride,omitempty"`
+			Name                     string `json:"name"`
+
+			// Pooled Whether the tier keeps spare containers ready for its runs
+			Pooled     bool `json:"pooled"`
+			WarmSpares int  `json:"warmSpares"`
+
+			// WorkspaceGiB Size of a run's workspace volume in GiB; null means the deployment's default
+			WorkspaceGiB *int `json:"workspaceGiB"`
+		} `json:"tiers"`
+	}
+	JSON400 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         GetAgentRuntimeTiers400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         GetAgentRuntimeTiers401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]interface{}                          `json:"details,omitempty"`
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         GetAgentRuntimeTiers403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         GetAgentRuntimeTiers404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         GetAgentRuntimeTiers409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         GetAgentRuntimeTiers500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAgentRuntimeTiersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAgentRuntimeTiersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAgentRuntimeTiersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type UpdateAgentSettingsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -113130,6 +113381,15 @@ func (c *ClientWithResponses) GetOrganizationWithResponse(ctx context.Context, r
 		return nil, err
 	}
 	return ParseGetOrganizationResponse(rsp)
+}
+
+// GetAgentRuntimeTiersWithResponse request returning *GetAgentRuntimeTiersResponse
+func (c *ClientWithResponses) GetAgentRuntimeTiersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetAgentRuntimeTiersResponse, error) {
+	rsp, err := c.GetAgentRuntimeTiers(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAgentRuntimeTiersResponse(rsp)
 }
 
 // UpdateAgentSettingsWithBodyWithResponse request with arbitrary body returning *UpdateAgentSettingsResponse
@@ -135677,6 +135937,136 @@ func ParseGetOrganizationResponse(rsp *http.Response) (*GetOrganizationResponse,
 				InternalCode *string                                     `json:"internal_code,omitempty"`
 				Message      string                                      `json:"message"`
 				Type         GetOrganization500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetAgentRuntimeTiersResponse parses an HTTP response from a GetAgentRuntimeTiersWithResponse call
+func ParseGetAgentRuntimeTiersResponse(rsp *http.Response) (*GetAgentRuntimeTiersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAgentRuntimeTiersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			DefaultTier string `json:"defaultTier"`
+
+			// DefaultWorkspaceGiB The deployment's workspace volume size in GiB, which a tier that sets none gives its runs
+			DefaultWorkspaceGiB float32 `json:"defaultWorkspaceGiB"`
+			Tiers               []struct {
+				CpuLimit       *float32 `json:"cpuLimit"`
+				CpuRequest     float32  `json:"cpuRequest"`
+				MemoryLimitMiB int      `json:"memoryLimitMiB"`
+
+				// MemoryLimitMiBOverride Explicit memory limit in MiB; absent when the limit follows CPU
+				MemoryLimitMiBOverride *int `json:"memoryLimitMiBOverride,omitempty"`
+				MemoryRequestMiB       int  `json:"memoryRequestMiB"`
+
+				// MemoryRequestMiBOverride Explicit memory request in MiB; absent when the request follows CPU
+				MemoryRequestMiBOverride *int   `json:"memoryRequestMiBOverride,omitempty"`
+				Name                     string `json:"name"`
+
+				// Pooled Whether the tier keeps spare containers ready for its runs
+				Pooled     bool `json:"pooled"`
+				WarmSpares int  `json:"warmSpares"`
+
+				// WorkspaceGiB Size of a run's workspace volume in GiB; null means the deployment's default
+				WorkspaceGiB *int `json:"workspaceGiB"`
+			} `json:"tiers"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         GetAgentRuntimeTiers400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         GetAgentRuntimeTiers401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]interface{}                          `json:"details,omitempty"`
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         GetAgentRuntimeTiers403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         GetAgentRuntimeTiers404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         GetAgentRuntimeTiers409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         GetAgentRuntimeTiers500JSONResponseBodyErrorType `json:"type"`
 			} `json:"error"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {

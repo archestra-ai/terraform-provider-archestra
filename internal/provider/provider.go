@@ -268,6 +268,7 @@ func (p *ArchestraProvider) Resources(ctx context.Context) []func() resource.Res
 		NewLimitResource,
 		NewOrganizationSettingsResource,
 		NewMcpRuntimeTiersResource,
+		NewAgentRuntimeTiersResource,
 		NewLLMProviderApiKeyResource,
 		NewSkillResource,
 		NewRuntimeCredentialResource,
