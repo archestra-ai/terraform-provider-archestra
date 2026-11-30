@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.15.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.14.0...v3.15.0) (2026-11-30)
+
+
+### Features
+
+* add archestra_agent_runtime_tiers resource ([#315](https://github.com/archestra-ai/terraform-provider-archestra/issues/315)) ([4c5ff21](https://github.com/archestra-ai/terraform-provider-archestra/commit/4c5ff21b43a0723d77164ecd0ae8b7b8f6d90873))
+
 ## [3.14.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.13.1...v3.14.0) (2026-11-29)
 
 
