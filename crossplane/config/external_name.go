@@ -40,6 +40,7 @@ var ExternalNameConfigs = map[string]ujconfig.ExternalName{
 	"archestra_schedule":                             ujconfig.IdentifierFromProvider,
 	"archestra_environment":                          ujconfig.IdentifierFromProvider,
 	"archestra_agent":                                ujconfig.IdentifierFromProvider,
+	"archestra_agent_runtime_tiers":                  ujconfig.IdentifierFromProvider,
 	"archestra_skill":                                ujconfig.IdentifierFromProvider,
 	"archestra_identity_provider":                    ujconfig.IdentifierFromProvider,
 	"archestra_limit":                                ujconfig.IdentifierFromProvider,

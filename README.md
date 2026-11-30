@@ -27,6 +27,7 @@ and [data sources](docs/data-sources) for exact fields, examples and import form
 | Terraform | Crossplane group / kind |
 |---|---|
 | `archestra_agent` | `agent` / `Agent` |
+| `archestra_agent_runtime_tiers` | `agent` / `RuntimeTiers` |
 | `archestra_api_key` | `credential` / `APIKey` |
 | `archestra_auto_router` | `llm` / `AutoRouter` |
 | `archestra_blob_provider` | `storage` / `BlobProvider` |
