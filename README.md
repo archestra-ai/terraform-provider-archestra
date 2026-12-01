@@ -81,8 +81,8 @@ name), `archestra_user` (by email), `archestra_service_account`,
 `archestra_environment`, `archestra_mcp_server`, `archestra_model`,
 `archestra_model_provider`, `archestra_role`, `archestra_project`,
 `archestra_knowledge_base`, `archestra_oauth_client`,
-`archestra_mcp_registry_entry` (all by name) and `archestra_identity_provider`
-(by provider ID). Tool lookup accepts an optional MCP server filter;
+`archestra_mcp_registry_entry`, `archestra_skill` (all by name) and
+`archestra_identity_provider` (by provider ID). Tool lookup accepts an optional MCP server filter;
 agent lookup includes its relationships. Data sources read existing state.
 
 Crossplane resources use `<group>.archestra.crossplane.io` in cluster scope and

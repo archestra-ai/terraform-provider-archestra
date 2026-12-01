@@ -39,6 +39,7 @@ output-options:
     - importGithubSkills
     - updateSkillGithubSync
     - getSkill
+    - getSkills
     - updateSkill
     - deleteSkill
     - updateAgentSkills

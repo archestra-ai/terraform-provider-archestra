@@ -28,6 +28,15 @@ resource "archestra_knowledge_base" "test" {
   name = "tf-acc-lookup-kb-%[1]s"
 }
 
+resource "archestra_skill" "test" {
+  name            = "tf-acc-lookup-skill-%[1]s"
+  description     = "Found by name"
+  content         = "Follow the checklist."
+  files           = {}
+  environment_ids = []
+  labels          = []
+}
+
 resource "archestra_service_account" "test" {
   name = "tf-acc-lookup-oauth-sa-%[1]s"
   role = "member"
@@ -84,6 +93,10 @@ data "archestra_knowledge_base" "test" {
   name = archestra_knowledge_base.test.name
 }
 
+data "archestra_skill" "test" {
+  name = archestra_skill.test.name
+}
+
 data "archestra_oauth_client" "test" {
   name = archestra_oauth_client.test.name
 }
@@ -110,6 +123,8 @@ data "archestra_identity_provider" "test" {
 					resource.TestCheckResourceAttrPair("data.archestra_project.test", "id", "archestra_project.test", "id"),
 					resource.TestCheckResourceAttr("data.archestra_project.test", "description", "Found by name"),
 					resource.TestCheckResourceAttrPair("data.archestra_knowledge_base.test", "id", "archestra_knowledge_base.test", "id"),
+					resource.TestCheckResourceAttrPair("data.archestra_skill.test", "id", "archestra_skill.test", "id"),
+					resource.TestCheckResourceAttr("data.archestra_skill.test", "description", "Found by name"),
 					resource.TestCheckResourceAttrPair("data.archestra_oauth_client.test", "id", "archestra_oauth_client.test", "id"),
 					resource.TestCheckResourceAttrPair("data.archestra_oauth_client.test", "service_account_id", "archestra_service_account.test", "id"),
 					resource.TestCheckResourceAttrPair("data.archestra_mcp_registry_entry.test", "id", "archestra_mcp_registry_entry.test", "id"),
@@ -120,6 +135,10 @@ data "archestra_identity_provider" "test" {
 			{
 				Config:      created + `data "archestra_project" "partial" { name = "tf-acc-lookup-project" }`,
 				ExpectError: regexp.MustCompile(`Project Not Found`),
+			},
+			{
+				Config:      created + `data "archestra_skill" "partial" { name = "tf-acc-lookup-skill" }`,
+				ExpectError: regexp.MustCompile(`Skill Not Found`),
 			},
 			{
 				Config:      created + `data "archestra_mcp_registry_entry" "missing" { name = "tf-acc-no-such-entry" }`,
