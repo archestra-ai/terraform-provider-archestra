@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.16.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.15.0...v3.16.0) (2026-12-01)
+
+
+### Features
+
+* add archestra_skill data source to look a skill up by name ([#317](https://github.com/archestra-ai/terraform-provider-archestra/issues/317)) ([d5b333f](https://github.com/archestra-ai/terraform-provider-archestra/commit/d5b333fa981163bf2b97a6abda34c1a35a8cd2a3))
+
 ## [3.15.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.14.0...v3.15.0) (2026-11-30)
 
 
