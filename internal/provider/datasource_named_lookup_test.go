@@ -32,6 +32,7 @@ resource "archestra_skill" "test" {
   name            = "tf-acc-lookup-skill-%[1]s"
   description     = "Found by name"
   content         = "Follow the checklist."
+  files           = {}
   environment_ids = []
   labels          = []
 }
