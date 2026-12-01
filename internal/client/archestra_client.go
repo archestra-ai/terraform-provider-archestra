@@ -45392,19 +45392,19 @@ func (e CreateSkillShareLinkJSONBodyPluginPlatform) Valid() bool {
 
 // Defines values for CreateSkillShareLink200JSONResponseBodyLinkStatus.
 const (
-	Active  CreateSkillShareLink200JSONResponseBodyLinkStatus = "active"
-	Expired CreateSkillShareLink200JSONResponseBodyLinkStatus = "expired"
-	Revoked CreateSkillShareLink200JSONResponseBodyLinkStatus = "revoked"
+	CreateSkillShareLink200JSONResponseBodyLinkStatusActive  CreateSkillShareLink200JSONResponseBodyLinkStatus = "active"
+	CreateSkillShareLink200JSONResponseBodyLinkStatusExpired CreateSkillShareLink200JSONResponseBodyLinkStatus = "expired"
+	CreateSkillShareLink200JSONResponseBodyLinkStatusRevoked CreateSkillShareLink200JSONResponseBodyLinkStatus = "revoked"
 )
 
 // Valid indicates whether the value is a known member of the CreateSkillShareLink200JSONResponseBodyLinkStatus enum.
 func (e CreateSkillShareLink200JSONResponseBodyLinkStatus) Valid() bool {
 	switch e {
-	case Active:
+	case CreateSkillShareLink200JSONResponseBodyLinkStatusActive:
 		return true
-	case Expired:
+	case CreateSkillShareLink200JSONResponseBodyLinkStatusExpired:
 		return true
-	case Revoked:
+	case CreateSkillShareLink200JSONResponseBodyLinkStatusRevoked:
 		return true
 	default:
 		return false
@@ -45585,6 +45585,324 @@ const (
 func (e RevokeSkillShareLink500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
 	case RevokeSkillShareLink500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkillsParamsAgentSkillView.
+const (
+	Effective GetSkillsParamsAgentSkillView = "effective"
+	Eligible  GetSkillsParamsAgentSkillView = "eligible"
+)
+
+// Valid indicates whether the value is a known member of the GetSkillsParamsAgentSkillView enum.
+func (e GetSkillsParamsAgentSkillView) Valid() bool {
+	switch e {
+	case Effective:
+		return true
+	case Eligible:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkillsParamsScope.
+const (
+	GetSkillsParamsScopeOrg      GetSkillsParamsScope = "org"
+	GetSkillsParamsScopePersonal GetSkillsParamsScope = "personal"
+	GetSkillsParamsScopeTeam     GetSkillsParamsScope = "team"
+)
+
+// Valid indicates whether the value is a known member of the GetSkillsParamsScope enum.
+func (e GetSkillsParamsScope) Valid() bool {
+	switch e {
+	case GetSkillsParamsScopeOrg:
+		return true
+	case GetSkillsParamsScopePersonal:
+		return true
+	case GetSkillsParamsScopeTeam:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkillsParamsStatus.
+const (
+	GetSkillsParamsStatusActive  GetSkillsParamsStatus = "active"
+	GetSkillsParamsStatusDeleted GetSkillsParamsStatus = "deleted"
+)
+
+// Valid indicates whether the value is a known member of the GetSkillsParamsStatus enum.
+func (e GetSkillsParamsStatus) Valid() bool {
+	switch e {
+	case GetSkillsParamsStatusActive:
+		return true
+	case GetSkillsParamsStatusDeleted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkillsParamsAccess.
+const (
+	GetSkillsParamsAccessMine   GetSkillsParamsAccess = "mine"
+	GetSkillsParamsAccessOrg    GetSkillsParamsAccess = "org"
+	GetSkillsParamsAccessOthers GetSkillsParamsAccess = "others"
+	GetSkillsParamsAccessShared GetSkillsParamsAccess = "shared"
+)
+
+// Valid indicates whether the value is a known member of the GetSkillsParamsAccess enum.
+func (e GetSkillsParamsAccess) Valid() bool {
+	switch e {
+	case GetSkillsParamsAccessMine:
+		return true
+	case GetSkillsParamsAccessOrg:
+		return true
+	case GetSkillsParamsAccessOthers:
+		return true
+	case GetSkillsParamsAccessShared:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkillsParamsSortBy.
+const (
+	GetSkillsParamsSortByCreatedAt  GetSkillsParamsSortBy = "createdAt"
+	GetSkillsParamsSortByLastUsedAt GetSkillsParamsSortBy = "lastUsedAt"
+	GetSkillsParamsSortByName       GetSkillsParamsSortBy = "name"
+	GetSkillsParamsSortByUsageCount GetSkillsParamsSortBy = "usageCount"
+)
+
+// Valid indicates whether the value is a known member of the GetSkillsParamsSortBy enum.
+func (e GetSkillsParamsSortBy) Valid() bool {
+	switch e {
+	case GetSkillsParamsSortByCreatedAt:
+		return true
+	case GetSkillsParamsSortByLastUsedAt:
+		return true
+	case GetSkillsParamsSortByName:
+		return true
+	case GetSkillsParamsSortByUsageCount:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkillsParamsSortDirection.
+const (
+	GetSkillsParamsSortDirectionAsc  GetSkillsParamsSortDirection = "asc"
+	GetSkillsParamsSortDirectionDesc GetSkillsParamsSortDirection = "desc"
+)
+
+// Valid indicates whether the value is a known member of the GetSkillsParamsSortDirection enum.
+func (e GetSkillsParamsSortDirection) Valid() bool {
+	switch e {
+	case GetSkillsParamsSortDirectionAsc:
+		return true
+	case GetSkillsParamsSortDirectionDesc:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkills200JSONResponseBodyDataCreatedByType.
+const (
+	GetSkills200JSONResponseBodyDataCreatedByTypeServiceAccount GetSkills200JSONResponseBodyDataCreatedByType = "service_account"
+	GetSkills200JSONResponseBodyDataCreatedByTypeUser           GetSkills200JSONResponseBodyDataCreatedByType = "user"
+)
+
+// Valid indicates whether the value is a known member of the GetSkills200JSONResponseBodyDataCreatedByType enum.
+func (e GetSkills200JSONResponseBodyDataCreatedByType) Valid() bool {
+	switch e {
+	case GetSkills200JSONResponseBodyDataCreatedByTypeServiceAccount:
+		return true
+	case GetSkills200JSONResponseBodyDataCreatedByTypeUser:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkills200JSONResponseBodyDataGithubSyncInterval.
+const (
+	GetSkills200JSONResponseBodyDataGithubSyncIntervalLessThannil GetSkills200JSONResponseBodyDataGithubSyncInterval = "<nil>"
+	GetSkills200JSONResponseBodyDataGithubSyncIntervalN15m        GetSkills200JSONResponseBodyDataGithubSyncInterval = "15m"
+	GetSkills200JSONResponseBodyDataGithubSyncIntervalN1d         GetSkills200JSONResponseBodyDataGithubSyncInterval = "1d"
+	GetSkills200JSONResponseBodyDataGithubSyncIntervalN1h         GetSkills200JSONResponseBodyDataGithubSyncInterval = "1h"
+)
+
+// Valid indicates whether the value is a known member of the GetSkills200JSONResponseBodyDataGithubSyncInterval enum.
+func (e GetSkills200JSONResponseBodyDataGithubSyncInterval) Valid() bool {
+	switch e {
+	case GetSkills200JSONResponseBodyDataGithubSyncIntervalLessThannil:
+		return true
+	case GetSkills200JSONResponseBodyDataGithubSyncIntervalN15m:
+		return true
+	case GetSkills200JSONResponseBodyDataGithubSyncIntervalN1d:
+		return true
+	case GetSkills200JSONResponseBodyDataGithubSyncIntervalN1h:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkills200JSONResponseBodyDataScope.
+const (
+	GetSkills200JSONResponseBodyDataScopeOrg      GetSkills200JSONResponseBodyDataScope = "org"
+	GetSkills200JSONResponseBodyDataScopePersonal GetSkills200JSONResponseBodyDataScope = "personal"
+	GetSkills200JSONResponseBodyDataScopeTeam     GetSkills200JSONResponseBodyDataScope = "team"
+)
+
+// Valid indicates whether the value is a known member of the GetSkills200JSONResponseBodyDataScope enum.
+func (e GetSkills200JSONResponseBodyDataScope) Valid() bool {
+	switch e {
+	case GetSkills200JSONResponseBodyDataScopeOrg:
+		return true
+	case GetSkills200JSONResponseBodyDataScopePersonal:
+		return true
+	case GetSkills200JSONResponseBodyDataScopeTeam:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkills200JSONResponseBodyDataSourceProvider.
+const (
+	GetSkills200JSONResponseBodyDataSourceProviderGithub      GetSkills200JSONResponseBodyDataSourceProvider = "github"
+	GetSkills200JSONResponseBodyDataSourceProviderGitlab      GetSkills200JSONResponseBodyDataSourceProvider = "gitlab"
+	GetSkills200JSONResponseBodyDataSourceProviderLessThannil GetSkills200JSONResponseBodyDataSourceProvider = "<nil>"
+)
+
+// Valid indicates whether the value is a known member of the GetSkills200JSONResponseBodyDataSourceProvider enum.
+func (e GetSkills200JSONResponseBodyDataSourceProvider) Valid() bool {
+	switch e {
+	case GetSkills200JSONResponseBodyDataSourceProviderGithub:
+		return true
+	case GetSkills200JSONResponseBodyDataSourceProviderGitlab:
+		return true
+	case GetSkills200JSONResponseBodyDataSourceProviderLessThannil:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkills200JSONResponseBodyDataSourceType.
+const (
+	GetSkills200JSONResponseBodyDataSourceTypeBuiltIn GetSkills200JSONResponseBodyDataSourceType = "built_in"
+	GetSkills200JSONResponseBodyDataSourceTypeGithub  GetSkills200JSONResponseBodyDataSourceType = "github"
+	GetSkills200JSONResponseBodyDataSourceTypeManual  GetSkills200JSONResponseBodyDataSourceType = "manual"
+)
+
+// Valid indicates whether the value is a known member of the GetSkills200JSONResponseBodyDataSourceType enum.
+func (e GetSkills200JSONResponseBodyDataSourceType) Valid() bool {
+	switch e {
+	case GetSkills200JSONResponseBodyDataSourceTypeBuiltIn:
+		return true
+	case GetSkills200JSONResponseBodyDataSourceTypeGithub:
+		return true
+	case GetSkills200JSONResponseBodyDataSourceTypeManual:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkills400JSONResponseBodyErrorType.
+const (
+	GetSkills400JSONResponseBodyErrorTypeApiValidationError GetSkills400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the GetSkills400JSONResponseBodyErrorType enum.
+func (e GetSkills400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetSkills400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkills401JSONResponseBodyErrorType.
+const (
+	GetSkills401JSONResponseBodyErrorTypeApiAuthenticationError GetSkills401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the GetSkills401JSONResponseBodyErrorType enum.
+func (e GetSkills401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetSkills401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkills403JSONResponseBodyErrorType.
+const (
+	GetSkills403JSONResponseBodyErrorTypeApiAuthorizationError GetSkills403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the GetSkills403JSONResponseBodyErrorType enum.
+func (e GetSkills403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetSkills403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkills404JSONResponseBodyErrorType.
+const (
+	GetSkills404JSONResponseBodyErrorTypeApiNotFoundError GetSkills404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the GetSkills404JSONResponseBodyErrorType enum.
+func (e GetSkills404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetSkills404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkills409JSONResponseBodyErrorType.
+const (
+	GetSkills409JSONResponseBodyErrorTypeApiConflictError GetSkills409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the GetSkills409JSONResponseBodyErrorType enum.
+func (e GetSkills409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetSkills409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSkills500JSONResponseBodyErrorType.
+const (
+	GetSkills500JSONResponseBodyErrorTypeApiInternalServerError GetSkills500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the GetSkills500JSONResponseBodyErrorType enum.
+func (e GetSkills500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetSkills500JSONResponseBodyErrorTypeApiInternalServerError:
 		return true
 	default:
 		return false
@@ -47018,16 +47336,16 @@ func (e UpdateSkillGithubSyncJSONBodySyncNow) Valid() bool {
 
 // Defines values for UpdateSkillGithubSync200JSONResponseBodyCreatedByType.
 const (
-	UpdateSkillGithubSync200JSONResponseBodyCreatedByTypeServiceAccount UpdateSkillGithubSync200JSONResponseBodyCreatedByType = "service_account"
-	UpdateSkillGithubSync200JSONResponseBodyCreatedByTypeUser           UpdateSkillGithubSync200JSONResponseBodyCreatedByType = "user"
+	ServiceAccount UpdateSkillGithubSync200JSONResponseBodyCreatedByType = "service_account"
+	User           UpdateSkillGithubSync200JSONResponseBodyCreatedByType = "user"
 )
 
 // Valid indicates whether the value is a known member of the UpdateSkillGithubSync200JSONResponseBodyCreatedByType enum.
 func (e UpdateSkillGithubSync200JSONResponseBodyCreatedByType) Valid() bool {
 	switch e {
-	case UpdateSkillGithubSync200JSONResponseBodyCreatedByTypeServiceAccount:
+	case ServiceAccount:
 		return true
-	case UpdateSkillGithubSync200JSONResponseBodyCreatedByTypeUser:
+	case User:
 		return true
 	default:
 		return false
@@ -47141,19 +47459,19 @@ func (e UpdateSkillGithubSync200JSONResponseBodySourceProvider) Valid() bool {
 
 // Defines values for UpdateSkillGithubSync200JSONResponseBodySourceType.
 const (
-	UpdateSkillGithubSync200JSONResponseBodySourceTypeBuiltIn UpdateSkillGithubSync200JSONResponseBodySourceType = "built_in"
-	UpdateSkillGithubSync200JSONResponseBodySourceTypeGithub  UpdateSkillGithubSync200JSONResponseBodySourceType = "github"
-	UpdateSkillGithubSync200JSONResponseBodySourceTypeManual  UpdateSkillGithubSync200JSONResponseBodySourceType = "manual"
+	BuiltIn UpdateSkillGithubSync200JSONResponseBodySourceType = "built_in"
+	Github  UpdateSkillGithubSync200JSONResponseBodySourceType = "github"
+	Manual  UpdateSkillGithubSync200JSONResponseBodySourceType = "manual"
 )
 
 // Valid indicates whether the value is a known member of the UpdateSkillGithubSync200JSONResponseBodySourceType enum.
 func (e UpdateSkillGithubSync200JSONResponseBodySourceType) Valid() bool {
 	switch e {
-	case UpdateSkillGithubSync200JSONResponseBodySourceTypeBuiltIn:
+	case BuiltIn:
 		return true
-	case UpdateSkillGithubSync200JSONResponseBodySourceTypeGithub:
+	case Github:
 		return true
-	case UpdateSkillGithubSync200JSONResponseBodySourceTypeManual:
+	case Manual:
 		return true
 	default:
 		return false
@@ -48494,22 +48812,22 @@ func (e UpdateTeamMember500JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetToolsWithAssignmentsParamsSortBy.
 const (
-	AssignmentCount GetToolsWithAssignmentsParamsSortBy = "assignmentCount"
-	CreatedAt       GetToolsWithAssignmentsParamsSortBy = "createdAt"
-	Name            GetToolsWithAssignmentsParamsSortBy = "name"
-	Origin          GetToolsWithAssignmentsParamsSortBy = "origin"
+	GetToolsWithAssignmentsParamsSortByAssignmentCount GetToolsWithAssignmentsParamsSortBy = "assignmentCount"
+	GetToolsWithAssignmentsParamsSortByCreatedAt       GetToolsWithAssignmentsParamsSortBy = "createdAt"
+	GetToolsWithAssignmentsParamsSortByName            GetToolsWithAssignmentsParamsSortBy = "name"
+	GetToolsWithAssignmentsParamsSortByOrigin          GetToolsWithAssignmentsParamsSortBy = "origin"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignmentsParamsSortBy enum.
 func (e GetToolsWithAssignmentsParamsSortBy) Valid() bool {
 	switch e {
-	case AssignmentCount:
+	case GetToolsWithAssignmentsParamsSortByAssignmentCount:
 		return true
-	case CreatedAt:
+	case GetToolsWithAssignmentsParamsSortByCreatedAt:
 		return true
-	case Name:
+	case GetToolsWithAssignmentsParamsSortByName:
 		return true
-	case Origin:
+	case GetToolsWithAssignmentsParamsSortByOrigin:
 		return true
 	default:
 		return false
@@ -48518,16 +48836,16 @@ func (e GetToolsWithAssignmentsParamsSortBy) Valid() bool {
 
 // Defines values for GetToolsWithAssignmentsParamsSortDirection.
 const (
-	Asc  GetToolsWithAssignmentsParamsSortDirection = "asc"
-	Desc GetToolsWithAssignmentsParamsSortDirection = "desc"
+	GetToolsWithAssignmentsParamsSortDirectionAsc  GetToolsWithAssignmentsParamsSortDirection = "asc"
+	GetToolsWithAssignmentsParamsSortDirectionDesc GetToolsWithAssignmentsParamsSortDirection = "desc"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignmentsParamsSortDirection enum.
 func (e GetToolsWithAssignmentsParamsSortDirection) Valid() bool {
 	switch e {
-	case Asc:
+	case GetToolsWithAssignmentsParamsSortDirectionAsc:
 		return true
-	case Desc:
+	case GetToolsWithAssignmentsParamsSortDirectionDesc:
 		return true
 	default:
 		return false
@@ -48602,19 +48920,19 @@ func (e GetToolsWithAssignments200JSONResponseBodyDataAssignmentsCredentialResol
 
 // Defines values for GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope.
 const (
-	GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScopeOrg      GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope = "org"
-	GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScopePersonal GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope = "personal"
-	GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScopeTeam     GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope = "team"
+	Org      GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope = "org"
+	Personal GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope = "personal"
+	Team     GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope = "team"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope enum.
 func (e GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope) Valid() bool {
 	switch e {
-	case GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScopeOrg:
+	case Org:
 		return true
-	case GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScopePersonal:
+	case Personal:
 		return true
-	case GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScopeTeam:
+	case Team:
 		return true
 	default:
 		return false
@@ -48623,13 +48941,13 @@ func (e GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope) Vali
 
 // Defines values for GetToolsWithAssignments400JSONResponseBodyErrorType.
 const (
-	GetToolsWithAssignments400JSONResponseBodyErrorTypeApiValidationError GetToolsWithAssignments400JSONResponseBodyErrorType = "api_validation_error"
+	ApiValidationError GetToolsWithAssignments400JSONResponseBodyErrorType = "api_validation_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments400JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments400JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case GetToolsWithAssignments400JSONResponseBodyErrorTypeApiValidationError:
+	case ApiValidationError:
 		return true
 	default:
 		return false
@@ -48638,13 +48956,13 @@ func (e GetToolsWithAssignments400JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetToolsWithAssignments401JSONResponseBodyErrorType.
 const (
-	GetToolsWithAssignments401JSONResponseBodyErrorTypeApiAuthenticationError GetToolsWithAssignments401JSONResponseBodyErrorType = "api_authentication_error"
+	ApiAuthenticationError GetToolsWithAssignments401JSONResponseBodyErrorType = "api_authentication_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments401JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments401JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case GetToolsWithAssignments401JSONResponseBodyErrorTypeApiAuthenticationError:
+	case ApiAuthenticationError:
 		return true
 	default:
 		return false
@@ -48653,13 +48971,13 @@ func (e GetToolsWithAssignments401JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetToolsWithAssignments403JSONResponseBodyErrorType.
 const (
-	GetToolsWithAssignments403JSONResponseBodyErrorTypeApiAuthorizationError GetToolsWithAssignments403JSONResponseBodyErrorType = "api_authorization_error"
+	ApiAuthorizationError GetToolsWithAssignments403JSONResponseBodyErrorType = "api_authorization_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments403JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments403JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case GetToolsWithAssignments403JSONResponseBodyErrorTypeApiAuthorizationError:
+	case ApiAuthorizationError:
 		return true
 	default:
 		return false
@@ -48668,13 +48986,13 @@ func (e GetToolsWithAssignments403JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetToolsWithAssignments404JSONResponseBodyErrorType.
 const (
-	GetToolsWithAssignments404JSONResponseBodyErrorTypeApiNotFoundError GetToolsWithAssignments404JSONResponseBodyErrorType = "api_not_found_error"
+	ApiNotFoundError GetToolsWithAssignments404JSONResponseBodyErrorType = "api_not_found_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments404JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments404JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case GetToolsWithAssignments404JSONResponseBodyErrorTypeApiNotFoundError:
+	case ApiNotFoundError:
 		return true
 	default:
 		return false
@@ -48683,13 +49001,13 @@ func (e GetToolsWithAssignments404JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetToolsWithAssignments409JSONResponseBodyErrorType.
 const (
-	GetToolsWithAssignments409JSONResponseBodyErrorTypeApiConflictError GetToolsWithAssignments409JSONResponseBodyErrorType = "api_conflict_error"
+	ApiConflictError GetToolsWithAssignments409JSONResponseBodyErrorType = "api_conflict_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments409JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments409JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case GetToolsWithAssignments409JSONResponseBodyErrorTypeApiConflictError:
+	case ApiConflictError:
 		return true
 	default:
 		return false
@@ -48698,13 +49016,13 @@ func (e GetToolsWithAssignments409JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetToolsWithAssignments500JSONResponseBodyErrorType.
 const (
-	GetToolsWithAssignments500JSONResponseBodyErrorTypeApiInternalServerError GetToolsWithAssignments500JSONResponseBodyErrorType = "api_internal_server_error"
+	ApiInternalServerError GetToolsWithAssignments500JSONResponseBodyErrorType = "api_internal_server_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments500JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case GetToolsWithAssignments500JSONResponseBodyErrorTypeApiInternalServerError:
+	case ApiInternalServerError:
 		return true
 	default:
 		return false
@@ -60085,6 +60403,115 @@ type RevokeSkillShareLink409JSONResponseBodyErrorType string
 // RevokeSkillShareLink500JSONResponseBodyErrorType defines parameters for RevokeSkillShareLink.
 type RevokeSkillShareLink500JSONResponseBodyErrorType string
 
+// GetSkillsParams defines parameters for GetSkills.
+type GetSkillsParams struct {
+	Limit  *int `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset *int `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// IncludeContent Include manifest bodies (default true). False returns empty content for lightweight lists.
+	IncludeContent *bool `form:"includeContent,omitempty" json:"includeContent,omitempty"`
+
+	// VisibleTo Admin-only: list skills visible to this user in the current organization, using the target user's permissions.
+	VisibleTo  *string `form:"visibleTo,omitempty" json:"visibleTo,omitempty"`
+	Search     *string `form:"search,omitempty" json:"search,omitempty"`
+	SourceRepo *string `form:"sourceRepo,omitempty" json:"sourceRepo,omitempty"`
+
+	// SkillIds Restrict results to these skill IDs (comma-separated).
+	SkillIds *[]openapi_types.UUID `form:"skillIds,omitempty" json:"skillIds,omitempty"`
+
+	// ForAgentId Restrict results to native skills available through this internal agent or eligible for publication by this saved MCP gateway.
+	ForAgentId *openapi_types.UUID `form:"forAgentId,omitempty" json:"forAgentId,omitempty"`
+
+	// McpGatewayEnvironment Preview skills eligible for MCP Gateway All mode using this form environment. Use `default` for the Default environment.
+	McpGatewayEnvironment *string `form:"mcpGatewayEnvironment,omitempty" json:"mcpGatewayEnvironment,omitempty"`
+
+	// AgentSkillView Effective applies the saved skill policy. Eligible previews the skills that All mode can include before its exclusions.
+	AgentSkillView *GetSkillsParamsAgentSkillView `form:"agentSkillView,omitempty" json:"agentSkillView,omitempty"`
+
+	// Scope Filter by visibility scope: personal, team, or org.
+	Scope *GetSkillsParamsScope `form:"scope,omitempty" json:"scope,omitempty"`
+
+	// TeamIds Team IDs (comma-separated); only used when scope=team.
+	TeamIds *[]string `form:"teamIds,omitempty" json:"teamIds,omitempty"`
+
+	// AuthorIds Author user IDs (comma-separated). Admin-only; used with scope=personal.
+	AuthorIds *[]string `form:"authorIds,omitempty" json:"authorIds,omitempty"`
+
+	// ExcludeAuthorIds Exclude author user IDs (comma-separated). Admin-only; used with scope=personal.
+	ExcludeAuthorIds *[]string `form:"excludeAuthorIds,omitempty" json:"excludeAuthorIds,omitempty"`
+
+	// ExcludeOtherPersonalSkills Hide personal skills owned by other users. Admin-only; no-op for non-admins.
+	ExcludeOtherPersonalSkills *bool `form:"excludeOtherPersonalSkills,omitempty" json:"excludeOtherPersonalSkills,omitempty"`
+
+	// Status Which skills to list: active (default) or the soft-deleted trash. `deleted` is restricted to callers who manage every skill.
+	Status *GetSkillsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// Labels Filter by labels. Format: key1:val1|val2;key2:val3. AND across keys, OR within values.
+	Labels *string `form:"labels,omitempty" json:"labels,omitempty"`
+
+	// Access Keep only objects the caller reaches in one of these ways (comma-separated): mine (authored by the caller), shared (shared with the caller or one of their teams), org (shared with the organization), others (visible only through organization-wide authority). Omit for every readable object.
+	Access *[]GetSkillsParamsAccess `form:"access,omitempty" json:"access,omitempty"`
+
+	// SharedWith Keep only objects whose own permissions grant read to one of these subjects (comma-separated): org (the whole organization), role:<roleId>, team:<teamId>, user:<userId>, serviceAccount:<serviceAccountId>, oauthClient:<oauthClientId>. Grants inherited from organization-wide permissions do not count. Omit for no filtering.
+	SharedWith *[]string `form:"sharedWith,omitempty" json:"sharedWith,omitempty"`
+
+	// Owner Keep only objects authored by one of these user IDs (comma-separated). Narrows the rows the caller can already read. Omit for no filtering.
+	Owner         *[]string                     `form:"owner,omitempty" json:"owner,omitempty"`
+	SortBy        *GetSkillsParamsSortBy        `form:"sortBy,omitempty" json:"sortBy,omitempty"`
+	SortDirection *GetSkillsParamsSortDirection `form:"sortDirection,omitempty" json:"sortDirection,omitempty"`
+}
+
+// GetSkillsParamsAgentSkillView defines parameters for GetSkills.
+type GetSkillsParamsAgentSkillView string
+
+// GetSkillsParamsScope defines parameters for GetSkills.
+type GetSkillsParamsScope string
+
+// GetSkillsParamsStatus defines parameters for GetSkills.
+type GetSkillsParamsStatus string
+
+// GetSkillsParamsAccess defines parameters for GetSkills.
+type GetSkillsParamsAccess string
+
+// GetSkillsParamsSortBy defines parameters for GetSkills.
+type GetSkillsParamsSortBy string
+
+// GetSkillsParamsSortDirection defines parameters for GetSkills.
+type GetSkillsParamsSortDirection string
+
+// GetSkills200JSONResponseBodyDataCreatedByType defines parameters for GetSkills.
+type GetSkills200JSONResponseBodyDataCreatedByType string
+
+// GetSkills200JSONResponseBodyDataGithubSyncInterval defines parameters for GetSkills.
+type GetSkills200JSONResponseBodyDataGithubSyncInterval string
+
+// GetSkills200JSONResponseBodyDataScope defines parameters for GetSkills.
+type GetSkills200JSONResponseBodyDataScope string
+
+// GetSkills200JSONResponseBodyDataSourceProvider defines parameters for GetSkills.
+type GetSkills200JSONResponseBodyDataSourceProvider string
+
+// GetSkills200JSONResponseBodyDataSourceType defines parameters for GetSkills.
+type GetSkills200JSONResponseBodyDataSourceType string
+
+// GetSkills400JSONResponseBodyErrorType defines parameters for GetSkills.
+type GetSkills400JSONResponseBodyErrorType string
+
+// GetSkills401JSONResponseBodyErrorType defines parameters for GetSkills.
+type GetSkills401JSONResponseBodyErrorType string
+
+// GetSkills403JSONResponseBodyErrorType defines parameters for GetSkills.
+type GetSkills403JSONResponseBodyErrorType string
+
+// GetSkills404JSONResponseBodyErrorType defines parameters for GetSkills.
+type GetSkills404JSONResponseBodyErrorType string
+
+// GetSkills409JSONResponseBodyErrorType defines parameters for GetSkills.
+type GetSkills409JSONResponseBodyErrorType string
+
+// GetSkills500JSONResponseBodyErrorType defines parameters for GetSkills.
+type GetSkills500JSONResponseBodyErrorType string
+
 // CreateSkillJSONBody defines parameters for CreateSkill.
 type CreateSkillJSONBody struct {
 	// AllowedTools Tools the skill expects, overriding the SKILL.md `allowed-tools` frontmatter. Omit to use the frontmatter; pass [] to clear.
@@ -69015,6 +69442,9 @@ type ClientInterface interface {
 	// RevokeSkillShareLink request
 	RevokeSkillShareLink(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetSkills request
+	GetSkills(ctx context.Context, params *GetSkillsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CreateSkillWithBody request with any body
 	CreateSkillWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -73029,6 +73459,18 @@ func (c *Client) CreateSkillShareLink(ctx context.Context, body CreateSkillShare
 
 func (c *Client) RevokeSkillShareLink(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRevokeSkillShareLinkRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetSkills(ctx context.Context, params *GetSkillsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetSkillsRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -83767,6 +84209,312 @@ func NewRevokeSkillShareLinkRequest(server string, id openapi_types.UUID) (*http
 	return req, nil
 }
 
+// NewGetSkillsRequest generates requests for GetSkills
+func NewGetSkillsRequest(server string, params *GetSkillsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/skills")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IncludeContent != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "includeContent", *params.IncludeContent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.VisibleTo != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "visibleTo", *params.VisibleTo, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SourceRepo != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sourceRepo", *params.SourceRepo, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SkillIds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "skillIds", *params.SkillIds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ForAgentId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "forAgentId", *params.ForAgentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.McpGatewayEnvironment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "mcpGatewayEnvironment", *params.McpGatewayEnvironment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.AgentSkillView != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "agentSkillView", *params.AgentSkillView, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Scope != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope", *params.Scope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TeamIds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamIds", *params.TeamIds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.AuthorIds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "authorIds", *params.AuthorIds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExcludeAuthorIds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "excludeAuthorIds", *params.ExcludeAuthorIds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExcludeOtherPersonalSkills != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "excludeOtherPersonalSkills", *params.ExcludeOtherPersonalSkills, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Labels != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "labels", *params.Labels, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Access != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "access", *params.Access, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SharedWith != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sharedWith", *params.SharedWith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Owner != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "owner", *params.Owner, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortBy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortBy", *params.SortBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortDirection != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortDirection", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewCreateSkillRequest calls the generic CreateSkill builder with application/json body
 func NewCreateSkillRequest(server string, body CreateSkillJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -85704,6 +86452,9 @@ type ClientWithResponsesInterface interface {
 
 	// RevokeSkillShareLinkWithResponse request
 	RevokeSkillShareLinkWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokeSkillShareLinkResponse, error)
+
+	// GetSkillsWithResponse request
+	GetSkillsWithResponse(ctx context.Context, params *GetSkillsParams, reqEditors ...RequestEditorFn) (*GetSkillsResponse, error)
 
 	// CreateSkillWithBodyWithResponse request with any body
 	CreateSkillWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSkillResponse, error)
@@ -109447,6 +110198,153 @@ func (r RevokeSkillShareLinkResponse) ContentType() string {
 	return ""
 }
 
+type GetSkillsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		Data []struct {
+			AgentName     *string   `json:"agentName"`
+			AllowedTools  *string   `json:"allowedTools"`
+			AuthorId      *string   `json:"authorId"`
+			AuthorName    *string   `json:"authorName"`
+			CanPublish    *bool     `json:"canPublish,omitempty"`
+			Compatibility *string   `json:"compatibility"`
+			Content       string    `json:"content"`
+			CreatedAt     time.Time `json:"createdAt"`
+			CreatedBy     *struct {
+				Email *string                                        `json:"email"`
+				Id    string                                         `json:"id"`
+				Name  *string                                        `json:"name"`
+				Type  *GetSkills200JSONResponseBodyDataCreatedByType `json:"type,omitempty"`
+			} `json:"createdBy"`
+			CreatedByServiceAccountId *openapi_types.UUID `json:"createdByServiceAccountId"`
+			DeletedAt                 *time.Time          `json:"deletedAt"`
+			Description               string              `json:"description"`
+			Digest                    *string             `json:"digest"`
+			Environments              []struct {
+				Id   string `json:"id"`
+				Name string `json:"name"`
+			} `json:"environments"`
+			FileCount          float32                                            `json:"fileCount"`
+			GithubAppConfigId  *openapi_types.UUID                                `json:"githubAppConfigId"`
+			GithubPatId        *openapi_types.UUID                                `json:"githubPatId"`
+			GithubSyncInterval GetSkills200JSONResponseBodyDataGithubSyncInterval `json:"githubSyncInterval"`
+			GithubSyncRef      *string                                            `json:"githubSyncRef"`
+			GitlabTokenId      *openapi_types.UUID                                `json:"gitlabTokenId"`
+			Icon               *string                                            `json:"icon"`
+			Id                 openapi_types.UUID                                 `json:"id"`
+			Labels             []struct {
+				Key     string              `json:"key"`
+				KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+				Value   string              `json:"value"`
+				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+			} `json:"labels"`
+			LastSyncError  *string                                        `json:"lastSyncError"`
+			LastSyncedAt   *time.Time                                     `json:"lastSyncedAt"`
+			LastUsedAt     *time.Time                                     `json:"lastUsedAt"`
+			LatestVersion  int                                            `json:"latestVersion"`
+			License        *string                                        `json:"license"`
+			Metadata       map[string]string                              `json:"metadata"`
+			Name           string                                         `json:"name"`
+			OrganizationId string                                         `json:"organizationId"`
+			Scope          GetSkills200JSONResponseBodyDataScope          `json:"scope"`
+			SourceCommit   *string                                        `json:"sourceCommit"`
+			SourceOrigin   *string                                        `json:"sourceOrigin"`
+			SourceProvider GetSkills200JSONResponseBodyDataSourceProvider `json:"sourceProvider"`
+			SourceRef      *string                                        `json:"sourceRef"`
+			SourceType     GetSkills200JSONResponseBodyDataSourceType     `json:"sourceType"`
+			Teams          []struct {
+				Id   string `json:"id"`
+				Name string `json:"name"`
+			} `json:"teams"`
+			Templated      bool      `json:"templated"`
+			UpdatedAt      time.Time `json:"updatedAt"`
+			UsageCount     int       `json:"usageCount"`
+			UsageUserCount float32   `json:"usageUserCount"`
+			Users          []struct {
+				Email string `json:"email"`
+				Id    string `json:"id"`
+				Name  string `json:"name"`
+			} `json:"users"`
+		} `json:"data"`
+		Pagination struct {
+			CurrentPage int  `json:"currentPage"`
+			HasNext     bool `json:"hasNext"`
+			HasPrev     bool `json:"hasPrev"`
+			Limit       int  `json:"limit"`
+			Total       int  `json:"total"`
+			TotalPages  int  `json:"totalPages"`
+		} `json:"pagination"`
+	}
+	JSON400 *struct {
+		Error struct {
+			InternalCode *string                               `json:"internal_code,omitempty"`
+			Message      string                                `json:"message"`
+			Type         GetSkills400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                               `json:"internal_code,omitempty"`
+			Message      string                                `json:"message"`
+			Type         GetSkills401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]interface{}               `json:"details,omitempty"`
+			InternalCode *string                               `json:"internal_code,omitempty"`
+			Message      string                                `json:"message"`
+			Type         GetSkills403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                               `json:"internal_code,omitempty"`
+			Message      string                                `json:"message"`
+			Type         GetSkills404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                               `json:"internal_code,omitempty"`
+			Message      string                                `json:"message"`
+			Type         GetSkills409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                               `json:"internal_code,omitempty"`
+			Message      string                                `json:"message"`
+			Type         GetSkills500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// Status returns HTTPResponse.Status
+func (r GetSkillsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetSkillsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetSkillsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type CreateSkillResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -114247,6 +115145,15 @@ func (c *ClientWithResponses) RevokeSkillShareLinkWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseRevokeSkillShareLinkResponse(rsp)
+}
+
+// GetSkillsWithResponse request returning *GetSkillsResponse
+func (c *ClientWithResponses) GetSkillsWithResponse(ctx context.Context, params *GetSkillsParams, reqEditors ...RequestEditorFn) (*GetSkillsResponse, error) {
+	rsp, err := c.GetSkills(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSkillsResponse(rsp)
 }
 
 // CreateSkillWithBodyWithResponse request with arbitrary body returning *CreateSkillResponse
@@ -145320,6 +146227,185 @@ func ParseRevokeSkillShareLinkResponse(rsp *http.Response) (*RevokeSkillShareLin
 				InternalCode *string                                          `json:"internal_code,omitempty"`
 				Message      string                                           `json:"message"`
 				Type         RevokeSkillShareLink500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetSkillsResponse parses an HTTP response from a GetSkillsWithResponse call
+func ParseGetSkillsResponse(rsp *http.Response) (*GetSkillsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetSkillsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data []struct {
+				AgentName     *string   `json:"agentName"`
+				AllowedTools  *string   `json:"allowedTools"`
+				AuthorId      *string   `json:"authorId"`
+				AuthorName    *string   `json:"authorName"`
+				CanPublish    *bool     `json:"canPublish,omitempty"`
+				Compatibility *string   `json:"compatibility"`
+				Content       string    `json:"content"`
+				CreatedAt     time.Time `json:"createdAt"`
+				CreatedBy     *struct {
+					Email *string                                        `json:"email"`
+					Id    string                                         `json:"id"`
+					Name  *string                                        `json:"name"`
+					Type  *GetSkills200JSONResponseBodyDataCreatedByType `json:"type,omitempty"`
+				} `json:"createdBy"`
+				CreatedByServiceAccountId *openapi_types.UUID `json:"createdByServiceAccountId"`
+				DeletedAt                 *time.Time          `json:"deletedAt"`
+				Description               string              `json:"description"`
+				Digest                    *string             `json:"digest"`
+				Environments              []struct {
+					Id   string `json:"id"`
+					Name string `json:"name"`
+				} `json:"environments"`
+				FileCount          float32                                            `json:"fileCount"`
+				GithubAppConfigId  *openapi_types.UUID                                `json:"githubAppConfigId"`
+				GithubPatId        *openapi_types.UUID                                `json:"githubPatId"`
+				GithubSyncInterval GetSkills200JSONResponseBodyDataGithubSyncInterval `json:"githubSyncInterval"`
+				GithubSyncRef      *string                                            `json:"githubSyncRef"`
+				GitlabTokenId      *openapi_types.UUID                                `json:"gitlabTokenId"`
+				Icon               *string                                            `json:"icon"`
+				Id                 openapi_types.UUID                                 `json:"id"`
+				Labels             []struct {
+					Key     string              `json:"key"`
+					KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+					Value   string              `json:"value"`
+					ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+				} `json:"labels"`
+				LastSyncError  *string                                        `json:"lastSyncError"`
+				LastSyncedAt   *time.Time                                     `json:"lastSyncedAt"`
+				LastUsedAt     *time.Time                                     `json:"lastUsedAt"`
+				LatestVersion  int                                            `json:"latestVersion"`
+				License        *string                                        `json:"license"`
+				Metadata       map[string]string                              `json:"metadata"`
+				Name           string                                         `json:"name"`
+				OrganizationId string                                         `json:"organizationId"`
+				Scope          GetSkills200JSONResponseBodyDataScope          `json:"scope"`
+				SourceCommit   *string                                        `json:"sourceCommit"`
+				SourceOrigin   *string                                        `json:"sourceOrigin"`
+				SourceProvider GetSkills200JSONResponseBodyDataSourceProvider `json:"sourceProvider"`
+				SourceRef      *string                                        `json:"sourceRef"`
+				SourceType     GetSkills200JSONResponseBodyDataSourceType     `json:"sourceType"`
+				Teams          []struct {
+					Id   string `json:"id"`
+					Name string `json:"name"`
+				} `json:"teams"`
+				Templated      bool      `json:"templated"`
+				UpdatedAt      time.Time `json:"updatedAt"`
+				UsageCount     int       `json:"usageCount"`
+				UsageUserCount float32   `json:"usageUserCount"`
+				Users          []struct {
+					Email string `json:"email"`
+					Id    string `json:"id"`
+					Name  string `json:"name"`
+				} `json:"users"`
+			} `json:"data"`
+			Pagination struct {
+				CurrentPage int  `json:"currentPage"`
+				HasNext     bool `json:"hasNext"`
+				HasPrev     bool `json:"hasPrev"`
+				Limit       int  `json:"limit"`
+				Total       int  `json:"total"`
+				TotalPages  int  `json:"totalPages"`
+			} `json:"pagination"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                               `json:"internal_code,omitempty"`
+				Message      string                                `json:"message"`
+				Type         GetSkills400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                               `json:"internal_code,omitempty"`
+				Message      string                                `json:"message"`
+				Type         GetSkills401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]interface{}               `json:"details,omitempty"`
+				InternalCode *string                               `json:"internal_code,omitempty"`
+				Message      string                                `json:"message"`
+				Type         GetSkills403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                               `json:"internal_code,omitempty"`
+				Message      string                                `json:"message"`
+				Type         GetSkills404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                               `json:"internal_code,omitempty"`
+				Message      string                                `json:"message"`
+				Type         GetSkills409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                               `json:"internal_code,omitempty"`
+				Message      string                                `json:"message"`
+				Type         GetSkills500JSONResponseBodyErrorType `json:"type"`
 			} `json:"error"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {

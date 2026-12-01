@@ -16,8 +16,8 @@ import (
 // namedLookupDataSource finds exactly one object by an exact name among those
 // a list endpoint returns, and exposes a few of its fields. The archestra_role,
 // archestra_project, archestra_knowledge_base, archestra_oauth_client,
-// archestra_identity_provider and archestra_mcp_registry_entry data sources are
-// declared with it.
+// archestra_identity_provider, archestra_mcp_registry_entry and archestra_skill
+// data sources are declared with it.
 type namedLookupDataSource struct {
 	client *client.ClientWithResponses
 	spec   namedLookupSpec

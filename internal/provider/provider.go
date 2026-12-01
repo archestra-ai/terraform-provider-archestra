@@ -303,6 +303,7 @@ func (p *ArchestraProvider) DataSources(ctx context.Context) []func() datasource
 		NewOauthClientDataSource,
 		NewIdentityProviderDataSource,
 		NewMcpRegistryEntryDataSource,
+		NewSkillDataSource,
 	}
 }
 
