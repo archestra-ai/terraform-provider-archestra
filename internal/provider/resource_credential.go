@@ -92,10 +92,13 @@ func (r *RuntimeCredentialResource) Schema(_ context.Context, _ resource.SchemaR
 					stringvalidator.RegexMatches(runtimeCredentialKeyRegexp, "must start with a lowercase letter and use lowercase letters, numbers, dots, dashes, or underscores"),
 				},
 			},
+			// Renamed in place: PATCH /api/credentials/{key} accepts a new name,
+			// and bindings reference the key. Replacing would also fail for a
+			// credential an agent's runtime binds, which the API refuses to
+			// delete.
 			"name": schema.StringAttribute{
 				Required:            true,
 				MarkdownDescription: "Human-readable credential name",
-				PlanModifiers:       []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
 			"description": schema.StringAttribute{
 				Optional:            true,
@@ -318,8 +321,8 @@ func (r *RuntimeCredentialResource) Update(ctx context.Context, req resource.Upd
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	// The key, kind and connection scopes are immutable; remaining metadata
-	// uses the definition PATCH endpoint.
+	// The key, kind and connection scopes are immutable; remaining metadata,
+	// the name included, uses the definition PATCH endpoint.
 	if len(patch) > 0 {
 		LogPatch(ctx, "archestra_credential Update", patch, runtimeCredentialAttrSpec)
 		body, err := json.Marshal(patch)
@@ -425,9 +428,10 @@ func (r *RuntimeCredentialResource) KnownIntentionallySkipped() []string {
 	return []string{"builtIn", "personalConfigured"}
 }
 
-// runtimeCredentialAttrSpec declares the wire shape. key/name/allow_* only
+// runtimeCredentialAttrSpec declares the wire shape. key/kind/allow_* only
 // ever appear in Create patches (RequiresReplace keeps them out of Update
-// ones). GitHub configuration fields can be updated in place.
+// ones). The name, description, icon and GitHub configuration fields are
+// updated in place.
 var runtimeCredentialAttrSpec = []AttrSpec{
 	initialGrantsAttrSpec,
 	{TFName: "kind", JSONName: "kind", Kind: Scalar, OmitOnNull: true},

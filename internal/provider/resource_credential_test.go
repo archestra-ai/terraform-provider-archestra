@@ -1,12 +1,16 @@
 package provider
 
 import (
+	"context"
 	"fmt"
 	"testing"
 
+	fwresource "github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/acctest"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
+	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
@@ -39,8 +43,34 @@ func TestAccRuntimeCredentialResource(t *testing.T) {
 					statecheck.ExpectKnownValue("archestra_credential.test", tfjsonpath.New("description"), knownvalue.StringExact("An updated token description.")),
 				},
 			},
+			// A rename is a PATCH too: replacing would fail for a credential an
+			// agent's runtime binds, which the API refuses to delete.
+			{
+				Config: testAccRuntimeCredentialConfig(key, "Renamed GitHub token", "An updated token description."),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction("archestra_credential.test", plancheck.ResourceActionUpdate),
+					},
+				},
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("archestra_credential.test", tfjsonpath.New("id"), knownvalue.StringExact(key)),
+					statecheck.ExpectKnownValue("archestra_credential.test", tfjsonpath.New("name"), knownvalue.StringExact("Renamed GitHub token")),
+				},
+			},
 		},
 	})
+}
+
+func TestRuntimeCredentialNameUpdatesInPlace(t *testing.T) {
+	var resp fwresource.SchemaResponse
+	(&RuntimeCredentialResource{}).Schema(context.Background(), fwresource.SchemaRequest{}, &resp)
+	name, ok := resp.Schema.Attributes["name"].(schema.StringAttribute)
+	if !ok {
+		t.Fatalf("name is not a string attribute: %T", resp.Schema.Attributes["name"])
+	}
+	if len(name.PlanModifiers) != 0 {
+		t.Fatalf("name must update in place, got plan modifiers %v", name.PlanModifiers)
+	}
 }
 
 func TestAccRuntimeCredentialResource_OrganizationValue(t *testing.T) {
