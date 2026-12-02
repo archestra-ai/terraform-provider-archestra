@@ -85,9 +85,10 @@ func (r *RuntimeCredentialResource) Schema(_ context.Context, _ resource.SchemaR
 				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
 			"key": schema.StringAttribute{
-				Required:            true,
-				MarkdownDescription: "Stable credential identifier referenced by `runtime.credentials[].credential_id` (lowercase letter first; lowercase letters, numbers, dots, dashes, underscores)",
-				PlanModifiers:       []planmodifier.String{stringplanmodifier.RequiresReplace()},
+				Optional:            true,
+				Computed:            true,
+				MarkdownDescription: "Stable credential identifier referenced by `runtime.credentials[].credential_id` (lowercase letter first; lowercase letters, numbers, dots, dashes, underscores); omit it to have the platform derive one from `name`",
+				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown(), stringplanmodifier.RequiresReplace()},
 				Validators: []validator.String{
 					stringvalidator.RegexMatches(runtimeCredentialKeyRegexp, "must start with a lowercase letter and use lowercase letters, numbers, dots, dashes, or underscores"),
 				},
@@ -224,6 +225,7 @@ func (r *RuntimeCredentialResource) Create(ctx context.Context, req resource.Cre
 	}
 
 	plan.ID = types.StringValue(apiResp.JSON200.Key)
+	plan.Key = types.StringValue(apiResp.JSON200.Key)
 	plan.DefinitionID = types.StringValue(apiResp.JSON200.Id.String())
 	plan.Description = types.StringValue(apiResp.JSON200.Description)
 
@@ -438,7 +440,7 @@ var runtimeCredentialAttrSpec = []AttrSpec{
 	{TFName: "github_client_id", JSONName: "githubClientId", Kind: Scalar},
 	{TFName: "github_app_credential_key", JSONName: "githubAppCredentialKey", Kind: Scalar},
 
-	{TFName: "key", JSONName: "key", Kind: Scalar},
+	{TFName: "key", JSONName: "key", Kind: Scalar, OmitOnNull: true},
 	{TFName: "name", JSONName: "name", Kind: Scalar},
 	{TFName: "description", JSONName: "description", Kind: Scalar, OmitOnNull: true},
 	{TFName: "icon", JSONName: "icon", Kind: Scalar},
