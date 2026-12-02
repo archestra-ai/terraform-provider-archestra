@@ -118,7 +118,7 @@ func (r *PluginResource) Schema(_ context.Context, _ resource.SchemaRequest, res
 		}}},
 		"file_digests":                   schema.MapAttribute{Computed: true, ElementType: types.StringType, MarkdownDescription: "Observed per-file digests keyed by path."},
 		"labels":                         credentialLabelsAttribute(),
-		"enabled":                        schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether the package is enabled; omission preserves the current setting."},
+		"enabled":                        schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, DeprecationMessage: "Archestra no longer switches plugins off one by one. The provider sends this attribute only to an API that still reports it, and otherwise keeps the configured value without effect. Remove it from your configuration.", MarkdownDescription: "Deprecated legacy enable switch; plugins are not switched off one by one, so the API ignores it."},
 		"permissions":                    initialGrantsAttribute(),
 		"organization_id":                schema.StringAttribute{Computed: true, MarkdownDescription: "Observed organization id."},
 		"author_id":                      schema.StringAttribute{Computed: true, MarkdownDescription: "Observed author id."},
@@ -279,6 +279,25 @@ func (r *PluginResource) update(ctx context.Context, data *PluginResourceModel, 
 		diags.AddError("Invalid ID", err.Error())
 		return false
 	}
+	if _, ok := patch["enabled"]; ok {
+		current, err := r.client.GetPluginWithResponse(ctx, id)
+		if err != nil {
+			diags.AddError("API Error", err.Error())
+			return false
+		}
+		if current.JSON200 == nil {
+			diags.AddError("Read Failed", fmt.Sprintf("API returned status %d", current.StatusCode()))
+			return false
+		}
+		if !pluginReportsEnabled(current.Body) {
+			// The strict update schema refuses a field the API retired.
+			delete(patch, "enabled")
+			if len(patch) == 0 {
+				r.flatten(ctx, data, current.Body, diags)
+				return !diags.HasError()
+			}
+		}
+	}
 	LogPatch(ctx, "Plugin Update", patch, r.AttrSpecs())
 	body, err := json.Marshal(patch)
 	if err != nil {
@@ -297,6 +316,17 @@ func (r *PluginResource) update(ctx context.Context, data *PluginResourceModel, 
 	r.flatten(ctx, data, result.Body, diags)
 	return !diags.HasError()
 }
+
+// pluginReportsEnabled tells whether the API still has the per-plugin switch.
+func pluginReportsEnabled(body []byte) bool {
+	var fields map[string]json.RawMessage
+	if json.Unmarshal(body, &fields) != nil {
+		return false
+	}
+	_, ok := fields["enabled"]
+	return ok
+}
+
 func (r *PluginResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
 	var data PluginResourceModel
 	resp.Diagnostics.Append(req.State.Get(ctx, &data)...)
@@ -328,7 +358,7 @@ func (r *PluginResource) flatten(ctx context.Context, data *PluginResourceModel,
 		Icon               *string  `json:"icon"`
 		ClientType         string   `json:"clientType"`
 		SupportedPlatforms []string `json:"supportedPlatforms"`
-		Enabled            bool     `json:"enabled"`
+		Enabled            *bool    `json:"enabled"`
 		Files              []struct {
 			Path     string `json:"path"`
 			Content  string `json:"content"`
@@ -391,7 +421,11 @@ func (r *PluginResource) flatten(ctx context.Context, data *PluginResourceModel,
 	data.Description = types.StringValue(value.Description)
 	data.Icon = types.StringPointerValue(value.Icon)
 	data.ClientType = types.StringValue(value.ClientType)
-	data.Enabled = types.BoolValue(value.Enabled)
+	if value.Enabled != nil {
+		data.Enabled = types.BoolPointerValue(value.Enabled)
+	} else if data.Enabled.IsUnknown() {
+		data.Enabled = types.BoolNull()
+	}
 	var d diag.Diagnostics
 	data.SupportedPlatforms, d = types.SetValueFrom(ctx, types.StringType, value.SupportedPlatforms)
 	diags.Append(d...)

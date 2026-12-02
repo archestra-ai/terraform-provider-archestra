@@ -89,7 +89,7 @@ func TestAccGitPluginResource(t *testing.T) {
 	}
 	resource.Test(t, resource.TestCase{PreCheck: func() { testAccPreCheck(t) }, ProtoV6ProviderFactories: testAccProtoV6ProviderFactories, Steps: []resource.TestStep{
 		{Config: gitPluginFixtureConfig("tf-pinned-plugin", "Initial", false, `labels=[{key="purpose",value="source"}]`, true), Check: resource.ComposeTestCheckFunc(capture, resource.TestCheckResourceAttr("archestra_plugin.test", "enabled", "false"), resource.TestCheckResourceAttr("archestra_plugin.test", "source_kind", "github"), resource.TestCheckResourceAttr("archestra_plugin.test", "files.%", "2"), resource.TestCheckResourceAttr("archestra_plugin.test", "git_source.commit_sha", gitPluginFixtureSHA))},
-		{ResourceName: "archestra_plugin.test", ImportState: true, ImportStateVerify: true},
+		{ResourceName: "archestra_plugin.test", ImportState: true, ImportStateVerify: true, ImportStateVerifyIgnore: []string{"enabled"}},
 		{PreConfig: func() { phase.Store(true); sourcePhase.Store(true) }, Config: gitPluginFixtureConfig("tf-renamed-source-plugin", "Metadata only", true, `labels=[{key="purpose",value="source"}]`, true), Check: preserved},
 		{PreConfig: func() { phase.Store(false); sourcePhase.Store(false) }, Config: gitPluginFixtureConfig("tf-renamed-source-plugin", "Metadata only", true, `labels=[]
  tracking_ref="`+gitPluginFixtureSHA+`"
@@ -111,7 +111,7 @@ func TestAccGitPluginRecoversFollowupFailure(t *testing.T) {
 			t.Fatal(err)
 		}
 		// #nosec G704 -- The runner explicitly selects the isolated API; this proxy injects one failed follow-up to the same destination.
-		proxy := httputil.NewSingleHostReverseProxy(target)
+		proxy := testAccDecodedProxy(httputil.NewSingleHostReverseProxy(target))
 		proxy.ModifyResponse = func(response *http.Response) error {
 			if response.Request.Method == http.MethodPost && response.Request.URL.Path == "/api/plugins/github/import" && response.StatusCode == 200 {
 				body, err := io.ReadAll(response.Body)

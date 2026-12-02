@@ -17,7 +17,6 @@ resource "archestra_plugin" "example" {
   display_name        = "Operational helpers"
   client_type         = "claude-code"
   supported_platforms = ["posix"]
-  enabled             = true
   files = {
     ".claude-plugin/plugin.json" = {
       content = jsonencode({ name = "operational-helpers", version = "1.0.0" })
@@ -53,7 +52,7 @@ resource "archestra_plugin" "example" {
 ### Optional
 
 - `description` (String) Package description.
-- `enabled` (Boolean) Whether the package is enabled; omission preserves the current setting.
+- `enabled` (Boolean, Deprecated) Deprecated legacy enable switch; plugins are not switched off one by one, so the API ignores it.
 - `files` (Attributes Map) Complete plugin file set keyed by safe relative path. (see [below for nested schema](#nestedatt--files))
 - `git_source` (Attributes) Pinned Git content source. Configure this instead of files. Candidate synchronization never approves new executable bytes. (see [below for nested schema](#nestedatt--git_source))
 - `icon` (String) Emoji or base64 image URL; omission clears the override.

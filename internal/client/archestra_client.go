@@ -31266,6 +31266,24 @@ func (e UpdateOpenappaBatteryInstall500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
+// Defines values for GetOrganizationParamsImages.
+const (
+	Include GetOrganizationParamsImages = "include"
+	Omit    GetOrganizationParamsImages = "omit"
+)
+
+// Valid indicates whether the value is a known member of the GetOrganizationParamsImages enum.
+func (e GetOrganizationParamsImages) Valid() bool {
+	switch e {
+	case Include:
+		return true
+	case Omit:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetOrganization200JSONResponseBodyConnectionClientProviderKeysProvider.
 const (
 	GetOrganization200JSONResponseBodyConnectionClientProviderKeysProviderAnthropic           GetOrganization200JSONResponseBodyConnectionClientProviderKeysProvider = "anthropic"
@@ -38757,6 +38775,33 @@ func (e GetPlugin500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
+// Defines values for UpdatePluginJSONBodyClientType.
+const (
+	UpdatePluginJSONBodyClientTypeClaudeCode    UpdatePluginJSONBodyClientType = "claude-code"
+	UpdatePluginJSONBodyClientTypeClaudeDesktop UpdatePluginJSONBodyClientType = "claude-desktop"
+	UpdatePluginJSONBodyClientTypeCodex         UpdatePluginJSONBodyClientType = "codex"
+	UpdatePluginJSONBodyClientTypeCopilotCli    UpdatePluginJSONBodyClientType = "copilot-cli"
+	UpdatePluginJSONBodyClientTypeCursor        UpdatePluginJSONBodyClientType = "cursor"
+)
+
+// Valid indicates whether the value is a known member of the UpdatePluginJSONBodyClientType enum.
+func (e UpdatePluginJSONBodyClientType) Valid() bool {
+	switch e {
+	case UpdatePluginJSONBodyClientTypeClaudeCode:
+		return true
+	case UpdatePluginJSONBodyClientTypeClaudeDesktop:
+		return true
+	case UpdatePluginJSONBodyClientTypeCodex:
+		return true
+	case UpdatePluginJSONBodyClientTypeCopilotCli:
+		return true
+	case UpdatePluginJSONBodyClientTypeCursor:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UpdatePluginJSONBodyFilesEncoding.
 const (
 	UpdatePluginJSONBodyFilesEncodingBase64 UpdatePluginJSONBodyFilesEncoding = "base64"
@@ -38837,25 +38882,25 @@ func (e UpdatePluginJSONBodySupportedPlatforms) Valid() bool {
 
 // Defines values for UpdatePlugin200JSONResponseBodyClientType.
 const (
-	UpdatePlugin200JSONResponseBodyClientTypeClaudeCode    UpdatePlugin200JSONResponseBodyClientType = "claude-code"
-	UpdatePlugin200JSONResponseBodyClientTypeClaudeDesktop UpdatePlugin200JSONResponseBodyClientType = "claude-desktop"
-	UpdatePlugin200JSONResponseBodyClientTypeCodex         UpdatePlugin200JSONResponseBodyClientType = "codex"
-	UpdatePlugin200JSONResponseBodyClientTypeCopilotCli    UpdatePlugin200JSONResponseBodyClientType = "copilot-cli"
-	UpdatePlugin200JSONResponseBodyClientTypeCursor        UpdatePlugin200JSONResponseBodyClientType = "cursor"
+	ClaudeCode    UpdatePlugin200JSONResponseBodyClientType = "claude-code"
+	ClaudeDesktop UpdatePlugin200JSONResponseBodyClientType = "claude-desktop"
+	Codex         UpdatePlugin200JSONResponseBodyClientType = "codex"
+	CopilotCli    UpdatePlugin200JSONResponseBodyClientType = "copilot-cli"
+	Cursor        UpdatePlugin200JSONResponseBodyClientType = "cursor"
 )
 
 // Valid indicates whether the value is a known member of the UpdatePlugin200JSONResponseBodyClientType enum.
 func (e UpdatePlugin200JSONResponseBodyClientType) Valid() bool {
 	switch e {
-	case UpdatePlugin200JSONResponseBodyClientTypeClaudeCode:
+	case ClaudeCode:
 		return true
-	case UpdatePlugin200JSONResponseBodyClientTypeClaudeDesktop:
+	case ClaudeDesktop:
 		return true
-	case UpdatePlugin200JSONResponseBodyClientTypeCodex:
+	case Codex:
 		return true
-	case UpdatePlugin200JSONResponseBodyClientTypeCopilotCli:
+	case CopilotCli:
 		return true
-	case UpdatePlugin200JSONResponseBodyClientTypeCursor:
+	case Cursor:
 		return true
 	default:
 		return false
@@ -52821,10 +52866,12 @@ type CreateRuntimeCredentialJSONBody struct {
 		Actions []CreateRuntimeCredentialJSONBodyInitialGrantsActions `json:"actions"`
 		Subject CreateRuntimeCredentialJSONBody_InitialGrants_Subject `json:"subject"`
 	} `json:"initialGrants,omitempty"`
-	InstallationId *string                              `json:"installationId,omitempty"`
-	Key            string                               `json:"key"`
-	Kind           *CreateRuntimeCredentialJSONBodyKind `json:"kind,omitempty"`
-	Name           string                               `json:"name"`
+	InstallationId *string `json:"installationId,omitempty"`
+
+	// Key The identifier resources refer to the credential by. Omit it to have one derived from the name.
+	Key  *string                              `json:"key,omitempty"`
+	Kind *CreateRuntimeCredentialJSONBodyKind `json:"kind,omitempty"`
+	Name string                               `json:"name"`
 }
 
 // CreateRuntimeCredentialJSONBodyInitialGrantsActions defines parameters for CreateRuntimeCredential.
@@ -57096,8 +57143,10 @@ type UpdateOauthClientJSONBody struct {
 	} `json:"labels,omitempty"`
 
 	// ModelPoolIds Model pools the client may call by name without mapping one of their members. Omit on update to keep them. Only applies to client_credentials clients.
-	ModelPoolIds    *[]openapi_types.UUID `json:"modelPoolIds,omitempty"`
-	Name            string                `json:"name"`
+	ModelPoolIds *[]openapi_types.UUID `json:"modelPoolIds,omitempty"`
+
+	// Name The client's name: trimmed, required, at most 256 characters. The stored name sent back keeps it as it is.
+	Name            string `json:"name"`
 	ProviderApiKeys *[]struct {
 		Provider         UpdateOauthClientJSONBodyProviderApiKeysProvider `json:"provider"`
 		ProviderApiKeyId openapi_types.UUID                               `json:"providerApiKeyId"`
@@ -57427,6 +57476,15 @@ type UpdateOpenappaBatteryInstall409JSONResponseBodyErrorType string
 
 // UpdateOpenappaBatteryInstall500JSONResponseBodyErrorType defines parameters for UpdateOpenappaBatteryInstall.
 type UpdateOpenappaBatteryInstall500JSONResponseBodyErrorType string
+
+// GetOrganizationParams defines parameters for GetOrganization.
+type GetOrganizationParams struct {
+	// Images `omit` returns the logos and the favicon as null. They can be megabytes; the appearance settings carry them.
+	Images *GetOrganizationParamsImages `form:"images,omitempty" json:"images,omitempty"`
+}
+
+// GetOrganizationParamsImages defines parameters for GetOrganization.
+type GetOrganizationParamsImages string
 
 // GetOrganization200JSONResponseBodyConnectionClientProviderKeysProvider defines parameters for GetOrganization.
 type GetOrganization200JSONResponseBodyConnectionClientProviderKeysProvider string
@@ -58566,9 +58624,13 @@ type GetPlugin500JSONResponseBodyErrorType string
 
 // UpdatePluginJSONBody defines parameters for UpdatePlugin.
 type UpdatePluginJSONBody struct {
-	Description *string `json:"description,omitempty"`
-	DisplayName *string `json:"displayName,omitempty"`
-	Enabled     *bool   `json:"enabled,omitempty"`
+	// BaseContentHash The plugin's `contentHash` when `files` was composed. When sent, the files are replaced only while the plugin still has that hash; otherwise the save is refused with 409. Omit to replace the files whatever they are now.
+	BaseContentHash *string `json:"baseContentHash,omitempty"`
+
+	// ClientType The client the plugin is for. Manual plugins only: a Git plugin's client is the one its repository was imported for. The files are left as they are, so they have to suit the new client's layout.
+	ClientType  *UpdatePluginJSONBodyClientType `json:"clientType,omitempty"`
+	Description *string                         `json:"description,omitempty"`
+	DisplayName *string                         `json:"displayName,omitempty"`
 	Files       *[]struct {
 		Content  string                             `json:"content"`
 		Encoding *UpdatePluginJSONBodyFilesEncoding `json:"encoding,omitempty"`
@@ -58596,6 +58658,9 @@ type UpdatePluginJSONBody struct {
 	} `json:"labels,omitempty"`
 	SupportedPlatforms *[]UpdatePluginJSONBodySupportedPlatforms `json:"supportedPlatforms,omitempty"`
 }
+
+// UpdatePluginJSONBodyClientType defines parameters for UpdatePlugin.
+type UpdatePluginJSONBodyClientType string
 
 // UpdatePluginJSONBodyFilesEncoding defines parameters for UpdatePlugin.
 type UpdatePluginJSONBodyFilesEncoding string
@@ -59587,6 +59652,9 @@ type GetRolesParams struct {
 
 	// Kind Limit the list to one kind of role. `custom` leaves out the built-in roles, which cannot be edited.
 	Kind *GetRolesParamsKind `form:"kind,omitempty" json:"kind,omitempty"`
+
+	// WithUsage Include `usage`: how many users, pending invitations, teams and service accounts hold each role. Off by default: it costs four extra counts.
+	WithUsage *bool `form:"withUsage,omitempty" json:"withUsage,omitempty"`
 }
 
 // GetRolesParamsKind defines parameters for GetRoles.
@@ -59662,6 +59730,12 @@ type DeleteRole409JSONResponseBodyErrorType string
 // DeleteRole500JSONResponseBodyErrorType defines parameters for DeleteRole.
 type DeleteRole500JSONResponseBodyErrorType string
 
+// GetRoleParams defines parameters for GetRole.
+type GetRoleParams struct {
+	// WithUsage Include `usage`: how many users, pending invitations, teams and service accounts hold each role. Off by default: it costs four extra counts.
+	WithUsage *bool `form:"withUsage,omitempty" json:"withUsage,omitempty"`
+}
+
 // GetRole200JSONResponseBodyPermission defines parameters for GetRole.
 type GetRole200JSONResponseBodyPermission string
 
@@ -59721,8 +59795,10 @@ type CreateScheduleTriggerJSONBody struct {
 	Enabled         *bool               `json:"enabled,omitempty"`
 	MessageTemplate string              `json:"messageTemplate"`
 	Name            string              `json:"name"`
-	ProjectId       openapi_types.UUID  `json:"projectId"`
-	Timezone        string              `json:"timezone"`
+
+	// ProjectId Project that holds the schedule. Omit to create a private project named after the schedule; agentId is then required.
+	ProjectId *openapi_types.UUID `json:"projectId,omitempty"`
+	Timezone  string              `json:"timezone"`
 }
 
 // CreateScheduleTrigger400JSONResponseBodyErrorType defines parameters for CreateScheduleTrigger.
@@ -61115,6 +61191,8 @@ type UpdateTeamJSONBody struct {
 		Value   string              `json:"value"`
 		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 	} `json:"labels,omitempty"`
+
+	// Name The new team name: trimmed, required, at most 256 characters. Omit it, or send the stored name back, to keep the name.
 	Name     *string   `json:"name,omitempty"`
 	ParentId *string   `json:"parentId,omitempty"`
 	Roles    *[]string `json:"roles,omitempty"`
@@ -69174,7 +69252,7 @@ type ClientInterface interface {
 	UpdateOpenappaBatteryInstall(ctx context.Context, id openapi_types.UUID, body UpdateOpenappaBatteryInstallJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOrganization request
-	GetOrganization(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetOrganization(ctx context.Context, params *GetOrganizationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAgentRuntimeTiers request
 	GetAgentRuntimeTiers(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -69330,7 +69408,7 @@ type ClientInterface interface {
 	DeleteRole(ctx context.Context, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRole request
-	GetRole(ctx context.Context, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetRole(ctx context.Context, roleId string, params *GetRoleParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateRoleWithBody request with any body
 	UpdateRoleWithBody(ctx context.Context, roleId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -69365,7 +69443,7 @@ type ClientInterface interface {
 	DeleteServiceAccount(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetServiceAccount request
-	GetServiceAccount(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetServiceAccount(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateServiceAccountWithBody request with any body
 	UpdateServiceAccountWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -72257,8 +72335,8 @@ func (c *Client) UpdateOpenappaBatteryInstall(ctx context.Context, id openapi_ty
 	return c.Client.Do(req)
 }
 
-func (c *Client) GetOrganization(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetOrganizationRequest(c.Server)
+func (c *Client) GetOrganization(ctx context.Context, params *GetOrganizationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetOrganizationRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -72965,8 +73043,8 @@ func (c *Client) DeleteRole(ctx context.Context, roleId string, reqEditors ...Re
 	return c.Client.Do(req)
 }
 
-func (c *Client) GetRole(ctx context.Context, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetRoleRequest(c.Server, roleId)
+func (c *Client) GetRole(ctx context.Context, roleId string, params *GetRoleParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetRoleRequest(c.Server, roleId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -73121,7 +73199,7 @@ func (c *Client) DeleteServiceAccount(ctx context.Context, id openapi_types.UUID
 	return c.Client.Do(req)
 }
 
-func (c *Client) GetServiceAccount(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetServiceAccount(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetServiceAccountRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -81349,7 +81427,7 @@ func NewUpdateOpenappaBatteryInstallRequestWithBody(server string, id openapi_ty
 }
 
 // NewGetOrganizationRequest generates requests for GetOrganization
-func NewGetOrganizationRequest(server string) (*http.Request, error) {
+func NewGetOrganizationRequest(server string, params *GetOrganizationParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -81365,6 +81443,33 @@ func NewGetOrganizationRequest(server string) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Images != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "images", *params.Images, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -82940,6 +83045,18 @@ func NewGetRolesRequest(server string, params *GetRolesParams) (*http.Request, e
 
 		}
 
+		if params.WithUsage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withUsage", *params.WithUsage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -83029,7 +83146,7 @@ func NewDeleteRoleRequest(server string, roleId string) (*http.Request, error) {
 }
 
 // NewGetRoleRequest generates requests for GetRole
-func NewGetRoleRequest(server string, roleId string) (*http.Request, error) {
+func NewGetRoleRequest(server string, roleId string, params *GetRoleParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -83052,6 +83169,33 @@ func NewGetRoleRequest(server string, roleId string) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.WithUsage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withUsage", *params.WithUsage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -83393,12 +83537,12 @@ func NewDeleteServiceAccountRequest(server string, id openapi_types.UUID) (*http
 }
 
 // NewGetServiceAccountRequest generates requests for GetServiceAccount
-func NewGetServiceAccountRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+func NewGetServiceAccountRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
 	}
@@ -86185,7 +86329,7 @@ type ClientWithResponsesInterface interface {
 	UpdateOpenappaBatteryInstallWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateOpenappaBatteryInstallJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateOpenappaBatteryInstallResponse, error)
 
 	// GetOrganizationWithResponse request
-	GetOrganizationWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetOrganizationResponse, error)
+	GetOrganizationWithResponse(ctx context.Context, params *GetOrganizationParams, reqEditors ...RequestEditorFn) (*GetOrganizationResponse, error)
 
 	// GetAgentRuntimeTiersWithResponse request
 	GetAgentRuntimeTiersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetAgentRuntimeTiersResponse, error)
@@ -86341,7 +86485,7 @@ type ClientWithResponsesInterface interface {
 	DeleteRoleWithResponse(ctx context.Context, roleId string, reqEditors ...RequestEditorFn) (*DeleteRoleResponse, error)
 
 	// GetRoleWithResponse request
-	GetRoleWithResponse(ctx context.Context, roleId string, reqEditors ...RequestEditorFn) (*GetRoleResponse, error)
+	GetRoleWithResponse(ctx context.Context, roleId string, params *GetRoleParams, reqEditors ...RequestEditorFn) (*GetRoleResponse, error)
 
 	// UpdateRoleWithBodyWithResponse request with any body
 	UpdateRoleWithBodyWithResponse(ctx context.Context, roleId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateRoleResponse, error)
@@ -86376,7 +86520,7 @@ type ClientWithResponsesInterface interface {
 	DeleteServiceAccountWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteServiceAccountResponse, error)
 
 	// GetServiceAccountWithResponse request
-	GetServiceAccountWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetServiceAccountResponse, error)
+	GetServiceAccountWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetServiceAccountResponse, error)
 
 	// UpdateServiceAccountWithBodyWithResponse request with any body
 	UpdateServiceAccountWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateServiceAccountResponse, error)
@@ -105665,7 +105809,6 @@ type CreatePluginResponse struct {
 		DeletedAt                 *time.Time          `json:"deletedAt"`
 		Description               string              `json:"description"`
 		DisplayName               string              `json:"displayName"`
-		Enabled                   bool                `json:"enabled"`
 		Files                     []struct {
 			Content  string                                       `json:"content"`
 			Digest   string                                       `json:"digest"`
@@ -105810,7 +105953,6 @@ type ImportGithubPluginResponse struct {
 		DeletedAt                 *time.Time          `json:"deletedAt"`
 		Description               string              `json:"description"`
 		DisplayName               string              `json:"displayName"`
-		Enabled                   bool                `json:"enabled"`
 		Files                     []struct {
 			Content  string                                             `json:"content"`
 			Digest   string                                             `json:"digest"`
@@ -106030,7 +106172,6 @@ type GetPluginResponse struct {
 		DeletedAt                 *time.Time          `json:"deletedAt"`
 		Description               string              `json:"description"`
 		DisplayName               string              `json:"displayName"`
-		Enabled                   bool                `json:"enabled"`
 		Files                     []struct {
 			Content  string                                    `json:"content"`
 			Digest   string                                    `json:"digest"`
@@ -106175,7 +106316,6 @@ type UpdatePluginResponse struct {
 		DeletedAt                 *time.Time          `json:"deletedAt"`
 		Description               string              `json:"description"`
 		DisplayName               string              `json:"displayName"`
-		Enabled                   bool                `json:"enabled"`
 		Files                     []struct {
 			Content  string                                       `json:"content"`
 			Digest   string                                       `json:"digest"`
@@ -107501,6 +107641,21 @@ type GetRolesResponse struct {
 			Predefined     bool                                                   `json:"predefined"`
 			Role           string                                                 `json:"role"`
 			UpdatedAt      *time.Time                                             `json:"updatedAt"`
+
+			// Usage Who holds the role, by kind. Present when the request asks for it with `withUsage=true`. A custom role can be deleted only when every count is zero.
+			Usage *struct {
+				// Invitations Pending invitations that grant the role
+				Invitations int `json:"invitations"`
+
+				// ServiceAccounts Service accounts that act with the role
+				ServiceAccounts int `json:"serviceAccounts"`
+
+				// Teams Teams that pass the role to their members
+				Teams int `json:"teams"`
+
+				// Users Members the role is assigned to
+				Users int `json:"users"`
+			} `json:"usage,omitempty"`
 		} `json:"data"`
 		Pagination struct {
 			CurrentPage int  `json:"currentPage"`
@@ -107593,6 +107748,21 @@ type CreateRoleResponse struct {
 		Predefined     bool                                                 `json:"predefined"`
 		Role           string                                               `json:"role"`
 		UpdatedAt      *time.Time                                           `json:"updatedAt"`
+
+		// Usage Who holds the role, by kind. Present when the request asks for it with `withUsage=true`. A custom role can be deleted only when every count is zero.
+		Usage *struct {
+			// Invitations Pending invitations that grant the role
+			Invitations int `json:"invitations"`
+
+			// ServiceAccounts Service accounts that act with the role
+			ServiceAccounts int `json:"serviceAccounts"`
+
+			// Teams Teams that pass the role to their members
+			Teams int `json:"teams"`
+
+			// Users Members the role is assigned to
+			Users int `json:"users"`
+		} `json:"usage,omitempty"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -107751,6 +107921,21 @@ type GetRoleResponse struct {
 		Predefined     bool                                              `json:"predefined"`
 		Role           string                                            `json:"role"`
 		UpdatedAt      *time.Time                                        `json:"updatedAt"`
+
+		// Usage Who holds the role, by kind. Present when the request asks for it with `withUsage=true`. A custom role can be deleted only when every count is zero.
+		Usage *struct {
+			// Invitations Pending invitations that grant the role
+			Invitations int `json:"invitations"`
+
+			// ServiceAccounts Service accounts that act with the role
+			ServiceAccounts int `json:"serviceAccounts"`
+
+			// Teams Teams that pass the role to their members
+			Teams int `json:"teams"`
+
+			// Users Members the role is assigned to
+			Users int `json:"users"`
+		} `json:"usage,omitempty"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -107834,6 +108019,21 @@ type UpdateRoleResponse struct {
 		Predefined     bool                                                 `json:"predefined"`
 		Role           string                                               `json:"role"`
 		UpdatedAt      *time.Time                                           `json:"updatedAt"`
+
+		// Usage Who holds the role, by kind. Present when the request asks for it with `withUsage=true`. A custom role can be deleted only when every count is zero.
+		Usage *struct {
+			// Invitations Pending invitations that grant the role
+			Invitations int `json:"invitations"`
+
+			// ServiceAccounts Service accounts that act with the role
+			ServiceAccounts int `json:"serviceAccounts"`
+
+			// Teams Teams that pass the role to their members
+			Teams int `json:"teams"`
+
+			// Users Members the role is assigned to
+			Users int `json:"users"`
+		} `json:"usage,omitempty"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -110421,6 +110621,10 @@ type CreateSkillResponse struct {
 	}
 	JSON400 *struct {
 		Error struct {
+			Details *struct {
+				// Line The line of SKILL.md to fix, counted from 1. Sent with `internal_code` `skill_manifest_invalid`.
+				Line int `json:"line"`
+			} `json:"details,omitempty"`
 			InternalCode *string                                 `json:"internal_code,omitempty"`
 			Message      string                                  `json:"message"`
 			Type         CreateSkill400JSONResponseBodyErrorType `json:"type"`
@@ -110899,6 +111103,10 @@ type UpdateSkillResponse struct {
 	}
 	JSON400 *struct {
 		Error struct {
+			Details *struct {
+				// Line The line of SKILL.md to fix, counted from 1. Sent with `internal_code` `skill_manifest_invalid`.
+				Line int `json:"line"`
+			} `json:"details,omitempty"`
 			InternalCode *string                                 `json:"internal_code,omitempty"`
 			Message      string                                  `json:"message"`
 			Type         UpdateSkill400JSONResponseBodyErrorType `json:"type"`
@@ -114273,8 +114481,8 @@ func (c *ClientWithResponses) UpdateOpenappaBatteryInstallWithResponse(ctx conte
 }
 
 // GetOrganizationWithResponse request returning *GetOrganizationResponse
-func (c *ClientWithResponses) GetOrganizationWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetOrganizationResponse, error) {
-	rsp, err := c.GetOrganization(ctx, reqEditors...)
+func (c *ClientWithResponses) GetOrganizationWithResponse(ctx context.Context, params *GetOrganizationParams, reqEditors ...RequestEditorFn) (*GetOrganizationResponse, error) {
+	rsp, err := c.GetOrganization(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -114783,8 +114991,8 @@ func (c *ClientWithResponses) DeleteRoleWithResponse(ctx context.Context, roleId
 }
 
 // GetRoleWithResponse request returning *GetRoleResponse
-func (c *ClientWithResponses) GetRoleWithResponse(ctx context.Context, roleId string, reqEditors ...RequestEditorFn) (*GetRoleResponse, error) {
-	rsp, err := c.GetRole(ctx, roleId, reqEditors...)
+func (c *ClientWithResponses) GetRoleWithResponse(ctx context.Context, roleId string, params *GetRoleParams, reqEditors ...RequestEditorFn) (*GetRoleResponse, error) {
+	rsp, err := c.GetRole(ctx, roleId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -114896,7 +115104,7 @@ func (c *ClientWithResponses) DeleteServiceAccountWithResponse(ctx context.Conte
 }
 
 // GetServiceAccountWithResponse request returning *GetServiceAccountResponse
-func (c *ClientWithResponses) GetServiceAccountWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetServiceAccountResponse, error) {
+func (c *ClientWithResponses) GetServiceAccountWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetServiceAccountResponse, error) {
 	rsp, err := c.GetServiceAccount(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -140131,7 +140339,6 @@ func ParseCreatePluginResponse(rsp *http.Response) (*CreatePluginResponse, error
 			DeletedAt                 *time.Time          `json:"deletedAt"`
 			Description               string              `json:"description"`
 			DisplayName               string              `json:"displayName"`
-			Enabled                   bool                `json:"enabled"`
 			Files                     []struct {
 				Content  string                                       `json:"content"`
 				Digest   string                                       `json:"digest"`
@@ -140308,7 +140515,6 @@ func ParseImportGithubPluginResponse(rsp *http.Response) (*ImportGithubPluginRes
 			DeletedAt                 *time.Time          `json:"deletedAt"`
 			Description               string              `json:"description"`
 			DisplayName               string              `json:"displayName"`
-			Enabled                   bool                `json:"enabled"`
 			Files                     []struct {
 				Content  string                                             `json:"content"`
 				Digest   string                                             `json:"digest"`
@@ -140592,7 +140798,6 @@ func ParseGetPluginResponse(rsp *http.Response) (*GetPluginResponse, error) {
 			DeletedAt                 *time.Time          `json:"deletedAt"`
 			Description               string              `json:"description"`
 			DisplayName               string              `json:"displayName"`
-			Enabled                   bool                `json:"enabled"`
 			Files                     []struct {
 				Content  string                                    `json:"content"`
 				Digest   string                                    `json:"digest"`
@@ -140769,7 +140974,6 @@ func ParseUpdatePluginResponse(rsp *http.Response) (*UpdatePluginResponse, error
 			DeletedAt                 *time.Time          `json:"deletedAt"`
 			Description               string              `json:"description"`
 			DisplayName               string              `json:"displayName"`
-			Enabled                   bool                `json:"enabled"`
 			Files                     []struct {
 				Content  string                                       `json:"content"`
 				Digest   string                                       `json:"digest"`
@@ -142575,6 +142779,21 @@ func ParseGetRolesResponse(rsp *http.Response) (*GetRolesResponse, error) {
 				Predefined     bool                                                   `json:"predefined"`
 				Role           string                                                 `json:"role"`
 				UpdatedAt      *time.Time                                             `json:"updatedAt"`
+
+				// Usage Who holds the role, by kind. Present when the request asks for it with `withUsage=true`. A custom role can be deleted only when every count is zero.
+				Usage *struct {
+					// Invitations Pending invitations that grant the role
+					Invitations int `json:"invitations"`
+
+					// ServiceAccounts Service accounts that act with the role
+					ServiceAccounts int `json:"serviceAccounts"`
+
+					// Teams Teams that pass the role to their members
+					Teams int `json:"teams"`
+
+					// Users Members the role is assigned to
+					Users int `json:"users"`
+				} `json:"usage,omitempty"`
 			} `json:"data"`
 			Pagination struct {
 				CurrentPage int  `json:"currentPage"`
@@ -142699,6 +142918,21 @@ func ParseCreateRoleResponse(rsp *http.Response) (*CreateRoleResponse, error) {
 			Predefined     bool                                                 `json:"predefined"`
 			Role           string                                               `json:"role"`
 			UpdatedAt      *time.Time                                           `json:"updatedAt"`
+
+			// Usage Who holds the role, by kind. Present when the request asks for it with `withUsage=true`. A custom role can be deleted only when every count is zero.
+			Usage *struct {
+				// Invitations Pending invitations that grant the role
+				Invitations int `json:"invitations"`
+
+				// ServiceAccounts Service accounts that act with the role
+				ServiceAccounts int `json:"serviceAccounts"`
+
+				// Teams Teams that pass the role to their members
+				Teams int `json:"teams"`
+
+				// Users Members the role is assigned to
+				Users int `json:"users"`
+			} `json:"usage,omitempty"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -142921,6 +143155,21 @@ func ParseGetRoleResponse(rsp *http.Response) (*GetRoleResponse, error) {
 			Predefined     bool                                              `json:"predefined"`
 			Role           string                                            `json:"role"`
 			UpdatedAt      *time.Time                                        `json:"updatedAt"`
+
+			// Usage Who holds the role, by kind. Present when the request asks for it with `withUsage=true`. A custom role can be deleted only when every count is zero.
+			Usage *struct {
+				// Invitations Pending invitations that grant the role
+				Invitations int `json:"invitations"`
+
+				// ServiceAccounts Service accounts that act with the role
+				ServiceAccounts int `json:"serviceAccounts"`
+
+				// Teams Teams that pass the role to their members
+				Teams int `json:"teams"`
+
+				// Users Members the role is assigned to
+				Users int `json:"users"`
+			} `json:"usage,omitempty"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -143036,6 +143285,21 @@ func ParseUpdateRoleResponse(rsp *http.Response) (*UpdateRoleResponse, error) {
 			Predefined     bool                                                 `json:"predefined"`
 			Role           string                                               `json:"role"`
 			UpdatedAt      *time.Time                                           `json:"updatedAt"`
+
+			// Usage Who holds the role, by kind. Present when the request asks for it with `withUsage=true`. A custom role can be deleted only when every count is zero.
+			Usage *struct {
+				// Invitations Pending invitations that grant the role
+				Invitations int `json:"invitations"`
+
+				// ServiceAccounts Service accounts that act with the role
+				ServiceAccounts int `json:"serviceAccounts"`
+
+				// Teams Teams that pass the role to their members
+				Teams int `json:"teams"`
+
+				// Users Members the role is assigned to
+				Users int `json:"users"`
+			} `json:"usage,omitempty"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -146512,6 +146776,10 @@ func ParseCreateSkillResponse(rsp *http.Response) (*CreateSkillResponse, error) 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest struct {
 			Error struct {
+				Details *struct {
+					// Line The line of SKILL.md to fix, counted from 1. Sent with `internal_code` `skill_manifest_invalid`.
+					Line int `json:"line"`
+				} `json:"details,omitempty"`
 				InternalCode *string                                 `json:"internal_code,omitempty"`
 				Message      string                                  `json:"message"`
 				Type         CreateSkill400JSONResponseBodyErrorType `json:"type"`
@@ -147118,6 +147386,10 @@ func ParseUpdateSkillResponse(rsp *http.Response) (*UpdateSkillResponse, error) 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest struct {
 			Error struct {
+				Details *struct {
+					// Line The line of SKILL.md to fix, counted from 1. Sent with `internal_code` `skill_manifest_invalid`.
+					Line int `json:"line"`
+				} `json:"details,omitempty"`
 				InternalCode *string                                 `json:"internal_code,omitempty"`
 				Message      string                                  `json:"message"`
 				Type         UpdateSkill400JSONResponseBodyErrorType `json:"type"`

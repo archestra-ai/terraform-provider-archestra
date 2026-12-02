@@ -198,7 +198,7 @@ func testTokenAuthenticates(token string, want int) error {
 	if err != nil {
 		return err
 	}
-	result, err := c.GetOrganizationWithResponse(context.Background())
+	result, err := c.GetOrganizationWithResponse(context.Background(), nil)
 	if err != nil {
 		return err
 	}

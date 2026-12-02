@@ -1023,7 +1023,7 @@ def main():
                     'content': 'Synthetic shared content.', 'files': {}, 'environmentIds': [], 'labels': []}, '-share')
                 package, package_id, _ = create(scope, 'plugin', 'Plugin', 'plugins', {
                     'displayName': 'cp-share-plugin-' + run + '-' + scope, 'clientType': 'claude-code', 'supportedPlatforms': ['posix'],
-                    'enabled': True, 'files': {'.claude-plugin/plugin.json': {'content': '{"name":"synthetic-share","version":"1.0.0"}', 'encoding': 'utf8', 'mode': '100644'}}}, '-share')
+                    'files': {'.claude-plugin/plugin.json': {'content': '{"name":"synthetic-share","version":"1.0.0"}', 'encoding': 'utf8', 'mode': '100644'}}}, '-share')
                 for label, fields in [
                     ('Skills', {'skillIdsRefs': [{'name': parent[2]}], 'pluginIds': []}),
                     ('Plugins', {'skillIds': [], 'pluginIdsRefs': [{'name': package[2]}], 'pluginPlatform': 'posix', 'expiresAt': '2040-01-01T00:00:00Z'}),
@@ -1073,22 +1073,22 @@ def main():
             if 'repository-plugins' in scope_cases:
                 package, package_id, _ = create(scope, 'plugin', 'Plugin', 'plugins', {
                     'displayName': 'cp-source-plugin-' + run + '-' + scope, 'clientType': 'claude-code', 'supportedPlatforms': ['posix'],
-                    'enabled': False, 'labels': [{'key': 'purpose', 'value': 'source'}], **git_plugin_source_fields()})
+                    'labels': [{'key': 'purpose', 'value': 'source'}], **git_plugin_source_fields()})
                 path = '/api/plugins/' + package_id
                 initial = api(path)[1]
                 content_hash = initial['contentHash']
-                if initial['sourceSha'] != GIT_PLUGIN_FIXTURE_SHA or initial['sourceKind'] != 'github' or initial['enabled'] or len(initial['files']) != 2:
+                if initial['sourceSha'] != GIT_PLUGIN_FIXTURE_SHA or initial['sourceKind'] != 'github' or len(initial['files']) != 2:
                     raise RuntimeError('Pinned repository import did not preserve approved source bytes and controls')
-                patch(package, {'displayName': 'Updated source plugin ' + run, 'description': 'Metadata only', 'enabled': True})
-                wait('Repository plugin metadata update', lambda: api(path)[1]['displayName'] == 'Updated source plugin ' + run and api(path)[1]['enabled'])
+                patch(package, {'displayName': 'Updated source plugin ' + run, 'description': 'Metadata only'})
+                wait('Repository plugin metadata update', lambda: api(path)[1]['displayName'] == 'Updated source plugin ' + run)
                 if api(path)[1]['contentHash'] != content_hash:
                     raise RuntimeError('Repository metadata update changed approved bytes')
-                if api(path, {'description': 'Out of band', 'enabled': False, 'githubSource': {
+                if api(path, {'description': 'Out of band', 'githubSource': {
                         'repoUrl': initial['sourceRepo'], 'ref': GIT_PLUGIN_FIXTURE_SHA, 'syncInterval': '1h',
                         'authentication': {'githubAppConfigId': None, 'githubPatId': None, 'gitlabTokenId': None}}}, 'PUT')[0] != 200:
                     raise RuntimeError('Unable to inject owned source configuration drift')
                 wait('Repository source and metadata drift repair', lambda: api(path)[1]['description'] == 'Metadata only'
-                     and api(path)[1]['enabled'] and api(path)[1]['githubSyncInterval'] is None and api(path)[1]['githubSyncRef'] is None)
+                     and api(path)[1]['githubSyncInterval'] is None and api(path)[1]['githubSyncRef'] is None)
                 patch(package, {'gitSource': {'trackingRef': GIT_PLUGIN_FIXTURE_SHA, 'syncInterval': '1d'}})
                 wait('Repository candidate-check configuration', lambda: api(path)[1]['githubSyncRef'] == GIT_PLUGIN_FIXTURE_SHA and api(path)[1]['githubSyncInterval'] == '1d')
                 secret_name = 'cp-source-pat-' + run + '-' + scope
@@ -1115,7 +1115,7 @@ def main():
                 if api(path)[0] != 404:
                     raise RuntimeError('Repository package survived normal deletion')
                 delete(pat)
-                record('PluginGitSource', scope, create='passed', approved_commit=GIT_PLUGIN_FIXTURE_SHA, derived_files='passed', initially_disabled='passed',
+                record('PluginGitSource', scope, create='passed', approved_commit=GIT_PLUGIN_FIXTURE_SHA, derived_files='passed',
                        metadata_update_preserves_hash=True, update='passed', drift_repair='passed', scheduled_candidate_configuration='passed',
                        stored_credential_reference_and_clear='passed', empty_labels_clear='passed', source_selection_replacement_refused='passed',
                        delete='passed', hooks_executed=False)
@@ -1129,19 +1129,19 @@ def main():
                 }
                 package, package_id, _ = create(scope, 'plugin', 'Plugin', 'plugins', {
                     'displayName': 'cp-plugin-' + run + '-' + scope, 'clientType': 'claude-code', 'supportedPlatforms': ['posix'],
-                    'enabled': False, 'files': plugin_files, 'labels': [{'key': 'purpose', 'value': 'plugin'}]})
+                    'files': plugin_files, 'labels': [{'key': 'purpose', 'value': 'plugin'}]})
                 path = '/api/plugins/' + package_id
                 initial = api(path)[1]
                 initial_hash = initial['contentHash']
-                if initial['enabled'] or next(item for item in initial['files'] if item['path'] == 'scripts/example0.sh')['mode'] != '100755':
-                    raise RuntimeError('Plugin initial disablement or executable mode was lost')
-                patch(package, {'displayName': 'Updated plugin ' + run, 'description': 'Metadata only', 'enabled': True})
-                wait('Plugin metadata update', lambda: api(path)[1]['displayName'] == 'Updated plugin ' + run and api(path)[1]['enabled'])
+                if next(item for item in initial['files'] if item['path'] == 'scripts/example0.sh')['mode'] != '100755':
+                    raise RuntimeError('Plugin executable mode was lost')
+                patch(package, {'displayName': 'Updated plugin ' + run, 'description': 'Metadata only'})
+                wait('Plugin metadata update', lambda: api(path)[1]['displayName'] == 'Updated plugin ' + run)
                 if api(path)[1]['contentHash'] != initial_hash:
                     raise RuntimeError('Plugin metadata update changed file bytes')
-                if api(path, {'displayName': 'Out of band plugin', 'enabled': False}, 'PUT')[0] != 200:
+                if api(path, {'displayName': 'Out of band plugin ' + run}, 'PUT')[0] != 200:
                     raise RuntimeError('Unable to inject owned plugin metadata drift')
-                wait('Plugin metadata drift repair', lambda: api(path)[1]['displayName'] == 'Updated plugin ' + run and api(path)[1]['enabled'])
+                wait('Plugin metadata drift repair', lambda: api(path)[1]['displayName'] == 'Updated plugin ' + run)
                 desired_files = json.loads(json.dumps(plugin_files))
                 desired_files.pop('assets/icon.bin')
                 desired_files['README.md']['content'] = 'Desired updated bytes.'
@@ -1164,7 +1164,7 @@ def main():
                 delete(package)
                 if api(path)[0] != 404:
                     raise RuntimeError('Plugin package survived deletion')
-                record('PluginFiles', scope, create='passed', initially_disabled='passed', utf8_base64_and_executable_mode='passed',
+                record('PluginFiles', scope, create='passed', utf8_base64_and_executable_mode='passed',
                        metadata_update_preserves_hash=True, update='passed', drift_repair='passed', authoritative_file_removal='passed',
                        empty_labels_clear='passed', client_format_replacement_refused='passed', delete='passed', hooks_executed=False)
 
@@ -1202,7 +1202,7 @@ def main():
                     updated_name = 'Updated GitHub ' + kind + ' ' + run
                     patch(lease, {'name': updated_name})
                     wait('GitHub registration metadata update', lambda: github_value()['name'] == updated_name)
-                    if api(endpoint + '/' + identifier, {'name': 'Out of band GitHub registration'}, 'PUT')[0] != 200:
+                    if api(endpoint + '/' + identifier, {'name': 'Out of band GitHub registration ' + run}, 'PUT')[0] != 200:
                         raise RuntimeError('Unable to inject owned GitHub registration drift')
                     wait('GitHub registration drift repair', lambda: github_value()['name'] == updated_name)
                     write_github_input('synthetic-local-replacement')
@@ -1317,7 +1317,7 @@ def main():
                 current = api(virtual_path)[1]
                 if current['billingTeamId'] != team_id or current['spendCap']['limitValue'] != 100 or not current['expiresAt'].startswith('2040-01-01T00:00:00') or current['providerApiKeys'][0]['providerApiKeyId'] != provider_id or connection_value(virtual, 'value') != secret:
                     raise RuntimeError('Metadata update changed routing, expiry, billing or the virtual credential')
-                wire = {'name': 'Out of band virtual', 'keyType': 'standard', 'providerApiKeys': [{'provider': 'ollama', 'providerApiKeyId': provider_id}], 'includeFutureProviders': False, 'expiresAt': '2041-01-01T00:00:00Z'}
+                wire = {'name': 'Out of band virtual ' + run, 'keyType': 'standard', 'providerApiKeys': [{'provider': 'ollama', 'providerApiKeyId': provider_id}], 'includeFutureProviders': False, 'expiresAt': '2041-01-01T00:00:00Z'}
                 if api(virtual_path, wire, 'PATCH')[0] != 200:
                     raise RuntimeError('Unable to inject owned virtual-key drift')
                 wait('Virtual key name and expiry drift repair', lambda: api(virtual_path)[1]['name'] == 'Updated virtual ' + run and api(virtual_path)[1]['expiresAt'].startswith('2040-01-01T00:00:00'))
@@ -1358,7 +1358,7 @@ def main():
                 current = oauth_value(oauth_id)
                 if current['serviceAccountId'] != account_id or current['billingTeam']['id'] != team_id or current['spendCap']['limitValue'] != 100 or connection_value(oauth, 'client_secret') != secret:
                     raise RuntimeError('Metadata update changed OAuth bindings or secret')
-                if api('/api/oauth-clients/' + oauth_id, {'name': 'Out of band OAuth', 'grantType': 'client_credentials', 'scopes': ['llm:proxy']}, 'PUT')[0] != 200:
+                if api('/api/oauth-clients/' + oauth_id, {'name': 'Out of band OAuth ' + run, 'grantType': 'client_credentials', 'scopes': ['llm:proxy']}, 'PUT')[0] != 200:
                     raise RuntimeError('Unable to inject owned OAuth metadata drift')
                 wait('OAuth drift repair', lambda: oauth_value(oauth_id)['name'] == 'Updated OAuth ' + run)
                 patch(oauth, {'rotationNonce': '2'})
@@ -1413,7 +1413,7 @@ def main():
                     raise RuntimeError('Remote credential material leaked into observations')
                 patch(first, {'name': 'Updated remote ' + run, 'enabled': True})
                 wait('Remote metadata and enablement update', lambda: api(path)[1]['name'] == 'Updated remote ' + run and api(path)[1]['connection']['enabled'])
-                api(path, {'name': 'Out of band remote'}, 'PUT')
+                api(path, {'name': 'Out of band remote ' + run}, 'PUT')
                 wait('Remote metadata drift repair', lambda: api(path)[1]['name'] == 'Updated remote ' + run)
                 write_auth({'type': 'none'})
                 wait('Remote authentication clear', lambda: api(path)[1]['connection']['authType'] == 'none' and not api(path)[1]['connection']['hasCredential'])
@@ -1446,7 +1446,7 @@ def main():
                 path = '/api/knowledge-directories/' + directory_id
                 patch(directory, {'name': 'Updated directory ' + run})
                 wait('Directory update', lambda: collection('/api/knowledge-directories', directory_id)['name'] == 'Updated directory ' + run)
-                api(path, {'name': 'Out of band directory'}, 'PATCH')
+                api(path, {'name': 'Out of band directory ' + run}, 'PATCH')
                 wait('Directory drift repair', lambda: collection('/api/knowledge-directories', directory_id)['name'] == 'Updated directory ' + run)
                 delete(directory)
                 if collection('/api/knowledge-directories', directory_id) is not None:
@@ -1482,7 +1482,7 @@ def main():
                 wait('Token metadata update', lambda: next(item for item in api(account_path)[1]['tokens'] if item['id'] == token_uuid)['name'] == 'Updated token ' + run)
                 if issued_token() != secret_value:
                     raise RuntimeError('Metadata update changed the issued token secret')
-                api(token_path, {'name': 'Out of band token'}, 'PATCH')
+                api(token_path, {'name': 'Out of band token ' + run}, 'PATCH')
                 wait('Token drift repair', lambda: next(item for item in api(account_path)[1]['tokens'] if item['id'] == token_uuid)['name'] == 'Updated token ' + run)
                 patch(token_lease, {'disabled': True})
                 wait('Token disablement', lambda: token_auth(401))
@@ -2174,7 +2174,7 @@ def main():
             if 'credential' in scope_cases:
                 credential_key = 'cp-credential-' + run + '-' + scope
                 lease, identifier, _ = create(scope, 'credential', 'Credential', 'runtimecredentials',
-                    {'key': credential_key, 'name': 'Synthetic credential slot', 'description': 'initial'})
+                    {'key': credential_key, 'name': 'Synthetic credential slot ' + run, 'description': 'initial'})
 
                 def credential():
                     code, entries = api('/api/credentials')

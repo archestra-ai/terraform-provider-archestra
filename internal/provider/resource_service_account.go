@@ -205,7 +205,7 @@ func (r *ServiceAccountResource) Read(ctx context.Context, req resource.ReadRequ
 		return
 	}
 
-	apiResp, err := r.client.GetServiceAccountWithResponse(ctx, id)
+	apiResp, err := r.client.GetServiceAccountWithResponse(ctx, id.String())
 	if err != nil {
 		resp.Diagnostics.AddError("API Error", fmt.Sprintf("Unable to read service account: %s", err))
 		return
@@ -263,7 +263,7 @@ func (r *ServiceAccountResource) Update(ctx context.Context, req resource.Update
 		// carries Unknown for it; setting plan into state would surface
 		// "Provider produced inconsistent result after apply". Re-Read
 		// to refresh it from the API.
-		apiResp, gerr := r.client.GetServiceAccountWithResponse(ctx, id)
+		apiResp, gerr := r.client.GetServiceAccountWithResponse(ctx, id.String())
 		if gerr != nil {
 			resp.Diagnostics.AddError("API Error", fmt.Sprintf("Unable to refresh service account: %s", gerr))
 			return

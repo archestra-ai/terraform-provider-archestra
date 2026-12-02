@@ -45,7 +45,7 @@ func ConfigureResources(p *ujconfig.Provider) {
 	p.AddResourceConfigurator("archestra_plugin", func(r *ujconfig.Resource) {
 		r.ShortGroup = "plugin"
 		r.Kind = "Plugin"
-		r.LateInitializer.IgnoredFields = append(r.LateInitializer.IgnoredFields, "labels", "git_source", "files")
+		r.LateInitializer.IgnoredFields = append(r.LateInitializer.IgnoredFields, "labels", "git_source", "files", "enabled")
 		r.References["git_source.github_app_id"] = ujconfig.Reference{TerraformName: "archestra_github_app"}
 		r.References["git_source.github_pat_id"] = ujconfig.Reference{TerraformName: "archestra_github_pat"}
 		r.References["git_source.gitlab_token_id"] = ujconfig.Reference{TerraformName: "archestra_credential", Extractor: `github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("definition_id", true)`}

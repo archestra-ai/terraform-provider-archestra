@@ -30,7 +30,7 @@ func TestAccKnowledgeFileRecoversFollowupFailure(t *testing.T) {
 			t.Fatal(err)
 		}
 		// #nosec G704 -- The acceptance runner explicitly supplies this isolated API; the proxy injects one owned upload follow-up failure.
-		proxy := httputil.NewSingleHostReverseProxy(target)
+		proxy := testAccDecodedProxy(httputil.NewSingleHostReverseProxy(target))
 		proxy.ModifyResponse = func(response *http.Response) error {
 			if response.Request.Method == http.MethodPost && response.Request.URL.Path == "/api/knowledge-files" && response.StatusCode == 200 {
 				body, err := io.ReadAll(response.Body)

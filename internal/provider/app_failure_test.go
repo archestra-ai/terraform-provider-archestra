@@ -30,7 +30,7 @@ func TestAccAppRecoversFollowupFailure(t *testing.T) {
 			t.Fatal(err)
 		}
 		// #nosec G704 -- The acceptance runner supplies this isolated API; one owned App follow-up read is rejected.
-		proxy := httputil.NewSingleHostReverseProxy(target)
+		proxy := testAccDecodedProxy(httputil.NewSingleHostReverseProxy(target))
 		proxy.ModifyResponse = func(response *http.Response) error {
 			if response.Request.Method == "POST" && response.Request.URL.Path == "/api/apps" && response.StatusCode == 200 {
 				body, err := io.ReadAll(response.Body)
