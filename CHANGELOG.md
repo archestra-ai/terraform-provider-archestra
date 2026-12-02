@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.17.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.16.0...v3.17.0) (2026-12-02)
+
+
+### Features
+
+* derive archestra_credential keys and deprecate plugin enabled; sync platform API to 1.5.0-rc.47 ([#320](https://github.com/archestra-ai/terraform-provider-archestra/issues/320)) ([ec9e4ff](https://github.com/archestra-ai/terraform-provider-archestra/commit/ec9e4ffb3fffb4bd34df3c3b0b66a1d64a5b4c36))
+
+
+### Bug Fixes
+
+* **credential:** rename archestra_credential in place instead of replacing it ([#321](https://github.com/archestra-ai/terraform-provider-archestra/issues/321)) ([4ac04d4](https://github.com/archestra-ai/terraform-provider-archestra/commit/4ac04d4133fd6c36cc71a8f3cce99eb174b04954))
+
 ## [3.16.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.15.0...v3.16.0) (2026-12-01)
 
 
