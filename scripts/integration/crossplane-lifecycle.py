@@ -1023,7 +1023,7 @@ def main():
                     'content': 'Synthetic shared content.', 'files': {}, 'environmentIds': [], 'labels': []}, '-share')
                 package, package_id, _ = create(scope, 'plugin', 'Plugin', 'plugins', {
                     'displayName': 'cp-share-plugin-' + run + '-' + scope, 'clientType': 'claude-code', 'supportedPlatforms': ['posix'],
-                    'enabled': True, 'files': {'.claude-plugin/plugin.json': {'content': '{"name":"synthetic-share","version":"1.0.0"}', 'encoding': 'utf8', 'mode': '100644'}}}, '-share')
+                    'files': {'.claude-plugin/plugin.json': {'content': '{"name":"synthetic-share","version":"1.0.0"}', 'encoding': 'utf8', 'mode': '100644'}}}, '-share')
                 for label, fields in [
                     ('Skills', {'skillIdsRefs': [{'name': parent[2]}], 'pluginIds': []}),
                     ('Plugins', {'skillIds': [], 'pluginIdsRefs': [{'name': package[2]}], 'pluginPlatform': 'posix', 'expiresAt': '2040-01-01T00:00:00Z'}),
@@ -1073,22 +1073,22 @@ def main():
             if 'repository-plugins' in scope_cases:
                 package, package_id, _ = create(scope, 'plugin', 'Plugin', 'plugins', {
                     'displayName': 'cp-source-plugin-' + run + '-' + scope, 'clientType': 'claude-code', 'supportedPlatforms': ['posix'],
-                    'enabled': False, 'labels': [{'key': 'purpose', 'value': 'source'}], **git_plugin_source_fields()})
+                    'labels': [{'key': 'purpose', 'value': 'source'}], **git_plugin_source_fields()})
                 path = '/api/plugins/' + package_id
                 initial = api(path)[1]
                 content_hash = initial['contentHash']
-                if initial['sourceSha'] != GIT_PLUGIN_FIXTURE_SHA or initial['sourceKind'] != 'github' or initial['enabled'] or len(initial['files']) != 2:
+                if initial['sourceSha'] != GIT_PLUGIN_FIXTURE_SHA or initial['sourceKind'] != 'github' or len(initial['files']) != 2:
                     raise RuntimeError('Pinned repository import did not preserve approved source bytes and controls')
-                patch(package, {'displayName': 'Updated source plugin ' + run, 'description': 'Metadata only', 'enabled': True})
-                wait('Repository plugin metadata update', lambda: api(path)[1]['displayName'] == 'Updated source plugin ' + run and api(path)[1]['enabled'])
+                patch(package, {'displayName': 'Updated source plugin ' + run, 'description': 'Metadata only'})
+                wait('Repository plugin metadata update', lambda: api(path)[1]['displayName'] == 'Updated source plugin ' + run)
                 if api(path)[1]['contentHash'] != content_hash:
                     raise RuntimeError('Repository metadata update changed approved bytes')
-                if api(path, {'description': 'Out of band', 'enabled': False, 'githubSource': {
+                if api(path, {'description': 'Out of band', 'githubSource': {
                         'repoUrl': initial['sourceRepo'], 'ref': GIT_PLUGIN_FIXTURE_SHA, 'syncInterval': '1h',
                         'authentication': {'githubAppConfigId': None, 'githubPatId': None, 'gitlabTokenId': None}}}, 'PUT')[0] != 200:
                     raise RuntimeError('Unable to inject owned source configuration drift')
                 wait('Repository source and metadata drift repair', lambda: api(path)[1]['description'] == 'Metadata only'
-                     and api(path)[1]['enabled'] and api(path)[1]['githubSyncInterval'] is None and api(path)[1]['githubSyncRef'] is None)
+                     and api(path)[1]['githubSyncInterval'] is None and api(path)[1]['githubSyncRef'] is None)
                 patch(package, {'gitSource': {'trackingRef': GIT_PLUGIN_FIXTURE_SHA, 'syncInterval': '1d'}})
                 wait('Repository candidate-check configuration', lambda: api(path)[1]['githubSyncRef'] == GIT_PLUGIN_FIXTURE_SHA and api(path)[1]['githubSyncInterval'] == '1d')
                 secret_name = 'cp-source-pat-' + run + '-' + scope
@@ -1115,7 +1115,7 @@ def main():
                 if api(path)[0] != 404:
                     raise RuntimeError('Repository package survived normal deletion')
                 delete(pat)
-                record('PluginGitSource', scope, create='passed', approved_commit=GIT_PLUGIN_FIXTURE_SHA, derived_files='passed', initially_disabled='passed',
+                record('PluginGitSource', scope, create='passed', approved_commit=GIT_PLUGIN_FIXTURE_SHA, derived_files='passed',
                        metadata_update_preserves_hash=True, update='passed', drift_repair='passed', scheduled_candidate_configuration='passed',
                        stored_credential_reference_and_clear='passed', empty_labels_clear='passed', source_selection_replacement_refused='passed',
                        delete='passed', hooks_executed=False)
@@ -1129,19 +1129,19 @@ def main():
                 }
                 package, package_id, _ = create(scope, 'plugin', 'Plugin', 'plugins', {
                     'displayName': 'cp-plugin-' + run + '-' + scope, 'clientType': 'claude-code', 'supportedPlatforms': ['posix'],
-                    'enabled': False, 'files': plugin_files, 'labels': [{'key': 'purpose', 'value': 'plugin'}]})
+                    'files': plugin_files, 'labels': [{'key': 'purpose', 'value': 'plugin'}]})
                 path = '/api/plugins/' + package_id
                 initial = api(path)[1]
                 initial_hash = initial['contentHash']
-                if initial['enabled'] or next(item for item in initial['files'] if item['path'] == 'scripts/example0.sh')['mode'] != '100755':
-                    raise RuntimeError('Plugin initial disablement or executable mode was lost')
-                patch(package, {'displayName': 'Updated plugin ' + run, 'description': 'Metadata only', 'enabled': True})
-                wait('Plugin metadata update', lambda: api(path)[1]['displayName'] == 'Updated plugin ' + run and api(path)[1]['enabled'])
+                if next(item for item in initial['files'] if item['path'] == 'scripts/example0.sh')['mode'] != '100755':
+                    raise RuntimeError('Plugin executable mode was lost')
+                patch(package, {'displayName': 'Updated plugin ' + run, 'description': 'Metadata only'})
+                wait('Plugin metadata update', lambda: api(path)[1]['displayName'] == 'Updated plugin ' + run)
                 if api(path)[1]['contentHash'] != initial_hash:
                     raise RuntimeError('Plugin metadata update changed file bytes')
-                if api(path, {'displayName': 'Out of band plugin', 'enabled': False}, 'PUT')[0] != 200:
+                if api(path, {'displayName': 'Out of band plugin'}, 'PUT')[0] != 200:
                     raise RuntimeError('Unable to inject owned plugin metadata drift')
-                wait('Plugin metadata drift repair', lambda: api(path)[1]['displayName'] == 'Updated plugin ' + run and api(path)[1]['enabled'])
+                wait('Plugin metadata drift repair', lambda: api(path)[1]['displayName'] == 'Updated plugin ' + run)
                 desired_files = json.loads(json.dumps(plugin_files))
                 desired_files.pop('assets/icon.bin')
                 desired_files['README.md']['content'] = 'Desired updated bytes.'
