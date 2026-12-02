@@ -96,7 +96,7 @@ func (r *PluginResource) createGit(ctx context.Context, req resource.CreateReque
 	}
 	// Persist the identity before applying controls absent from the import contract.
 	follow := map[string]any{"githubSource": gitPluginSource(ctx, wanted, &resp.Diagnostics)}
-	if !wanted.Enabled.IsNull() && !wanted.Enabled.IsUnknown() {
+	if !wanted.Enabled.IsNull() && !wanted.Enabled.IsUnknown() && pluginReportsEnabled(result.Body) {
 		follow["enabled"] = wanted.Enabled.ValueBool()
 	}
 	if !wanted.Icon.IsNull() && !wanted.Icon.IsUnknown() {
