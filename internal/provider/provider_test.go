@@ -3,6 +3,7 @@ package provider
 import (
 	"net/http"
 	"net/http/httptest"
+	"net/http/httputil"
 	"os"
 	"testing"
 	"time"
@@ -169,4 +170,21 @@ func testAccRequireEnterprise(t *testing.T) {
 	if os.Getenv("ARCHESTRA_ENTERPRISE_LICENSE_ACTIVATED") != "true" {
 		t.Fatal("requires an isolated Enterprise-enabled backend and ARCHESTRA_ENTERPRISE_LICENSE_ACTIVATED=true")
 	}
+}
+
+// testAccDecodedProxy lets a test proxy read API bodies: the API compresses
+// JSON for clients that accept it, and a forwarded Accept-Encoding would hand
+// ModifyResponse the compressed bytes. Without it the proxy's own transport
+// negotiates and decompresses.
+func testAccDecodedProxy(proxy *httputil.ReverseProxy) *httputil.ReverseProxy {
+	proxy.Transport = identityEncodingTransport{}
+	return proxy
+}
+
+type identityEncodingTransport struct{}
+
+func (identityEncodingTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	req = req.Clone(req.Context())
+	req.Header.Del("Accept-Encoding")
+	return http.DefaultTransport.RoundTrip(req)
 }
