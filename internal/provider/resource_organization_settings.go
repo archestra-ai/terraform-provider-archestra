@@ -686,7 +686,7 @@ func (r *OrganizationSettingsResource) readOrganization(ctx context.Context, dat
 		}
 	}()
 
-	apiResp, err := r.client.GetOrganizationWithResponse(ctx)
+	apiResp, err := r.client.GetOrganizationWithResponse(ctx, nil)
 	if err != nil {
 		diags.AddError("API Error", fmt.Sprintf("Unable to read organization settings, got error: %s", err))
 		return

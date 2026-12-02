@@ -217,7 +217,7 @@ func testAccOrganizationID(t *testing.T) string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	response, err := c.GetOrganizationWithResponse(t.Context())
+	response, err := c.GetOrganizationWithResponse(t.Context(), nil)
 	if err != nil {
 		t.Fatal(err)
 	}

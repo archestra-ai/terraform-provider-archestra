@@ -185,7 +185,7 @@ func (r *McpRuntimeTiersResource) save(ctx context.Context, data *McpRuntimeTier
 }
 
 func (r *McpRuntimeTiersResource) readID(ctx context.Context, data *McpRuntimeTiersResourceModel, diags *diag.Diagnostics) {
-	result, err := r.client.GetOrganizationWithResponse(ctx)
+	result, err := r.client.GetOrganizationWithResponse(ctx, nil)
 	if err != nil {
 		diags.AddError("API Error", err.Error())
 		return
