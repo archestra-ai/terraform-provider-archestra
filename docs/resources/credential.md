@@ -78,6 +78,7 @@ resource "archestra_credential" "github_user" {
 
 ### Required
 
+- `key` (String) Stable credential identifier referenced by `runtime.credentials[].credential_id` (lowercase letter first; lowercase letters, numbers, dots, dashes, underscores)
 - `name` (String) Human-readable credential name
 
 ### Optional
@@ -92,7 +93,6 @@ resource "archestra_credential" "github_user" {
 - `gitlab_url` (String) GitLab host for a GitLab-token credential definition.
 - `icon` (String) Emoji or base64 image data URL
 - `installation_id` (String) GitHub App installation ID.
-- `key` (String) Stable credential identifier referenced by `runtime.credentials[].credential_id` (lowercase letter first; lowercase letters, numbers, dots, dashes, underscores); omit it to have the platform derive one from `name`
 - `kind` (String) Credential type: secret, github_app, github_app_user, or gitlab_token.
 - `organization_value` (String, Sensitive) The organization-scoped secret value. Only valid with `allow_organization = true`. Write-only: the backend never echoes it, so out-of-band rotation is invisible to Terraform (out-of-band *deletion* is detected via `organization_configured`). Removing the attribute disconnects the stored value.
 - `permissions` (Attributes Set) Additional direct sharing grants on this object. Applied atomically on creation and reconciled in place thereafter. Omit to preserve current grants; set [] to clear additional grants. The owner's existing grant is preserved automatically; inherited access and ownership remain managed by Archestra. (see [below for nested schema](#nestedatt--permissions))

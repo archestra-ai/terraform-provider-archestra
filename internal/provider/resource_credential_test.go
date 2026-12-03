@@ -3,13 +3,11 @@ package provider
 import (
 	"context"
 	"fmt"
-	"os"
 	"testing"
 
 	fwresource "github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/acctest"
-	"github.com/hashicorp/terraform-plugin-testing/compare"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -102,42 +100,6 @@ func TestAccRuntimeCredentialResource_OrganizationValue(t *testing.T) {
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("archestra_credential.org", tfjsonpath.New("organization_configured"), knownvalue.Bool(false)),
 				},
-			},
-		},
-	})
-}
-
-// The organization value is written by key, so this also covers a key the
-// platform derives during the same apply.
-func TestAccRuntimeCredentialResource_DerivedKey(t *testing.T) {
-	if os.Getenv("TF_ACC") != "" && !testAccAPIVersionAtLeast(t, "1.5.0-rc.47") {
-		t.Skip("A derived credential key requires API 1.5.0-rc.47")
-	}
-	name := acctest.RandomWithPrefix("tf-acc-derived-cred")
-	resource.Test(t, resource.TestCase{
-		PreCheck:                 func() { testAccPreCheck(t); testAccRequireAgentRuntimeEnabled(t) },
-		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
-		Steps: []resource.TestStep{
-			{
-				Config: fmt.Sprintf(`
-resource "archestra_credential" "derived" {
-  name               = %q
-  allow_personal     = false
-  allow_organization = true
-  organization_value = "secret-one"
-}
-`, name),
-				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue("archestra_credential.derived", tfjsonpath.New("key"), knownvalue.StringRegexp(runtimeCredentialKeyRegexp)),
-					statecheck.CompareValuePairs("archestra_credential.derived", tfjsonpath.New("id"), "archestra_credential.derived", tfjsonpath.New("key"), compare.ValuesSame()),
-					statecheck.ExpectKnownValue("archestra_credential.derived", tfjsonpath.New("organization_configured"), knownvalue.Bool(true)),
-				},
-			},
-			{
-				ResourceName:            "archestra_credential.derived",
-				ImportState:             true,
-				ImportStateVerify:       true,
-				ImportStateVerifyIgnore: []string{"organization_value"},
 			},
 		},
 	})
