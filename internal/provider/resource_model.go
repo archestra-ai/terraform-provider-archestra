@@ -141,7 +141,7 @@ func (r *LlmModelResource) Schema(ctx context.Context, req resource.SchemaReques
 				ElementType:         types.StringType,
 			},
 			"output_modalities": schema.ListAttribute{
-				MarkdownDescription: "Output modality overrides. Valid values: `text`, `image`, `audio`. Removing from configuration sets the column to null on the next apply; subsequent provider sync may repopulate it from `models.dev` capabilities.",
+				MarkdownDescription: "Output modality overrides. Valid values: `text`, `image`, `audio`, `decisions` (a decision model for auto routing). Removing from configuration sets the column to null on the next apply; subsequent provider sync may repopulate it from `models.dev` capabilities.",
 				Optional:            true,
 				ElementType:         types.StringType,
 			},
