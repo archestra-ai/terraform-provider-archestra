@@ -52,7 +52,7 @@ output "auto_router_tiers" {
 
 Read-Only:
 
-- `api_key_id` (String) Provider key for the decision model; null uses the organization's primary decisions key.
+- `api_key_id` (String) Provider key for the decision model; null uses the organization's primary `jev` key.
 - `model` (String) Provider-facing model name of the decision model.
 
 

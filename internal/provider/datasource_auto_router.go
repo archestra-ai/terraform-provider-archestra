@@ -38,7 +38,7 @@ func (d *AutoRouterDataSource) Schema(_ context.Context, _ datasource.SchemaRequ
 				"fast": tier("fast"), "normal": tier("normal"), "smart": tier("smart"),
 			}},
 			"decision_model": schema.SingleNestedAttribute{Computed: true, MarkdownDescription: "Model that scores sessions.", Attributes: map[string]schema.Attribute{
-				"api_key_id": schema.StringAttribute{Computed: true, MarkdownDescription: "Provider key for the decision model; null uses the organization's primary decisions key."},
+				"api_key_id": schema.StringAttribute{Computed: true, MarkdownDescription: "Provider key for the decision model; null uses the organization's primary `jev` key."},
 				"model":      schema.StringAttribute{Computed: true, MarkdownDescription: "Provider-facing model name of the decision model."},
 			}},
 			"learn_from_past_sessions": schema.BoolAttribute{Computed: true, MarkdownDescription: "Whether the router also learns from the organization's scored past sessions."},

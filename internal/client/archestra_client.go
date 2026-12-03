@@ -23021,15 +23021,18 @@ func (e GetModelsWithApiKeys200JSONResponseBodyMediaPricingPer) Valid() bool {
 
 // Defines values for GetModelsWithApiKeys200JSONResponseBodyOutputModalities.
 const (
-	GetModelsWithApiKeys200JSONResponseBodyOutputModalitiesAudio GetModelsWithApiKeys200JSONResponseBodyOutputModalities = "audio"
-	GetModelsWithApiKeys200JSONResponseBodyOutputModalitiesImage GetModelsWithApiKeys200JSONResponseBodyOutputModalities = "image"
-	GetModelsWithApiKeys200JSONResponseBodyOutputModalitiesText  GetModelsWithApiKeys200JSONResponseBodyOutputModalities = "text"
+	GetModelsWithApiKeys200JSONResponseBodyOutputModalitiesAudio     GetModelsWithApiKeys200JSONResponseBodyOutputModalities = "audio"
+	GetModelsWithApiKeys200JSONResponseBodyOutputModalitiesDecisions GetModelsWithApiKeys200JSONResponseBodyOutputModalities = "decisions"
+	GetModelsWithApiKeys200JSONResponseBodyOutputModalitiesImage     GetModelsWithApiKeys200JSONResponseBodyOutputModalities = "image"
+	GetModelsWithApiKeys200JSONResponseBodyOutputModalitiesText      GetModelsWithApiKeys200JSONResponseBodyOutputModalities = "text"
 )
 
 // Valid indicates whether the value is a known member of the GetModelsWithApiKeys200JSONResponseBodyOutputModalities enum.
 func (e GetModelsWithApiKeys200JSONResponseBodyOutputModalities) Valid() bool {
 	switch e {
 	case GetModelsWithApiKeys200JSONResponseBodyOutputModalitiesAudio:
+		return true
+	case GetModelsWithApiKeys200JSONResponseBodyOutputModalitiesDecisions:
 		return true
 	case GetModelsWithApiKeys200JSONResponseBodyOutputModalitiesImage:
 		return true
@@ -23333,15 +23336,18 @@ func (e UpdateModelJSONBodyInputModalities) Valid() bool {
 
 // Defines values for UpdateModelJSONBodyOutputModalities.
 const (
-	UpdateModelJSONBodyOutputModalitiesAudio UpdateModelJSONBodyOutputModalities = "audio"
-	UpdateModelJSONBodyOutputModalitiesImage UpdateModelJSONBodyOutputModalities = "image"
-	UpdateModelJSONBodyOutputModalitiesText  UpdateModelJSONBodyOutputModalities = "text"
+	UpdateModelJSONBodyOutputModalitiesAudio     UpdateModelJSONBodyOutputModalities = "audio"
+	UpdateModelJSONBodyOutputModalitiesDecisions UpdateModelJSONBodyOutputModalities = "decisions"
+	UpdateModelJSONBodyOutputModalitiesImage     UpdateModelJSONBodyOutputModalities = "image"
+	UpdateModelJSONBodyOutputModalitiesText      UpdateModelJSONBodyOutputModalities = "text"
 )
 
 // Valid indicates whether the value is a known member of the UpdateModelJSONBodyOutputModalities enum.
 func (e UpdateModelJSONBodyOutputModalities) Valid() bool {
 	switch e {
 	case UpdateModelJSONBodyOutputModalitiesAudio:
+		return true
+	case UpdateModelJSONBodyOutputModalitiesDecisions:
 		return true
 	case UpdateModelJSONBodyOutputModalitiesImage:
 		return true
@@ -23405,15 +23411,18 @@ func (e UpdateModel200JSONResponseBodyInputModalities) Valid() bool {
 
 // Defines values for UpdateModel200JSONResponseBodyOutputModalities.
 const (
-	UpdateModel200JSONResponseBodyOutputModalitiesAudio UpdateModel200JSONResponseBodyOutputModalities = "audio"
-	UpdateModel200JSONResponseBodyOutputModalitiesImage UpdateModel200JSONResponseBodyOutputModalities = "image"
-	UpdateModel200JSONResponseBodyOutputModalitiesText  UpdateModel200JSONResponseBodyOutputModalities = "text"
+	UpdateModel200JSONResponseBodyOutputModalitiesAudio     UpdateModel200JSONResponseBodyOutputModalities = "audio"
+	UpdateModel200JSONResponseBodyOutputModalitiesDecisions UpdateModel200JSONResponseBodyOutputModalities = "decisions"
+	UpdateModel200JSONResponseBodyOutputModalitiesImage     UpdateModel200JSONResponseBodyOutputModalities = "image"
+	UpdateModel200JSONResponseBodyOutputModalitiesText      UpdateModel200JSONResponseBodyOutputModalities = "text"
 )
 
 // Valid indicates whether the value is a known member of the UpdateModel200JSONResponseBodyOutputModalities enum.
 func (e UpdateModel200JSONResponseBodyOutputModalities) Valid() bool {
 	switch e {
 	case UpdateModel200JSONResponseBodyOutputModalitiesAudio:
+		return true
+	case UpdateModel200JSONResponseBodyOutputModalitiesDecisions:
 		return true
 	case UpdateModel200JSONResponseBodyOutputModalitiesImage:
 		return true

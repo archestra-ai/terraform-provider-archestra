@@ -41,9 +41,11 @@ resource "archestra_auto_router" "engineering" {
     smart  = { model_id = archestra_model.smart.id, provider_api_key_id = var.openai_provider_key_id }
   }
 
-  # Optional; omit it for the platform's default decision model. The model
-  # must be one the decisions provider (jev) offers; a null api_key_id uses
-  # the organization's primary jev key.
+  # Optional; omit it for the platform's default decision model. With an
+  # api_key_id, the model must be one that organization-wide key serves with
+  # the decisions output modality (jev, openrouter, azure, openai or gemini
+  # keys, after a model sync); a null api_key_id uses the organization's
+  # primary jev key and a Jev model.
   decision_model = {
     model = "jev-1.13.0"
   }
@@ -143,11 +145,11 @@ Required:
 
 Required:
 
-- `model` (String) Decision model ID the decisions provider offers, such as `jev-1.13.0`.
+- `model` (String) Decision model ID that the key serves with the `decisions` output modality, such as `jev-1.13.0`; without `api_key_id`, a Jev model.
 
 Optional:
 
-- `api_key_id` (String) Organization-wide key of the decisions provider (`jev`) for the decision model; null uses the organization's primary key of that provider.
+- `api_key_id` (String) Organization-wide key of a provider that serves decision models (`jev`, `openrouter`, `azure`, `openai` or `gemini`); null uses the organization's primary `jev` key.
 
 ## Import
 
