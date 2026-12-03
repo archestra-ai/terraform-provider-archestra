@@ -218,7 +218,7 @@ func (r *RoleResource) Read(ctx context.Context, req resource.ReadRequest, resp 
 		return
 	}
 
-	apiResp, err := r.client.GetRoleWithResponse(ctx, data.ID.ValueString(), nil)
+	apiResp, err := r.client.GetRoleWithResponse(ctx, data.ID.ValueString())
 	if err != nil {
 		resp.Diagnostics.AddError("API Error", fmt.Sprintf("Unable to read role: %s", err))
 		return
@@ -266,7 +266,7 @@ func (r *RoleResource) Update(ctx context.Context, req resource.UpdateRequest, r
 		// Refresh from API: updated_at is Computed without
 		// UseStateForUnknown, so plan carries Unknown and setting plan
 		// into state would crash the framework.
-		apiResp, gerr := r.client.GetRoleWithResponse(ctx, data.ID.ValueString(), nil)
+		apiResp, gerr := r.client.GetRoleWithResponse(ctx, data.ID.ValueString())
 		if gerr != nil {
 			resp.Diagnostics.AddError("API Error", fmt.Sprintf("Unable to refresh role: %s", gerr))
 			return

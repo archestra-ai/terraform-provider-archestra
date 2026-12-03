@@ -97,7 +97,7 @@ func TestAccParentPermissionsServiceAccount(t *testing.T) {
 			return
 		}
 		if secret != "" {
-			denied, err := admin.GetServiceAccountWithResponse(context.Background(), account.JSON200.Id.String(), func(_ context.Context, r *http.Request) error { r.Header.Set("Authorization", secret); return nil })
+			denied, err := admin.GetServiceAccountWithResponse(context.Background(), account.JSON200.Id, func(_ context.Context, r *http.Request) error { r.Header.Set("Authorization", secret); return nil })
 			if err != nil || denied.StatusCode() != 401 {
 				t.Error("short-lived fixture credential was not revoked", err)
 			}
