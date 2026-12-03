@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.18.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.17.0...v3.18.0) (2026-12-03)
+
+
+### Features
+
+* accept the usage role permission and require archestra_credential key again; sync platform API to 1.5.0-rc.48 ([#324](https://github.com/archestra-ai/terraform-provider-archestra/issues/324)) ([69c7f14](https://github.com/archestra-ai/terraform-provider-archestra/commit/69c7f147740199fe7c471e97622fc45d6b00a787))
+
 ## [3.17.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.16.0...v3.17.0) (2026-12-02)
 
 
