@@ -52866,12 +52866,10 @@ type CreateRuntimeCredentialJSONBody struct {
 		Actions []CreateRuntimeCredentialJSONBodyInitialGrantsActions `json:"actions"`
 		Subject CreateRuntimeCredentialJSONBody_InitialGrants_Subject `json:"subject"`
 	} `json:"initialGrants,omitempty"`
-	InstallationId *string `json:"installationId,omitempty"`
-
-	// Key The identifier resources refer to the credential by. Omit it to have one derived from the name.
-	Key  *string                              `json:"key,omitempty"`
-	Kind *CreateRuntimeCredentialJSONBodyKind `json:"kind,omitempty"`
-	Name string                               `json:"name"`
+	InstallationId *string                              `json:"installationId,omitempty"`
+	Key            string                               `json:"key"`
+	Kind           *CreateRuntimeCredentialJSONBodyKind `json:"kind,omitempty"`
+	Name           string                               `json:"name"`
 }
 
 // CreateRuntimeCredentialJSONBodyInitialGrantsActions defines parameters for CreateRuntimeCredential.
@@ -57143,10 +57141,8 @@ type UpdateOauthClientJSONBody struct {
 	} `json:"labels,omitempty"`
 
 	// ModelPoolIds Model pools the client may call by name without mapping one of their members. Omit on update to keep them. Only applies to client_credentials clients.
-	ModelPoolIds *[]openapi_types.UUID `json:"modelPoolIds,omitempty"`
-
-	// Name The client's name: trimmed, required, at most 256 characters. The stored name sent back keeps it as it is.
-	Name            string `json:"name"`
+	ModelPoolIds    *[]openapi_types.UUID `json:"modelPoolIds,omitempty"`
+	Name            string                `json:"name"`
 	ProviderApiKeys *[]struct {
 		Provider         UpdateOauthClientJSONBodyProviderApiKeysProvider `json:"provider"`
 		ProviderApiKeyId openapi_types.UUID                               `json:"providerApiKeyId"`
@@ -59652,9 +59648,6 @@ type GetRolesParams struct {
 
 	// Kind Limit the list to one kind of role. `custom` leaves out the built-in roles, which cannot be edited.
 	Kind *GetRolesParamsKind `form:"kind,omitempty" json:"kind,omitempty"`
-
-	// WithUsage Include `usage`: how many users, pending invitations, teams and service accounts hold each role. Off by default: it costs four extra counts.
-	WithUsage *bool `form:"withUsage,omitempty" json:"withUsage,omitempty"`
 }
 
 // GetRolesParamsKind defines parameters for GetRoles.
@@ -59729,12 +59722,6 @@ type DeleteRole409JSONResponseBodyErrorType string
 
 // DeleteRole500JSONResponseBodyErrorType defines parameters for DeleteRole.
 type DeleteRole500JSONResponseBodyErrorType string
-
-// GetRoleParams defines parameters for GetRole.
-type GetRoleParams struct {
-	// WithUsage Include `usage`: how many users, pending invitations, teams and service accounts hold each role. Off by default: it costs four extra counts.
-	WithUsage *bool `form:"withUsage,omitempty" json:"withUsage,omitempty"`
-}
 
 // GetRole200JSONResponseBodyPermission defines parameters for GetRole.
 type GetRole200JSONResponseBodyPermission string
@@ -61191,8 +61178,6 @@ type UpdateTeamJSONBody struct {
 		Value   string              `json:"value"`
 		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 	} `json:"labels,omitempty"`
-
-	// Name The new team name: trimmed, required, at most 256 characters. Omit it, or send the stored name back, to keep the name.
 	Name     *string   `json:"name,omitempty"`
 	ParentId *string   `json:"parentId,omitempty"`
 	Roles    *[]string `json:"roles,omitempty"`
@@ -69408,7 +69393,7 @@ type ClientInterface interface {
 	DeleteRole(ctx context.Context, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRole request
-	GetRole(ctx context.Context, roleId string, params *GetRoleParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetRole(ctx context.Context, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateRoleWithBody request with any body
 	UpdateRoleWithBody(ctx context.Context, roleId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -69443,7 +69428,7 @@ type ClientInterface interface {
 	DeleteServiceAccount(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetServiceAccount request
-	GetServiceAccount(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetServiceAccount(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateServiceAccountWithBody request with any body
 	UpdateServiceAccountWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -73043,8 +73028,8 @@ func (c *Client) DeleteRole(ctx context.Context, roleId string, reqEditors ...Re
 	return c.Client.Do(req)
 }
 
-func (c *Client) GetRole(ctx context.Context, roleId string, params *GetRoleParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetRoleRequest(c.Server, roleId, params)
+func (c *Client) GetRole(ctx context.Context, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetRoleRequest(c.Server, roleId)
 	if err != nil {
 		return nil, err
 	}
@@ -73199,7 +73184,7 @@ func (c *Client) DeleteServiceAccount(ctx context.Context, id openapi_types.UUID
 	return c.Client.Do(req)
 }
 
-func (c *Client) GetServiceAccount(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetServiceAccount(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetServiceAccountRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -83045,18 +83030,6 @@ func NewGetRolesRequest(server string, params *GetRolesParams) (*http.Request, e
 
 		}
 
-		if params.WithUsage != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withUsage", *params.WithUsage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -83146,7 +83119,7 @@ func NewDeleteRoleRequest(server string, roleId string) (*http.Request, error) {
 }
 
 // NewGetRoleRequest generates requests for GetRole
-func NewGetRoleRequest(server string, roleId string, params *GetRoleParams) (*http.Request, error) {
+func NewGetRoleRequest(server string, roleId string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -83169,33 +83142,6 @@ func NewGetRoleRequest(server string, roleId string, params *GetRoleParams) (*ht
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.WithUsage != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withUsage", *params.WithUsage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -83537,12 +83483,12 @@ func NewDeleteServiceAccountRequest(server string, id openapi_types.UUID) (*http
 }
 
 // NewGetServiceAccountRequest generates requests for GetServiceAccount
-func NewGetServiceAccountRequest(server string, id string) (*http.Request, error) {
+func NewGetServiceAccountRequest(server string, id openapi_types.UUID) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
 	if err != nil {
 		return nil, err
 	}
@@ -86485,7 +86431,7 @@ type ClientWithResponsesInterface interface {
 	DeleteRoleWithResponse(ctx context.Context, roleId string, reqEditors ...RequestEditorFn) (*DeleteRoleResponse, error)
 
 	// GetRoleWithResponse request
-	GetRoleWithResponse(ctx context.Context, roleId string, params *GetRoleParams, reqEditors ...RequestEditorFn) (*GetRoleResponse, error)
+	GetRoleWithResponse(ctx context.Context, roleId string, reqEditors ...RequestEditorFn) (*GetRoleResponse, error)
 
 	// UpdateRoleWithBodyWithResponse request with any body
 	UpdateRoleWithBodyWithResponse(ctx context.Context, roleId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateRoleResponse, error)
@@ -86520,7 +86466,7 @@ type ClientWithResponsesInterface interface {
 	DeleteServiceAccountWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteServiceAccountResponse, error)
 
 	// GetServiceAccountWithResponse request
-	GetServiceAccountWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetServiceAccountResponse, error)
+	GetServiceAccountWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetServiceAccountResponse, error)
 
 	// UpdateServiceAccountWithBodyWithResponse request with any body
 	UpdateServiceAccountWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateServiceAccountResponse, error)
@@ -107641,21 +107587,6 @@ type GetRolesResponse struct {
 			Predefined     bool                                                   `json:"predefined"`
 			Role           string                                                 `json:"role"`
 			UpdatedAt      *time.Time                                             `json:"updatedAt"`
-
-			// Usage Who holds the role, by kind. Present when the request asks for it with `withUsage=true`. A custom role can be deleted only when every count is zero.
-			Usage *struct {
-				// Invitations Pending invitations that grant the role
-				Invitations int `json:"invitations"`
-
-				// ServiceAccounts Service accounts that act with the role
-				ServiceAccounts int `json:"serviceAccounts"`
-
-				// Teams Teams that pass the role to their members
-				Teams int `json:"teams"`
-
-				// Users Members the role is assigned to
-				Users int `json:"users"`
-			} `json:"usage,omitempty"`
 		} `json:"data"`
 		Pagination struct {
 			CurrentPage int  `json:"currentPage"`
@@ -107748,21 +107679,6 @@ type CreateRoleResponse struct {
 		Predefined     bool                                                 `json:"predefined"`
 		Role           string                                               `json:"role"`
 		UpdatedAt      *time.Time                                           `json:"updatedAt"`
-
-		// Usage Who holds the role, by kind. Present when the request asks for it with `withUsage=true`. A custom role can be deleted only when every count is zero.
-		Usage *struct {
-			// Invitations Pending invitations that grant the role
-			Invitations int `json:"invitations"`
-
-			// ServiceAccounts Service accounts that act with the role
-			ServiceAccounts int `json:"serviceAccounts"`
-
-			// Teams Teams that pass the role to their members
-			Teams int `json:"teams"`
-
-			// Users Members the role is assigned to
-			Users int `json:"users"`
-		} `json:"usage,omitempty"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -107921,21 +107837,6 @@ type GetRoleResponse struct {
 		Predefined     bool                                              `json:"predefined"`
 		Role           string                                            `json:"role"`
 		UpdatedAt      *time.Time                                        `json:"updatedAt"`
-
-		// Usage Who holds the role, by kind. Present when the request asks for it with `withUsage=true`. A custom role can be deleted only when every count is zero.
-		Usage *struct {
-			// Invitations Pending invitations that grant the role
-			Invitations int `json:"invitations"`
-
-			// ServiceAccounts Service accounts that act with the role
-			ServiceAccounts int `json:"serviceAccounts"`
-
-			// Teams Teams that pass the role to their members
-			Teams int `json:"teams"`
-
-			// Users Members the role is assigned to
-			Users int `json:"users"`
-		} `json:"usage,omitempty"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -108019,21 +107920,6 @@ type UpdateRoleResponse struct {
 		Predefined     bool                                                 `json:"predefined"`
 		Role           string                                               `json:"role"`
 		UpdatedAt      *time.Time                                           `json:"updatedAt"`
-
-		// Usage Who holds the role, by kind. Present when the request asks for it with `withUsage=true`. A custom role can be deleted only when every count is zero.
-		Usage *struct {
-			// Invitations Pending invitations that grant the role
-			Invitations int `json:"invitations"`
-
-			// ServiceAccounts Service accounts that act with the role
-			ServiceAccounts int `json:"serviceAccounts"`
-
-			// Teams Teams that pass the role to their members
-			Teams int `json:"teams"`
-
-			// Users Members the role is assigned to
-			Users int `json:"users"`
-		} `json:"usage,omitempty"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -114991,8 +114877,8 @@ func (c *ClientWithResponses) DeleteRoleWithResponse(ctx context.Context, roleId
 }
 
 // GetRoleWithResponse request returning *GetRoleResponse
-func (c *ClientWithResponses) GetRoleWithResponse(ctx context.Context, roleId string, params *GetRoleParams, reqEditors ...RequestEditorFn) (*GetRoleResponse, error) {
-	rsp, err := c.GetRole(ctx, roleId, params, reqEditors...)
+func (c *ClientWithResponses) GetRoleWithResponse(ctx context.Context, roleId string, reqEditors ...RequestEditorFn) (*GetRoleResponse, error) {
+	rsp, err := c.GetRole(ctx, roleId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -115104,7 +114990,7 @@ func (c *ClientWithResponses) DeleteServiceAccountWithResponse(ctx context.Conte
 }
 
 // GetServiceAccountWithResponse request returning *GetServiceAccountResponse
-func (c *ClientWithResponses) GetServiceAccountWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetServiceAccountResponse, error) {
+func (c *ClientWithResponses) GetServiceAccountWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetServiceAccountResponse, error) {
 	rsp, err := c.GetServiceAccount(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -142779,21 +142665,6 @@ func ParseGetRolesResponse(rsp *http.Response) (*GetRolesResponse, error) {
 				Predefined     bool                                                   `json:"predefined"`
 				Role           string                                                 `json:"role"`
 				UpdatedAt      *time.Time                                             `json:"updatedAt"`
-
-				// Usage Who holds the role, by kind. Present when the request asks for it with `withUsage=true`. A custom role can be deleted only when every count is zero.
-				Usage *struct {
-					// Invitations Pending invitations that grant the role
-					Invitations int `json:"invitations"`
-
-					// ServiceAccounts Service accounts that act with the role
-					ServiceAccounts int `json:"serviceAccounts"`
-
-					// Teams Teams that pass the role to their members
-					Teams int `json:"teams"`
-
-					// Users Members the role is assigned to
-					Users int `json:"users"`
-				} `json:"usage,omitempty"`
 			} `json:"data"`
 			Pagination struct {
 				CurrentPage int  `json:"currentPage"`
@@ -142918,21 +142789,6 @@ func ParseCreateRoleResponse(rsp *http.Response) (*CreateRoleResponse, error) {
 			Predefined     bool                                                 `json:"predefined"`
 			Role           string                                               `json:"role"`
 			UpdatedAt      *time.Time                                           `json:"updatedAt"`
-
-			// Usage Who holds the role, by kind. Present when the request asks for it with `withUsage=true`. A custom role can be deleted only when every count is zero.
-			Usage *struct {
-				// Invitations Pending invitations that grant the role
-				Invitations int `json:"invitations"`
-
-				// ServiceAccounts Service accounts that act with the role
-				ServiceAccounts int `json:"serviceAccounts"`
-
-				// Teams Teams that pass the role to their members
-				Teams int `json:"teams"`
-
-				// Users Members the role is assigned to
-				Users int `json:"users"`
-			} `json:"usage,omitempty"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -143155,21 +143011,6 @@ func ParseGetRoleResponse(rsp *http.Response) (*GetRoleResponse, error) {
 			Predefined     bool                                              `json:"predefined"`
 			Role           string                                            `json:"role"`
 			UpdatedAt      *time.Time                                        `json:"updatedAt"`
-
-			// Usage Who holds the role, by kind. Present when the request asks for it with `withUsage=true`. A custom role can be deleted only when every count is zero.
-			Usage *struct {
-				// Invitations Pending invitations that grant the role
-				Invitations int `json:"invitations"`
-
-				// ServiceAccounts Service accounts that act with the role
-				ServiceAccounts int `json:"serviceAccounts"`
-
-				// Teams Teams that pass the role to their members
-				Teams int `json:"teams"`
-
-				// Users Members the role is assigned to
-				Users int `json:"users"`
-			} `json:"usage,omitempty"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -143285,21 +143126,6 @@ func ParseUpdateRoleResponse(rsp *http.Response) (*UpdateRoleResponse, error) {
 			Predefined     bool                                                 `json:"predefined"`
 			Role           string                                               `json:"role"`
 			UpdatedAt      *time.Time                                           `json:"updatedAt"`
-
-			// Usage Who holds the role, by kind. Present when the request asks for it with `withUsage=true`. A custom role can be deleted only when every count is zero.
-			Usage *struct {
-				// Invitations Pending invitations that grant the role
-				Invitations int `json:"invitations"`
-
-				// ServiceAccounts Service accounts that act with the role
-				ServiceAccounts int `json:"serviceAccounts"`
-
-				// Teams Teams that pass the role to their members
-				Teams int `json:"teams"`
-
-				// Users Members the role is assigned to
-				Users int `json:"users"`
-			} `json:"usage,omitempty"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err

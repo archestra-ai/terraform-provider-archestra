@@ -33,9 +33,7 @@ func (r *RoleResource) APIShape() any {
 //     org; surfacing the field would create a phantom diff against the
 //     resource's implicit scoping.
 func (r *RoleResource) KnownIntentionallySkipped() []string {
-	// usage: assignment counts, only sent for ?withUsage=true, which the
-	// provider never requests; they describe who holds the role, not its config.
-	return []string{"organizationId", "usage"}
+	return []string{"organizationId"}
 }
 
 // validRoleActions enumerates the action values the backend permission

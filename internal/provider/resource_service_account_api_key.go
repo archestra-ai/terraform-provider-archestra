@@ -149,7 +149,7 @@ func (r *ServiceAccountTokenResource) Read(ctx context.Context, req resource.Rea
 		resp.Diagnostics.AddError("Invalid ID", err.Error())
 		return
 	}
-	result, err := r.client.GetServiceAccountWithResponse(ctx, account.String())
+	result, err := r.client.GetServiceAccountWithResponse(ctx, account)
 	if err != nil {
 		resp.Diagnostics.AddError("API Error", err.Error())
 		return
