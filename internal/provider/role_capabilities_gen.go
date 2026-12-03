@@ -1,4 +1,4 @@
-// Code generated from Archestra allAvailableActions (77d91daf5efba07d492ceccf8ba1cad716a990a5). DO NOT EDIT.
+// Code generated from Archestra allAvailableActions (ec8027234f4fcafe7400b48165401911f3fd9b2c). DO NOT EDIT.
 package provider
 
 var currentRoleActions = map[string][]string{
@@ -9,7 +9,6 @@ var currentRoleActions = map[string][]string{
 	"app":                   {"read", "create"},
 	"auditLog":              {"read", "admin"},
 	"chat":                  {"read", "create", "update", "delete", "full-view"},
-	"clientConnection":      {"read", "admin"},
 	"costExport":            {"read", "create", "update", "delete"},
 	"credential":            {"read", "create"},
 	"environment":           {"read", "create", "update", "delete"},
@@ -18,7 +17,6 @@ var currentRoleActions = map[string][]string{
 	"identityProvider":      {"read", "create", "update", "delete"},
 	"invitation":            {"create", "cancel"},
 	"knowledgeSource":       {"read", "create", "update", "delete", "query"},
-	"llmCost":               {"read"},
 	"llmLimit":              {"read", "create", "update", "delete"},
 	"llmModel":              {"read", "update"},
 	"llmProviderApiKey":     {"read", "create"},
@@ -37,4 +35,5 @@ var currentRoleActions = map[string][]string{
 	"serviceAccount":        {"read", "create"},
 	"skill":                 {"read", "create", "delete"},
 	"team":                  {"read", "create", "update", "delete"},
+	"usage":                 {"read"},
 }
