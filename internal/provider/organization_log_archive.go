@@ -5,9 +5,13 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
+	"net/http"
+	"net/url"
 	"regexp"
 	"strings"
 
+	"github.com/archestra-ai/archestra/terraform-provider-archestra/internal/client"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
@@ -22,7 +26,13 @@ import (
 // Archestra 1.5.0-rc.51+), not on the organization. Like the defaults, it is
 // unmanaged until configured, so older releases and readers without access
 // work as before.
+//
+// The generated client follows the tested platform release, which predates the
+// endpoint, so the requests go through its server, HTTP client and auth
+// directly. Move them to generated methods once the platform sync brings
+// getLogArchive and updateLogArchive into the client.
 const logArchiveAttribute = "log_archive_blob_provider_id"
+const logArchivePath = "./api/organization/log-archive"
 
 var logArchiveBlobProviderRegexp = regexp.MustCompile(`^$|` + strings.TrimPrefix(canonicalUUIDRegexp.String(), "^"))
 
@@ -38,25 +48,27 @@ func logArchiveBlobProviderAttribute() schema.StringAttribute {
 
 func (r *OrganizationSettingsResource) readLogArchive(ctx context.Context, data *OrganizationSettingsResourceModel, diags *diag.Diagnostics) {
 	managed := !data.LogArchiveBlobProviderID.IsNull() && !data.LogArchiveBlobProviderID.IsUnknown()
-	result, err := r.client.GetLogArchiveWithResponse(ctx)
+	status, body, err := r.logArchiveCall(ctx, http.MethodGet, nil)
 	if err != nil {
 		diags.AddError("Log archive read failed", err.Error())
 		return
 	}
-	if (result.StatusCode() == 403 || result.StatusCode() == 404) && !managed {
+	if (status == http.StatusForbidden || status == http.StatusNotFound) && !managed {
 		data.LogArchiveBlobProviderID = types.StringNull()
 		return
 	}
-	if result.JSON200 == nil {
-		logArchiveStatusError("read", result.StatusCode(), result.Body, diags)
+	if status != http.StatusOK {
+		logArchiveStatusError("read", status, body, diags)
 		return
 	}
-	var picked *string
-	if result.JSON200.BlobProviderId != nil {
-		id := result.JSON200.BlobProviderId.String()
-		picked = &id
+	var wire struct {
+		BlobProviderID *string `json:"blobProviderId"`
 	}
-	data.LogArchiveBlobProviderID = logArchiveStateValue(managed, picked)
+	if err := json.Unmarshal(body, &wire); err != nil {
+		diags.AddError("Invalid log archive response", err.Error())
+		return
+	}
+	data.LogArchiveBlobProviderID = logArchiveStateValue(managed, wire.BlobProviderID)
 }
 
 // logArchiveStateValue maps the picked provider to state. None picked reads as
@@ -87,14 +99,48 @@ func (r *OrganizationSettingsResource) applyLogArchive(ctx context.Context, plan
 		diags.AddError("Request Encoding Failed", err.Error())
 		return
 	}
-	result, err := r.client.UpdateLogArchiveWithBodyWithResponse(ctx, "application/json", bytes.NewReader(encoded))
+	status, body, err := r.logArchiveCall(ctx, http.MethodPatch, encoded)
 	if err != nil {
 		diags.AddError("Log archive update failed", err.Error())
 		return
 	}
-	if result.StatusCode() != 200 {
-		logArchiveStatusError("update", result.StatusCode(), result.Body, diags)
+	if status != http.StatusOK {
+		logArchiveStatusError("update", status, body, diags)
 	}
+}
+
+// logArchiveCall sends one request to the log archive endpoint with the
+// generated client's server, HTTP client and request editors (authentication).
+func (r *OrganizationSettingsResource) logArchiveCall(ctx context.Context, method string, payload []byte) (int, []byte, error) {
+	api, ok := r.client.ClientInterface.(*client.Client)
+	if !ok {
+		return 0, nil, fmt.Errorf("unexpected API client %T", r.client.ClientInterface)
+	}
+	server, err := url.Parse(api.Server)
+	if err != nil {
+		return 0, nil, err
+	}
+	endpoint, err := server.Parse(logArchivePath)
+	if err != nil {
+		return 0, nil, err
+	}
+	var reader io.Reader
+	if payload != nil {
+		reader = bytes.NewReader(payload)
+	}
+	req, err := http.NewRequestWithContext(ctx, method, endpoint.String(), reader)
+	if err != nil {
+		return 0, nil, err
+	}
+	if payload != nil {
+		req.Header.Set("Content-Type", "application/json")
+	}
+	for _, edit := range api.RequestEditors {
+		if err := edit(ctx, req); err != nil {
+			return 0, nil, err
+		}
+	}
+	return chatOpsRaw(api.Client.Do(req))
 }
 
 // logArchiveRequest turns "" into null, which stops archiving.

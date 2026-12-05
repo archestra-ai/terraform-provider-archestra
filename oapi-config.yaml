@@ -192,8 +192,6 @@ output-options:
     - getMcpRuntimeTiers
     - updateMcpRuntimeTiers
     - getAgentRuntimeTiers
-    - getLogArchive
-    - updateLogArchive
     - updateEnvironmentResourceDefaults
     - createA2aRemoteAgent
     - getA2aRemoteAgent
