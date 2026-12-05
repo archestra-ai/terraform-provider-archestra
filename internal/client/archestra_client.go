@@ -120,6 +120,24 @@ func (e EmbeddingDimensionsInput) Valid() bool {
 	}
 }
 
+// Defines values for LogArchiveStatusLastRunStatus.
+const (
+	LogArchiveStatusLastRunStatusFailed  LogArchiveStatusLastRunStatus = "failed"
+	LogArchiveStatusLastRunStatusSuccess LogArchiveStatusLastRunStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the LogArchiveStatusLastRunStatus enum.
+func (e LogArchiveStatusLastRunStatus) Valid() bool {
+	switch e {
+	case LogArchiveStatusLastRunStatusFailed:
+		return true
+	case LogArchiveStatusLastRunStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UserConfigFieldType.
 const (
 	UserConfigFieldTypeBoolean   UserConfigFieldType = "boolean"
@@ -28091,25 +28109,25 @@ func (e ReinstallMcpServer200JSONResponseBodyHibernationMode) Valid() bool {
 
 // Defines values for ReinstallMcpServer200JSONResponseBodyLocalInstallationStatus.
 const (
-	DiscoveringTools ReinstallMcpServer200JSONResponseBodyLocalInstallationStatus = "discovering-tools"
-	Error            ReinstallMcpServer200JSONResponseBodyLocalInstallationStatus = "error"
-	Idle             ReinstallMcpServer200JSONResponseBodyLocalInstallationStatus = "idle"
-	Pending          ReinstallMcpServer200JSONResponseBodyLocalInstallationStatus = "pending"
-	Success          ReinstallMcpServer200JSONResponseBodyLocalInstallationStatus = "success"
+	ReinstallMcpServer200JSONResponseBodyLocalInstallationStatusDiscoveringTools ReinstallMcpServer200JSONResponseBodyLocalInstallationStatus = "discovering-tools"
+	ReinstallMcpServer200JSONResponseBodyLocalInstallationStatusError            ReinstallMcpServer200JSONResponseBodyLocalInstallationStatus = "error"
+	ReinstallMcpServer200JSONResponseBodyLocalInstallationStatusIdle             ReinstallMcpServer200JSONResponseBodyLocalInstallationStatus = "idle"
+	ReinstallMcpServer200JSONResponseBodyLocalInstallationStatusPending          ReinstallMcpServer200JSONResponseBodyLocalInstallationStatus = "pending"
+	ReinstallMcpServer200JSONResponseBodyLocalInstallationStatusSuccess          ReinstallMcpServer200JSONResponseBodyLocalInstallationStatus = "success"
 )
 
 // Valid indicates whether the value is a known member of the ReinstallMcpServer200JSONResponseBodyLocalInstallationStatus enum.
 func (e ReinstallMcpServer200JSONResponseBodyLocalInstallationStatus) Valid() bool {
 	switch e {
-	case DiscoveringTools:
+	case ReinstallMcpServer200JSONResponseBodyLocalInstallationStatusDiscoveringTools:
 		return true
-	case Error:
+	case ReinstallMcpServer200JSONResponseBodyLocalInstallationStatusError:
 		return true
-	case Idle:
+	case ReinstallMcpServer200JSONResponseBodyLocalInstallationStatusIdle:
 		return true
-	case Pending:
+	case ReinstallMcpServer200JSONResponseBodyLocalInstallationStatusPending:
 		return true
-	case Success:
+	case ReinstallMcpServer200JSONResponseBodyLocalInstallationStatusSuccess:
 		return true
 	default:
 		return false
@@ -35766,6 +35784,186 @@ const (
 func (e UpdateKnowledgeSettings500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
 	case UpdateKnowledgeSettings500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetLogArchive400JSONResponseBodyErrorType.
+const (
+	GetLogArchive400JSONResponseBodyErrorTypeApiValidationError GetLogArchive400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the GetLogArchive400JSONResponseBodyErrorType enum.
+func (e GetLogArchive400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetLogArchive400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetLogArchive401JSONResponseBodyErrorType.
+const (
+	GetLogArchive401JSONResponseBodyErrorTypeApiAuthenticationError GetLogArchive401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the GetLogArchive401JSONResponseBodyErrorType enum.
+func (e GetLogArchive401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetLogArchive401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetLogArchive403JSONResponseBodyErrorType.
+const (
+	GetLogArchive403JSONResponseBodyErrorTypeApiAuthorizationError GetLogArchive403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the GetLogArchive403JSONResponseBodyErrorType enum.
+func (e GetLogArchive403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetLogArchive403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetLogArchive404JSONResponseBodyErrorType.
+const (
+	GetLogArchive404JSONResponseBodyErrorTypeApiNotFoundError GetLogArchive404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the GetLogArchive404JSONResponseBodyErrorType enum.
+func (e GetLogArchive404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetLogArchive404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetLogArchive409JSONResponseBodyErrorType.
+const (
+	GetLogArchive409JSONResponseBodyErrorTypeApiConflictError GetLogArchive409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the GetLogArchive409JSONResponseBodyErrorType enum.
+func (e GetLogArchive409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetLogArchive409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetLogArchive500JSONResponseBodyErrorType.
+const (
+	GetLogArchive500JSONResponseBodyErrorTypeApiInternalServerError GetLogArchive500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the GetLogArchive500JSONResponseBodyErrorType enum.
+func (e GetLogArchive500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetLogArchive500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateLogArchive400JSONResponseBodyErrorType.
+const (
+	UpdateLogArchive400JSONResponseBodyErrorTypeApiValidationError UpdateLogArchive400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateLogArchive400JSONResponseBodyErrorType enum.
+func (e UpdateLogArchive400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateLogArchive400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateLogArchive401JSONResponseBodyErrorType.
+const (
+	UpdateLogArchive401JSONResponseBodyErrorTypeApiAuthenticationError UpdateLogArchive401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateLogArchive401JSONResponseBodyErrorType enum.
+func (e UpdateLogArchive401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateLogArchive401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateLogArchive403JSONResponseBodyErrorType.
+const (
+	UpdateLogArchive403JSONResponseBodyErrorTypeApiAuthorizationError UpdateLogArchive403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateLogArchive403JSONResponseBodyErrorType enum.
+func (e UpdateLogArchive403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateLogArchive403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateLogArchive404JSONResponseBodyErrorType.
+const (
+	UpdateLogArchive404JSONResponseBodyErrorTypeApiNotFoundError UpdateLogArchive404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateLogArchive404JSONResponseBodyErrorType enum.
+func (e UpdateLogArchive404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateLogArchive404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateLogArchive409JSONResponseBodyErrorType.
+const (
+	UpdateLogArchive409JSONResponseBodyErrorTypeApiConflictError UpdateLogArchive409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateLogArchive409JSONResponseBodyErrorType enum.
+func (e UpdateLogArchive409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateLogArchive409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateLogArchive500JSONResponseBodyErrorType.
+const (
+	UpdateLogArchive500JSONResponseBodyErrorTypeApiInternalServerError UpdateLogArchive500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateLogArchive500JSONResponseBodyErrorType enum.
+func (e UpdateLogArchive500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateLogArchive500JSONResponseBodyErrorTypeApiInternalServerError:
 		return true
 	default:
 		return false
@@ -49101,6 +49299,31 @@ type LocalConfigEnvironmentDefault = interface{}
 // LocalConfigEnvironmentDefaultInput defines model for LocalConfigEnvironmentDefaultInput.
 type LocalConfigEnvironmentDefaultInput = interface{}
 
+// LogArchiveStatus defines model for LogArchiveStatus.
+type LogArchiveStatus struct {
+	// AfterDays Content of LLM and MCP logs older than this many days moves to the blob provider. Set for the whole deployment by ARCHESTRA_LOG_ARCHIVE_AFTER_DAYS; 0 means the archive is off.
+	AfterDays int `json:"afterDays"`
+
+	// Archived Rows whose content the archive has moved, across providers.
+	Archived struct {
+		Interactions int `json:"interactions"`
+		McpToolCalls int `json:"mcpToolCalls"`
+	} `json:"archived"`
+
+	// BlobProviderId The blob provider old log content moves to.
+	BlobProviderId *openapi_types.UUID `json:"blobProviderId"`
+
+	// LastRunAt When the archive last ran for this organization.
+	LastRunAt *time.Time `json:"lastRunAt"`
+
+	// LastRunError Why the last run failed, as the blob provider reported it.
+	LastRunError  *string                        `json:"lastRunError"`
+	LastRunStatus *LogArchiveStatusLastRunStatus `json:"lastRunStatus"`
+}
+
+// LogArchiveStatusLastRunStatus defines model for LogArchiveStatus.LastRunStatus.
+type LogArchiveStatusLastRunStatus string
+
 // UserConfigField defines model for UserConfigField.
 type UserConfigField struct {
 	Default              *UserConfigFieldDefault `json:"default,omitempty"`
@@ -58064,6 +58287,48 @@ type UpdateKnowledgeSettings409JSONResponseBodyErrorType string
 // UpdateKnowledgeSettings500JSONResponseBodyErrorType defines parameters for UpdateKnowledgeSettings.
 type UpdateKnowledgeSettings500JSONResponseBodyErrorType string
 
+// GetLogArchive400JSONResponseBodyErrorType defines parameters for GetLogArchive.
+type GetLogArchive400JSONResponseBodyErrorType string
+
+// GetLogArchive401JSONResponseBodyErrorType defines parameters for GetLogArchive.
+type GetLogArchive401JSONResponseBodyErrorType string
+
+// GetLogArchive403JSONResponseBodyErrorType defines parameters for GetLogArchive.
+type GetLogArchive403JSONResponseBodyErrorType string
+
+// GetLogArchive404JSONResponseBodyErrorType defines parameters for GetLogArchive.
+type GetLogArchive404JSONResponseBodyErrorType string
+
+// GetLogArchive409JSONResponseBodyErrorType defines parameters for GetLogArchive.
+type GetLogArchive409JSONResponseBodyErrorType string
+
+// GetLogArchive500JSONResponseBodyErrorType defines parameters for GetLogArchive.
+type GetLogArchive500JSONResponseBodyErrorType string
+
+// UpdateLogArchiveJSONBody defines parameters for UpdateLogArchive.
+type UpdateLogArchiveJSONBody struct {
+	// BlobProviderId The blob provider old log content moves to. Null stops archiving; content already archived stays readable.
+	BlobProviderId *openapi_types.UUID `json:"blobProviderId"`
+}
+
+// UpdateLogArchive400JSONResponseBodyErrorType defines parameters for UpdateLogArchive.
+type UpdateLogArchive400JSONResponseBodyErrorType string
+
+// UpdateLogArchive401JSONResponseBodyErrorType defines parameters for UpdateLogArchive.
+type UpdateLogArchive401JSONResponseBodyErrorType string
+
+// UpdateLogArchive403JSONResponseBodyErrorType defines parameters for UpdateLogArchive.
+type UpdateLogArchive403JSONResponseBodyErrorType string
+
+// UpdateLogArchive404JSONResponseBodyErrorType defines parameters for UpdateLogArchive.
+type UpdateLogArchive404JSONResponseBodyErrorType string
+
+// UpdateLogArchive409JSONResponseBodyErrorType defines parameters for UpdateLogArchive.
+type UpdateLogArchive409JSONResponseBodyErrorType string
+
+// UpdateLogArchive500JSONResponseBodyErrorType defines parameters for UpdateLogArchive.
+type UpdateLogArchive500JSONResponseBodyErrorType string
+
 // GetMcpRuntimeTiers400JSONResponseBodyErrorType defines parameters for GetMcpRuntimeTiers.
 type GetMcpRuntimeTiers400JSONResponseBodyErrorType string
 
@@ -61660,6 +61925,9 @@ type UpdateIntegrationSettingsJSONRequestBody UpdateIntegrationSettingsJSONBody
 
 // UpdateKnowledgeSettingsJSONRequestBody defines body for UpdateKnowledgeSettings for application/json ContentType.
 type UpdateKnowledgeSettingsJSONRequestBody UpdateKnowledgeSettingsJSONBody
+
+// UpdateLogArchiveJSONRequestBody defines body for UpdateLogArchive for application/json ContentType.
+type UpdateLogArchiveJSONRequestBody UpdateLogArchiveJSONBody
 
 // UpdateMcpRuntimeTiersJSONRequestBody defines body for UpdateMcpRuntimeTiers for application/json ContentType.
 type UpdateMcpRuntimeTiersJSONRequestBody UpdateMcpRuntimeTiersJSONBody
@@ -69291,6 +69559,14 @@ type ClientInterface interface {
 
 	UpdateKnowledgeSettings(ctx context.Context, body UpdateKnowledgeSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetLogArchive request
+	GetLogArchive(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateLogArchiveWithBody request with any body
+	UpdateLogArchiveWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateLogArchive(ctx context.Context, body UpdateLogArchiveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetMcpRuntimeTiers request
 	GetMcpRuntimeTiers(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -72535,6 +72811,42 @@ func (c *Client) UpdateKnowledgeSettingsWithBody(ctx context.Context, contentTyp
 
 func (c *Client) UpdateKnowledgeSettings(ctx context.Context, body UpdateKnowledgeSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateKnowledgeSettingsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetLogArchive(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetLogArchiveRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateLogArchiveWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateLogArchiveRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateLogArchive(ctx context.Context, body UpdateLogArchiveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateLogArchiveRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -81821,6 +82133,73 @@ func NewUpdateKnowledgeSettingsRequestWithBody(server string, contentType string
 	return req, nil
 }
 
+// NewGetLogArchiveRequest generates requests for GetLogArchive
+func NewGetLogArchiveRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organization/log-archive")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateLogArchiveRequest calls the generic UpdateLogArchive builder with application/json body
+func NewUpdateLogArchiveRequest(server string, body UpdateLogArchiveJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateLogArchiveRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUpdateLogArchiveRequestWithBody generates requests for UpdateLogArchive with any type of body
+func NewUpdateLogArchiveRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organization/log-archive")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetMcpRuntimeTiersRequest generates requests for GetMcpRuntimeTiers
 func NewGetMcpRuntimeTiersRequest(server string) (*http.Request, error) {
 	var err error
@@ -86328,6 +86707,14 @@ type ClientWithResponsesInterface interface {
 	UpdateKnowledgeSettingsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateKnowledgeSettingsResponse, error)
 
 	UpdateKnowledgeSettingsWithResponse(ctx context.Context, body UpdateKnowledgeSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateKnowledgeSettingsResponse, error)
+
+	// GetLogArchiveWithResponse request
+	GetLogArchiveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetLogArchiveResponse, error)
+
+	// UpdateLogArchiveWithBodyWithResponse request with any body
+	UpdateLogArchiveWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateLogArchiveResponse, error)
+
+	UpdateLogArchiveWithResponse(ctx context.Context, body UpdateLogArchiveJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateLogArchiveResponse, error)
 
 	// GetMcpRuntimeTiersWithResponse request
 	GetMcpRuntimeTiersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetMcpRuntimeTiersResponse, error)
@@ -104839,6 +105226,152 @@ func (r UpdateKnowledgeSettingsResponse) ContentType() string {
 	return ""
 }
 
+type GetLogArchiveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *LogArchiveStatus
+	JSON400      *struct {
+		Error struct {
+			InternalCode *string                                   `json:"internal_code,omitempty"`
+			Message      string                                    `json:"message"`
+			Type         GetLogArchive400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                                   `json:"internal_code,omitempty"`
+			Message      string                                    `json:"message"`
+			Type         GetLogArchive401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]interface{}                   `json:"details,omitempty"`
+			InternalCode *string                                   `json:"internal_code,omitempty"`
+			Message      string                                    `json:"message"`
+			Type         GetLogArchive403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                                   `json:"internal_code,omitempty"`
+			Message      string                                    `json:"message"`
+			Type         GetLogArchive404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                                   `json:"internal_code,omitempty"`
+			Message      string                                    `json:"message"`
+			Type         GetLogArchive409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                                   `json:"internal_code,omitempty"`
+			Message      string                                    `json:"message"`
+			Type         GetLogArchive500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// Status returns HTTPResponse.Status
+func (r GetLogArchiveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetLogArchiveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetLogArchiveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateLogArchiveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *LogArchiveStatus
+	JSON400      *struct {
+		Error struct {
+			InternalCode *string                                      `json:"internal_code,omitempty"`
+			Message      string                                       `json:"message"`
+			Type         UpdateLogArchive400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                                      `json:"internal_code,omitempty"`
+			Message      string                                       `json:"message"`
+			Type         UpdateLogArchive401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]interface{}                      `json:"details,omitempty"`
+			InternalCode *string                                      `json:"internal_code,omitempty"`
+			Message      string                                       `json:"message"`
+			Type         UpdateLogArchive403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                                      `json:"internal_code,omitempty"`
+			Message      string                                       `json:"message"`
+			Type         UpdateLogArchive404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                                      `json:"internal_code,omitempty"`
+			Message      string                                       `json:"message"`
+			Type         UpdateLogArchive409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                                      `json:"internal_code,omitempty"`
+			Message      string                                       `json:"message"`
+			Type         UpdateLogArchive500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateLogArchiveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateLogArchiveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateLogArchiveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetMcpRuntimeTiersResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -114527,6 +115060,32 @@ func (c *ClientWithResponses) UpdateKnowledgeSettingsWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParseUpdateKnowledgeSettingsResponse(rsp)
+}
+
+// GetLogArchiveWithResponse request returning *GetLogArchiveResponse
+func (c *ClientWithResponses) GetLogArchiveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetLogArchiveResponse, error) {
+	rsp, err := c.GetLogArchive(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetLogArchiveResponse(rsp)
+}
+
+// UpdateLogArchiveWithBodyWithResponse request with arbitrary body returning *UpdateLogArchiveResponse
+func (c *ClientWithResponses) UpdateLogArchiveWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateLogArchiveResponse, error) {
+	rsp, err := c.UpdateLogArchiveWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateLogArchiveResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateLogArchiveWithResponse(ctx context.Context, body UpdateLogArchiveJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateLogArchiveResponse, error) {
+	rsp, err := c.UpdateLogArchive(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateLogArchiveResponse(rsp)
 }
 
 // GetMcpRuntimeTiersWithResponse request returning *GetMcpRuntimeTiersResponse
@@ -139093,6 +139652,216 @@ func ParseUpdateKnowledgeSettingsResponse(rsp *http.Response) (*UpdateKnowledgeS
 				InternalCode *string                                             `json:"internal_code,omitempty"`
 				Message      string                                              `json:"message"`
 				Type         UpdateKnowledgeSettings500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetLogArchiveResponse parses an HTTP response from a GetLogArchiveWithResponse call
+func ParseGetLogArchiveResponse(rsp *http.Response) (*GetLogArchiveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetLogArchiveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest LogArchiveStatus
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                   `json:"internal_code,omitempty"`
+				Message      string                                    `json:"message"`
+				Type         GetLogArchive400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                   `json:"internal_code,omitempty"`
+				Message      string                                    `json:"message"`
+				Type         GetLogArchive401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]interface{}                   `json:"details,omitempty"`
+				InternalCode *string                                   `json:"internal_code,omitempty"`
+				Message      string                                    `json:"message"`
+				Type         GetLogArchive403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                   `json:"internal_code,omitempty"`
+				Message      string                                    `json:"message"`
+				Type         GetLogArchive404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                   `json:"internal_code,omitempty"`
+				Message      string                                    `json:"message"`
+				Type         GetLogArchive409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                   `json:"internal_code,omitempty"`
+				Message      string                                    `json:"message"`
+				Type         GetLogArchive500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateLogArchiveResponse parses an HTTP response from a UpdateLogArchiveWithResponse call
+func ParseUpdateLogArchiveResponse(rsp *http.Response) (*UpdateLogArchiveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateLogArchiveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest LogArchiveStatus
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                      `json:"internal_code,omitempty"`
+				Message      string                                       `json:"message"`
+				Type         UpdateLogArchive400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                      `json:"internal_code,omitempty"`
+				Message      string                                       `json:"message"`
+				Type         UpdateLogArchive401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]interface{}                      `json:"details,omitempty"`
+				InternalCode *string                                      `json:"internal_code,omitempty"`
+				Message      string                                       `json:"message"`
+				Type         UpdateLogArchive403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                      `json:"internal_code,omitempty"`
+				Message      string                                       `json:"message"`
+				Type         UpdateLogArchive404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                      `json:"internal_code,omitempty"`
+				Message      string                                       `json:"message"`
+				Type         UpdateLogArchive409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                      `json:"internal_code,omitempty"`
+				Message      string                                       `json:"message"`
+				Type         UpdateLogArchive500JSONResponseBodyErrorType `json:"type"`
 			} `json:"error"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {

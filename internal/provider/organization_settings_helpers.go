@@ -72,7 +72,7 @@ func (r *OrganizationSettingsResource) AttrSpecs() []AttrSpec {
 	specs = append(specs, orgSettingsKnowledgeSpec...)
 	specs = append(specs, orgSettingsOnboardingSpec...)
 	specs = append(specs, allCurrentOrganizationSpecs()...)
-	return append(specs, AttrSpec{TFName: "environment_defaults", Kind: Synthetic}, AttrSpec{TFName: "default_user_limits", Kind: Synthetic}, AttrSpec{TFName: "default_permissions", Kind: Synthetic})
+	return append(specs, AttrSpec{TFName: "environment_defaults", Kind: Synthetic}, AttrSpec{TFName: "default_user_limits", Kind: Synthetic}, AttrSpec{TFName: "default_permissions", Kind: Synthetic}, AttrSpec{TFName: logArchiveAttribute, Kind: Synthetic})
 }
 
 // APIShape implements resourceWithAPIShape — activates the API↔schema
