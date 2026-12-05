@@ -6,7 +6,7 @@ workflows:
     '.github/workflows/codeql.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
-        - 'github/codeql-action@v4.39.4'
+        - 'github/codeql-action@v4.39.5'
     '.github/workflows/crossplane-coverage.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
@@ -22,16 +22,16 @@ workflows:
         - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
-        - 'archestra-ai/.github@v1.44.0'
+        - 'archestra-ai/.github@v1.46.1'
         - 'golangci/golangci-lint-action@v9.3.0'
         - 'hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e'
     '.github/workflows/previous-release-published.yml':
-        - 'archestra-ai/.github@v1.44.0'
+        - 'archestra-ai/.github@v1.46.1'
     '.github/workflows/provider-audit.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/release-finalize.yml':
         - 'actions/checkout@v7.0.1'
-        - 'archestra-ai/.github@v1.44.0'
+        - 'archestra-ai/.github@v1.46.1'
     '.github/workflows/release-please.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
@@ -81,9 +81,9 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'archestra-ai/.github@v1.44.0':
-        ref: 'v1.44.0'
-        commit: 'sha1-f3851e4eb3eb0e0dae63742a8784fded04f0aa4a'
+    'archestra-ai/.github@v1.46.1':
+        ref: 'v1.46.1'
+        commit: 'sha1-99b17ffa24c69a6a7eb234de0e9ac266fb348320'
         owner_id: 216022683
         repo_id: 1192166927
         uses:
@@ -99,9 +99,9 @@ dependencies:
         commit: 'sha1-99012661954931238ded8c8b007157a8430204e1'
         owner_id: 5429470
         repo_id: 288487894
-    'github/codeql-action@v4.39.4':
-        ref: 'v4.39.4'
-        commit: 'sha1-1bd86f2fdb4b86187fa4059f16f31a3202acc9ea'
+    'github/codeql-action@v4.39.5':
+        ref: 'v4.39.5'
+        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
         owner_id: 9919
         repo_id: 259445878
     'golangci/golangci-lint-action@v9.3.0':

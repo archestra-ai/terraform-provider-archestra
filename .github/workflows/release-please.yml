@@ -36,7 +36,7 @@ jobs:
     name: Release Please
     # Single-package manifest mode -> release outputs are flat (no `<path>--` prefix).
     permissions: {} # The shared workflow writes with the archestra-releaser App token only.
-    uses: archestra-ai/.github/.github/workflows/release-please.yml@f3851e4eb3eb0e0dae63742a8784fded04f0aa4a # v1.44.0
+    uses: archestra-ai/.github/.github/workflows/release-please.yml@99b17ffa24c69a6a7eb234de0e9ac266fb348320 # v1.46.1
     with:
       # The archestra-releaser App's key lives only in this environment, which
       # only main can deploy to.
@@ -279,7 +279,7 @@ jobs:
     permissions:
       attestations: write # store the build provenance attestation
       id-token: write # sign the build provenance attestation
-    uses: archestra-ai/.github/.github/workflows/attest-provenance.yml@6a057a74a0b093c79f29e74871de23f7b6712893 # v1.45.2
+    uses: archestra-ai/.github/.github/workflows/attest-provenance.yml@99b17ffa24c69a6a7eb234de0e9ac266fb348320 # v1.46.1
     with:
       subjects: ${{ needs.release-subjects.outputs.subjects }}
 
