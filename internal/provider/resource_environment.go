@@ -59,9 +59,12 @@ var environmentAttrSpec = []AttrSpec{
 	}},
 }
 
-func (r *EnvironmentResource) AttrSpecs() []AttrSpec               { return environmentAttrSpec }
-func (r *EnvironmentResource) APIShape() any                       { return client.GetEnvironmentResponse{} }
-func (r *EnvironmentResource) KnownIntentionallySkipped() []string { return nil }
+func (r *EnvironmentResource) AttrSpecs() []AttrSpec { return environmentAttrSpec }
+func (r *EnvironmentResource) APIShape() any         { return client.GetEnvironmentResponse{} }
+func (r *EnvironmentResource) KnownIntentionallySkipped() []string {
+	// Runtime usage reported for the UI's delete dialog, not configuration.
+	return []string{"dependents", "usageLimitCount"}
+}
 func (r *EnvironmentResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
 	resp.TypeName = req.ProviderTypeName + "_environment"
 }
@@ -214,13 +217,13 @@ func (r *EnvironmentResource) Delete(ctx context.Context, req resource.DeleteReq
 		resp.Diagnostics.AddError("Invalid Environment ID", err.Error())
 		return
 	}
-	deleted, err := r.client.DeleteEnvironmentWithResponse(ctx, id)
+	deleted, err := r.client.DeleteEnvironmentWithResponse(ctx, id, nil)
 	if err != nil {
 		resp.Diagnostics.AddError("API Error", err.Error())
 		return
 	}
 	if deleted.StatusCode() != 200 && deleted.StatusCode() != 404 {
-		resp.Diagnostics.AddError("Environment Deletion Failed", fmt.Sprintf("API returned status %d. Remove resource assignments before deleting an environment.", deleted.StatusCode()))
+		resp.Diagnostics.AddError("Environment Deletion Failed", fmt.Sprintf("API returned status %d: %s. Move or remove the resources assigned to this environment before deleting it.", deleted.StatusCode(), deleted.Body))
 	}
 }
 func (r *EnvironmentResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
@@ -239,7 +242,7 @@ func (r *EnvironmentResource) refresh(ctx context.Context, data *EnvironmentReso
 		ds.AddError("Invalid Environment ID", err.Error())
 		return false
 	}
-	response, err := r.client.GetEnvironmentWithResponse(ctx, id)
+	response, err := r.client.GetEnvironmentWithResponse(ctx, id, nil)
 	if err != nil {
 		ds.AddError("API Error", err.Error())
 		return false
