@@ -73,7 +73,7 @@ func (r *ScheduleTriggerResource) Schema(_ context.Context, _ resource.SchemaReq
 	resp.Schema = schema.Schema{
 		MarkdownDescription: "Cron-scheduled trigger that runs an agent on a recurring schedule with a templated message.",
 		Attributes: map[string]schema.Attribute{
-			"project_id": schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Project that holds this trigger. Omit to have the platform create a private project named after the trigger, owned by the identity that applies; its ID is then read back here. Destroying the trigger leaves that project in place. Omitting it requires Archestra 1.5.0-rc.47 or later.", Validators: []validator.String{stringvalidator.RegexMatches(uuidRegexp, "must be a UUID")}},
+			"project_id": schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Project that holds this trigger. Omit to have the platform create a private project named after the trigger, owned by the identity that applies; its ID is then read back here. Destroying the trigger leaves that project in place.", Validators: []validator.String{stringvalidator.RegexMatches(uuidRegexp, "must be a UUID")}},
 			"id": schema.StringAttribute{
 				Computed:            true,
 				MarkdownDescription: "Schedule trigger identifier.",

@@ -67,7 +67,7 @@ resource "archestra_schedule" "nightly_sweep" {
 ### Optional
 
 - `enabled` (Boolean) Whether the trigger fires. Disable to pause without deleting.
-- `project_id` (String) Project that holds this trigger. Omit to have the platform create a private project named after the trigger, owned by the identity that applies; its ID is then read back here. Destroying the trigger leaves that project in place. Omitting it requires Archestra 1.5.0-rc.47 or later.
+- `project_id` (String) Project that holds this trigger. Omit to have the platform create a private project named after the trigger, owned by the identity that applies; its ID is then read back here. Destroying the trigger leaves that project in place.
 
 ### Read-Only
 
