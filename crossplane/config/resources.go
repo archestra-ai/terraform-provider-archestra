@@ -24,7 +24,7 @@ func ConfigureResources(p *ujconfig.Provider) {
 	})
 
 	p.AddResourceConfigurator("archestra_organization_settings", func(r *ujconfig.Resource) {
-		r.LateInitializer.IgnoredFields = append(r.LateInitializer.IgnoredFields, "environment_defaults", "default_user_limits", "default_permissions")
+		r.LateInitializer.IgnoredFields = append(r.LateInitializer.IgnoredFields, "environment_defaults", "default_user_limits", "default_permissions", "log_archive_blob_provider_id")
 		for _, name := range []string{"agents", "mcp_gateways", "mcp_registry", "apps", "knowledge_connectors"} {
 			r.References["environment_defaults."+name] = ujconfig.Reference{TerraformName: "archestra_environment"}
 		}
@@ -279,6 +279,7 @@ func configureAdditionalRelationships(p *ujconfig.Provider) {
 			"default_auto_router_id":    "archestra_auto_router",
 			"embedding_chat_api_key_id": "archestra_model_provider", "ocr_chat_api_key_id": "archestra_model_provider", "reranker_chat_api_key_id": "archestra_model_provider",
 			"connection_default_mcp_gateway_id": "archestra_mcp_gateway",
+			"log_archive_blob_provider_id":      "archestra_blob_provider",
 		},
 	} {
 		p.AddResourceConfigurator(owner, func(r *ujconfig.Resource) {

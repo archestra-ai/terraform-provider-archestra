@@ -169,7 +169,7 @@ var useStateForUnknownAllowlist = map[string]map[string]string{
 func stickyOrgSettings(names ...string) map[string]string {
 	const reason = "documented sticky-from-state field on archestra_organization_settings — omitting from HCL preserves the backend value via the merge-patch (per resource MarkdownDescription)."
 	out := make(map[string]string, len(names))
-	for _, name := range []string{"environment_defaults", "default_user_limits", "default_permissions"} {
+	for _, name := range []string{"environment_defaults", "default_user_limits", "default_permissions", logArchiveAttribute} {
 		out[name] = reason
 	}
 	for name := range environmentDefaultSlots {

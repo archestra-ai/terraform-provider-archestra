@@ -171,6 +171,7 @@ resource "archestra_organization_settings" "main" {
 - `kb_contextual_retrieval_mode` (String) Contextual retrieval mode for knowledge chunks.
 - `keep_media_in_logs` (Boolean) Whether request logs retain media content.
 - `knowledge_connector_overrides` (String) JSON configuration for knowledge connector overrides.
+- `log_archive_blob_provider_id` (String) UUID of the `archestra_blob_provider` that the content of LLM and MCP logs moves to once it is older than the deployment's `ARCHESTRA_LOG_ARCHIVE_AFTER_DAYS` (Settings → LLM → Archive old logs). The logs stay listed and open as before; their content is read back from the provider. `""` stops archiving, and content already archived stays readable. Omit to leave it unmanaged. Requires an Enterprise license.
 - `logo` (String) Base64 encoded logo image for the organization
 - `logo_dark` (String) Base64 encoded dark mode logo image for the organization
 - `mcp_idle_hibernation_enabled` (Boolean) Whether idle MCP deployments can hibernate.
