@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.19.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.18.0...v3.19.0) (2026-12-05)
+
+
+### Features
+
+* manage the log archive on archestra_organization_settings ([#328](https://github.com/archestra-ai/terraform-provider-archestra/issues/328)) ([2b8ad85](https://github.com/archestra-ai/terraform-provider-archestra/commit/2b8ad85573daafdd156f7bf35f1c192159a3c23f))
+
+
+### Bug Fixes
+
+* document decision models from more providers and the decisions output modality; sync platform API to 1.5.0-rc.49 ([#326](https://github.com/archestra-ai/terraform-provider-archestra/issues/326)) ([78cb5fc](https://github.com/archestra-ai/terraform-provider-archestra/commit/78cb5fcb47b60f28e4fa628e233bff8ccdc5a0bf))
+
+
+### Documentation
+
+* drop the Archestra version gate from archestra_schedule's project_id ([#329](https://github.com/archestra-ai/terraform-provider-archestra/issues/329)) ([858b808](https://github.com/archestra-ai/terraform-provider-archestra/commit/858b80801b6223ca52e76a605e3eeaf957116d48))
+
 ## [3.18.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.17.0...v3.18.0) (2026-12-03)
 
 
