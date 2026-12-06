@@ -78,6 +78,11 @@ func TestLogArchiveCalls(t *testing.T) {
 		}
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(status)
+		if status == http.StatusNotFound {
+			// Fastify's default body on releases without the route.
+			fmt.Fprint(w, `{"message":"Route GET:/api/organization/log-archive not found","error":"Not Found","statusCode":404}`)
+			return
+		}
 		fmt.Fprintf(w, `{"blobProviderId":%s,"afterDays":35}`, picked)
 	}))
 	defer server.Close()
@@ -110,8 +115,13 @@ func TestLogArchiveCalls(t *testing.T) {
 		t.Fatalf("unmanaged on 404: %v, diags %v", unmanaged.LogArchiveBlobProviderID, diags)
 	}
 	r.readLogArchive(ctx, &data, &diags)
-	if !diags.HasError() {
-		t.Fatal("expected an error for a configured archive on a release without it")
+	if !diags.HasError() || diags[0].Summary() != "Log archive unavailable" {
+		t.Fatalf("expected an unavailable error for a configured archive on a release without it, got %v", diags)
+	}
+	var patchDiags diag.Diagnostics
+	r.applyLogArchive(ctx, tftypes.NewValue(plan.Type(), map[string]tftypes.Value{logArchiveAttribute: tftypes.NewValue(tftypes.String, "")}), plan, &patchDiags)
+	if !patchDiags.HasError() || patchDiags[0].Summary() != "Log archive unavailable" {
+		t.Fatalf("expected an unavailable error when updating on a release without it, got %v", patchDiags)
 	}
 }
 

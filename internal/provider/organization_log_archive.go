@@ -2,6 +2,7 @@ package provider
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"regexp"
@@ -38,21 +39,27 @@ func logArchiveBlobProviderAttribute() schema.StringAttribute {
 
 func (r *OrganizationSettingsResource) readLogArchive(ctx context.Context, data *OrganizationSettingsResourceModel, diags *diag.Diagnostics) {
 	managed := !data.LogArchiveBlobProviderID.IsNull() && !data.LogArchiveBlobProviderID.IsUnknown()
-	result, err := r.client.GetLogArchiveWithResponse(ctx)
+	// The generated response parser rejects the plain 404 that releases
+	// without the endpoint return, so only the 200 body is decoded.
+	status, body, err := chatOpsRaw(r.client.GetLogArchive(ctx))
 	if err != nil {
 		diags.AddError("Log archive read failed", err.Error())
 		return
 	}
-	status := result.StatusCode()
 	if (status == http.StatusForbidden || status == http.StatusNotFound) && !managed {
 		data.LogArchiveBlobProviderID = types.StringNull()
 		return
 	}
-	if result.JSON200 == nil {
-		logArchiveStatusError("read", status, result.Body, diags)
+	if status != http.StatusOK {
+		logArchiveStatusError("read", status, body, diags)
 		return
 	}
-	data.LogArchiveBlobProviderID = logArchiveStateValue(managed, result.JSON200.BlobProviderId)
+	var archive client.LogArchiveStatus
+	if err := json.Unmarshal(body, &archive); err != nil {
+		diags.AddError("Invalid log archive response", err.Error())
+		return
+	}
+	data.LogArchiveBlobProviderID = logArchiveStateValue(managed, archive.BlobProviderId)
 }
 
 // logArchiveStateValue maps the picked provider to state. None picked reads as
@@ -82,13 +89,13 @@ func (r *OrganizationSettingsResource) applyLogArchive(ctx context.Context, plan
 	if !ok {
 		return
 	}
-	result, err := r.client.UpdateLogArchiveWithResponse(ctx, body)
+	status, response, err := chatOpsRaw(r.client.UpdateLogArchive(ctx, body))
 	if err != nil {
 		diags.AddError("Log archive update failed", err.Error())
 		return
 	}
-	if result.JSON200 == nil {
-		logArchiveStatusError("update", result.StatusCode(), result.Body, diags)
+	if status != http.StatusOK {
+		logArchiveStatusError("update", status, response, diags)
 	}
 }
 
