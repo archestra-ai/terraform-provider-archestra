@@ -14019,6 +14019,60 @@ func (e DeleteEnvironment500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
+// Defines values for GetEnvironment200JSONResponseBodyDependentsBlockedCode.
+const (
+	ConfigRule GetEnvironment200JSONResponseBodyDependentsBlockedCode = "configRule"
+	Egress     GetEnvironment200JSONResponseBodyDependentsBlockedCode = "egress"
+	NameTaken  GetEnvironment200JSONResponseBodyDependentsBlockedCode = "nameTaken"
+	Permission GetEnvironment200JSONResponseBodyDependentsBlockedCode = "permission"
+)
+
+// Valid indicates whether the value is a known member of the GetEnvironment200JSONResponseBodyDependentsBlockedCode enum.
+func (e GetEnvironment200JSONResponseBodyDependentsBlockedCode) Valid() bool {
+	switch e {
+	case ConfigRule:
+		return true
+	case Egress:
+		return true
+	case NameTaken:
+		return true
+	case Permission:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetEnvironment200JSONResponseBodyDependentsKind.
+const (
+	GetEnvironment200JSONResponseBodyDependentsKindAgent              GetEnvironment200JSONResponseBodyDependentsKind = "agent"
+	GetEnvironment200JSONResponseBodyDependentsKindApp                GetEnvironment200JSONResponseBodyDependentsKind = "app"
+	GetEnvironment200JSONResponseBodyDependentsKindKnowledgeConnector GetEnvironment200JSONResponseBodyDependentsKind = "knowledgeConnector"
+	GetEnvironment200JSONResponseBodyDependentsKindMcpGateway         GetEnvironment200JSONResponseBodyDependentsKind = "mcpGateway"
+	GetEnvironment200JSONResponseBodyDependentsKindMcpServer          GetEnvironment200JSONResponseBodyDependentsKind = "mcpServer"
+	GetEnvironment200JSONResponseBodyDependentsKindSkill              GetEnvironment200JSONResponseBodyDependentsKind = "skill"
+)
+
+// Valid indicates whether the value is a known member of the GetEnvironment200JSONResponseBodyDependentsKind enum.
+func (e GetEnvironment200JSONResponseBodyDependentsKind) Valid() bool {
+	switch e {
+	case GetEnvironment200JSONResponseBodyDependentsKindAgent:
+		return true
+	case GetEnvironment200JSONResponseBodyDependentsKindApp:
+		return true
+	case GetEnvironment200JSONResponseBodyDependentsKindKnowledgeConnector:
+		return true
+	case GetEnvironment200JSONResponseBodyDependentsKindMcpGateway:
+		return true
+	case GetEnvironment200JSONResponseBodyDependentsKindMcpServer:
+		return true
+	case GetEnvironment200JSONResponseBodyDependentsKindSkill:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetEnvironment200JSONResponseBodyNetworkPolicyDomainPreset.
 const (
 	GetEnvironment200JSONResponseBodyNetworkPolicyDomainPresetCommonDependencies GetEnvironment200JSONResponseBodyNetworkPolicyDomainPreset = "common_dependencies"
@@ -47390,16 +47444,16 @@ func (e UpdateSkillGithubSyncJSONBodySyncNow) Valid() bool {
 
 // Defines values for UpdateSkillGithubSync200JSONResponseBodyCreatedByType.
 const (
-	ServiceAccount UpdateSkillGithubSync200JSONResponseBodyCreatedByType = "service_account"
-	User           UpdateSkillGithubSync200JSONResponseBodyCreatedByType = "user"
+	UpdateSkillGithubSync200JSONResponseBodyCreatedByTypeServiceAccount UpdateSkillGithubSync200JSONResponseBodyCreatedByType = "service_account"
+	UpdateSkillGithubSync200JSONResponseBodyCreatedByTypeUser           UpdateSkillGithubSync200JSONResponseBodyCreatedByType = "user"
 )
 
 // Valid indicates whether the value is a known member of the UpdateSkillGithubSync200JSONResponseBodyCreatedByType enum.
 func (e UpdateSkillGithubSync200JSONResponseBodyCreatedByType) Valid() bool {
 	switch e {
-	case ServiceAccount:
+	case UpdateSkillGithubSync200JSONResponseBodyCreatedByTypeServiceAccount:
 		return true
-	case User:
+	case UpdateSkillGithubSync200JSONResponseBodyCreatedByTypeUser:
 		return true
 	default:
 		return false
@@ -53283,6 +53337,11 @@ type UpdateEnvironmentResourceDefaults409JSONResponseBodyErrorType string
 // UpdateEnvironmentResourceDefaults500JSONResponseBodyErrorType defines parameters for UpdateEnvironmentResourceDefaults.
 type UpdateEnvironmentResourceDefaults500JSONResponseBodyErrorType string
 
+// DeleteEnvironmentParams defines parameters for DeleteEnvironment.
+type DeleteEnvironmentParams struct {
+	TargetEnvironmentId *string `form:"targetEnvironmentId,omitempty" json:"targetEnvironmentId,omitempty"`
+}
+
 // DeleteEnvironment400JSONResponseBodyErrorType defines parameters for DeleteEnvironment.
 type DeleteEnvironment400JSONResponseBodyErrorType string
 
@@ -53300,6 +53359,17 @@ type DeleteEnvironment409JSONResponseBodyErrorType string
 
 // DeleteEnvironment500JSONResponseBodyErrorType defines parameters for DeleteEnvironment.
 type DeleteEnvironment500JSONResponseBodyErrorType string
+
+// GetEnvironmentParams defines parameters for GetEnvironment.
+type GetEnvironmentParams struct {
+	TargetEnvironmentId *string `form:"targetEnvironmentId,omitempty" json:"targetEnvironmentId,omitempty"`
+}
+
+// GetEnvironment200JSONResponseBodyDependentsBlockedCode defines parameters for GetEnvironment.
+type GetEnvironment200JSONResponseBodyDependentsBlockedCode string
+
+// GetEnvironment200JSONResponseBodyDependentsKind defines parameters for GetEnvironment.
+type GetEnvironment200JSONResponseBodyDependentsKind string
 
 // GetEnvironment200JSONResponseBodyNetworkPolicyDomainPreset defines parameters for GetEnvironment.
 type GetEnvironment200JSONResponseBodyNetworkPolicyDomainPreset string
@@ -68937,10 +69007,10 @@ type ClientInterface interface {
 	UpdateEnvironmentResourceDefaults(ctx context.Context, body UpdateEnvironmentResourceDefaultsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteEnvironment request
-	DeleteEnvironment(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteEnvironment(ctx context.Context, id openapi_types.UUID, params *DeleteEnvironmentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetEnvironment request
-	GetEnvironment(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetEnvironment(ctx context.Context, id openapi_types.UUID, params *GetEnvironmentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateEnvironmentWithBody request with any body
 	UpdateEnvironmentWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -70961,8 +71031,8 @@ func (c *Client) UpdateEnvironmentResourceDefaults(ctx context.Context, body Upd
 	return c.Client.Do(req)
 }
 
-func (c *Client) DeleteEnvironment(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteEnvironmentRequest(c.Server, id)
+func (c *Client) DeleteEnvironment(ctx context.Context, id openapi_types.UUID, params *DeleteEnvironmentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteEnvironmentRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -70973,8 +71043,8 @@ func (c *Client) DeleteEnvironment(ctx context.Context, id openapi_types.UUID, r
 	return c.Client.Do(req)
 }
 
-func (c *Client) GetEnvironment(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetEnvironmentRequest(c.Server, id)
+func (c *Client) GetEnvironment(ctx context.Context, id openapi_types.UUID, params *GetEnvironmentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEnvironmentRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -77457,7 +77527,7 @@ func NewUpdateEnvironmentResourceDefaultsRequestWithBody(server string, contentT
 }
 
 // NewDeleteEnvironmentRequest generates requests for DeleteEnvironment
-func NewDeleteEnvironmentRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+func NewDeleteEnvironmentRequest(server string, id openapi_types.UUID, params *DeleteEnvironmentParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -77480,6 +77550,33 @@ func NewDeleteEnvironmentRequest(server string, id openapi_types.UUID) (*http.Re
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.TargetEnvironmentId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "targetEnvironmentId", *params.TargetEnvironmentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
@@ -77491,7 +77588,7 @@ func NewDeleteEnvironmentRequest(server string, id openapi_types.UUID) (*http.Re
 }
 
 // NewGetEnvironmentRequest generates requests for GetEnvironment
-func NewGetEnvironmentRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+func NewGetEnvironmentRequest(server string, id openapi_types.UUID, params *GetEnvironmentParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -77514,6 +77611,33 @@ func NewGetEnvironmentRequest(server string, id openapi_types.UUID) (*http.Reque
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.TargetEnvironmentId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "targetEnvironmentId", *params.TargetEnvironmentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -85975,10 +86099,10 @@ type ClientWithResponsesInterface interface {
 	UpdateEnvironmentResourceDefaultsWithResponse(ctx context.Context, body UpdateEnvironmentResourceDefaultsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateEnvironmentResourceDefaultsResponse, error)
 
 	// DeleteEnvironmentWithResponse request
-	DeleteEnvironmentWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteEnvironmentResponse, error)
+	DeleteEnvironmentWithResponse(ctx context.Context, id openapi_types.UUID, params *DeleteEnvironmentParams, reqEditors ...RequestEditorFn) (*DeleteEnvironmentResponse, error)
 
 	// GetEnvironmentWithResponse request
-	GetEnvironmentWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetEnvironmentResponse, error)
+	GetEnvironmentWithResponse(ctx context.Context, id openapi_types.UUID, params *GetEnvironmentParams, reqEditors ...RequestEditorFn) (*GetEnvironmentResponse, error)
 
 	// UpdateEnvironmentWithBodyWithResponse request with any body
 	UpdateEnvironmentWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateEnvironmentResponse, error)
@@ -93935,13 +94059,16 @@ type ListEnvironmentsResponse struct {
 	JSON200      *struct {
 		DefaultAssignedCatalogCount int `json:"defaultAssignedCatalogCount"`
 		Environments                []struct {
-			AssignedCatalogCount int                                                          `json:"assignedCatalogCount"`
-			CanDeploy            bool                                                         `json:"canDeploy"`
-			CreatedAt            time.Time                                                    `json:"createdAt"`
-			DeployKinds          []ListEnvironments200JSONResponseBodyEnvironmentsDeployKinds `json:"deployKinds"`
-			Description          *string                                                      `json:"description"`
-			Id                   openapi_types.UUID                                           `json:"id"`
-			Labels               []struct {
+			AssignedCatalogCount int `json:"assignedCatalogCount"`
+
+			// BuiltIn Seeded and run by the platform (the SRE agent's environment); it can't be deleted.
+			BuiltIn     bool                                                         `json:"builtIn"`
+			CanDeploy   bool                                                         `json:"canDeploy"`
+			CreatedAt   time.Time                                                    `json:"createdAt"`
+			DeployKinds []ListEnvironments200JSONResponseBodyEnvironmentsDeployKinds `json:"deployKinds"`
+			Description *string                                                      `json:"description"`
+			Id          openapi_types.UUID                                           `json:"id"`
+			Labels      []struct {
 				Key     string              `json:"key"`
 				KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
 				Value   string              `json:"value"`
@@ -94286,7 +94413,15 @@ type GetEnvironmentResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *struct {
-		CreatedAt   time.Time          `json:"createdAt"`
+		CreatedAt  time.Time `json:"createdAt"`
+		Dependents []struct {
+			BlockedCode   *GetEnvironment200JSONResponseBodyDependentsBlockedCode `json:"blockedCode"`
+			BlockedReason *string                                                 `json:"blockedReason"`
+			CanReassign   bool                                                    `json:"canReassign"`
+			Id            *openapi_types.UUID                                     `json:"id"`
+			Kind          GetEnvironment200JSONResponseBodyDependentsKind         `json:"kind"`
+			Name          string                                                  `json:"name"`
+		} `json:"dependents"`
 		Description *string            `json:"description"`
 		Id          openapi_types.UUID `json:"id"`
 		Labels      []struct {
@@ -94307,6 +94442,7 @@ type GetEnvironmentResponse struct {
 		SortOrder              int       `json:"sortOrder"`
 		TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 		UpdatedAt              time.Time `json:"updatedAt"`
+		UsageLimitCount        int       `json:"usageLimitCount"`
 		ValidationRegex        *string   `json:"validationRegex"`
 	}
 	JSON400 *struct {
@@ -113383,8 +113519,8 @@ func (c *ClientWithResponses) UpdateEnvironmentResourceDefaultsWithResponse(ctx 
 }
 
 // DeleteEnvironmentWithResponse request returning *DeleteEnvironmentResponse
-func (c *ClientWithResponses) DeleteEnvironmentWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteEnvironmentResponse, error) {
-	rsp, err := c.DeleteEnvironment(ctx, id, reqEditors...)
+func (c *ClientWithResponses) DeleteEnvironmentWithResponse(ctx context.Context, id openapi_types.UUID, params *DeleteEnvironmentParams, reqEditors ...RequestEditorFn) (*DeleteEnvironmentResponse, error) {
+	rsp, err := c.DeleteEnvironment(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -113392,8 +113528,8 @@ func (c *ClientWithResponses) DeleteEnvironmentWithResponse(ctx context.Context,
 }
 
 // GetEnvironmentWithResponse request returning *GetEnvironmentResponse
-func (c *ClientWithResponses) GetEnvironmentWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetEnvironmentResponse, error) {
-	rsp, err := c.GetEnvironment(ctx, id, reqEditors...)
+func (c *ClientWithResponses) GetEnvironmentWithResponse(ctx context.Context, id openapi_types.UUID, params *GetEnvironmentParams, reqEditors ...RequestEditorFn) (*GetEnvironmentResponse, error) {
+	rsp, err := c.GetEnvironment(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -125250,13 +125386,16 @@ func ParseListEnvironmentsResponse(rsp *http.Response) (*ListEnvironmentsRespons
 		var dest struct {
 			DefaultAssignedCatalogCount int `json:"defaultAssignedCatalogCount"`
 			Environments                []struct {
-				AssignedCatalogCount int                                                          `json:"assignedCatalogCount"`
-				CanDeploy            bool                                                         `json:"canDeploy"`
-				CreatedAt            time.Time                                                    `json:"createdAt"`
-				DeployKinds          []ListEnvironments200JSONResponseBodyEnvironmentsDeployKinds `json:"deployKinds"`
-				Description          *string                                                      `json:"description"`
-				Id                   openapi_types.UUID                                           `json:"id"`
-				Labels               []struct {
+				AssignedCatalogCount int `json:"assignedCatalogCount"`
+
+				// BuiltIn Seeded and run by the platform (the SRE agent's environment); it can't be deleted.
+				BuiltIn     bool                                                         `json:"builtIn"`
+				CanDeploy   bool                                                         `json:"canDeploy"`
+				CreatedAt   time.Time                                                    `json:"createdAt"`
+				DeployKinds []ListEnvironments200JSONResponseBodyEnvironmentsDeployKinds `json:"deployKinds"`
+				Description *string                                                      `json:"description"`
+				Id          openapi_types.UUID                                           `json:"id"`
+				Labels      []struct {
 					Key     string              `json:"key"`
 					KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
 					Value   string              `json:"value"`
@@ -125729,7 +125868,15 @@ func ParseGetEnvironmentResponse(rsp *http.Response) (*GetEnvironmentResponse, e
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			CreatedAt   time.Time          `json:"createdAt"`
+			CreatedAt  time.Time `json:"createdAt"`
+			Dependents []struct {
+				BlockedCode   *GetEnvironment200JSONResponseBodyDependentsBlockedCode `json:"blockedCode"`
+				BlockedReason *string                                                 `json:"blockedReason"`
+				CanReassign   bool                                                    `json:"canReassign"`
+				Id            *openapi_types.UUID                                     `json:"id"`
+				Kind          GetEnvironment200JSONResponseBodyDependentsKind         `json:"kind"`
+				Name          string                                                  `json:"name"`
+			} `json:"dependents"`
 			Description *string            `json:"description"`
 			Id          openapi_types.UUID `json:"id"`
 			Labels      []struct {
@@ -125750,6 +125897,7 @@ func ParseGetEnvironmentResponse(rsp *http.Response) (*GetEnvironmentResponse, e
 			SortOrder              int       `json:"sortOrder"`
 			TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 			UpdatedAt              time.Time `json:"updatedAt"`
+			UsageLimitCount        int       `json:"usageLimitCount"`
 			ValidationRegex        *string   `json:"validationRegex"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
