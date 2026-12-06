@@ -2,15 +2,16 @@ package provider
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
-	"reflect"
 	"testing"
 
 	"github.com/archestra-ai/archestra/terraform-provider-archestra/internal/client"
+	"github.com/google/uuid"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
@@ -21,14 +22,15 @@ import (
 
 func TestLogArchiveStateValue(t *testing.T) {
 	id := "11111111-1111-4111-8111-111111111111"
+	picked := uuid.MustParse(id)
 	for _, tc := range []struct {
 		name    string
 		managed bool
-		picked  *string
+		picked  *uuid.UUID
 		want    types.String
 	}{
-		{"picked, managed", true, &id, types.StringValue(id)},
-		{"picked, unmanaged", false, &id, types.StringValue(id)},
+		{"picked, managed", true, &picked, types.StringValue(id)},
+		{"picked, unmanaged", false, &picked, types.StringValue(id)},
 		{"none, managed", true, nil, types.StringValue("")},
 		{"none, unmanaged", false, nil, types.StringNull()},
 	} {
@@ -42,10 +44,14 @@ func TestLogArchiveStateValue(t *testing.T) {
 
 func TestLogArchiveRequest(t *testing.T) {
 	id := "11111111-1111-4111-8111-111111111111"
-	if got := logArchiveRequest(""); !reflect.DeepEqual(got, map[string]*string{"blobProviderId": nil}) {
+	var diags diag.Diagnostics
+	if got, ok := logArchiveRequest("", &diags); !ok || got.BlobProviderId != nil {
 		t.Fatalf(`"" = %v, want a null blobProviderId`, got)
 	}
-	if got := logArchiveRequest(id); got["blobProviderId"] == nil || *got["blobProviderId"] != id {
+	if encoded, _ := json.Marshal(client.UpdateLogArchiveJSONRequestBody{}); string(encoded) != `{"blobProviderId":null}` {
+		t.Fatalf("stop archiving encodes as %s", encoded)
+	}
+	if got, ok := logArchiveRequest(id, &diags); !ok || got.BlobProviderId == nil || got.BlobProviderId.String() != id {
 		t.Fatalf("uuid = %v", got)
 	}
 	for value, ok := range map[string]bool{"": true, id: true, "11111111-1111-4111-8111-11111111111A": false, "provider": false} {
@@ -55,8 +61,7 @@ func TestLogArchiveRequest(t *testing.T) {
 	}
 }
 
-// The endpoint is called through the generated client's server, HTTP client
-// and auth; a release without it (404) leaves the attribute unmanaged, and
+// A release without the endpoint (404) leaves the attribute unmanaged, and
 // fails only when it is configured.
 func TestLogArchiveCalls(t *testing.T) {
 	id := "11111111-1111-4111-8111-111111111111"
@@ -71,6 +76,7 @@ func TestLogArchiveCalls(t *testing.T) {
 			patched = string(body)
 			picked = `"` + id + `"`
 		}
+		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(status)
 		fmt.Fprintf(w, `{"blobProviderId":%s,"afterDays":35}`, picked)
 	}))

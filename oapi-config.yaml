@@ -99,6 +99,8 @@ output-options:
     - updateCostExport
     - deleteCostExport
     - getOrganization
+    - getLogArchive
+    - updateLogArchive
     - getResourcePermissions
     - getTeam
     - getTeams

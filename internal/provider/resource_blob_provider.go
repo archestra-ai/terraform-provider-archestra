@@ -66,8 +66,11 @@ func (r *BlobProviderResource) AttrSpecs() []AttrSpec { return blobProviderAttrS
 func (r *BlobProviderResource) APIShape() any         { return client.ListBlobProvidersResponse{} }
 
 // KnownIntentionallySkipped: audit timestamps and organization ownership are
-// server bookkeeping; usedBy lists the cost exports that write here, which
-// Terraform already tracks through archestra_cost_export.blob_provider_id.
+// server bookkeeping; usedBy lists the cost exports and log archive that write
+// here, which Terraform already tracks through
+// archestra_cost_export.blob_provider_id and
+// archestra_organization_settings.log_archive_blob_provider_id, plus runtime
+// counts of archived log rows.
 func (r *BlobProviderResource) KnownIntentionallySkipped() []string {
 	return []string{"organizationId", "createdAt", "updatedAt", "usedBy"}
 }
@@ -293,7 +296,7 @@ func (r *BlobProviderResource) Delete(ctx context.Context, req resource.DeleteRe
 	if !ok {
 		return
 	}
-	result, err := r.client.DeleteBlobProviderWithResponse(ctx, id)
+	result, err := r.client.DeleteBlobProviderWithResponse(ctx, id, nil)
 	if err != nil {
 		resp.Diagnostics.AddError("API Error", err.Error())
 		return
