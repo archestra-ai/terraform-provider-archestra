@@ -1,17 +1,15 @@
 package provider
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
-	"io"
 	"net/http"
-	"net/url"
 	"regexp"
 	"strings"
 
 	"github.com/archestra-ai/archestra/terraform-provider-archestra/internal/client"
+	"github.com/google/uuid"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
@@ -22,17 +20,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 )
 
-// The log archive lives behind its own endpoint (/api/organization/log-archive,
-// Archestra 1.5.0-rc.51+), not on the organization. Like the defaults, it is
-// unmanaged until configured, so older releases and readers without access
-// work as before.
-//
-// The generated client follows the tested platform release, which predates the
-// endpoint, so the requests go through its server, HTTP client and auth
-// directly. Move them to generated methods once the platform sync brings
-// getLogArchive and updateLogArchive into the client.
+// The log archive lives behind its own endpoint (/api/organization/log-archive),
+// not on the organization. Like the defaults, it is unmanaged until
+// configured, so older releases and readers without access work as before.
 const logArchiveAttribute = "log_archive_blob_provider_id"
-const logArchivePath = "./api/organization/log-archive"
 
 var logArchiveBlobProviderRegexp = regexp.MustCompile(`^$|` + strings.TrimPrefix(canonicalUUIDRegexp.String(), "^"))
 
@@ -48,7 +39,9 @@ func logArchiveBlobProviderAttribute() schema.StringAttribute {
 
 func (r *OrganizationSettingsResource) readLogArchive(ctx context.Context, data *OrganizationSettingsResourceModel, diags *diag.Diagnostics) {
 	managed := !data.LogArchiveBlobProviderID.IsNull() && !data.LogArchiveBlobProviderID.IsUnknown()
-	status, body, err := r.logArchiveCall(ctx, http.MethodGet, nil)
+	// The generated response parser rejects the plain 404 that releases
+	// without the endpoint return, so only the 200 body is decoded.
+	status, body, err := chatOpsRaw(r.client.GetLogArchive(ctx))
 	if err != nil {
 		diags.AddError("Log archive read failed", err.Error())
 		return
@@ -61,22 +54,20 @@ func (r *OrganizationSettingsResource) readLogArchive(ctx context.Context, data 
 		logArchiveStatusError("read", status, body, diags)
 		return
 	}
-	var wire struct {
-		BlobProviderID *string `json:"blobProviderId"`
-	}
-	if err := json.Unmarshal(body, &wire); err != nil {
+	var archive client.LogArchiveStatus
+	if err := json.Unmarshal(body, &archive); err != nil {
 		diags.AddError("Invalid log archive response", err.Error())
 		return
 	}
-	data.LogArchiveBlobProviderID = logArchiveStateValue(managed, wire.BlobProviderID)
+	data.LogArchiveBlobProviderID = logArchiveStateValue(managed, archive.BlobProviderId)
 }
 
 // logArchiveStateValue maps the picked provider to state. None picked reads as
 // "" when the attribute is managed, so a provider cleared in the app shows up
 // as a diff against a configured UUID.
-func logArchiveStateValue(managed bool, picked *string) types.String {
+func logArchiveStateValue(managed bool, picked *uuid.UUID) types.String {
 	if picked != nil {
-		return types.StringValue(*picked)
+		return types.StringValue(picked.String())
 	}
 	if managed {
 		return types.StringValue("")
@@ -94,61 +85,30 @@ func (r *OrganizationSettingsResource) applyLogArchive(ctx context.Context, plan
 		diags.AddError("Invalid log archive blob provider", err.Error())
 		return
 	}
-	encoded, err := json.Marshal(logArchiveRequest(id))
-	if err != nil {
-		diags.AddError("Request Encoding Failed", err.Error())
+	body, ok := logArchiveRequest(id, diags)
+	if !ok {
 		return
 	}
-	status, body, err := r.logArchiveCall(ctx, http.MethodPatch, encoded)
+	status, response, err := chatOpsRaw(r.client.UpdateLogArchive(ctx, body))
 	if err != nil {
 		diags.AddError("Log archive update failed", err.Error())
 		return
 	}
 	if status != http.StatusOK {
-		logArchiveStatusError("update", status, body, diags)
+		logArchiveStatusError("update", status, response, diags)
 	}
-}
-
-// logArchiveCall sends one request to the log archive endpoint with the
-// generated client's server, HTTP client and request editors (authentication).
-func (r *OrganizationSettingsResource) logArchiveCall(ctx context.Context, method string, payload []byte) (int, []byte, error) {
-	api, ok := r.client.ClientInterface.(*client.Client)
-	if !ok {
-		return 0, nil, fmt.Errorf("unexpected API client %T", r.client.ClientInterface)
-	}
-	server, err := url.Parse(api.Server)
-	if err != nil {
-		return 0, nil, err
-	}
-	endpoint, err := server.Parse(logArchivePath)
-	if err != nil {
-		return 0, nil, err
-	}
-	var reader io.Reader
-	if payload != nil {
-		reader = bytes.NewReader(payload)
-	}
-	req, err := http.NewRequestWithContext(ctx, method, endpoint.String(), reader)
-	if err != nil {
-		return 0, nil, err
-	}
-	if payload != nil {
-		req.Header.Set("Content-Type", "application/json")
-	}
-	for _, edit := range api.RequestEditors {
-		if err := edit(ctx, req); err != nil {
-			return 0, nil, err
-		}
-	}
-	return chatOpsRaw(api.Client.Do(req))
 }
 
 // logArchiveRequest turns "" into null, which stops archiving.
-func logArchiveRequest(id string) map[string]*string {
+func logArchiveRequest(id string, diags *diag.Diagnostics) (client.UpdateLogArchiveJSONRequestBody, bool) {
 	if id == "" {
-		return map[string]*string{"blobProviderId": nil}
+		return client.UpdateLogArchiveJSONRequestBody{}, true
 	}
-	return map[string]*string{"blobProviderId": &id}
+	parsed, ok := parseUUID(id, diags)
+	if !ok {
+		return client.UpdateLogArchiveJSONRequestBody{}, false
+	}
+	return client.UpdateLogArchiveJSONRequestBody{BlobProviderId: &parsed}, true
 }
 
 func logArchiveStatusError(action string, status int, body []byte, diags *diag.Diagnostics) {
