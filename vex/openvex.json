@@ -3,8 +3,8 @@
   "@id": "https://github.com/archestra-ai/terraform-provider-archestra/blob/main/vex/openvex.json",
   "author": "Archestra (https://archestra.ai)",
   "role": "Document Creator",
-  "timestamp": "2026-12-01T11:07:43Z",
-  "version": 25,
+  "timestamp": "2026-12-07T07:51:14Z",
+  "version": 26,
   "statements": [
     {
       "vulnerability": {
@@ -483,6 +483,25 @@
       "timestamp": "2026-11-23T07:39:00Z",
       "justification": "vulnerable_code_not_in_execute_path",
       "impact_statement": "The image's entrypoint /usr/local/bin/provider (upjet CLI mode) only executes /usr/local/bin/terraform (OpenTofu), which only executes the mirrored terraform-provider-archestra plugin; all three are static Go binaries (no PT_INTERP, no DT_NEEDED) that use Go's crypto/tls, so they never load libssl.so.3 or libcrypto.so.3. OpenSSL is linked only by apk (libapk), c_rehash and busybox's ssl_client, which no process in the image invokes."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-2v4p-qf9q-27wj"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/provider-archestra",
+          "subcomponents": [
+            {
+              "@id": "pkg:golang/google.golang.org/grpc@v1.83.1"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "timestamp": "2026-12-07T07:51:14Z",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The panic is in gRPC's xDS routing interceptor (google.golang.org/grpc/internal/xds/server.RouteAndProcess), installed only by xds.NewGRPCServer. Neither function is in the function table of the image's /usr/local/bin/terraform (OpenTofu 1.13.9), the only binary that ships grpc v1.83.1; it links the grpc/xds packages for their init functions only, and govulncheck finds no call path from cmd/tofu to the affected code."
     },
     {
       "vulnerability": {
