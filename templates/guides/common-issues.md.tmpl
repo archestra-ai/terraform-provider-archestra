@@ -23,5 +23,3 @@ consumers before deleting the original. Remove runtime credential bindings in on
 apply before removing the credential definition in a subsequent apply.
 
 Current Archestra rejects legacy sharing inputs and retired policy endpoints.
-The [v3 migration guide](https://github.com/archestra-ai/terraform-provider-archestra/blob/main/MIGRATION-v3.md)
-explains native state upgrades and safe orphan/adopt procedures.

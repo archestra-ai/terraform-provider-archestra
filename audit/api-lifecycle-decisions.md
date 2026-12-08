@@ -2,7 +2,7 @@
 
 The current clean-major candidate has **29 resources and four Terraform data sources**.
 All 29 resources generate in both Crossplane scopes. The [resource matrix](../README.md#resource-coverage)
-and [migration guide](../MIGRATION-v3.md) define the current names and ownership;
+defines the current names and ownership;
 the historical table below does not register retired resource types.
 
 The reviewed milestone 411935f passed **147 native cases** and all 29 families in both scopes against published API **1.4.0-rc.49**, with [frozen-binary evidence](consolidated-crossplane-runtime.json), normal cleanup and restored settings. The Git Skill stage passes [all 151 native cases](skill-git-native-acceptance.json) and [eight both-scope Skill records](crossplane-skill-git-source.json). Each proof retains its exact frozen source/binary boundary. Missing product APIs, the final expanded-candidate sweep, packages, protected review and release remain open.

@@ -9,7 +9,7 @@ import subprocess
 
 DOCUMENTATION = {
     "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "ARCHITECTURE.md",
-    "COMPATIBILITY.md", "MIGRATION-v3.md", "CLAUDE.md", "LICENSE",
+    "COMPATIBILITY.md", "AGENTS.md", "LICENSE",
     "crossplane/README.md", ".github/workflows/release-please.yml",
     ".github/workflows/release-finalize.yml",
 }

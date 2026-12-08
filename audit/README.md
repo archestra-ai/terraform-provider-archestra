@@ -64,7 +64,7 @@ gates are settled by the records above.
 
 ## Milestone history
 
-The reviewed milestone 411935f had **29 Terraform resources and four Terraform data sources**. That milestone generated all 29 resources in both Crossplane scopes. Agent/gateway relationships, team bindings, object sharing and organization defaults belong to their parents. Manual and Git-backed plugins share one resource. The [migration guide](../MIGRATION-v3.md) describes the clean-major names; there are no aliases for retired types. The [full native acceptance proof](consolidated-native-acceptance.json) records 147 passing cases with zero failures or skips against API 1.4.0-rc.49.
+The reviewed milestone 411935f had **29 Terraform resources and four Terraform data sources**. That milestone generated all 29 resources in both Crossplane scopes. Agent/gateway relationships, team bindings, object sharing and organization defaults belong to their parents. Manual and Git-backed plugins share one resource. There are no aliases for retired types. The [full native acceptance proof](consolidated-native-acceptance.json) records 147 passing cases with zero failures or skips against API 1.4.0-rc.49.
 
 Current request-field review classifies **172 raw occurrences across 29 owners**,
 with zero unclassified rows. These include manually encoded parent fields and
