@@ -14,7 +14,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-// The IaC-managed label is written with the security settings and stored as
+// The IaC-managed label is written with the auth settings and stored as
 // one JSON column, so it diffs and is sent as a whole object.
 const iacManagedLabelAttribute = "iac_managed_label"
 

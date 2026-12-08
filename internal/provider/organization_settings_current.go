@@ -97,7 +97,6 @@ func currentOrganizationSpecs(domain string) []AttrSpec {
 			{TFName: "new_apps_disabled_by_default", JSONName: "newAppsDisabledByDefault", Kind: Scalar},
 			{TFName: "new_apps_locked_by_default", JSONName: "newAppsLockedByDefault", Kind: Scalar},
 			{TFName: "allow_unauthenticated_llm_proxy_requests", JSONName: "allowUnauthenticatedLlmProxyRequests", Kind: Scalar},
-			iacManagedLabelAttrSpec,
 		}
 	case "knowledge-settings":
 		return []AttrSpec{
@@ -121,6 +120,7 @@ func currentOrganizationSpecs(domain string) []AttrSpec {
 			{TFName: "require_two_factor", JSONName: "requireTwoFactor", Kind: Scalar},
 			{TFName: "session_max_age_seconds", JSONName: "sessionMaxAgeSeconds", Kind: Scalar},
 			{TFName: "oauth_access_token_lifetime_seconds", JSONName: "oauthAccessTokenLifetimeSeconds", Kind: Scalar},
+			iacManagedLabelAttrSpec,
 		}
 	case "appearance-settings":
 		return []AttrSpec{
