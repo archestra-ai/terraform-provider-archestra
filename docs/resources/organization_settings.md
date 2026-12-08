@@ -62,6 +62,11 @@ resource "archestra_organization_settings" "main" {
   slim_chat_error_ui         = false
   allow_chat_file_uploads    = true
 
+  # --- Lock objects managed as code ---
+  # Agents and MCP gateways with this label are read-only in the app; only a
+  # service account, such as the one running this configuration, can change them.
+  iac_managed_label = { key = "managed-by", value = "terraform" }
+
   default_llm_api_key_id = archestra_model_provider.inline.id
   default_agent_id       = archestra_agent.support.id
 
@@ -164,6 +169,7 @@ resource "archestra_organization_settings" "main" {
 - `favicon` (String) Base64 encoded favicon image for the organization
 - `font` (String) Custom font for the organization UI
 - `footer_text` (String) Custom footer text displayed in the UI
+- `iac_managed_label` (Attributes) The label that marks objects as managed as code, such as `managed-by = terraform`. Agents and MCP gateways carrying it are read-only in the app: only a service account can change them, delete them, or remove the label. Put the same label on the objects this configuration manages, and run Terraform with a service account token. Only an administrator or a service account can change this setting. Omit to leave it unmanaged. (see [below for nested schema](#nestedatt--iac_managed_label))
 - `icon_logo` (String) Base64 encoded icon logo image for the organization
 - `icon_logo_dark` (String) Icon logo displayed in dark mode.
 - `kb_bm25_b` (Number) BM25 document-length normalization coefficient.
@@ -577,6 +583,15 @@ Optional:
 - `knowledge_connectors` (String) Default deployment environment UUID for this resource kind. Set an empty string to use the implicit Default environment; omit to preserve.
 - `mcp_gateways` (String) Default deployment environment UUID for this resource kind. Set an empty string to use the implicit Default environment; omit to preserve.
 - `mcp_registry` (String) Default deployment environment UUID for this resource kind. Set an empty string to use the implicit Default environment; omit to preserve.
+
+
+<a id="nestedatt--iac_managed_label"></a>
+### Nested Schema for `iac_managed_label`
+
+Required:
+
+- `key` (String) Label key, such as `managed-by`.
+- `value` (String) Label value, such as `terraform`.
 
 ## Import
 

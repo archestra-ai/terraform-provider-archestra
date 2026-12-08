@@ -37,6 +37,11 @@ resource "archestra_organization_settings" "main" {
   slim_chat_error_ui         = false
   allow_chat_file_uploads    = true
 
+  # --- Lock objects managed as code ---
+  # Agents and MCP gateways with this label are read-only in the app; only a
+  # service account, such as the one running this configuration, can change them.
+  iac_managed_label = { key = "managed-by", value = "terraform" }
+
   default_llm_api_key_id = archestra_model_provider.inline.id
   default_agent_id       = archestra_agent.support.id
 
