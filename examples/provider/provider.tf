@@ -1,8 +1,7 @@
 terraform {
   required_providers {
     archestra = {
-      source = "archestra-ai/archestra"
-      # Read MIGRATION-v3.md before upgrading from 2.x.
+      source  = "archestra-ai/archestra"
       version = "~> 3.0"
     }
   }

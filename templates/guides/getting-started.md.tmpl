@@ -25,9 +25,7 @@ provider "archestra" {
 }
 ```
 
-`~> 3.0` allows any v3 release. Review the
-[migration guide](https://github.com/archestra-ai/terraform-provider-archestra/blob/main/MIGRATION-v3.md)
-before upgrading from v2.
+`~> 3.0` allows any v3 release.
 
 ## 2. Mint an API key
 

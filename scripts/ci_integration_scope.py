@@ -9,7 +9,7 @@ import subprocess
 
 DOCUMENTATION = {
     "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "ARCHITECTURE.md",
-    "COMPATIBILITY.md", "MIGRATION-v3.md", "CLAUDE.md", "LICENSE",
+    "COMPATIBILITY.md", "AGENTS.md", "LICENSE",
     "crossplane/README.md", ".github/workflows/release-please.yml",
     ".github/workflows/release-finalize.yml",
 }
@@ -22,7 +22,7 @@ CROSSPLANE_INPUT = re.compile(
 
 def documentation_only(path):
     return (path in DOCUMENTATION or path.startswith("crossplane/marketplace/")
-            or (path.startswith(("docs/", "audit/"))
+            or (path.startswith("docs/")
                 and path.endswith((".md", ".json", ".png", ".svg"))))
 
 

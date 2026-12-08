@@ -26,8 +26,6 @@ tested release, the floor and the newest stable Archestra release. Acceptance
 tests skip features an older release lacks. Crossplane lifecycle CI exercises
 both scopes against the tested release with source-built providers and
 controllers; it does not establish that a published xpkg installs and runs.
-Recorded lifecycle evidence is listed in the
-[provider audit](https://github.com/archestra-ai/terraform-provider-archestra/blob/main/audit/README.md).
 
 For Terraform, select an approved provider release with `required_providers` and
 commit `.terraform.lock.hcl`. That constraint selects a provider version; Terraform

@@ -139,6 +139,3 @@ Stop only the recorded controller, uninstall only the task-owned chart, and remo
 only empty provider CRDs and the namespace created for this proof. Chart removal
 can retain official core CRDs: inventory and report them rather than deleting
 shared API definitions blindly. Preserve evidence and unrelated services.
-
-Past runs and their records are listed in the
-[provider audit](https://github.com/archestra-ai/terraform-provider-archestra/blob/main/audit/README.md).

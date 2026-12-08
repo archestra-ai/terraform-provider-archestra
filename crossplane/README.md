@@ -175,8 +175,6 @@ Use the resource examples as templates: replace placeholders and expressions
 such as `${...}`, supply referenced resources and Secrets, and select your
 `providerConfigRef` before applying them.
 
-For upgrades from v2, read the
-[v3 migration guide](https://github.com/archestra-ai/terraform-provider-archestra/blob/main/MIGRATION-v3.md).
 Report bugs or request features in
 [GitHub issues](https://github.com/archestra-ai/terraform-provider-archestra/issues).
 

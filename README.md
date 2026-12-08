@@ -1,7 +1,7 @@
 # Archestra Provider
 
 
-The provider has **37 Terraform resources and six Terraform data sources**. Every resource is generated as a Crossplane managed resource in both the cluster and namespaced scopes. Relationships, team bindings, sharing and organization defaults are configured on their parent resource. Retired resource names have no aliases; the [migration guide](MIGRATION-v3.md) maps each one to its replacement.
+The provider has **37 Terraform resources and six Terraform data sources**. Every resource is generated as a Crossplane managed resource in both the cluster and namespaced scopes. Relationships, team bindings, sharing and organization defaults are configured on their parent resource. Retired resource names have no aliases.
 
 [![Crossplane mappings](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/archestra-ai/terraform-provider-archestra/main/.github/badges/crossplane-coverage.json)](.github/workflows/crossplane-coverage.yml)
 
@@ -15,8 +15,6 @@ End users install from those. This README walks a new contributor
 through extending the provider.
 
 API versions are independent of provider versions. See [API compatibility](COMPATIBILITY.md) for the required API capability floor and the tested release.
-
-Release evidence (native acceptance, both-scope Crossplane reconciliation and package checks) is recorded in [the audit](audit/README.md).
 
 ## Resource coverage
 
@@ -87,8 +85,7 @@ agent lookup includes its relationships. Data sources read existing state.
 
 Crossplane resources use `<group>.archestra.crossplane.io` in cluster scope and
 `<group>.archestra.m.crossplane.io` in namespaced scope, serving `v1alpha1`.
-See [the audit](audit/README.md) for executed evidence and each frozen binary's
-boundary. Generated types are schema coverage, not proof of reconciliation.
+Generated types are schema coverage, not proof of reconciliation.
 
 ## 1. Build it
 
@@ -258,5 +255,3 @@ Release Please creates the release as a draft, with its tag. `upload-release`
 publishes it after its last asset: the repository has immutable releases, so a
 published release takes no more assets, and the Terraform Registry only sees a
 release that has every file.
-
-See [the audit](audit/README.md) for the release evidence.
