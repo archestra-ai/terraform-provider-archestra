@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.19.1](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.19.0...v3.19.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* show why the API refused to delete an archestra_environment; sync platform API to 1.5.0-rc.50 ([#331](https://github.com/archestra-ai/terraform-provider-archestra/issues/331)) ([66ceb1c](https://github.com/archestra-ai/terraform-provider-archestra/commit/66ceb1c9cbfb5abb0ffed93af1ca4699a55fda08))
+
+
+### Documentation
+
+* move CLAUDE.md to AGENTS.md, remove the v3 migration guide and audit/ ([#336](https://github.com/archestra-ai/terraform-provider-archestra/issues/336)) ([b71e0ee](https://github.com/archestra-ai/terraform-provider-archestra/commit/b71e0ee9382e3bdaf759747141fb220512d6e502))
+
+
+### Dependencies
+
+* bump the github-actions-dependencies group across 1 directory with 5 updates ([#330](https://github.com/archestra-ai/terraform-provider-archestra/issues/330)) ([125e73b](https://github.com/archestra-ai/terraform-provider-archestra/commit/125e73b2f692aca0d1070716154a4ec2ade02d38))
+
 ## [3.19.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.18.0...v3.19.0) (2026-12-05)
 
 
