@@ -7,7 +7,8 @@ terraform {
       source = "archestra-ai/archestra"
     }
     vault = {
-      source = "hashicorp/vault"
+      source  = "hashicorp/vault"
+      version = "~> 5.0"
     }
   }
 }
