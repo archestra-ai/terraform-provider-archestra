@@ -44,7 +44,7 @@ make testacc                                              # run full suite
 scripts/bootstrap-local-stack.sh --down                   # tear down
 ```
 
-The script runs the platform image + `hashicorp/vault:1.18` + an Ollama
+The script runs the platform image + `hashicorp/vault:1.17.6` + an Ollama
 mock (hashicorp/http-echo) on a shared docker network, with
 `ARCHESTRA_ENTERPRISE_LICENSE_ACTIVATED=true` and
 `ARCHESTRA_SECRETS_MANAGER=VAULT`. It also provisions the EMC IdP.
