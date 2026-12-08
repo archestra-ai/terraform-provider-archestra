@@ -35,7 +35,7 @@ Archestra release. Do not write:
   resource", "removed in v2".
 - Upstream links used as version markers: "the API introduced in PR #1234".
 - Test-evidence narratives in guides: dates, the rc a run used, image digests.
-  Records go in `audit/` and are linked from `audit/README.md`.
+  Put them in the PR description.
 
 Conditions that are not versions stay: "ALPHA", "Requires an Enterprise
 license", "Requires auto routing to be enabled", "Requires OpenAPPA guardrails

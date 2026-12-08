@@ -16,8 +16,6 @@ through extending the provider.
 
 API versions are independent of provider versions. See [API compatibility](COMPATIBILITY.md) for the required API capability floor and the tested release.
 
-Release evidence (native acceptance, both-scope Crossplane reconciliation and package checks) is recorded in [the audit](audit/README.md).
-
 ## Resource coverage
 
 The implemented surface follows product objects and Settings. Configuration and
@@ -87,8 +85,7 @@ agent lookup includes its relationships. Data sources read existing state.
 
 Crossplane resources use `<group>.archestra.crossplane.io` in cluster scope and
 `<group>.archestra.m.crossplane.io` in namespaced scope, serving `v1alpha1`.
-See [the audit](audit/README.md) for executed evidence and each frozen binary's
-boundary. Generated types are schema coverage, not proof of reconciliation.
+Generated types are schema coverage, not proof of reconciliation.
 
 ## 1. Build it
 
@@ -258,5 +255,3 @@ Release Please creates the release as a draft, with its tag. `upload-release`
 publishes it after its last asset: the repository has immutable releases, so a
 published release takes no more assets, and the Terraform Registry only sees a
 release that has every file.
-
-See [the audit](audit/README.md) for the release evidence.

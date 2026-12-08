@@ -22,7 +22,7 @@ CROSSPLANE_INPUT = re.compile(
 
 def documentation_only(path):
     return (path in DOCUMENTATION or path.startswith("crossplane/marketplace/")
-            or (path.startswith(("docs/", "audit/"))
+            or (path.startswith("docs/")
                 and path.endswith((".md", ".json", ".png", ".svg"))))
 
 

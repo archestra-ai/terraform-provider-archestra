@@ -112,12 +112,9 @@ Crossplane plus the generated CRDs and a local controller using the same local
 Terraform build. Confirm that installation exists before proposing a probe;
 creating a new cluster or installing Crossplane is a separate setup operation.
 
-## Recorded local proof
+## Recording a run
 
-Past runs and their records are listed in the
-[provider audit](https://github.com/archestra-ai/terraform-provider-archestra/blob/main/audit/README.md).
-
-For a fresh run, preserve the generated workspace until destroy and an independent
+Preserve the generated workspace until destroy and an independent
 API list confirm cleanup. Capture create/update UI checkpoints, then refresh the
 same search after destroy. Compare pre-existing pool settings before/after.
 If a temporary management key is separately authorized, revoke that exact key
