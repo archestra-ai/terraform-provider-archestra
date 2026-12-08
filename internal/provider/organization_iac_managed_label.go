@@ -37,7 +37,7 @@ func iacManagedLabelSchemaAttribute() schema.SingleNestedAttribute {
 		Computed:      true,
 		PlanModifiers: []planmodifier.Object{objectplanmodifier.UseStateForUnknown()},
 		MarkdownDescription: "The label that marks objects as managed as code, such as `managed-by = terraform`. " +
-			"Agents and MCP gateways carrying it are read-only in the app: only a service account can change them, delete them, or remove the label. " +
+			"Every object carrying it (agents, teams, skills, keys and the rest of the labelled objects) is read-only in the app, though anyone can still use it: only a service account can change it, delete it, or remove the label. " +
 			"Put the same label on the objects this configuration manages, and run Terraform with a service account token. " +
 			"Only an administrator or a service account can change this setting. Omit to leave it unmanaged.",
 		Attributes: map[string]schema.Attribute{

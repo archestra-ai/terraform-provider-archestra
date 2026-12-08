@@ -63,8 +63,8 @@ resource "archestra_organization_settings" "main" {
   allow_chat_file_uploads    = true
 
   # --- Lock objects managed as code ---
-  # Agents and MCP gateways with this label are read-only in the app; only a
-  # service account, such as the one running this configuration, can change them.
+  # Objects with this label are read-only in the app; only a service account,
+  # such as the one running this configuration, can change them.
   iac_managed_label = { key = "managed-by", value = "terraform" }
 
   default_llm_api_key_id = archestra_model_provider.inline.id
@@ -169,7 +169,7 @@ resource "archestra_organization_settings" "main" {
 - `favicon` (String) Base64 encoded favicon image for the organization
 - `font` (String) Custom font for the organization UI
 - `footer_text` (String) Custom footer text displayed in the UI
-- `iac_managed_label` (Attributes) The label that marks objects as managed as code, such as `managed-by = terraform`. Agents and MCP gateways carrying it are read-only in the app: only a service account can change them, delete them, or remove the label. Put the same label on the objects this configuration manages, and run Terraform with a service account token. Only an administrator or a service account can change this setting. Omit to leave it unmanaged. (see [below for nested schema](#nestedatt--iac_managed_label))
+- `iac_managed_label` (Attributes) The label that marks objects as managed as code, such as `managed-by = terraform`. Every object carrying it (agents, teams, skills, keys and the rest of the labelled objects) is read-only in the app, though anyone can still use it: only a service account can change it, delete it, or remove the label. Put the same label on the objects this configuration manages, and run Terraform with a service account token. Only an administrator or a service account can change this setting. Omit to leave it unmanaged. (see [below for nested schema](#nestedatt--iac_managed_label))
 - `icon_logo` (String) Base64 encoded icon logo image for the organization
 - `icon_logo_dark` (String) Icon logo displayed in dark mode.
 - `kb_bm25_b` (Number) BM25 document-length normalization coefficient.
