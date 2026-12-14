@@ -14,10 +14,12 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
+const testBuiltInAgentID = "11111111-1111-4111-8111-111111111111"
+
 // builtInAgentLabelServer answers an agent update with the labels the release
 // would store: the ones sent, or none on a release that ignores them. It
 // records the last request body.
-func builtInAgentLabelServer(t *testing.T, id string, storesLabels bool, sent *map[string]json.RawMessage) *client.ClientWithResponses {
+func builtInAgentLabelServer(t *testing.T, storesLabels bool, sent *map[string]json.RawMessage) *client.ClientWithResponses {
 	t.Helper()
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		body, _ := io.ReadAll(r.Body)
@@ -30,7 +32,7 @@ func builtInAgentLabelServer(t *testing.T, id string, storesLabels bool, sent *m
 			labels = stored
 		}
 		w.Header().Set("Content-Type", "application/json")
-		fmt.Fprintf(w, `{"id":%q,"name":"Chat Title Generation Subagent","agentType":"agent","builtInAgentConfig":{"name":"chat-title-generation-subagent"},"labels":%s}`, id, labels)
+		fmt.Fprintf(w, `{"id":%q,"name":"Chat Title Generation Subagent","agentType":"agent","builtInAgentConfig":{"name":"chat-title-generation-subagent"},"labels":%s}`, testBuiltInAgentID, labels)
 	}))
 	t.Cleanup(server.Close)
 	c, err := client.NewClientWithResponses(server.URL)
@@ -41,13 +43,13 @@ func builtInAgentLabelServer(t *testing.T, id string, storesLabels bool, sent *m
 }
 
 func TestBuiltInAgentLabels(t *testing.T) {
-	const id = "11111111-1111-4111-8111-111111111111"
+	const id = testBuiltInAgentID
 	managed := []AgentLabelModel{{Key: types.StringValue("managed-by"), Value: types.StringValue("terraform")}}
 	labelPatch := map[string]any{"labels": []any{map[string]any{"key": "managed-by", "value": "terraform"}}}
 
 	t.Run("stored labels reach state", func(t *testing.T) {
 		var sent map[string]json.RawMessage
-		r := BuiltInAgentResource{client: builtInAgentLabelServer(t, id, true, &sent)}
+		r := BuiltInAgentResource{client: builtInAgentLabelServer(t, true, &sent)}
 		data := BuiltInAgentResourceModel{Labels: managed}
 		var diags diag.Diagnostics
 		r.save(t.Context(), uuid.MustParse(id), labelPatch, &data, &diags)
@@ -61,7 +63,7 @@ func TestBuiltInAgentLabels(t *testing.T) {
 
 	t.Run("a release that drops labels is an error", func(t *testing.T) {
 		var sent map[string]json.RawMessage
-		r := BuiltInAgentResource{client: builtInAgentLabelServer(t, id, false, &sent)}
+		r := BuiltInAgentResource{client: builtInAgentLabelServer(t, false, &sent)}
 		data := BuiltInAgentResourceModel{Labels: managed}
 		var diags diag.Diagnostics
 		r.save(t.Context(), uuid.MustParse(id), labelPatch, &data, &diags)
@@ -73,7 +75,7 @@ func TestBuiltInAgentLabels(t *testing.T) {
 	t.Run("no labels are sent as an empty list and accepted by any release", func(t *testing.T) {
 		for _, storesLabels := range []bool{true, false} {
 			var sent map[string]json.RawMessage
-			r := BuiltInAgentResource{client: builtInAgentLabelServer(t, id, storesLabels, &sent)}
+			r := BuiltInAgentResource{client: builtInAgentLabelServer(t, storesLabels, &sent)}
 			var data BuiltInAgentResourceModel
 			var diags diag.Diagnostics
 			r.save(t.Context(), uuid.MustParse(id), map[string]any{"labels": nil, "modelId": nil}, &data, &diags)
@@ -91,7 +93,7 @@ func TestBuiltInAgentLabels(t *testing.T) {
 
 	t.Run("a patch without labels does not check them", func(t *testing.T) {
 		var sent map[string]json.RawMessage
-		r := BuiltInAgentResource{client: builtInAgentLabelServer(t, id, false, &sent)}
+		r := BuiltInAgentResource{client: builtInAgentLabelServer(t, false, &sent)}
 		data := BuiltInAgentResourceModel{Labels: managed}
 		var diags diag.Diagnostics
 		r.save(t.Context(), uuid.MustParse(id), map[string]any{"systemPrompt": "Short titles."}, &data, &diags)
