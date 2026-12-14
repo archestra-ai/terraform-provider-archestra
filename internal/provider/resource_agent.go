@@ -485,7 +485,7 @@ func (r *AgentResource) Delete(ctx context.Context, req resource.DeleteRequest, 
 	if apiResp.StatusCode() == 403 {
 		resp.Diagnostics.AddError(
 			"Cannot Delete Built-In Agent",
-			"Built-in agents cannot be deleted from Archestra. Remove the `built_in_agent_config` block and apply, then run `terraform destroy`.",
+			"Built-in agents cannot be deleted from Archestra. Drop it from state with `terraform state rm`, and manage its provider key, model and system prompt with `archestra_built_in_agent`.",
 		)
 		return
 	}
