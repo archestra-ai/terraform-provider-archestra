@@ -101,6 +101,7 @@ var useStateForUnknownAllowlist = map[string]map[string]string{
 		"default_auto_router_id",
 		"default_member_role",
 		"departing_member_owner_id",
+		"iac_managed_label",
 		"onboarding_wizard",
 		"icon_logo_dark",
 		"require_two_factor",

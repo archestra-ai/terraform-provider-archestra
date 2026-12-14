@@ -120,6 +120,7 @@ func currentOrganizationSpecs(domain string) []AttrSpec {
 			{TFName: "require_two_factor", JSONName: "requireTwoFactor", Kind: Scalar},
 			{TFName: "session_max_age_seconds", JSONName: "sessionMaxAgeSeconds", Kind: Scalar},
 			{TFName: "oauth_access_token_lifetime_seconds", JSONName: "oauthAccessTokenLifetimeSeconds", Kind: Scalar},
+			iacManagedLabelAttrSpec,
 		}
 	case "appearance-settings":
 		return []AttrSpec{
@@ -178,6 +179,10 @@ func flattenCurrentOrganizationSettings(data *OrganizationSettingsResourceModel,
 	var values map[string]json.RawMessage
 	if err := json.Unmarshal(body, &values); err != nil {
 		diags.AddError("Invalid Organization Response", "Unable to decode organization settings.")
+		return
+	}
+	flattenIacManagedLabel(data, values, diags)
+	if diags.HasError() {
 		return
 	}
 

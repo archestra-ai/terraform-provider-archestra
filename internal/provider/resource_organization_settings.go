@@ -97,6 +97,7 @@ type OrganizationSettingsResourceModel struct {
 	NewAppsDisabledByDefault                 types.Bool           `tfsdk:"new_apps_disabled_by_default"`
 	NewAppsLockedByDefault                   types.Bool           `tfsdk:"new_apps_locked_by_default"`
 	AllowUnauthenticatedLlmProxyRequests     types.Bool           `tfsdk:"allow_unauthenticated_llm_proxy_requests"`
+	IacManagedLabel                          types.Object         `tfsdk:"iac_managed_label"`
 	ID                                       types.String         `tfsdk:"id"`
 	Font                                     types.String         `tfsdk:"font"`
 	ColorTheme                               types.String         `tfsdk:"color_theme"`
@@ -402,6 +403,7 @@ func (r *OrganizationSettingsResource) Schema(ctx context.Context, req resource.
 	}
 	resp.Schema.Attributes["default_permissions"] = defaultPermissionsAttribute()
 	resp.Schema.Attributes[logArchiveAttribute] = logArchiveBlobProviderAttribute()
+	resp.Schema.Attributes[iacManagedLabelAttribute] = iacManagedLabelSchemaAttribute()
 	for name, attribute := range currentOrganizationAttributes() {
 		resp.Schema.Attributes[name] = attribute
 	}
