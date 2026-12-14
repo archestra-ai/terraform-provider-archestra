@@ -42,8 +42,12 @@ func testAccRestoreBuiltInAgent(t *testing.T, name string) {
 	}
 	var page struct {
 		Data []struct {
-			ID                 uuid.UUID        `json:"id"`
-			SystemPrompt       *string          `json:"systemPrompt"`
+			ID           uuid.UUID `json:"id"`
+			SystemPrompt *string   `json:"systemPrompt"`
+			Labels       []struct {
+				Key   string `json:"key"`
+				Value string `json:"value"`
+			} `json:"labels"`
 			LlmApiKeyId        *string          `json:"llmApiKeyId"`
 			ModelId            *string          `json:"modelId"`
 			BuiltInAgentConfig *json.RawMessage `json:"builtInAgentConfig"`
@@ -56,7 +60,11 @@ func testAccRestoreBuiltInAgent(t *testing.T, name string) {
 		if builtInAgentName(agent.BuiltInAgentConfig) != name {
 			continue
 		}
-		original, err := json.Marshal(map[string]any{"systemPrompt": agent.SystemPrompt, "llmApiKeyId": agent.LlmApiKeyId, "modelId": agent.ModelId})
+		labels := make([]map[string]string, 0, len(agent.Labels))
+		for _, label := range agent.Labels {
+			labels = append(labels, map[string]string{"key": label.Key, "value": label.Value})
+		}
+		original, err := json.Marshal(map[string]any{"systemPrompt": agent.SystemPrompt, "llmApiKeyId": agent.LlmApiKeyId, "modelId": agent.ModelId, "labels": labels})
 		if err != nil {
 			t.Fatalf("Unable to encode the original settings: %s", err)
 		}
@@ -118,6 +126,35 @@ resource "archestra_built_in_agent" "test" {
 			resource.TestCheckNoResourceAttr(name, "llm_api_key_id"),
 		)},
 		{Config: unpinned, ConfigPlanChecks: resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{empty}}},
+	}})
+}
+
+// Labels on a built-in agent, which carry the lock for objects managed as code.
+func TestAccBuiltInAgentResourceLabels(t *testing.T) {
+	if os.Getenv("TF_ACC") != "" && !testAccAPIVersionAtLeast(t, "1.6.0-rc.2") {
+		t.Skip("Labels on built-in agents need API 1.6.0-rc.2 or later")
+	}
+	testAccRestoreBuiltInAgent(t, testAccBuiltInAgentName)
+	const name = "archestra_built_in_agent.test"
+	config := func(labels string) string {
+		return fmt.Sprintf(`
+resource "archestra_built_in_agent" "test" {
+  name = %q
+  %s
+}
+`, testAccBuiltInAgentName, labels)
+	}
+	labelled := config(`labels = [{ key = "tf-acc-built-in", value = "labelled" }]`)
+	empty := plancheck.ExpectEmptyPlan()
+	resource.Test(t, resource.TestCase{PreCheck: func() { testAccPreCheck(t) }, ProtoV6ProviderFactories: testAccProtoV6ProviderFactories, Steps: []resource.TestStep{
+		{Config: labelled, Check: resource.ComposeAggregateTestCheckFunc(
+			resource.TestCheckResourceAttr(name, "labels.#", "1"),
+			resource.TestCheckTypeSetElemNestedAttrs(name, "labels.*", map[string]string{"key": "tf-acc-built-in", "value": "labelled"}),
+		)},
+		{Config: labelled, ConfigPlanChecks: resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{empty}}},
+		{ResourceName: name, ImportState: true, ImportStateId: testAccBuiltInAgentName, ImportStateVerify: true},
+		{Config: config(""), Check: resource.TestCheckNoResourceAttr(name, "labels.#")},
+		{Config: config(""), ConfigPlanChecks: resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{empty}}},
 	}})
 }
 
