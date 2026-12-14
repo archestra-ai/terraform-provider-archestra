@@ -963,7 +963,7 @@ func (r *MCPServerRegistryResource) mapGetResponseToState(ctx context.Context, d
 
 	data.Labels = mapCatalogLabels(apiResp)
 	data.LocalConfig = mapCatalogLocalConfig(ctx, apiResp, data.LocalConfig)
-	data.RemoteConfig = mapCatalogRemoteConfig(apiResp)
+	data.RemoteConfig = mapCatalogRemoteConfig(ctx, apiResp, data.RemoteConfig)
 	data.DesktopConfig = desktopConfigFromResponse(apiResp)
 	data.AuthFields = mapCatalogAuthFields(apiResp)
 }
@@ -1097,12 +1097,21 @@ func mapCatalogLocalConfig(ctx context.Context, apiResp *client.GetInternalMcpCa
 		obj["arguments"], _ = types.ListValue(types.StringType, argValues)
 	}
 	if lc.Environment != nil && len(*lc.Environment) > 0 {
+		priorSecretValues := priorSecretEnvironmentValues(ctx, prior)
 		envValues := make([]attr.Value, 0, len(*lc.Environment))
 		for _, envVar := range *lc.Environment {
+			value := stringValueOrNull(envVar.Value)
+			// The API serves a stored secret's value only on releases that
+			// still echo it; without it the configured value is kept.
+			if envVar.Type == "secret" && value.IsNull() {
+				if previous, ok := priorSecretValues[envVar.Key]; ok {
+					value = previous
+				}
+			}
 			fields := map[string]attr.Value{
 				"key":                    types.StringValue(envVar.Key),
 				"type":                   types.StringValue(string(envVar.Type)),
-				"value":                  stringValueOrNull(envVar.Value),
+				"value":                  value,
 				"prompt_on_installation": types.BoolValue(envVar.PromptOnInstallation),
 				"required":               boolValueOrNull(envVar.Required),
 				"description":            stringValueOrNull(envVar.Description),
@@ -1235,29 +1244,74 @@ func mapCatalogImagePullSecrets(ctx context.Context, body []byte, prior types.Ob
 	return out
 }
 
-func mapCatalogRemoteConfig(apiResp *client.GetInternalMcpCatalogItemResponse) types.Object {
+// priorOAuthClientSecret reads the client secret out of the planned or stored
+// remote_config, or null when there is none.
+func priorOAuthClientSecret(ctx context.Context, prior types.Object) types.String {
+	if prior.IsNull() || prior.IsUnknown() {
+		return types.StringNull()
+	}
+	var remote RemoteConfigModel
+	if d := prior.As(ctx, &remote, basetypes.ObjectAsOptions{}); d.HasError() || remote.OAuthConfig.IsNull() || remote.OAuthConfig.IsUnknown() {
+		return types.StringNull()
+	}
+	var oauth OAuthConfigModel
+	if d := remote.OAuthConfig.As(ctx, &oauth, basetypes.ObjectAsOptions{}); d.HasError() {
+		return types.StringNull()
+	}
+	return oauth.ClientSecret
+}
+
+// priorSecretEnvironmentValues maps each secret environment variable in the
+// planned or stored local_config to its value.
+func priorSecretEnvironmentValues(ctx context.Context, prior types.Object) map[string]types.String {
+	values := map[string]types.String{}
+	if prior.IsNull() || prior.IsUnknown() {
+		return values
+	}
+	var local LocalConfigModel
+	if d := prior.As(ctx, &local, basetypes.ObjectAsOptions{}); d.HasError() || local.Environment.IsNull() || local.Environment.IsUnknown() {
+		return values
+	}
+	var environment []EnvironmentVariableModel
+	if d := local.Environment.ElementsAs(ctx, &environment, false); d.HasError() {
+		return values
+	}
+	for _, variable := range environment {
+		if variable.Type.ValueString() == "secret" && !variable.Value.IsNull() && !variable.Value.IsUnknown() {
+			values[variable.Key.ValueString()] = variable.Value
+		}
+	}
+	return values
+}
+
+func mapCatalogRemoteConfig(ctx context.Context, apiResp *client.GetInternalMcpCatalogItemResponse, prior types.Object) types.Object {
 	if string(apiResp.JSON200.ServerType) != "remote" || apiResp.JSON200.ServerUrl == nil {
 		return types.ObjectNull(remoteConfigAttrTypes)
 	}
 	obj := map[string]attr.Value{
 		"url":          types.StringValue(*apiResp.JSON200.ServerUrl),
-		"oauth_config": mapCatalogOauthConfig(apiResp),
+		"oauth_config": mapCatalogOauthConfig(apiResp, priorOAuthClientSecret(ctx, prior)),
 	}
 	out, _ := types.ObjectValue(remoteConfigAttrTypes, obj)
 	return out
 }
 
-// mapCatalogOauthConfig flattens the OAuth sub-object. client_secret is
-// faithfully echoed by the backend on read (extracted to clientSecretId on
-// write, then rehydrated), so GET is the source of truth.
-func mapCatalogOauthConfig(apiResp *client.GetInternalMcpCatalogItemResponse) types.Object {
+// mapCatalogOauthConfig flattens the OAuth sub-object. The backend stores
+// client_secret behind clientSecretId; releases that keep stored secrets on the
+// server leave it out of the response, and priorClientSecret (the configured
+// value) is kept. Releases that echo it stay the source of truth.
+func mapCatalogOauthConfig(apiResp *client.GetInternalMcpCatalogItemResponse, priorClientSecret types.String) types.Object {
 	oc := apiResp.JSON200.OauthConfig
 	if oc == nil {
 		return types.ObjectNull(oauthConfigAttrTypes)
 	}
+	clientSecret := stringValueOrNull(oc.ClientSecret)
+	if clientSecret.IsNull() && apiResp.JSON200.ClientSecretId != nil && !priorClientSecret.IsNull() && !priorClientSecret.IsUnknown() {
+		clientSecret = priorClientSecret
+	}
 	obj := map[string]attr.Value{
 		"client_id":                   types.StringValue(oc.ClientId),
-		"client_secret":               stringValueOrNull(oc.ClientSecret),
+		"client_secret":               clientSecret,
 		"redirect_uris":               types.ListNull(types.StringType),
 		"scopes":                      types.ListNull(types.StringType),
 		"default_scopes":              types.ListNull(types.StringType),

@@ -444,6 +444,9 @@ func TestAccMcpRegistryCatalogItemResourceDockerImageWithEnv(t *testing.T) {
 				ResourceName:      "archestra_mcp_registry_entry.test_docker_env",
 				ImportState:       true,
 				ImportStateVerify: true,
+				// A release that keeps stored secrets on the server serves no
+				// value for the secret variable, so an import cannot read it.
+				ImportStateVerifyIgnore: []string{"local_config.environment.0.value"},
 			},
 		},
 	})
