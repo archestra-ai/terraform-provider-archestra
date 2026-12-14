@@ -106,6 +106,92 @@ resource "archestra_schedule" "test" {
 	})
 }
 
+// The first release that names a schedule left unnamed.
+const scheduleAutoNameMinimumAPIVersion = "1.6.0-rc.1"
+
+// Without name the platform names the schedule after its agent, and the
+// provider keeps that name across plans.
+func TestAccScheduleTriggerResource_WithoutName(t *testing.T) {
+	if os.Getenv("TF_ACC") == "" {
+		t.Skip("acceptance tests are disabled")
+	}
+	if !testAccAPIVersionAtLeast(t, scheduleAutoNameMinimumAPIVersion) {
+		t.Skip("An unnamed schedule requires API " + scheduleAutoNameMinimumAPIVersion)
+	}
+	config := `
+resource "archestra_agent" "test" {
+  name = "schedule-trigger-unnamed-agent"
+}
+
+resource "archestra_project" "test" {
+  name             = "Unnamed schedule test project"
+  default_agent_id = archestra_agent.test.id
+}
+
+resource "archestra_schedule" "first" {
+  project_id       = archestra_project.test.id
+  agent_id         = archestra_agent.test.id
+  message_template = "Generate the report."
+  cron_expression  = "0 9 * * *"
+  timezone         = "UTC"
+}
+
+resource "archestra_schedule" "second" {
+  project_id       = archestra_project.test.id
+  agent_id         = archestra_agent.test.id
+  message_template = "Generate the second report."
+  cron_expression  = "0 10 * * *"
+  timezone         = "UTC"
+  depends_on       = [archestra_schedule.first]
+}
+`
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: config,
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("archestra_schedule.first", "name", "Scheduled schedule-trigger-unnamed-agent run"),
+					resource.TestCheckResourceAttr("archestra_schedule.second", "name", "Scheduled schedule-trigger-unnamed-agent run (2)"),
+				),
+			},
+			{
+				Config: config,
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()},
+				},
+			},
+			{
+				ResourceName:            "archestra_schedule.first",
+				ImportState:             true,
+				ImportStateVerify:       true,
+				ImportStateVerifyIgnore: []string{"last_executed_at"},
+			},
+		},
+	})
+}
+
+func TestAccScheduleTriggerResource_WithoutProjectOrNameRejected(t *testing.T) {
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: `
+resource "archestra_schedule" "test" {
+  agent_id         = "00000000-0000-4000-8000-000000000000"
+  message_template = "Generate the report."
+  cron_expression  = "0 9 * * *"
+  timezone         = "UTC"
+}
+`,
+				ExpectError: regexp.MustCompile("Missing Schedule Name"),
+			},
+		},
+	})
+}
+
 func TestAccScheduleTriggerResource_InvalidCronRejected(t *testing.T) {
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },

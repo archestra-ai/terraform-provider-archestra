@@ -5,10 +5,11 @@ import (
 )
 
 // scheduleTriggerAttrSpec covers the body wire fields shared by
-// CreateScheduleTrigger and UpdateScheduleTrigger. Create's `name`,
-// `agentId`, `messageTemplate`, `cronExpression`, and `timezone` are
-// required; Update declares every field optional, so MergePatch's
-// only-changed-fields output is valid for both.
+// CreateScheduleTrigger and UpdateScheduleTrigger. Create's `agentId`,
+// `messageTemplate`, `cronExpression`, and `timezone` are required, and
+// `name` is required without `projectId`; an unset `name` is unknown at
+// create and therefore omitted. Update declares every field optional, so
+// MergePatch's only-changed-fields output is valid for both.
 var scheduleTriggerAttrSpec = []AttrSpec{
 	{TFName: "project_id", JSONName: "projectId", Kind: Scalar},
 	{TFName: "name", JSONName: "name", Kind: Scalar},

@@ -36,3 +36,13 @@ resource "archestra_schedule" "nightly_sweep" {
   cron_expression  = "0 3 * * *"
   timezone         = "UTC"
 }
+
+# Without `name`, the platform names the schedule after its agent, numbered
+# when the project already holds that name. `name` then reads it back.
+resource "archestra_schedule" "weekly_digest" {
+  agent_id         = archestra_agent.support.id
+  project_id       = archestra_project.reports.id
+  message_template = "Summarise this week's merged pull requests."
+  cron_expression  = "0 16 * * 5"
+  timezone         = "UTC"
+}
