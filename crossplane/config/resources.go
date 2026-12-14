@@ -170,6 +170,7 @@ func ConfigureResources(p *ujconfig.Provider) {
 	})
 	p.AddResourceConfigurator("archestra_site_notification", func(r *ujconfig.Resource) { r.ShortGroup = "organization"; r.Kind = "SiteNotification" })
 	p.AddResourceConfigurator("archestra_guardrails_policy", func(r *ujconfig.Resource) { r.ShortGroup = "security"; r.Kind = "GuardrailsPolicy" })
+	p.AddResourceConfigurator("archestra_guardrails_settings", func(r *ujconfig.Resource) { r.ShortGroup = "security"; r.Kind = "GuardrailsSettings" })
 	p.AddResourceConfigurator("archestra_chatops_slack", func(r *ujconfig.Resource) { r.ShortGroup = "chatops"; r.Kind = "Slack" })
 	p.AddResourceConfigurator("archestra_chatops_slack_agent_bot", func(r *ujconfig.Resource) {
 		r.ShortGroup = "chatops"

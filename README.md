@@ -40,6 +40,7 @@ and [data sources](docs/data-sources) for exact fields, examples and import form
 | `archestra_github_app` | `credential` / `GitHubApp` |
 | `archestra_github_pat` | `credential` / `GitHubPAT` |
 | `archestra_guardrails_policy` | `security` / `GuardrailsPolicy` |
+| `archestra_guardrails_settings` | `security` / `GuardrailsSettings` |
 | `archestra_identity_provider` | `identity` / `Provider` |
 | `archestra_knowledge_base` | `knowledge` / `KnowledgeBase` |
 | `archestra_knowledge_connector` | `knowledge` / `Connector` |

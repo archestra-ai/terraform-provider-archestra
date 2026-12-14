@@ -61,6 +61,7 @@ var ExternalNameConfigs = map[string]ujconfig.ExternalName{
 	"archestra_openappa_battery_install":             ujconfig.IdentifierFromProvider,
 	"archestra_site_notification":                    ujconfig.IdentifierFromProvider,
 	"archestra_guardrails_policy":                    ujconfig.IdentifierFromProvider,
+	"archestra_guardrails_settings":                  ujconfig.IdentifierFromProvider,
 	"archestra_chatops_slack":                        ujconfig.IdentifierFromProvider,
 	"archestra_chatops_slack_agent_bot":              ujconfig.IdentifierFromProvider,
 	"archestra_chatops_ms_teams":                     ujconfig.IdentifierFromProvider,
