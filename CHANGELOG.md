@@ -1,5 +1,32 @@
 # Changelog
 
+## [3.20.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.19.0...v3.20.0) (2026-12-14)
+
+
+### Features
+
+* add archestra_built_in_agent resource ([#340](https://github.com/archestra-ai/terraform-provider-archestra/issues/340)) ([ed8c054](https://github.com/archestra-ai/terraform-provider-archestra/commit/ed8c054c5a95034837b5e1dccb89d95bb45046cd))
+* **built_in_agent:** add labels ([#343](https://github.com/archestra-ai/terraform-provider-archestra/issues/343)) ([154cfd5](https://github.com/archestra-ai/terraform-provider-archestra/commit/154cfd53fa04df0191a8a8a3877131dbf46a7fc5))
+* **organization_settings:** add iac_managed_label ([#342](https://github.com/archestra-ai/terraform-provider-archestra/issues/342)) ([7ed5134](https://github.com/archestra-ai/terraform-provider-archestra/commit/7ed513461abb5ee642909ac95068c611855220bf))
+
+
+### Bug Fixes
+
+* keep configured secrets on archestra_mcp_registry_entry when the API leaves them out ([#341](https://github.com/archestra-ai/terraform-provider-archestra/issues/341)) ([e5f4dc9](https://github.com/archestra-ai/terraform-provider-archestra/commit/e5f4dc9f439e7f35868f217b38727d037426ea41))
+* show why the API refused to delete an archestra_environment; sync platform API to 1.5.0-rc.50 ([#331](https://github.com/archestra-ai/terraform-provider-archestra/issues/331)) ([66ceb1c](https://github.com/archestra-ai/terraform-provider-archestra/commit/66ceb1c9cbfb5abb0ffed93af1ca4699a55fda08))
+
+
+### Documentation
+
+* move CLAUDE.md to AGENTS.md, remove the v3 migration guide and audit/ ([#336](https://github.com/archestra-ai/terraform-provider-archestra/issues/336)) ([b71e0ee](https://github.com/archestra-ai/terraform-provider-archestra/commit/b71e0ee9382e3bdaf759747141fb220512d6e502))
+
+
+### Dependencies
+
+* bump the github-actions-dependencies group across 1 directory with 5 updates ([#330](https://github.com/archestra-ai/terraform-provider-archestra/issues/330)) ([125e73b](https://github.com/archestra-ai/terraform-provider-archestra/commit/125e73b2f692aca0d1070716154a4ec2ade02d38))
+* bump the github-actions-dependencies group across 1 directory with 5 updates ([#338](https://github.com/archestra-ai/terraform-provider-archestra/issues/338)) ([4c53db7](https://github.com/archestra-ai/terraform-provider-archestra/commit/4c53db77d56742b343f8b8490d026c5e763ff763))
+* **terraform:** bump github.com/oapi-codegen/runtime from 1.9.1 to 1.10.0 in the terraform-go-dependencies group ([#337](https://github.com/archestra-ai/terraform-provider-archestra/issues/337)) ([43f0aea](https://github.com/archestra-ai/terraform-provider-archestra/commit/43f0aeaf37510d977c941d0bd2bef11fa9679354))
+
 ## [3.19.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.18.0...v3.19.0) (2026-12-05)
 
 
