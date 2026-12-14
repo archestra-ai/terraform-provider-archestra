@@ -355,14 +355,14 @@ func TestMapCatalogRemoteConfig(t *testing.T) {
 
 	t.Run("not remote returns null", func(t *testing.T) {
 		body := `{"serverType":"local","serverUrl":"https://x.example.com"}`
-		got := mapCatalogRemoteConfig(parseCatalogResp(t, body))
+		got := mapCatalogRemoteConfig(t.Context(), parseCatalogResp(t, body), types.ObjectNull(remoteConfigAttrTypes))
 		if !got.IsNull() {
 			t.Errorf("expected null, got %v", got)
 		}
 	})
 
 	t.Run("remote without serverUrl returns null", func(t *testing.T) {
-		got := mapCatalogRemoteConfig(parseCatalogResp(t, `{"serverType":"remote"}`))
+		got := mapCatalogRemoteConfig(t.Context(), parseCatalogResp(t, `{"serverType":"remote"}`), types.ObjectNull(remoteConfigAttrTypes))
 		if !got.IsNull() {
 			t.Errorf("expected null, got %v", got)
 		}
@@ -370,7 +370,7 @@ func TestMapCatalogRemoteConfig(t *testing.T) {
 
 	t.Run("remote without oauth — oauth_config null", func(t *testing.T) {
 		body := `{"serverType":"remote","serverUrl":"https://x.example.com"}`
-		got := mapCatalogRemoteConfig(parseCatalogResp(t, body))
+		got := mapCatalogRemoteConfig(t.Context(), parseCatalogResp(t, body), types.ObjectNull(remoteConfigAttrTypes))
 		if got.IsNull() {
 			t.Fatal("got null, want populated")
 		}
@@ -388,7 +388,7 @@ func TestMapCatalogOauthConfig(t *testing.T) {
 	t.Parallel()
 
 	t.Run("nil returns ObjectNull", func(t *testing.T) {
-		got := mapCatalogOauthConfig(parseCatalogResp(t, `{}`))
+		got := mapCatalogOauthConfig(parseCatalogResp(t, `{}`), types.StringNull())
 		if !got.IsNull() {
 			t.Errorf("expected null, got %v", got)
 		}
@@ -408,7 +408,7 @@ func TestMapCatalogOauthConfig(t *testing.T) {
 			"generic_oauth":true,
 			"requires_client_credentials":true
 		}}`
-		got := mapCatalogOauthConfig(parseCatalogResp(t, body))
+		got := mapCatalogOauthConfig(parseCatalogResp(t, body), types.StringNull())
 		if got.IsNull() {
 			t.Fatal("got null, want populated")
 		}
@@ -558,4 +558,63 @@ func mustPriorLocalConfigWithIPS(t *testing.T, server, username, password string
 		t.Fatalf("ObjectValue: %v", d)
 	}
 	return obj
+}
+
+// A release that keeps stored secrets on the server leaves them out of the
+// response; the configured values stay in state, with no drift.
+func TestMapCatalogKeepsSecretsTheAPIOmits(t *testing.T) {
+	t.Parallel()
+
+	t.Run("environment secret", func(t *testing.T) {
+		echoed := `{"localConfig":{"environment":[
+			{"key":"TOKEN","type":"secret","value":"s3cr3t","promptOnInstallation":false},
+			{"key":"URL","type":"plain_text","value":"https://x.example.com","promptOnInstallation":false}]}}`
+		omitted := `{"localConfig":{"environment":[
+			{"key":"TOKEN","type":"secret","promptOnInstallation":false},
+			{"key":"URL","type":"plain_text","promptOnInstallation":false}]}}`
+		prior := mapCatalogLocalConfig(t.Context(), parseCatalogResp(t, echoed), types.ObjectNull(localConfigAttrTypes))
+		values := func(local types.Object) map[string]types.String {
+			out := map[string]types.String{}
+			for _, element := range asSet(t, local.Attributes()["environment"]).Elements() {
+				attrs := asObject(t, element).Attributes()
+				out[asString(t, attrs["key"]).ValueString()] = asString(t, attrs["value"])
+			}
+			return out
+		}
+		got := values(mapCatalogLocalConfig(t.Context(), parseCatalogResp(t, omitted), prior))
+		if got["TOKEN"].ValueString() != "s3cr3t" {
+			t.Errorf("the configured secret was dropped: %v", got["TOKEN"])
+		}
+		if !got["URL"].IsNull() {
+			t.Errorf("a plain value the API dropped was hidden: %v", got["URL"])
+		}
+		if got := values(mapCatalogLocalConfig(t.Context(), parseCatalogResp(t, omitted), types.ObjectNull(localConfigAttrTypes))); !got["TOKEN"].IsNull() {
+			t.Errorf("a secret appeared with nothing configured: %v", got["TOKEN"])
+		}
+		changed := strings.Replace(echoed, "s3cr3t", "rotated", 1)
+		if got := values(mapCatalogLocalConfig(t.Context(), parseCatalogResp(t, changed), prior)); got["TOKEN"].ValueString() != "rotated" {
+			t.Errorf("an echoed secret lost to the configured one: %v", got["TOKEN"])
+		}
+	})
+
+	t.Run("oauth client secret", func(t *testing.T) {
+		secretOf := func(remote types.Object) types.String {
+			return asString(t, asObject(t, remote.Attributes()["oauth_config"]).Attributes()["client_secret"])
+		}
+		const stored = `"clientSecretId":"11111111-1111-4111-8111-111111111111",`
+		echoed := `{"serverType":"remote","serverUrl":"https://x.example.com",` + stored + `"oauthConfig":{"client_id":"cid","client_secret":"sec"}}`
+		omitted := `{"serverType":"remote","serverUrl":"https://x.example.com",` + stored + `"oauthConfig":{"client_id":"cid"}}`
+		prior := mapCatalogRemoteConfig(t.Context(), parseCatalogResp(t, echoed), types.ObjectNull(remoteConfigAttrTypes))
+		if got := secretOf(mapCatalogRemoteConfig(t.Context(), parseCatalogResp(t, omitted), prior)); got.ValueString() != "sec" {
+			t.Errorf("the configured client secret was dropped: %v", got)
+		}
+		if got := secretOf(mapCatalogRemoteConfig(t.Context(), parseCatalogResp(t, omitted), types.ObjectNull(remoteConfigAttrTypes))); !got.IsNull() {
+			t.Errorf("a client secret appeared with nothing configured: %v", got)
+		}
+		// No stored secret: the entry has none, whatever was configured.
+		removed := strings.Replace(omitted, stored, "", 1)
+		if got := secretOf(mapCatalogRemoteConfig(t.Context(), parseCatalogResp(t, removed), prior)); !got.IsNull() {
+			t.Errorf("a removed client secret stayed in state: %v", got)
+		}
+	})
 }
