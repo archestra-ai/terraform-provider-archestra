@@ -213,6 +213,10 @@ func ConfigureResources(p *ujconfig.Provider) {
 		r.ShortGroup = agentGroup
 		r.Kind = "RuntimeTiers"
 	})
+	p.AddResourceConfigurator("archestra_built_in_agent", func(r *ujconfig.Resource) {
+		r.ShortGroup = agentGroup
+		r.Kind = "BuiltInAgent"
+	})
 	p.AddResourceConfigurator("archestra_mcp_runtime_tiers", func(r *ujconfig.Resource) {
 		r.ShortGroup = mcpGroup
 		r.Kind = "RuntimeTiers"

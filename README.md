@@ -29,6 +29,7 @@ and [data sources](docs/data-sources) for exact fields, examples and import form
 | `archestra_api_key` | `credential` / `APIKey` |
 | `archestra_auto_router` | `llm` / `AutoRouter` |
 | `archestra_blob_provider` | `storage` / `BlobProvider` |
+| `archestra_built_in_agent` | `agent` / `BuiltInAgent` |
 | `archestra_chatops_ms_teams` | `chatops` / `MSTeams` |
 | `archestra_chatops_slack` | `chatops` / `Slack` |
 | `archestra_chatops_slack_agent_bot` | `chatops` / `SlackAgentBot` |
