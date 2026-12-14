@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.21.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.20.0...v3.21.0) (2026-12-14)
+
+
+### Features
+
+* add archestra_guardrails_settings resource ([#344](https://github.com/archestra-ai/terraform-provider-archestra/issues/344)) ([a5758d7](https://github.com/archestra-ai/terraform-provider-archestra/commit/a5758d7e09a14a761a8046adb6a3cf54438dce1a))
+
 ## [3.20.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.19.0...v3.20.0) (2026-12-14)
 
 
