@@ -3,8 +3,8 @@
   "@id": "https://github.com/archestra-ai/terraform-provider-archestra/blob/main/vex/openvex.json",
   "author": "Archestra (https://archestra.ai)",
   "role": "Document Creator",
-  "timestamp": "2026-12-07T07:51:14Z",
-  "version": 26,
+  "timestamp": "2026-12-14T08:04:57Z",
+  "version": 27,
   "statements": [
     {
       "vulnerability": {
@@ -502,6 +502,25 @@
       "timestamp": "2026-12-07T07:51:14Z",
       "justification": "vulnerable_code_not_present",
       "impact_statement": "The panic is in gRPC's xDS routing interceptor (google.golang.org/grpc/internal/xds/server.RouteAndProcess), installed only by xds.NewGRPCServer. Neither function is in the function table of the image's /usr/local/bin/terraform (OpenTofu 1.13.9), the only binary that ships grpc v1.83.1; it links the grpc/xds packages for their init functions only, and govulncheck finds no call path from cmd/tofu to the affected code."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-hwp8-w8pv-xq8f"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/provider-archestra",
+          "subcomponents": [
+            {
+              "@id": "pkg:golang/github.com/go-openapi/swag/yamlutils@v0.25.4"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "timestamp": "2026-12-14T08:04:57Z",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The alias-expansion flaw is in yamlutils.YAMLToJSON. The image's /usr/local/bin/provider lists swag/yamlutils v0.25.4 only as a dependency in its Go build info: its Go function table (pclntab) holds other go-openapi/swag packages but no github.com/go-openapi/swag/yamlutils function, so YAMLToJSON is not compiled into the image."
     },
     {
       "vulnerability": {
