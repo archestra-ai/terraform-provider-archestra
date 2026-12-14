@@ -3,12 +3,12 @@
 page_title: "archestra_built_in_agent Resource - archestra"
 subcategory: ""
 description: |-
-  The provider key, model and system prompt of a built-in agent, such as the one that generates chat titles. The platform makes built-in agents and owns everything else about them: creating this resource adopts the agent, and destroying it leaves the agent and its settings as they are.
+  The provider key, model, system prompt and labels of a built-in agent, such as the one that generates chat titles. The platform makes built-in agents and owns everything else about them: creating this resource adopts the agent, and destroying it leaves the agent and its settings as they are.
 ---
 
 # archestra_built_in_agent (Resource)
 
-The provider key, model and system prompt of a built-in agent, such as the one that generates chat titles. The platform makes built-in agents and owns everything else about them: creating this resource adopts the agent, and destroying it leaves the agent and its settings as they are.
+The provider key, model, system prompt and labels of a built-in agent, such as the one that generates chat titles. The platform makes built-in agents and owns everything else about them: creating this resource adopts the agent, and destroying it leaves the agent and its settings as they are.
 
 ## Example Usage
 
@@ -31,6 +31,10 @@ resource "archestra_built_in_agent" "chat_titles" {
   name           = "chat-title-generation-subagent"
   model_id       = data.archestra_model.haiku.id
   llm_api_key_id = data.archestra_model_provider.anthropic.id
+
+  # With the organization's iac_managed_label (archestra_organization_settings),
+  # the agent's key and model are read-only in the app.
+  labels = [{ key = "managed-by", value = "terraform" }]
 }
 ```
 
@@ -43,6 +47,7 @@ resource "archestra_built_in_agent" "chat_titles" {
 
 ### Optional
 
+- `labels` (Attributes Set) Key/value labels on the agent. The organization's `iac_managed_label` among them makes the agent read-only in the app. (see [below for nested schema](#nestedatt--labels))
 - `llm_api_key_id` (String) ID of the LLM provider API key the agent uses; unset follows the organization's default. Set together with `model_id`.
 - `model_id` (String) Database UUID of the model the agent uses, the `id` of an `archestra_model`; unset follows the organization's default. Set together with `llm_api_key_id`.
 - `system_prompt` (String) System prompt of the agent; unset keeps the prompt it has.
@@ -51,6 +56,14 @@ resource "archestra_built_in_agent" "chat_titles" {
 
 - `display_name` (String) Name the app shows for the agent.
 - `id` (String) Agent ID.
+
+<a id="nestedatt--labels"></a>
+### Nested Schema for `labels`
+
+Required:
+
+- `key` (String) Label key.
+- `value` (String) Label value.
 
 ## Import
 

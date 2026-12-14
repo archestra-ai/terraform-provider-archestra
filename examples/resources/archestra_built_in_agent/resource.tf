@@ -16,4 +16,8 @@ resource "archestra_built_in_agent" "chat_titles" {
   name           = "chat-title-generation-subagent"
   model_id       = data.archestra_model.haiku.id
   llm_api_key_id = data.archestra_model_provider.anthropic.id
+
+  # With the organization's iac_managed_label (archestra_organization_settings),
+  # the agent's key and model are read-only in the app.
+  labels = [{ key = "managed-by", value = "terraform" }]
 }

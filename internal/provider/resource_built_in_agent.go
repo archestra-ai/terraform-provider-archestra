@@ -27,18 +27,19 @@ var _ resource.ResourceWithImportState = &BuiltInAgentResource{}
 func NewBuiltInAgentResource() resource.Resource { return &BuiltInAgentResource{} }
 
 // BuiltInAgentResource owns the settings the API accepts on a built-in agent:
-// its provider key, model and system prompt. The platform makes the agent and
+// its provider key, model, system prompt and labels. The platform makes the agent and
 // refuses every other change and its deletion, so creating the resource adopts
 // the agent and destroying it leaves the agent in place.
 type BuiltInAgentResource struct{ client *client.ClientWithResponses }
 
 type BuiltInAgentResourceModel struct {
-	ID           types.String `tfsdk:"id"`
-	Name         types.String `tfsdk:"name"`
-	DisplayName  types.String `tfsdk:"display_name"`
-	SystemPrompt types.String `tfsdk:"system_prompt"`
-	LlmApiKeyId  types.String `tfsdk:"llm_api_key_id"`
-	ModelId      types.String `tfsdk:"model_id"`
+	ID           types.String      `tfsdk:"id"`
+	Name         types.String      `tfsdk:"name"`
+	DisplayName  types.String      `tfsdk:"display_name"`
+	SystemPrompt types.String      `tfsdk:"system_prompt"`
+	LlmApiKeyId  types.String      `tfsdk:"llm_api_key_id"`
+	ModelId      types.String      `tfsdk:"model_id"`
+	Labels       []AgentLabelModel `tfsdk:"labels"`
 }
 
 var builtInAgentAttrSpec = []AttrSpec{
@@ -47,6 +48,13 @@ var builtInAgentAttrSpec = []AttrSpec{
 	{TFName: "system_prompt", JSONName: "systemPrompt", Kind: Scalar},
 	{TFName: "llm_api_key_id", JSONName: "llmApiKeyId", Kind: Scalar},
 	{TFName: "model_id", JSONName: "modelId", Kind: Scalar},
+	{
+		TFName: "labels", JSONName: "labels", Kind: Set,
+		Children: []AttrSpec{
+			{TFName: "key", JSONName: "key", Kind: Scalar},
+			{TFName: "value", JSONName: "value", Kind: Scalar},
+		},
+	},
 }
 
 func (r *BuiltInAgentResource) AttrSpecs() []AttrSpec { return builtInAgentAttrSpec }
@@ -57,7 +65,7 @@ func (r *BuiltInAgentResource) Metadata(_ context.Context, req resource.Metadata
 
 func (r *BuiltInAgentResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "The provider key, model and system prompt of a built-in agent, such as the one that generates chat titles. The platform makes built-in agents and owns everything else about them: creating this resource adopts the agent, and destroying it leaves the agent and its settings as they are.",
+		MarkdownDescription: "The provider key, model, system prompt and labels of a built-in agent, such as the one that generates chat titles. The platform makes built-in agents and owns everything else about them: creating this resource adopts the agent, and destroying it leaves the agent and its settings as they are.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Agent ID."},
 			"name": schema.StringAttribute{
@@ -83,6 +91,16 @@ func (r *BuiltInAgentResource) Schema(_ context.Context, _ resource.SchemaReques
 				Validators:          []validator.String{stringvalidator.AlsoRequires(path.MatchRoot("llm_api_key_id"))},
 				MarkdownDescription: "Database UUID of the model the agent uses, the `id` of an `archestra_model`; unset follows the organization's default. Set together with `llm_api_key_id`.",
 			},
+			"labels": schema.SetNestedAttribute{
+				Optional:            true,
+				MarkdownDescription: "Key/value labels on the agent. The organization's `iac_managed_label` among them makes the agent read-only in the app.",
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"key":   schema.StringAttribute{Required: true, MarkdownDescription: "Label key."},
+						"value": schema.StringAttribute{Required: true, MarkdownDescription: "Label value."},
+					},
+				},
+			},
 		},
 	}
 }
@@ -106,9 +124,9 @@ func (r *BuiltInAgentResource) Create(ctx context.Context, req resource.CreateRe
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	// The agent already exists: an unset key or model is cleared, so the agent
-	// matches the configuration from the first apply.
-	for _, field := range []string{"llmApiKeyId", "modelId"} {
+	// The agent already exists: an unset key, model or label set is cleared, so
+	// the agent matches the configuration from the first apply.
+	for _, field := range []string{"llmApiKeyId", "modelId", "labels"} {
 		if _, set := patch[field]; !set {
 			patch[field] = nil
 		}
@@ -175,7 +193,7 @@ func (r *BuiltInAgentResource) Update(ctx context.Context, req resource.UpdateRe
 }
 
 func (r *BuiltInAgentResource) Delete(_ context.Context, _ resource.DeleteRequest, resp *resource.DeleteResponse) {
-	resp.Diagnostics.AddWarning("Built-in agent left in place", "Built-in agents cannot be deleted. Terraform stopped managing the agent; its provider key, model and system prompt are unchanged.")
+	resp.Diagnostics.AddWarning("Built-in agent left in place", "Built-in agents cannot be deleted. Terraform stopped managing the agent; its provider key, model, system prompt and labels are unchanged.")
 }
 
 // ImportState takes the built-in identifier (the same value as `name`) or the
@@ -192,6 +210,12 @@ func (r *BuiltInAgentResource) ImportState(ctx context.Context, req resource.Imp
 }
 
 func (r *BuiltInAgentResource) save(ctx context.Context, id uuid.UUID, patch map[string]any, data *BuiltInAgentResourceModel, diags *diag.Diagnostics) {
+	// The API takes a label list, never null: no labels is an empty list.
+	if labels, sent := patch["labels"]; sent && labels == nil {
+		patch["labels"] = []any{}
+	}
+	_, labelsSent := patch["labels"]
+	planned := data.Labels
 	LogPatch(ctx, "archestra_built_in_agent", patch, builtInAgentAttrSpec)
 	body, err := json.Marshal(patch)
 	if err != nil {
@@ -208,6 +232,32 @@ func (r *BuiltInAgentResource) save(ctx context.Context, id uuid.UUID, patch map
 		return
 	}
 	r.flatten(data, result.Body, diags)
+	// A release that does not take labels on a built-in agent drops them
+	// without an error; say so instead of reporting an inconsistent result.
+	if labelsSent && !diags.HasError() && !sameAgentLabels(planned, data.Labels) {
+		diags.AddAttributeError(
+			path.Root("labels"),
+			"Labels not supported on built-in agents",
+			"This Archestra release did not save the labels of the built-in agent. Upgrade Archestra, or remove labels.",
+		)
+	}
+}
+
+// sameAgentLabels compares two label sets by key and value, in any order.
+func sameAgentLabels(a, b []AgentLabelModel) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	values := make(map[string]string, len(a))
+	for _, label := range a {
+		values[label.Key.ValueString()] = label.Value.ValueString()
+	}
+	for _, label := range b {
+		if value, ok := values[label.Key.ValueString()]; !ok || value != label.Value.ValueString() {
+			return false
+		}
+	}
+	return true
 }
 
 func (r *BuiltInAgentResource) flatten(data *BuiltInAgentResourceModel, body []byte, diags *diag.Diagnostics) {
@@ -232,6 +282,7 @@ func (r *BuiltInAgentResource) flatten(data *BuiltInAgentResourceModel, body []b
 	if agent.ModelId != nil {
 		data.ModelId = types.StringValue(agent.ModelId.String())
 	}
+	data.Labels = flattenAgentLabels(data.Labels, agent.Labels)
 }
 
 // idByName finds the built-in agent with the given identifier. The listing
