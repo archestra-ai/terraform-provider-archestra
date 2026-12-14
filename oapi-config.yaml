@@ -19,6 +19,8 @@ output-options:
     - deleteSiteNotification
     - getGuardrailsPolicy
     - updateGuardrailsPolicy
+    - getGuardrailsDeployment
+    - updateGuardrailsDeployment
     - getSlackChatOpsConfig
     - updateSlackChatOpsConfig
     - getMsTeamsChatOpsConfig

@@ -276,6 +276,7 @@ func (p *ArchestraProvider) Resources(ctx context.Context) []func() resource.Res
 		NewIdentityProviderResource,
 		NewSiteNotificationResource,
 		NewGuardrailsPolicyResource,
+		NewGuardrailsSettingsResource,
 		NewChatOpsSlackResource,
 		NewChatOpsSlackAgentBotResource,
 		NewChatOpsMsTeamsResource,
