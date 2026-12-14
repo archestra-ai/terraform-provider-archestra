@@ -60131,9 +60131,9 @@ type CreateScheduleTriggerJSONBody struct {
 	CronExpression  string              `json:"cronExpression"`
 	Enabled         *bool               `json:"enabled,omitempty"`
 	MessageTemplate string              `json:"messageTemplate"`
-	Name            string              `json:"name"`
+	Name            *string             `json:"name,omitempty"`
 
-	// ProjectId Project that holds the schedule. Omit to create a private project named after the schedule; agentId is then required.
+	// ProjectId Project that holds the schedule. Omit to create a private project named after the schedule; agentId and name are then required.
 	ProjectId *openapi_types.UUID `json:"projectId,omitempty"`
 	Timezone  string              `json:"timezone"`
 }
@@ -108739,9 +108739,10 @@ type CreateScheduleTriggerResponse struct {
 		} `json:"actor,omitempty"`
 		ActorUserId string `json:"actorUserId"`
 		Agent       *struct {
-			AgentType *string `json:"agentType"`
-			Id        string  `json:"id"`
-			Name      *string `json:"name"`
+			AgentType   *string `json:"agentType"`
+			Id          string  `json:"id"`
+			Name        *string `json:"name"`
+			UsesRuntime bool    `json:"usesRuntime"`
 		} `json:"agent,omitempty"`
 		AgentId         openapi_types.UUID  `json:"agentId"`
 		CreatedAt       time.Time           `json:"createdAt"`
@@ -108910,9 +108911,10 @@ type GetScheduleTriggerResponse struct {
 		} `json:"actor,omitempty"`
 		ActorUserId string `json:"actorUserId"`
 		Agent       *struct {
-			AgentType *string `json:"agentType"`
-			Id        string  `json:"id"`
-			Name      *string `json:"name"`
+			AgentType   *string `json:"agentType"`
+			Id          string  `json:"id"`
+			Name        *string `json:"name"`
+			UsesRuntime bool    `json:"usesRuntime"`
 		} `json:"agent,omitempty"`
 		AgentId         openapi_types.UUID  `json:"agentId"`
 		CreatedAt       time.Time           `json:"createdAt"`
@@ -109006,9 +109008,10 @@ type UpdateScheduleTriggerResponse struct {
 		} `json:"actor,omitempty"`
 		ActorUserId string `json:"actorUserId"`
 		Agent       *struct {
-			AgentType *string `json:"agentType"`
-			Id        string  `json:"id"`
-			Name      *string `json:"name"`
+			AgentType   *string `json:"agentType"`
+			Id          string  `json:"id"`
+			Name        *string `json:"name"`
+			UsesRuntime bool    `json:"usesRuntime"`
 		} `json:"agent,omitempty"`
 		AgentId         openapi_types.UUID  `json:"agentId"`
 		CreatedAt       time.Time           `json:"createdAt"`
@@ -144252,9 +144255,10 @@ func ParseCreateScheduleTriggerResponse(rsp *http.Response) (*CreateScheduleTrig
 			} `json:"actor,omitempty"`
 			ActorUserId string `json:"actorUserId"`
 			Agent       *struct {
-				AgentType *string `json:"agentType"`
-				Id        string  `json:"id"`
-				Name      *string `json:"name"`
+				AgentType   *string `json:"agentType"`
+				Id          string  `json:"id"`
+				Name        *string `json:"name"`
+				UsesRuntime bool    `json:"usesRuntime"`
 			} `json:"agent,omitempty"`
 			AgentId         openapi_types.UUID  `json:"agentId"`
 			CreatedAt       time.Time           `json:"createdAt"`
@@ -144487,9 +144491,10 @@ func ParseGetScheduleTriggerResponse(rsp *http.Response) (*GetScheduleTriggerRes
 			} `json:"actor,omitempty"`
 			ActorUserId string `json:"actorUserId"`
 			Agent       *struct {
-				AgentType *string `json:"agentType"`
-				Id        string  `json:"id"`
-				Name      *string `json:"name"`
+				AgentType   *string `json:"agentType"`
+				Id          string  `json:"id"`
+				Name        *string `json:"name"`
+				UsesRuntime bool    `json:"usesRuntime"`
 			} `json:"agent,omitempty"`
 			AgentId         openapi_types.UUID  `json:"agentId"`
 			CreatedAt       time.Time           `json:"createdAt"`
@@ -144615,9 +144620,10 @@ func ParseUpdateScheduleTriggerResponse(rsp *http.Response) (*UpdateScheduleTrig
 			} `json:"actor,omitempty"`
 			ActorUserId string `json:"actorUserId"`
 			Agent       *struct {
-				AgentType *string `json:"agentType"`
-				Id        string  `json:"id"`
-				Name      *string `json:"name"`
+				AgentType   *string `json:"agentType"`
+				Id          string  `json:"id"`
+				Name        *string `json:"name"`
+				UsesRuntime bool    `json:"usesRuntime"`
 			} `json:"agent,omitempty"`
 			AgentId         openapi_types.UUID  `json:"agentId"`
 			CreatedAt       time.Time           `json:"createdAt"`
