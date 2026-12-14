@@ -15117,6 +15117,525 @@ func (e UpdateGithubPat500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
+// Defines values for GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting.
+const (
+	GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingHumanApprovalMode     GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting = "humanApprovalMode"
+	GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingPersonApproval        GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting = "personApproval"
+	GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingUnapprovableBlockMode GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting = "unapprovableBlockMode"
+)
+
+// Valid indicates whether the value is a known member of the GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting enum.
+func (e GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting) Valid() bool {
+	switch e {
+	case GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingHumanApprovalMode:
+		return true
+	case GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingPersonApproval:
+		return true
+	case GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingUnapprovableBlockMode:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetGuardrailsDeployment200JSONResponseBodyHumanApprovalMode.
+const (
+	GetGuardrailsDeployment200JSONResponseBodyHumanApprovalModeBlock      GetGuardrailsDeployment200JSONResponseBodyHumanApprovalMode = "block"
+	GetGuardrailsDeployment200JSONResponseBodyHumanApprovalModeEverywhere GetGuardrailsDeployment200JSONResponseBodyHumanApprovalMode = "everywhere"
+	GetGuardrailsDeployment200JSONResponseBodyHumanApprovalModeUnattended GetGuardrailsDeployment200JSONResponseBodyHumanApprovalMode = "unattended"
+)
+
+// Valid indicates whether the value is a known member of the GetGuardrailsDeployment200JSONResponseBodyHumanApprovalMode enum.
+func (e GetGuardrailsDeployment200JSONResponseBodyHumanApprovalMode) Valid() bool {
+	switch e {
+	case GetGuardrailsDeployment200JSONResponseBodyHumanApprovalModeBlock:
+		return true
+	case GetGuardrailsDeployment200JSONResponseBodyHumanApprovalModeEverywhere:
+		return true
+	case GetGuardrailsDeployment200JSONResponseBodyHumanApprovalModeUnattended:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetGuardrailsDeployment200JSONResponseBodyMode.
+const (
+	GetGuardrailsDeployment200JSONResponseBodyModeEnforce GetGuardrailsDeployment200JSONResponseBodyMode = "enforce"
+	GetGuardrailsDeployment200JSONResponseBodyModeObserve GetGuardrailsDeployment200JSONResponseBodyMode = "observe"
+	GetGuardrailsDeployment200JSONResponseBodyModeOff     GetGuardrailsDeployment200JSONResponseBodyMode = "off"
+)
+
+// Valid indicates whether the value is a known member of the GetGuardrailsDeployment200JSONResponseBodyMode enum.
+func (e GetGuardrailsDeployment200JSONResponseBodyMode) Valid() bool {
+	switch e {
+	case GetGuardrailsDeployment200JSONResponseBodyModeEnforce:
+		return true
+	case GetGuardrailsDeployment200JSONResponseBodyModeObserve:
+		return true
+	case GetGuardrailsDeployment200JSONResponseBodyModeOff:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetGuardrailsDeployment200JSONResponseBodyPersonApproval.
+const (
+	GetGuardrailsDeployment200JSONResponseBodyPersonApprovalAsk            GetGuardrailsDeployment200JSONResponseBodyPersonApproval = "ask"
+	GetGuardrailsDeployment200JSONResponseBodyPersonApprovalAutoEverywhere GetGuardrailsDeployment200JSONResponseBodyPersonApproval = "auto_everywhere"
+	GetGuardrailsDeployment200JSONResponseBodyPersonApprovalAutoUnattended GetGuardrailsDeployment200JSONResponseBodyPersonApproval = "auto_unattended"
+)
+
+// Valid indicates whether the value is a known member of the GetGuardrailsDeployment200JSONResponseBodyPersonApproval enum.
+func (e GetGuardrailsDeployment200JSONResponseBodyPersonApproval) Valid() bool {
+	switch e {
+	case GetGuardrailsDeployment200JSONResponseBodyPersonApprovalAsk:
+		return true
+	case GetGuardrailsDeployment200JSONResponseBodyPersonApprovalAutoEverywhere:
+		return true
+	case GetGuardrailsDeployment200JSONResponseBodyPersonApprovalAutoUnattended:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode.
+const (
+	GetGuardrailsDeployment200JSONResponseBodyUnapprovableBlockModeAllow  GetGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode = "allow"
+	GetGuardrailsDeployment200JSONResponseBodyUnapprovableBlockModeRefuse GetGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode = "refuse"
+)
+
+// Valid indicates whether the value is a known member of the GetGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode enum.
+func (e GetGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode) Valid() bool {
+	switch e {
+	case GetGuardrailsDeployment200JSONResponseBodyUnapprovableBlockModeAllow:
+		return true
+	case GetGuardrailsDeployment200JSONResponseBodyUnapprovableBlockModeRefuse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction.
+const (
+	GetGuardrailsDeployment200JSONResponseBodyUnsupportedClientActionBlock  GetGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction = "block"
+	GetGuardrailsDeployment200JSONResponseBodyUnsupportedClientActionBypass GetGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction = "bypass"
+)
+
+// Valid indicates whether the value is a known member of the GetGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction enum.
+func (e GetGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction) Valid() bool {
+	switch e {
+	case GetGuardrailsDeployment200JSONResponseBodyUnsupportedClientActionBlock:
+		return true
+	case GetGuardrailsDeployment200JSONResponseBodyUnsupportedClientActionBypass:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetGuardrailsDeployment400JSONResponseBodyErrorType.
+const (
+	GetGuardrailsDeployment400JSONResponseBodyErrorTypeApiValidationError GetGuardrailsDeployment400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the GetGuardrailsDeployment400JSONResponseBodyErrorType enum.
+func (e GetGuardrailsDeployment400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetGuardrailsDeployment400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetGuardrailsDeployment401JSONResponseBodyErrorType.
+const (
+	GetGuardrailsDeployment401JSONResponseBodyErrorTypeApiAuthenticationError GetGuardrailsDeployment401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the GetGuardrailsDeployment401JSONResponseBodyErrorType enum.
+func (e GetGuardrailsDeployment401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetGuardrailsDeployment401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetGuardrailsDeployment403JSONResponseBodyErrorType.
+const (
+	GetGuardrailsDeployment403JSONResponseBodyErrorTypeApiAuthorizationError GetGuardrailsDeployment403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the GetGuardrailsDeployment403JSONResponseBodyErrorType enum.
+func (e GetGuardrailsDeployment403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetGuardrailsDeployment403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetGuardrailsDeployment404JSONResponseBodyErrorType.
+const (
+	GetGuardrailsDeployment404JSONResponseBodyErrorTypeApiNotFoundError GetGuardrailsDeployment404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the GetGuardrailsDeployment404JSONResponseBodyErrorType enum.
+func (e GetGuardrailsDeployment404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetGuardrailsDeployment404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetGuardrailsDeployment409JSONResponseBodyErrorType.
+const (
+	GetGuardrailsDeployment409JSONResponseBodyErrorTypeApiConflictError GetGuardrailsDeployment409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the GetGuardrailsDeployment409JSONResponseBodyErrorType enum.
+func (e GetGuardrailsDeployment409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetGuardrailsDeployment409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetGuardrailsDeployment500JSONResponseBodyErrorType.
+const (
+	GetGuardrailsDeployment500JSONResponseBodyErrorTypeApiInternalServerError GetGuardrailsDeployment500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the GetGuardrailsDeployment500JSONResponseBodyErrorType enum.
+func (e GetGuardrailsDeployment500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetGuardrailsDeployment500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeploymentJSONBodyHumanApprovalMode.
+const (
+	UpdateGuardrailsDeploymentJSONBodyHumanApprovalModeBlock      UpdateGuardrailsDeploymentJSONBodyHumanApprovalMode = "block"
+	UpdateGuardrailsDeploymentJSONBodyHumanApprovalModeEverywhere UpdateGuardrailsDeploymentJSONBodyHumanApprovalMode = "everywhere"
+	UpdateGuardrailsDeploymentJSONBodyHumanApprovalModeUnattended UpdateGuardrailsDeploymentJSONBodyHumanApprovalMode = "unattended"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeploymentJSONBodyHumanApprovalMode enum.
+func (e UpdateGuardrailsDeploymentJSONBodyHumanApprovalMode) Valid() bool {
+	switch e {
+	case UpdateGuardrailsDeploymentJSONBodyHumanApprovalModeBlock:
+		return true
+	case UpdateGuardrailsDeploymentJSONBodyHumanApprovalModeEverywhere:
+		return true
+	case UpdateGuardrailsDeploymentJSONBodyHumanApprovalModeUnattended:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeploymentJSONBodyMode.
+const (
+	UpdateGuardrailsDeploymentJSONBodyModeEnforce UpdateGuardrailsDeploymentJSONBodyMode = "enforce"
+	UpdateGuardrailsDeploymentJSONBodyModeObserve UpdateGuardrailsDeploymentJSONBodyMode = "observe"
+	UpdateGuardrailsDeploymentJSONBodyModeOff     UpdateGuardrailsDeploymentJSONBodyMode = "off"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeploymentJSONBodyMode enum.
+func (e UpdateGuardrailsDeploymentJSONBodyMode) Valid() bool {
+	switch e {
+	case UpdateGuardrailsDeploymentJSONBodyModeEnforce:
+		return true
+	case UpdateGuardrailsDeploymentJSONBodyModeObserve:
+		return true
+	case UpdateGuardrailsDeploymentJSONBodyModeOff:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeploymentJSONBodyPersonApproval.
+const (
+	UpdateGuardrailsDeploymentJSONBodyPersonApprovalAsk            UpdateGuardrailsDeploymentJSONBodyPersonApproval = "ask"
+	UpdateGuardrailsDeploymentJSONBodyPersonApprovalAutoEverywhere UpdateGuardrailsDeploymentJSONBodyPersonApproval = "auto_everywhere"
+	UpdateGuardrailsDeploymentJSONBodyPersonApprovalAutoUnattended UpdateGuardrailsDeploymentJSONBodyPersonApproval = "auto_unattended"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeploymentJSONBodyPersonApproval enum.
+func (e UpdateGuardrailsDeploymentJSONBodyPersonApproval) Valid() bool {
+	switch e {
+	case UpdateGuardrailsDeploymentJSONBodyPersonApprovalAsk:
+		return true
+	case UpdateGuardrailsDeploymentJSONBodyPersonApprovalAutoEverywhere:
+		return true
+	case UpdateGuardrailsDeploymentJSONBodyPersonApprovalAutoUnattended:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeploymentJSONBodyUnapprovableBlockMode.
+const (
+	UpdateGuardrailsDeploymentJSONBodyUnapprovableBlockModeAllow  UpdateGuardrailsDeploymentJSONBodyUnapprovableBlockMode = "allow"
+	UpdateGuardrailsDeploymentJSONBodyUnapprovableBlockModeRefuse UpdateGuardrailsDeploymentJSONBodyUnapprovableBlockMode = "refuse"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeploymentJSONBodyUnapprovableBlockMode enum.
+func (e UpdateGuardrailsDeploymentJSONBodyUnapprovableBlockMode) Valid() bool {
+	switch e {
+	case UpdateGuardrailsDeploymentJSONBodyUnapprovableBlockModeAllow:
+		return true
+	case UpdateGuardrailsDeploymentJSONBodyUnapprovableBlockModeRefuse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeploymentJSONBodyUnsupportedClientAction.
+const (
+	UpdateGuardrailsDeploymentJSONBodyUnsupportedClientActionBlock  UpdateGuardrailsDeploymentJSONBodyUnsupportedClientAction = "block"
+	UpdateGuardrailsDeploymentJSONBodyUnsupportedClientActionBypass UpdateGuardrailsDeploymentJSONBodyUnsupportedClientAction = "bypass"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeploymentJSONBodyUnsupportedClientAction enum.
+func (e UpdateGuardrailsDeploymentJSONBodyUnsupportedClientAction) Valid() bool {
+	switch e {
+	case UpdateGuardrailsDeploymentJSONBodyUnsupportedClientActionBlock:
+		return true
+	case UpdateGuardrailsDeploymentJSONBodyUnsupportedClientActionBypass:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting.
+const (
+	UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingHumanApprovalMode     UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting = "humanApprovalMode"
+	UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingPersonApproval        UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting = "personApproval"
+	UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingUnapprovableBlockMode UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting = "unapprovableBlockMode"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting enum.
+func (e UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting) Valid() bool {
+	switch e {
+	case UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingHumanApprovalMode:
+		return true
+	case UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingPersonApproval:
+		return true
+	case UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingUnapprovableBlockMode:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeployment200JSONResponseBodyHumanApprovalMode.
+const (
+	UpdateGuardrailsDeployment200JSONResponseBodyHumanApprovalModeBlock      UpdateGuardrailsDeployment200JSONResponseBodyHumanApprovalMode = "block"
+	UpdateGuardrailsDeployment200JSONResponseBodyHumanApprovalModeEverywhere UpdateGuardrailsDeployment200JSONResponseBodyHumanApprovalMode = "everywhere"
+	UpdateGuardrailsDeployment200JSONResponseBodyHumanApprovalModeUnattended UpdateGuardrailsDeployment200JSONResponseBodyHumanApprovalMode = "unattended"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeployment200JSONResponseBodyHumanApprovalMode enum.
+func (e UpdateGuardrailsDeployment200JSONResponseBodyHumanApprovalMode) Valid() bool {
+	switch e {
+	case UpdateGuardrailsDeployment200JSONResponseBodyHumanApprovalModeBlock:
+		return true
+	case UpdateGuardrailsDeployment200JSONResponseBodyHumanApprovalModeEverywhere:
+		return true
+	case UpdateGuardrailsDeployment200JSONResponseBodyHumanApprovalModeUnattended:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeployment200JSONResponseBodyMode.
+const (
+	UpdateGuardrailsDeployment200JSONResponseBodyModeEnforce UpdateGuardrailsDeployment200JSONResponseBodyMode = "enforce"
+	UpdateGuardrailsDeployment200JSONResponseBodyModeObserve UpdateGuardrailsDeployment200JSONResponseBodyMode = "observe"
+	UpdateGuardrailsDeployment200JSONResponseBodyModeOff     UpdateGuardrailsDeployment200JSONResponseBodyMode = "off"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeployment200JSONResponseBodyMode enum.
+func (e UpdateGuardrailsDeployment200JSONResponseBodyMode) Valid() bool {
+	switch e {
+	case UpdateGuardrailsDeployment200JSONResponseBodyModeEnforce:
+		return true
+	case UpdateGuardrailsDeployment200JSONResponseBodyModeObserve:
+		return true
+	case UpdateGuardrailsDeployment200JSONResponseBodyModeOff:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeployment200JSONResponseBodyPersonApproval.
+const (
+	Ask            UpdateGuardrailsDeployment200JSONResponseBodyPersonApproval = "ask"
+	AutoEverywhere UpdateGuardrailsDeployment200JSONResponseBodyPersonApproval = "auto_everywhere"
+	AutoUnattended UpdateGuardrailsDeployment200JSONResponseBodyPersonApproval = "auto_unattended"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeployment200JSONResponseBodyPersonApproval enum.
+func (e UpdateGuardrailsDeployment200JSONResponseBodyPersonApproval) Valid() bool {
+	switch e {
+	case Ask:
+		return true
+	case AutoEverywhere:
+		return true
+	case AutoUnattended:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode.
+const (
+	Allow  UpdateGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode = "allow"
+	Refuse UpdateGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode = "refuse"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode enum.
+func (e UpdateGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode) Valid() bool {
+	switch e {
+	case Allow:
+		return true
+	case Refuse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction.
+const (
+	UpdateGuardrailsDeployment200JSONResponseBodyUnsupportedClientActionBlock  UpdateGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction = "block"
+	UpdateGuardrailsDeployment200JSONResponseBodyUnsupportedClientActionBypass UpdateGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction = "bypass"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction enum.
+func (e UpdateGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction) Valid() bool {
+	switch e {
+	case UpdateGuardrailsDeployment200JSONResponseBodyUnsupportedClientActionBlock:
+		return true
+	case UpdateGuardrailsDeployment200JSONResponseBodyUnsupportedClientActionBypass:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeployment400JSONResponseBodyErrorType.
+const (
+	UpdateGuardrailsDeployment400JSONResponseBodyErrorTypeApiValidationError UpdateGuardrailsDeployment400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeployment400JSONResponseBodyErrorType enum.
+func (e UpdateGuardrailsDeployment400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateGuardrailsDeployment400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeployment401JSONResponseBodyErrorType.
+const (
+	UpdateGuardrailsDeployment401JSONResponseBodyErrorTypeApiAuthenticationError UpdateGuardrailsDeployment401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeployment401JSONResponseBodyErrorType enum.
+func (e UpdateGuardrailsDeployment401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateGuardrailsDeployment401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeployment403JSONResponseBodyErrorType.
+const (
+	UpdateGuardrailsDeployment403JSONResponseBodyErrorTypeApiAuthorizationError UpdateGuardrailsDeployment403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeployment403JSONResponseBodyErrorType enum.
+func (e UpdateGuardrailsDeployment403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateGuardrailsDeployment403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeployment404JSONResponseBodyErrorType.
+const (
+	UpdateGuardrailsDeployment404JSONResponseBodyErrorTypeApiNotFoundError UpdateGuardrailsDeployment404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeployment404JSONResponseBodyErrorType enum.
+func (e UpdateGuardrailsDeployment404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateGuardrailsDeployment404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeployment409JSONResponseBodyErrorType.
+const (
+	UpdateGuardrailsDeployment409JSONResponseBodyErrorTypeApiConflictError UpdateGuardrailsDeployment409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeployment409JSONResponseBodyErrorType enum.
+func (e UpdateGuardrailsDeployment409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateGuardrailsDeployment409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateGuardrailsDeployment500JSONResponseBodyErrorType.
+const (
+	UpdateGuardrailsDeployment500JSONResponseBodyErrorTypeApiInternalServerError UpdateGuardrailsDeployment500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateGuardrailsDeployment500JSONResponseBodyErrorType enum.
+func (e UpdateGuardrailsDeployment500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateGuardrailsDeployment500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetGuardrailsPolicy400JSONResponseBodyErrorType.
 const (
 	GetGuardrailsPolicy400JSONResponseBodyErrorTypeApiValidationError GetGuardrailsPolicy400JSONResponseBodyErrorType = "api_validation_error"
@@ -37439,19 +37958,19 @@ func (e UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyDomainPreset)
 
 // Defines values for UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyEgressMode.
 const (
-	Off          UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyEgressMode = "off"
-	Restricted   UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyEgressMode = "restricted"
-	Unrestricted UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyEgressMode = "unrestricted"
+	UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyEgressModeOff          UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyEgressMode = "off"
+	UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyEgressModeRestricted   UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyEgressMode = "restricted"
+	UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyEgressModeUnrestricted UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyEgressMode = "unrestricted"
 )
 
 // Valid indicates whether the value is a known member of the UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyEgressMode enum.
 func (e UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyEgressMode) Valid() bool {
 	switch e {
-	case Off:
+	case UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyEgressModeOff:
 		return true
-	case Restricted:
+	case UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyEgressModeRestricted:
 		return true
-	case Unrestricted:
+	case UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyEgressModeUnrestricted:
 		return true
 	default:
 		return false
@@ -53858,6 +54377,109 @@ type UpdateGithubPat409JSONResponseBodyErrorType string
 // UpdateGithubPat500JSONResponseBodyErrorType defines parameters for UpdateGithubPat.
 type UpdateGithubPat500JSONResponseBodyErrorType string
 
+// GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting defines parameters for GetGuardrailsDeployment.
+type GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting string
+
+// GetGuardrailsDeployment200JSONResponseBodyHumanApprovalMode defines parameters for GetGuardrailsDeployment.
+type GetGuardrailsDeployment200JSONResponseBodyHumanApprovalMode string
+
+// GetGuardrailsDeployment200JSONResponseBodyMode defines parameters for GetGuardrailsDeployment.
+type GetGuardrailsDeployment200JSONResponseBodyMode string
+
+// GetGuardrailsDeployment200JSONResponseBodyPersonApproval defines parameters for GetGuardrailsDeployment.
+type GetGuardrailsDeployment200JSONResponseBodyPersonApproval string
+
+// GetGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode defines parameters for GetGuardrailsDeployment.
+type GetGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode string
+
+// GetGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction defines parameters for GetGuardrailsDeployment.
+type GetGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction string
+
+// GetGuardrailsDeployment400JSONResponseBodyErrorType defines parameters for GetGuardrailsDeployment.
+type GetGuardrailsDeployment400JSONResponseBodyErrorType string
+
+// GetGuardrailsDeployment401JSONResponseBodyErrorType defines parameters for GetGuardrailsDeployment.
+type GetGuardrailsDeployment401JSONResponseBodyErrorType string
+
+// GetGuardrailsDeployment403JSONResponseBodyErrorType defines parameters for GetGuardrailsDeployment.
+type GetGuardrailsDeployment403JSONResponseBodyErrorType string
+
+// GetGuardrailsDeployment404JSONResponseBodyErrorType defines parameters for GetGuardrailsDeployment.
+type GetGuardrailsDeployment404JSONResponseBodyErrorType string
+
+// GetGuardrailsDeployment409JSONResponseBodyErrorType defines parameters for GetGuardrailsDeployment.
+type GetGuardrailsDeployment409JSONResponseBodyErrorType string
+
+// GetGuardrailsDeployment500JSONResponseBodyErrorType defines parameters for GetGuardrailsDeployment.
+type GetGuardrailsDeployment500JSONResponseBodyErrorType string
+
+// UpdateGuardrailsDeploymentJSONBody defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeploymentJSONBody struct {
+	AnnotatorLlmApiKeyId     *openapi_types.UUID                                        `json:"annotatorLlmApiKeyId,omitempty"`
+	AnnotatorModelId         *openapi_types.UUID                                        `json:"annotatorModelId,omitempty"`
+	BreakTheGlassEnabled     *bool                                                      `json:"breakTheGlassEnabled,omitempty"`
+	Enabled                  *bool                                                      `json:"enabled,omitempty"`
+	EnforcedMarks            *[]string                                                  `json:"enforcedMarks,omitempty"`
+	HumanApprovalMode        *UpdateGuardrailsDeploymentJSONBodyHumanApprovalMode       `json:"humanApprovalMode,omitempty"`
+	Mode                     *UpdateGuardrailsDeploymentJSONBodyMode                    `json:"mode,omitempty"`
+	PersonApproval           *UpdateGuardrailsDeploymentJSONBodyPersonApproval          `json:"personApproval,omitempty"`
+	ReviewSummaryLlmApiKeyId *openapi_types.UUID                                        `json:"reviewSummaryLlmApiKeyId,omitempty"`
+	ReviewSummaryModelId     *openapi_types.UUID                                        `json:"reviewSummaryModelId,omitempty"`
+	UnapprovableBlockMode    *UpdateGuardrailsDeploymentJSONBodyUnapprovableBlockMode   `json:"unapprovableBlockMode,omitempty"`
+	UnsupportedClientAction  *UpdateGuardrailsDeploymentJSONBodyUnsupportedClientAction `json:"unsupportedClientAction,omitempty"`
+}
+
+// UpdateGuardrailsDeploymentJSONBodyHumanApprovalMode defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeploymentJSONBodyHumanApprovalMode string
+
+// UpdateGuardrailsDeploymentJSONBodyMode defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeploymentJSONBodyMode string
+
+// UpdateGuardrailsDeploymentJSONBodyPersonApproval defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeploymentJSONBodyPersonApproval string
+
+// UpdateGuardrailsDeploymentJSONBodyUnapprovableBlockMode defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeploymentJSONBodyUnapprovableBlockMode string
+
+// UpdateGuardrailsDeploymentJSONBodyUnsupportedClientAction defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeploymentJSONBodyUnsupportedClientAction string
+
+// UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting string
+
+// UpdateGuardrailsDeployment200JSONResponseBodyHumanApprovalMode defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeployment200JSONResponseBodyHumanApprovalMode string
+
+// UpdateGuardrailsDeployment200JSONResponseBodyMode defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeployment200JSONResponseBodyMode string
+
+// UpdateGuardrailsDeployment200JSONResponseBodyPersonApproval defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeployment200JSONResponseBodyPersonApproval string
+
+// UpdateGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode string
+
+// UpdateGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction string
+
+// UpdateGuardrailsDeployment400JSONResponseBodyErrorType defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeployment400JSONResponseBodyErrorType string
+
+// UpdateGuardrailsDeployment401JSONResponseBodyErrorType defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeployment401JSONResponseBodyErrorType string
+
+// UpdateGuardrailsDeployment403JSONResponseBodyErrorType defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeployment403JSONResponseBodyErrorType string
+
+// UpdateGuardrailsDeployment404JSONResponseBodyErrorType defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeployment404JSONResponseBodyErrorType string
+
+// UpdateGuardrailsDeployment409JSONResponseBodyErrorType defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeployment409JSONResponseBodyErrorType string
+
+// UpdateGuardrailsDeployment500JSONResponseBodyErrorType defines parameters for UpdateGuardrailsDeployment.
+type UpdateGuardrailsDeployment500JSONResponseBodyErrorType string
+
 // GetGuardrailsPolicy400JSONResponseBodyErrorType defines parameters for GetGuardrailsPolicy.
 type GetGuardrailsPolicy400JSONResponseBodyErrorType string
 
@@ -61894,6 +62516,9 @@ type CreateGithubPatJSONRequestBody CreateGithubPatJSONBody
 // UpdateGithubPatJSONRequestBody defines body for UpdateGithubPat for application/json ContentType.
 type UpdateGithubPatJSONRequestBody UpdateGithubPatJSONBody
 
+// UpdateGuardrailsDeploymentJSONRequestBody defines body for UpdateGuardrailsDeployment for application/json ContentType.
+type UpdateGuardrailsDeploymentJSONRequestBody UpdateGuardrailsDeploymentJSONBody
+
 // UpdateGuardrailsPolicyJSONRequestBody defines body for UpdateGuardrailsPolicy for application/json ContentType.
 type UpdateGuardrailsPolicyJSONRequestBody UpdateGuardrailsPolicyJSONBody
 
@@ -69323,6 +69948,14 @@ type ClientInterface interface {
 
 	UpdateGithubPat(ctx context.Context, id openapi_types.UUID, body UpdateGithubPatJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetGuardrailsDeployment request
+	GetGuardrailsDeployment(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateGuardrailsDeploymentWithBody request with any body
+	UpdateGuardrailsDeploymentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateGuardrailsDeployment(ctx context.Context, body UpdateGuardrailsDeploymentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetGuardrailsPolicy request
 	GetGuardrailsPolicy(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -71495,6 +72128,42 @@ func (c *Client) UpdateGithubPatWithBody(ctx context.Context, id openapi_types.U
 
 func (c *Client) UpdateGithubPat(ctx context.Context, id openapi_types.UUID, body UpdateGithubPatJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateGithubPatRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetGuardrailsDeployment(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetGuardrailsDeploymentRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateGuardrailsDeploymentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateGuardrailsDeploymentRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateGuardrailsDeployment(ctx context.Context, body UpdateGuardrailsDeploymentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateGuardrailsDeploymentRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -78324,6 +78993,73 @@ func NewUpdateGithubPatRequestWithBody(server string, id openapi_types.UUID, con
 	}
 
 	operationPath := fmt.Sprintf("/api/github-pats/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetGuardrailsDeploymentRequest generates requests for GetGuardrailsDeployment
+func NewGetGuardrailsDeploymentRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/guardrails-deployment")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateGuardrailsDeploymentRequest calls the generic UpdateGuardrailsDeployment builder with application/json body
+func NewUpdateGuardrailsDeploymentRequest(server string, body UpdateGuardrailsDeploymentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateGuardrailsDeploymentRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUpdateGuardrailsDeploymentRequestWithBody generates requests for UpdateGuardrailsDeployment with any type of body
+func NewUpdateGuardrailsDeploymentRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/guardrails-deployment")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -86552,6 +87288,14 @@ type ClientWithResponsesInterface interface {
 	UpdateGithubPatWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateGithubPatResponse, error)
 
 	UpdateGithubPatWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateGithubPatJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateGithubPatResponse, error)
+
+	// GetGuardrailsDeploymentWithResponse request
+	GetGuardrailsDeploymentWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetGuardrailsDeploymentResponse, error)
+
+	// UpdateGuardrailsDeploymentWithBodyWithResponse request with any body
+	UpdateGuardrailsDeploymentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateGuardrailsDeploymentResponse, error)
+
+	UpdateGuardrailsDeploymentWithResponse(ctx context.Context, body UpdateGuardrailsDeploymentJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateGuardrailsDeploymentResponse, error)
 
 	// GetGuardrailsPolicyWithResponse request
 	GetGuardrailsPolicyWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetGuardrailsPolicyResponse, error)
@@ -95678,6 +96422,191 @@ func (r UpdateGithubPatResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateGithubPatResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetGuardrailsDeploymentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		Active               bool                `json:"active"`
+		AnnotatorLlmApiKeyId *openapi_types.UUID `json:"annotatorLlmApiKeyId"`
+		AnnotatorModelId     *openapi_types.UUID `json:"annotatorModelId"`
+		BreakTheGlassEnabled bool                `json:"breakTheGlassEnabled"`
+		Enabled              bool                `json:"enabled"`
+		EnforcedMarks        []string            `json:"enforcedMarks"`
+		EnvironmentOverrides []struct {
+			Setting  GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting `json:"setting"`
+			Variable string                                                                `json:"variable"`
+		} `json:"environmentOverrides"`
+		FeatureEnabled           bool                                                              `json:"featureEnabled"`
+		HumanApprovalMode        GetGuardrailsDeployment200JSONResponseBodyHumanApprovalMode       `json:"humanApprovalMode"`
+		Mode                     GetGuardrailsDeployment200JSONResponseBodyMode                    `json:"mode"`
+		PersonApproval           GetGuardrailsDeployment200JSONResponseBodyPersonApproval          `json:"personApproval"`
+		ReviewSummaryLlmApiKeyId *openapi_types.UUID                                               `json:"reviewSummaryLlmApiKeyId"`
+		ReviewSummaryModelId     *openapi_types.UUID                                               `json:"reviewSummaryModelId"`
+		UnapprovableBlockMode    GetGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode   `json:"unapprovableBlockMode"`
+		UnsupportedClientAction  GetGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction `json:"unsupportedClientAction"`
+	}
+	JSON400 *struct {
+		Error struct {
+			InternalCode *string                                             `json:"internal_code,omitempty"`
+			Message      string                                              `json:"message"`
+			Type         GetGuardrailsDeployment400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                                             `json:"internal_code,omitempty"`
+			Message      string                                              `json:"message"`
+			Type         GetGuardrailsDeployment401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]interface{}                             `json:"details,omitempty"`
+			InternalCode *string                                             `json:"internal_code,omitempty"`
+			Message      string                                              `json:"message"`
+			Type         GetGuardrailsDeployment403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                                             `json:"internal_code,omitempty"`
+			Message      string                                              `json:"message"`
+			Type         GetGuardrailsDeployment404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                                             `json:"internal_code,omitempty"`
+			Message      string                                              `json:"message"`
+			Type         GetGuardrailsDeployment409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                                             `json:"internal_code,omitempty"`
+			Message      string                                              `json:"message"`
+			Type         GetGuardrailsDeployment500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// Status returns HTTPResponse.Status
+func (r GetGuardrailsDeploymentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetGuardrailsDeploymentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetGuardrailsDeploymentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateGuardrailsDeploymentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		Active               bool                `json:"active"`
+		AnnotatorLlmApiKeyId *openapi_types.UUID `json:"annotatorLlmApiKeyId"`
+		AnnotatorModelId     *openapi_types.UUID `json:"annotatorModelId"`
+		BreakTheGlassEnabled bool                `json:"breakTheGlassEnabled"`
+		Enabled              bool                `json:"enabled"`
+		EnforcedMarks        []string            `json:"enforcedMarks"`
+		EnvironmentOverrides []struct {
+			Setting  UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting `json:"setting"`
+			Variable string                                                                   `json:"variable"`
+		} `json:"environmentOverrides"`
+		FeatureEnabled           bool                                                                 `json:"featureEnabled"`
+		HumanApprovalMode        UpdateGuardrailsDeployment200JSONResponseBodyHumanApprovalMode       `json:"humanApprovalMode"`
+		Mode                     UpdateGuardrailsDeployment200JSONResponseBodyMode                    `json:"mode"`
+		PersonApproval           UpdateGuardrailsDeployment200JSONResponseBodyPersonApproval          `json:"personApproval"`
+		ReviewSummaryLlmApiKeyId *openapi_types.UUID                                                  `json:"reviewSummaryLlmApiKeyId"`
+		ReviewSummaryModelId     *openapi_types.UUID                                                  `json:"reviewSummaryModelId"`
+		UnapprovableBlockMode    UpdateGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode   `json:"unapprovableBlockMode"`
+		UnsupportedClientAction  UpdateGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction `json:"unsupportedClientAction"`
+		Warnings                 []string                                                             `json:"warnings"`
+	}
+	JSON400 *struct {
+		Error struct {
+			InternalCode *string                                                `json:"internal_code,omitempty"`
+			Message      string                                                 `json:"message"`
+			Type         UpdateGuardrailsDeployment400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                                                `json:"internal_code,omitempty"`
+			Message      string                                                 `json:"message"`
+			Type         UpdateGuardrailsDeployment401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]interface{}                                `json:"details,omitempty"`
+			InternalCode *string                                                `json:"internal_code,omitempty"`
+			Message      string                                                 `json:"message"`
+			Type         UpdateGuardrailsDeployment403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                                                `json:"internal_code,omitempty"`
+			Message      string                                                 `json:"message"`
+			Type         UpdateGuardrailsDeployment404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                                                `json:"internal_code,omitempty"`
+			Message      string                                                 `json:"message"`
+			Type         UpdateGuardrailsDeployment409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                                                `json:"internal_code,omitempty"`
+			Message      string                                                 `json:"message"`
+			Type         UpdateGuardrailsDeployment500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateGuardrailsDeploymentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateGuardrailsDeploymentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateGuardrailsDeploymentResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -114253,6 +115182,32 @@ func (c *ClientWithResponses) UpdateGithubPatWithResponse(ctx context.Context, i
 	return ParseUpdateGithubPatResponse(rsp)
 }
 
+// GetGuardrailsDeploymentWithResponse request returning *GetGuardrailsDeploymentResponse
+func (c *ClientWithResponses) GetGuardrailsDeploymentWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetGuardrailsDeploymentResponse, error) {
+	rsp, err := c.GetGuardrailsDeployment(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetGuardrailsDeploymentResponse(rsp)
+}
+
+// UpdateGuardrailsDeploymentWithBodyWithResponse request with arbitrary body returning *UpdateGuardrailsDeploymentResponse
+func (c *ClientWithResponses) UpdateGuardrailsDeploymentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateGuardrailsDeploymentResponse, error) {
+	rsp, err := c.UpdateGuardrailsDeploymentWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateGuardrailsDeploymentResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateGuardrailsDeploymentWithResponse(ctx context.Context, body UpdateGuardrailsDeploymentJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateGuardrailsDeploymentResponse, error) {
+	rsp, err := c.UpdateGuardrailsDeployment(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateGuardrailsDeploymentResponse(rsp)
+}
+
 // GetGuardrailsPolicyWithResponse request returning *GetGuardrailsPolicyResponse
 func (c *ClientWithResponses) GetGuardrailsPolicyWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetGuardrailsPolicyResponse, error) {
 	rsp, err := c.GetGuardrailsPolicy(ctx, reqEditors...)
@@ -127637,6 +128592,255 @@ func ParseUpdateGithubPatResponse(rsp *http.Response) (*UpdateGithubPatResponse,
 				InternalCode *string                                     `json:"internal_code,omitempty"`
 				Message      string                                      `json:"message"`
 				Type         UpdateGithubPat500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetGuardrailsDeploymentResponse parses an HTTP response from a GetGuardrailsDeploymentWithResponse call
+func ParseGetGuardrailsDeploymentResponse(rsp *http.Response) (*GetGuardrailsDeploymentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetGuardrailsDeploymentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Active               bool                `json:"active"`
+			AnnotatorLlmApiKeyId *openapi_types.UUID `json:"annotatorLlmApiKeyId"`
+			AnnotatorModelId     *openapi_types.UUID `json:"annotatorModelId"`
+			BreakTheGlassEnabled bool                `json:"breakTheGlassEnabled"`
+			Enabled              bool                `json:"enabled"`
+			EnforcedMarks        []string            `json:"enforcedMarks"`
+			EnvironmentOverrides []struct {
+				Setting  GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting `json:"setting"`
+				Variable string                                                                `json:"variable"`
+			} `json:"environmentOverrides"`
+			FeatureEnabled           bool                                                              `json:"featureEnabled"`
+			HumanApprovalMode        GetGuardrailsDeployment200JSONResponseBodyHumanApprovalMode       `json:"humanApprovalMode"`
+			Mode                     GetGuardrailsDeployment200JSONResponseBodyMode                    `json:"mode"`
+			PersonApproval           GetGuardrailsDeployment200JSONResponseBodyPersonApproval          `json:"personApproval"`
+			ReviewSummaryLlmApiKeyId *openapi_types.UUID                                               `json:"reviewSummaryLlmApiKeyId"`
+			ReviewSummaryModelId     *openapi_types.UUID                                               `json:"reviewSummaryModelId"`
+			UnapprovableBlockMode    GetGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode   `json:"unapprovableBlockMode"`
+			UnsupportedClientAction  GetGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction `json:"unsupportedClientAction"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                             `json:"internal_code,omitempty"`
+				Message      string                                              `json:"message"`
+				Type         GetGuardrailsDeployment400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                             `json:"internal_code,omitempty"`
+				Message      string                                              `json:"message"`
+				Type         GetGuardrailsDeployment401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]interface{}                             `json:"details,omitempty"`
+				InternalCode *string                                             `json:"internal_code,omitempty"`
+				Message      string                                              `json:"message"`
+				Type         GetGuardrailsDeployment403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                             `json:"internal_code,omitempty"`
+				Message      string                                              `json:"message"`
+				Type         GetGuardrailsDeployment404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                             `json:"internal_code,omitempty"`
+				Message      string                                              `json:"message"`
+				Type         GetGuardrailsDeployment409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                             `json:"internal_code,omitempty"`
+				Message      string                                              `json:"message"`
+				Type         GetGuardrailsDeployment500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateGuardrailsDeploymentResponse parses an HTTP response from a UpdateGuardrailsDeploymentWithResponse call
+func ParseUpdateGuardrailsDeploymentResponse(rsp *http.Response) (*UpdateGuardrailsDeploymentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateGuardrailsDeploymentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Active               bool                `json:"active"`
+			AnnotatorLlmApiKeyId *openapi_types.UUID `json:"annotatorLlmApiKeyId"`
+			AnnotatorModelId     *openapi_types.UUID `json:"annotatorModelId"`
+			BreakTheGlassEnabled bool                `json:"breakTheGlassEnabled"`
+			Enabled              bool                `json:"enabled"`
+			EnforcedMarks        []string            `json:"enforcedMarks"`
+			EnvironmentOverrides []struct {
+				Setting  UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting `json:"setting"`
+				Variable string                                                                   `json:"variable"`
+			} `json:"environmentOverrides"`
+			FeatureEnabled           bool                                                                 `json:"featureEnabled"`
+			HumanApprovalMode        UpdateGuardrailsDeployment200JSONResponseBodyHumanApprovalMode       `json:"humanApprovalMode"`
+			Mode                     UpdateGuardrailsDeployment200JSONResponseBodyMode                    `json:"mode"`
+			PersonApproval           UpdateGuardrailsDeployment200JSONResponseBodyPersonApproval          `json:"personApproval"`
+			ReviewSummaryLlmApiKeyId *openapi_types.UUID                                                  `json:"reviewSummaryLlmApiKeyId"`
+			ReviewSummaryModelId     *openapi_types.UUID                                                  `json:"reviewSummaryModelId"`
+			UnapprovableBlockMode    UpdateGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode   `json:"unapprovableBlockMode"`
+			UnsupportedClientAction  UpdateGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction `json:"unsupportedClientAction"`
+			Warnings                 []string                                                             `json:"warnings"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                `json:"internal_code,omitempty"`
+				Message      string                                                 `json:"message"`
+				Type         UpdateGuardrailsDeployment400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                `json:"internal_code,omitempty"`
+				Message      string                                                 `json:"message"`
+				Type         UpdateGuardrailsDeployment401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]interface{}                                `json:"details,omitempty"`
+				InternalCode *string                                                `json:"internal_code,omitempty"`
+				Message      string                                                 `json:"message"`
+				Type         UpdateGuardrailsDeployment403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                `json:"internal_code,omitempty"`
+				Message      string                                                 `json:"message"`
+				Type         UpdateGuardrailsDeployment404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                `json:"internal_code,omitempty"`
+				Message      string                                                 `json:"message"`
+				Type         UpdateGuardrailsDeployment409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                `json:"internal_code,omitempty"`
+				Message      string                                                 `json:"message"`
+				Type         UpdateGuardrailsDeployment500JSONResponseBodyErrorType `json:"type"`
 			} `json:"error"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
