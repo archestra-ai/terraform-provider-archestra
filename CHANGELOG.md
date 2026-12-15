@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.22.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.21.0...v3.22.0) (2026-12-15)
+
+
+### Features
+
+* let archestra_schedule omit name for a platform-chosen one; sync platform API to 1.6.0-rc.1 ([#346](https://github.com/archestra-ai/terraform-provider-archestra/issues/346)) ([567860e](https://github.com/archestra-ai/terraform-provider-archestra/commit/567860ee73dd1e6bb4175b90dd8265de8dd19f3e))
+* set the guardrails annotator's model on archestra_organization_settings ([#348](https://github.com/archestra-ai/terraform-provider-archestra/issues/348)) ([6fcfa89](https://github.com/archestra-ai/terraform-provider-archestra/commit/6fcfa89c7451650c196df3774b00a1683cd5b7e3))
+
 ## [3.21.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.20.0...v3.21.0) (2026-12-14)
 
 
