@@ -30,6 +30,7 @@ Manages organization settings in Archestra. This is a singleton resource — onl
 #   archestra_agent.support                 (used by default_agent_id)
 #   archestra_environment.production        (default environment)
 #   archestra_team.engineering              (default agent access)
+#   data.archestra_model.annotator          (guardrails annotator model)
 #
 # See examples/resources/archestra_model_provider/ and
 # examples/resources/archestra_agent/ for matching declarations.
@@ -66,6 +67,15 @@ resource "archestra_organization_settings" "main" {
   # Objects with this label are read-only in the app; only a service account,
   # such as the one running this configuration, can change them.
   iac_managed_label = { key = "managed-by", value = "terraform" }
+
+  # --- Guardrails ---
+  # The annotator reads every tool call the guardrails policy sends to it, so
+  # a small, fast model keeps its cost and latency down. The model is the id of
+  # an archestra_model data source.
+  guardrails = {
+    annotator_model_id       = data.archestra_model.annotator.id
+    annotator_llm_api_key_id = archestra_model_provider.inline.id
+  }
 
   default_llm_api_key_id = archestra_model_provider.inline.id
   default_agent_id       = archestra_agent.support.id
@@ -169,6 +179,7 @@ resource "archestra_organization_settings" "main" {
 - `favicon` (String) Base64 encoded favicon image for the organization
 - `font` (String) Custom font for the organization UI
 - `footer_text` (String) Custom footer text displayed in the UI
+- `guardrails` (Attributes) Guardrails settings. Omit to leave them unmanaged; `{}` returns the annotator to the organization's default model. (see [below for nested schema](#nestedatt--guardrails))
 - `iac_managed_label` (Attributes) The label that marks objects as managed as code, such as `managed-by = terraform`. Every object carrying it (agents, teams, skills, keys and the rest of the labelled objects) is read-only in the app, though anyone can still use it: only a service account can change it, delete it, or remove the label. Put the same label on the objects this configuration manages, and run Terraform with a service account token. Only an administrator or a service account can change this setting. Omit to leave it unmanaged. (see [below for nested schema](#nestedatt--iac_managed_label))
 - `icon_logo` (String) Base64 encoded icon logo image for the organization
 - `icon_logo_dark` (String) Icon logo displayed in dark mode.
@@ -583,6 +594,15 @@ Optional:
 - `knowledge_connectors` (String) Default deployment environment UUID for this resource kind. Set an empty string to use the implicit Default environment; omit to preserve.
 - `mcp_gateways` (String) Default deployment environment UUID for this resource kind. Set an empty string to use the implicit Default environment; omit to preserve.
 - `mcp_registry` (String) Default deployment environment UUID for this resource kind. Set an empty string to use the implicit Default environment; omit to preserve.
+
+
+<a id="nestedatt--guardrails"></a>
+### Nested Schema for `guardrails`
+
+Optional:
+
+- `annotator_llm_api_key_id` (String) ID of the provider key the annotator's model is reached through. Set together with `annotator_model_id`.
+- `annotator_model_id` (String) Database UUID of the model the guardrails annotator uses, the `id` of an `archestra_model`; unset follows the organization's default. Set together with `annotator_llm_api_key_id`.
 
 
 <a id="nestedatt--iac_managed_label"></a>

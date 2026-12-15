@@ -52,6 +52,7 @@ type OrganizationSettingsResourceModel struct {
 	AllowToolAutoAssignment                  types.Bool           `tfsdk:"allow_tool_auto_assignment"`
 	OcrChatApiKeyId                          types.String         `tfsdk:"ocr_chat_api_key_id"`
 	LogArchiveBlobProviderID                 types.String         `tfsdk:"log_archive_blob_provider_id"`
+	Guardrails                               types.Object         `tfsdk:"guardrails"`
 	OcrModel                                 types.String         `tfsdk:"ocr_model"`
 	KbBm25K1                                 types.Float64        `tfsdk:"kb_bm25_k1"`
 	KbBm25B                                  types.Float64        `tfsdk:"kb_bm25_b"`
@@ -403,6 +404,7 @@ func (r *OrganizationSettingsResource) Schema(ctx context.Context, req resource.
 	}
 	resp.Schema.Attributes["default_permissions"] = defaultPermissionsAttribute()
 	resp.Schema.Attributes[logArchiveAttribute] = logArchiveBlobProviderAttribute()
+	resp.Schema.Attributes[guardrailsAttribute] = guardrailsSettingsAttribute()
 	resp.Schema.Attributes[iacManagedLabelAttribute] = iacManagedLabelSchemaAttribute()
 	for name, attribute := range currentOrganizationAttributes() {
 		resp.Schema.Attributes[name] = attribute
@@ -463,6 +465,10 @@ func (r *OrganizationSettingsResource) Create(ctx context.Context, req resource.
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	r.applyGuardrails(ctx, req.Plan.Raw, prior, &resp.Diagnostics)
+	if resp.Diagnostics.HasError() {
+		return
+	}
 	r.readOrganization(ctx, &data, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
@@ -511,6 +517,10 @@ func (r *OrganizationSettingsResource) Update(ctx context.Context, req resource.
 		return
 	}
 	r.applyLogArchive(ctx, req.Plan.Raw, req.State.Raw, &resp.Diagnostics)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	r.applyGuardrails(ctx, req.Plan.Raw, req.State.Raw, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -697,6 +707,9 @@ func (r *OrganizationSettingsResource) readOrganization(ctx context.Context, dat
 			}
 			if !diags.HasError() {
 				r.readLogArchive(ctx, data, diags)
+			}
+			if !diags.HasError() {
+				r.readGuardrails(ctx, data, diags)
 			}
 		}
 	}()
