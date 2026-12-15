@@ -68,7 +68,7 @@ func TestGuardrailsSettingsCalls(t *testing.T) {
 	}
 	data.Guardrails = types.ObjectValueMust(guardrailsAttrTypes, map[string]attr.Value{"annotator_model_id": types.StringUnknown(), "annotator_llm_api_key_id": types.StringUnknown()})
 	r.readGuardrails(ctx, &data, &diags)
-	if got := data.Guardrails.Attributes(); diags.HasError() || got["annotator_model_id"].(types.String).ValueString() != model || got["annotator_llm_api_key_id"].(types.String).ValueString() != key {
+	if got := data.Guardrails.Attributes(); diags.HasError() || !got["annotator_model_id"].Equal(types.StringValue(model)) || !got["annotator_llm_api_key_id"].Equal(types.StringValue(key)) {
 		t.Fatalf("read %v, diags %v", data.Guardrails, diags)
 	}
 
