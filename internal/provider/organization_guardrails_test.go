@@ -166,6 +166,8 @@ resource "archestra_organization_settings" "test" {
 			resource.TestCheckNoResourceAttr(name, "guardrails.annotator_llm_api_key_id"),
 		)},
 		{Config: cleared, ConfigPlanChecks: empty},
+		// Dropping the block only takes it out of state.
+		{Config: config(""), Check: resource.TestCheckNoResourceAttr(name, "guardrails.%")},
 		{Config: config(""), ConfigPlanChecks: empty},
 	}})
 }
