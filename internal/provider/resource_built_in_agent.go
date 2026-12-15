@@ -290,10 +290,12 @@ func (r *BuiltInAgentResource) flatten(data *BuiltInAgentResourceModel, body []b
 func (r *BuiltInAgentResource) idByName(ctx context.Context, name string, diags *diag.Diagnostics) uuid.UUID {
 	limit, offset := 100, 0
 	kind := client.GetAgentsParamsAgentType("agent")
-	includeBuiltIn := true
+	// Only the built-in agents: an organization can have tens of thousands of
+	// ordinary ones, and paging through them all times out.
+	scope := client.GetAgentsParamsScopeBuiltIn
 	var found []string
 	for {
-		response, err := r.client.GetAgentsWithResponse(ctx, &client.GetAgentsParams{AgentType: &kind, IncludeBuiltIn: &includeBuiltIn, Limit: &limit, Offset: &offset})
+		response, err := r.client.GetAgentsWithResponse(ctx, &client.GetAgentsParams{AgentType: &kind, Scope: &scope, Limit: &limit, Offset: &offset})
 		if err != nil {
 			diags.AddError("API Error", fmt.Sprintf("Unable to list agents: %s", err))
 			return uuid.Nil
