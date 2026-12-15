@@ -70,6 +70,7 @@ esac
             self.assertIn('http://localhost:19000', commands)
             self.assertIn('child ', commands)
             self.assertLess(commands.index('child bootstrap-vault.sh'), commands.index('helm '))
+            self.assertLess(commands.index('child bootstrap-agent-sandbox.sh'), commands.index('helm '))
             self.assertEqual(original.read_text(), 'preserve-current-context')
             env['FAIL_IMAGE_IMPORT'] = '1'
             subprocess.run(['bash', str(scripts / 'bootstrap-local-stack.sh')], env=env, check=True, capture_output=True)

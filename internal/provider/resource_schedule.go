@@ -24,6 +24,7 @@ import (
 
 var _ resource.Resource = &ScheduleTriggerResource{}
 var _ resource.ResourceWithImportState = &ScheduleTriggerResource{}
+var _ resource.ResourceWithValidateConfig = &ScheduleTriggerResource{}
 
 func NewScheduleTriggerResource() resource.Resource {
 	return &ScheduleTriggerResource{}
@@ -80,9 +81,11 @@ func (r *ScheduleTriggerResource) Schema(_ context.Context, _ resource.SchemaReq
 				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
 			"name": schema.StringAttribute{
-				Required:            true,
-				MarkdownDescription: "Human-readable name of the trigger.",
+				Optional:            true,
+				Computed:            true,
+				MarkdownDescription: "Human-readable name of the trigger. Omit to have the platform name it after the agent, numbered when the project already holds that name. Required when `project_id` is omitted.",
 				Validators:          []validator.String{stringvalidator.LengthAtLeast(1)},
+				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
 			"agent_id": schema.StringAttribute{
 				Required:            true,
@@ -124,6 +127,24 @@ func (r *ScheduleTriggerResource) Schema(_ context.Context, _ resource.SchemaReq
 				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
 		},
+	}
+}
+
+// ValidateConfig requires a name without a project: the platform names the
+// private project it creates after the schedule.
+func (r *ScheduleTriggerResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
+	var projectID, name types.String
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("project_id"), &projectID)...)
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("name"), &name)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	if projectID.IsNull() && name.IsNull() {
+		resp.Diagnostics.AddAttributeError(
+			path.Root("name"),
+			"Missing Schedule Name",
+			"Set `name` when `project_id` is omitted: the platform names the project it creates for the schedule after the schedule.",
+		)
 	}
 }
 

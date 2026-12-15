@@ -149,6 +149,11 @@ if [ -z "$existing_backend" ]; then
   ARCHESTRA_SKIP_BACKEND_RESTART=true "${SCRIPT_DIR}/bootstrap-vault.sh"
 fi
 
+# Agent Runtime acceptance requires the same real controller CI installs.
+# Install it while the node is idle: once the platform sees the sandbox CRDs it
+# starts its agent image pulls, and the controller's own pull queues behind them.
+"${SCRIPT_DIR}/bootstrap-agent-sandbox.sh"
+
 # 3. Helm install/upgrade the platform chart with the same values CI uses.
 log "Helm installing ${HELM_RELEASE} (chart ${ARCHESTRA_VERSION})..."
 helm upgrade --install "$HELM_RELEASE" "$HELM_CHART_OCI" \
@@ -177,9 +182,6 @@ while :; do
   [ "$(date +%s)" -lt "$deadline" ] || { log "backend never became reachable"; exit 1; }
   sleep 2
 done
-
-# Agent Runtime acceptance requires the same real controller CI installs.
-"${SCRIPT_DIR}/bootstrap-agent-sandbox.sh"
 
 # 7. Seed an Ollama provider key so the LLM model tests find at least one model.
 api_key=$("${SCRIPT_DIR}/bootstrap-api-key.sh")

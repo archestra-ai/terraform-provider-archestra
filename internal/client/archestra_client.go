@@ -15119,9 +15119,8 @@ func (e UpdateGithubPat500JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting.
 const (
-	GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingHumanApprovalMode     GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting = "humanApprovalMode"
-	GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingPersonApproval        GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting = "personApproval"
-	GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingUnapprovableBlockMode GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting = "unapprovableBlockMode"
+	GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingHumanApprovalMode GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting = "humanApprovalMode"
+	GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingPersonApproval    GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting = "personApproval"
 )
 
 // Valid indicates whether the value is a known member of the GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting enum.
@@ -15130,8 +15129,6 @@ func (e GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting) V
 	case GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingHumanApprovalMode:
 		return true
 	case GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingPersonApproval:
-		return true
-	case GetGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingUnapprovableBlockMode:
 		return true
 	default:
 		return false
@@ -15428,9 +15425,8 @@ func (e UpdateGuardrailsDeploymentJSONBodyUnsupportedClientAction) Valid() bool 
 
 // Defines values for UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting.
 const (
-	UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingHumanApprovalMode     UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting = "humanApprovalMode"
-	UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingPersonApproval        UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting = "personApproval"
-	UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingUnapprovableBlockMode UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting = "unapprovableBlockMode"
+	UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingHumanApprovalMode UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting = "humanApprovalMode"
+	UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingPersonApproval    UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting = "personApproval"
 )
 
 // Valid indicates whether the value is a known member of the UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting enum.
@@ -15439,8 +15435,6 @@ func (e UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSetting
 	case UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingHumanApprovalMode:
 		return true
 	case UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingPersonApproval:
-		return true
-	case UpdateGuardrailsDeployment200JSONResponseBodyEnvironmentOverridesSettingUnapprovableBlockMode:
 		return true
 	default:
 		return false
@@ -54417,7 +54411,6 @@ type GetGuardrailsDeployment500JSONResponseBodyErrorType string
 type UpdateGuardrailsDeploymentJSONBody struct {
 	AnnotatorLlmApiKeyId     *openapi_types.UUID                                        `json:"annotatorLlmApiKeyId,omitempty"`
 	AnnotatorModelId         *openapi_types.UUID                                        `json:"annotatorModelId,omitempty"`
-	BreakTheGlassEnabled     *bool                                                      `json:"breakTheGlassEnabled,omitempty"`
 	Enabled                  *bool                                                      `json:"enabled,omitempty"`
 	EnforcedMarks            *[]string                                                  `json:"enforcedMarks,omitempty"`
 	HumanApprovalMode        *UpdateGuardrailsDeploymentJSONBodyHumanApprovalMode       `json:"humanApprovalMode,omitempty"`
@@ -60753,9 +60746,9 @@ type CreateScheduleTriggerJSONBody struct {
 	CronExpression  string              `json:"cronExpression"`
 	Enabled         *bool               `json:"enabled,omitempty"`
 	MessageTemplate string              `json:"messageTemplate"`
-	Name            string              `json:"name"`
+	Name            *string             `json:"name,omitempty"`
 
-	// ProjectId Project that holds the schedule. Omit to create a private project named after the schedule; agentId is then required.
+	// ProjectId Project that holds the schedule. Omit to create a private project named after the schedule; agentId and name are then required.
 	ProjectId *openapi_types.UUID `json:"projectId,omitempty"`
 	Timezone  string              `json:"timezone"`
 }
@@ -96435,7 +96428,6 @@ type GetGuardrailsDeploymentResponse struct {
 		Active               bool                `json:"active"`
 		AnnotatorLlmApiKeyId *openapi_types.UUID `json:"annotatorLlmApiKeyId"`
 		AnnotatorModelId     *openapi_types.UUID `json:"annotatorModelId"`
-		BreakTheGlassEnabled bool                `json:"breakTheGlassEnabled"`
 		Enabled              bool                `json:"enabled"`
 		EnforcedMarks        []string            `json:"enforcedMarks"`
 		EnvironmentOverrides []struct {
@@ -96527,7 +96519,6 @@ type UpdateGuardrailsDeploymentResponse struct {
 		Active               bool                `json:"active"`
 		AnnotatorLlmApiKeyId *openapi_types.UUID `json:"annotatorLlmApiKeyId"`
 		AnnotatorModelId     *openapi_types.UUID `json:"annotatorModelId"`
-		BreakTheGlassEnabled bool                `json:"breakTheGlassEnabled"`
 		Enabled              bool                `json:"enabled"`
 		EnforcedMarks        []string            `json:"enforcedMarks"`
 		EnvironmentOverrides []struct {
@@ -109668,9 +109659,10 @@ type CreateScheduleTriggerResponse struct {
 		} `json:"actor,omitempty"`
 		ActorUserId string `json:"actorUserId"`
 		Agent       *struct {
-			AgentType *string `json:"agentType"`
-			Id        string  `json:"id"`
-			Name      *string `json:"name"`
+			AgentType   *string `json:"agentType"`
+			Id          string  `json:"id"`
+			Name        *string `json:"name"`
+			UsesRuntime bool    `json:"usesRuntime"`
 		} `json:"agent,omitempty"`
 		AgentId         openapi_types.UUID  `json:"agentId"`
 		CreatedAt       time.Time           `json:"createdAt"`
@@ -109839,9 +109831,10 @@ type GetScheduleTriggerResponse struct {
 		} `json:"actor,omitempty"`
 		ActorUserId string `json:"actorUserId"`
 		Agent       *struct {
-			AgentType *string `json:"agentType"`
-			Id        string  `json:"id"`
-			Name      *string `json:"name"`
+			AgentType   *string `json:"agentType"`
+			Id          string  `json:"id"`
+			Name        *string `json:"name"`
+			UsesRuntime bool    `json:"usesRuntime"`
 		} `json:"agent,omitempty"`
 		AgentId         openapi_types.UUID  `json:"agentId"`
 		CreatedAt       time.Time           `json:"createdAt"`
@@ -109935,9 +109928,10 @@ type UpdateScheduleTriggerResponse struct {
 		} `json:"actor,omitempty"`
 		ActorUserId string `json:"actorUserId"`
 		Agent       *struct {
-			AgentType *string `json:"agentType"`
-			Id        string  `json:"id"`
-			Name      *string `json:"name"`
+			AgentType   *string `json:"agentType"`
+			Id          string  `json:"id"`
+			Name        *string `json:"name"`
+			UsesRuntime bool    `json:"usesRuntime"`
 		} `json:"agent,omitempty"`
 		AgentId         openapi_types.UUID  `json:"agentId"`
 		CreatedAt       time.Time           `json:"createdAt"`
@@ -128620,7 +128614,6 @@ func ParseGetGuardrailsDeploymentResponse(rsp *http.Response) (*GetGuardrailsDep
 			Active               bool                `json:"active"`
 			AnnotatorLlmApiKeyId *openapi_types.UUID `json:"annotatorLlmApiKeyId"`
 			AnnotatorModelId     *openapi_types.UUID `json:"annotatorModelId"`
-			BreakTheGlassEnabled bool                `json:"breakTheGlassEnabled"`
 			Enabled              bool                `json:"enabled"`
 			EnforcedMarks        []string            `json:"enforcedMarks"`
 			EnvironmentOverrides []struct {
@@ -128744,7 +128737,6 @@ func ParseUpdateGuardrailsDeploymentResponse(rsp *http.Response) (*UpdateGuardra
 			Active               bool                `json:"active"`
 			AnnotatorLlmApiKeyId *openapi_types.UUID `json:"annotatorLlmApiKeyId"`
 			AnnotatorModelId     *openapi_types.UUID `json:"annotatorModelId"`
-			BreakTheGlassEnabled bool                `json:"breakTheGlassEnabled"`
 			Enabled              bool                `json:"enabled"`
 			EnforcedMarks        []string            `json:"enforcedMarks"`
 			EnvironmentOverrides []struct {
@@ -145456,9 +145448,10 @@ func ParseCreateScheduleTriggerResponse(rsp *http.Response) (*CreateScheduleTrig
 			} `json:"actor,omitempty"`
 			ActorUserId string `json:"actorUserId"`
 			Agent       *struct {
-				AgentType *string `json:"agentType"`
-				Id        string  `json:"id"`
-				Name      *string `json:"name"`
+				AgentType   *string `json:"agentType"`
+				Id          string  `json:"id"`
+				Name        *string `json:"name"`
+				UsesRuntime bool    `json:"usesRuntime"`
 			} `json:"agent,omitempty"`
 			AgentId         openapi_types.UUID  `json:"agentId"`
 			CreatedAt       time.Time           `json:"createdAt"`
@@ -145691,9 +145684,10 @@ func ParseGetScheduleTriggerResponse(rsp *http.Response) (*GetScheduleTriggerRes
 			} `json:"actor,omitempty"`
 			ActorUserId string `json:"actorUserId"`
 			Agent       *struct {
-				AgentType *string `json:"agentType"`
-				Id        string  `json:"id"`
-				Name      *string `json:"name"`
+				AgentType   *string `json:"agentType"`
+				Id          string  `json:"id"`
+				Name        *string `json:"name"`
+				UsesRuntime bool    `json:"usesRuntime"`
 			} `json:"agent,omitempty"`
 			AgentId         openapi_types.UUID  `json:"agentId"`
 			CreatedAt       time.Time           `json:"createdAt"`
@@ -145819,9 +145813,10 @@ func ParseUpdateScheduleTriggerResponse(rsp *http.Response) (*UpdateScheduleTrig
 			} `json:"actor,omitempty"`
 			ActorUserId string `json:"actorUserId"`
 			Agent       *struct {
-				AgentType *string `json:"agentType"`
-				Id        string  `json:"id"`
-				Name      *string `json:"name"`
+				AgentType   *string `json:"agentType"`
+				Id          string  `json:"id"`
+				Name        *string `json:"name"`
+				UsesRuntime bool    `json:"usesRuntime"`
 			} `json:"agent,omitempty"`
 			AgentId         openapi_types.UUID  `json:"agentId"`
 			CreatedAt       time.Time           `json:"createdAt"`
