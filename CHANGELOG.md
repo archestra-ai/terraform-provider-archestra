@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.22.1](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.22.0...v3.22.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **built_in_agent:** find the agent among built-in agents only ([#349](https://github.com/archestra-ai/terraform-provider-archestra/issues/349)) ([fde58ae](https://github.com/archestra-ai/terraform-provider-archestra/commit/fde58aee7fa4ab55e59bcbd3cebd1c6787090cca))
+
 ## [3.22.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.21.0...v3.22.0) (2026-12-15)
 
 
