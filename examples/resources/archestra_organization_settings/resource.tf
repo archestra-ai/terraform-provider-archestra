@@ -5,6 +5,7 @@
 #   archestra_agent.support                 (used by default_agent_id)
 #   archestra_environment.production        (default environment)
 #   archestra_team.engineering              (default agent access)
+#   data.archestra_model.annotator          (guardrails annotator model)
 #
 # See examples/resources/archestra_model_provider/ and
 # examples/resources/archestra_agent/ for matching declarations.
@@ -41,6 +42,15 @@ resource "archestra_organization_settings" "main" {
   # Objects with this label are read-only in the app; only a service account,
   # such as the one running this configuration, can change them.
   iac_managed_label = { key = "managed-by", value = "terraform" }
+
+  # --- Guardrails ---
+  # The annotator reads every tool call the guardrails policy sends to it, so
+  # a small, fast model keeps its cost and latency down. The model is the id of
+  # an archestra_model data source.
+  guardrails = {
+    annotator_model_id       = data.archestra_model.annotator.id
+    annotator_llm_api_key_id = archestra_model_provider.inline.id
+  }
 
   default_llm_api_key_id = archestra_model_provider.inline.id
   default_agent_id       = archestra_agent.support.id
