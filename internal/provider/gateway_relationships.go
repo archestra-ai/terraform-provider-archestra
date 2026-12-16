@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/objectplanmodifier"
@@ -22,9 +23,10 @@ type gatewayInlineSkills struct {
 	Mode        types.String `tfsdk:"mode"`
 	IDs         types.Set    `tfsdk:"ids"`
 	ExcludedIDs types.Set    `tfsdk:"excluded_ids"`
+	McpSkills   types.Set    `tfsdk:"mcp_skills"`
 }
 
-var gatewayInlineSkillsType = types.ObjectType{AttrTypes: map[string]attr.Type{"mode": types.StringType, "ids": types.SetType{ElemType: types.StringType}, "excluded_ids": types.SetType{ElemType: types.StringType}}}
+var gatewayInlineSkillsType = types.ObjectType{AttrTypes: map[string]attr.Type{"mode": types.StringType, "ids": types.SetType{ElemType: types.StringType}, "excluded_ids": types.SetType{ElemType: types.StringType}, "mcp_skills": types.SetType{ElemType: gatewayMcpSkillObjectType}}}
 
 func gatewayRelationshipAttributes() map[string]schema.Attribute {
 	attributes := agentRelationshipAttributes()
@@ -38,6 +40,7 @@ func gatewayRelationshipAttributes() map[string]schema.Attribute {
 		"mode":         schema.StringAttribute{Required: true, MarkdownDescription: "Publish all eligible skills automatically, or use the explicit manual selection.", Validators: []validator.String{stringvalidator.OneOf("all", "manual")}},
 		"ids":          ids("Complete explicit skill selection, retained independently of automatic mode."),
 		"excluded_ids": ids("Skills excluded from automatic publication; an empty set clears exclusions."),
+		"mcp_skills":   gatewayMcpSkillsAttribute(),
 	}}
 	attributes["tools"] = agentToolsAttribute()
 	attributes["excluded_tool_ids"] = agentIDSetAttribute("Tools excluded from automatic tool access; omit to preserve or set an empty set to clear.", 0)
@@ -113,7 +116,8 @@ func (r *McpGatewayResource) readRelationships(ctx context.Context, data *McpGat
 	if publication.JSON200.AccessAllSkills {
 		mode = "all"
 	}
-	skills := gatewayInlineSkills{Mode: types.StringValue(mode), IDs: agentSet(ctx, selected, diags), ExcludedIDs: agentSet(ctx, excluded, diags)}
+	mcpSkills := gatewayMcpSkillsSet(ctx, gatewayMcpSkillsFromResponse(publication.JSON200.McpSkills, diags), diags)
+	skills := gatewayInlineSkills{Mode: types.StringValue(mode), IDs: agentSet(ctx, selected, diags), ExcludedIDs: agentSet(ctx, excluded, diags), McpSkills: mcpSkills}
 	value, d := types.ObjectValueFrom(ctx, gatewayInlineSkillsType.AttrTypes, &skills)
 	diags.Append(d...)
 	data.Skills = value
@@ -136,7 +140,15 @@ func (r *McpGatewayResource) writeRelationships(ctx context.Context, plan, prior
 	}
 	publication := MCPGatewaySkillPublicationResource{client: r.client}
 	target := MCPGatewaySkillPublicationResourceModel{GatewayID: plan.ID, AccessAllSkills: types.BoolValue(skills.Mode.ValueString() == "all"), SkillIDs: skills.IDs}
-	if !publication.replace(ctx, &target, diags) {
+	// Only a configured selection is sent; an omitted one stays as stored.
+	var configuredMcpSkills types.Set
+	diags.Append(config.GetAttribute(ctx, path.Root("skills").AtName("mcp_skills"), &configuredMcpSkills)...)
+	var mcpSkills *[]gatewayMcpSkillWire
+	if !configuredMcpSkills.IsNull() && !skills.McpSkills.IsNull() && !skills.McpSkills.IsUnknown() {
+		request := gatewayMcpSkillsRequest(ctx, skills.McpSkills, diags)
+		mcpSkills = &request
+	}
+	if diags.HasError() || !publication.replaceWithMcpSkills(ctx, &target, mcpSkills, diags) {
 		return
 	}
 	exclusions := MCPGatewaySkillExclusionsResource{client: r.client}

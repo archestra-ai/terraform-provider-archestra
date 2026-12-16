@@ -25,7 +25,7 @@ resource "archestra_mcp_gateway" "default" {
   excluded_tool_ids      = []
   excluded_subagent_ids  = []
   excluded_connector_ids = []
-  skills                 = { mode = "manual", ids = [], excluded_ids = [] }
+  skills                 = { mode = "manual", ids = [], excluded_ids = [], mcp_skills = [] }
 
   name        = "production-mcp"
   description = "Default MCP gateway exposed to org clients."
@@ -160,6 +160,19 @@ Required:
 - `excluded_ids` (Set of String) Skills excluded from automatic publication; an empty set clears exclusions.
 - `ids` (Set of String) Complete explicit skill selection, retained independently of automatic mode.
 - `mode` (String) Publish all eligible skills automatically, or use the explicit manual selection.
+
+Optional:
+
+- `mcp_skills` (Attributes Set) Skills of upstream MCP servers that this gateway republishes; automatic mode never includes them. Omit to preserve the current selection, or set an empty set to stop republishing. (see [below for nested schema](#nestedatt--skills--mcp_skills))
+
+<a id="nestedatt--skills--mcp_skills"></a>
+### Nested Schema for `skills.mcp_skills`
+
+Required:
+
+- `mcp_server_id` (String) MCP server installation that serves the skill.
+- `uri` (String) The upstream server's URI of the skill's `SKILL.md`.
+
 
 
 <a id="nestedatt--subagent_load_balancing"></a>

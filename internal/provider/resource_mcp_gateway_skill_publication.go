@@ -139,6 +139,12 @@ func (r *MCPGatewaySkillPublicationResource) Delete(ctx context.Context, req res
 	}
 }
 func (r *MCPGatewaySkillPublicationResource) replace(ctx context.Context, plan *MCPGatewaySkillPublicationResourceModel, diags *diag.Diagnostics) bool {
+	return r.replaceWithMcpSkills(ctx, plan, nil, diags)
+}
+
+// replaceWithMcpSkills also replaces the republished upstream MCP skills when
+// mcpSkills is non-nil; nil leaves the stored selection unchanged.
+func (r *MCPGatewaySkillPublicationResource) replaceWithMcpSkills(ctx context.Context, plan *MCPGatewaySkillPublicationResourceModel, mcpSkills *[]gatewayMcpSkillWire, diags *diag.Diagnostics) bool {
 	id, err := uuid.Parse(plan.GatewayID.ValueString())
 	if err != nil {
 		diags.AddError("Invalid Gateway ID", err.Error())
@@ -158,7 +164,7 @@ func (r *MCPGatewaySkillPublicationResource) replace(ctx context.Context, plan *
 		}
 		ids = append(ids, id)
 	}
-	result, err := r.client.UpdateAgentSkillsWithResponse(ctx, id, client.UpdateAgentSkillsJSONRequestBody{AccessAllSkills: plan.AccessAllSkills.ValueBool(), SkillIds: ids})
+	result, err := r.client.UpdateAgentSkillsWithResponse(ctx, id, client.UpdateAgentSkillsJSONRequestBody{AccessAllSkills: plan.AccessAllSkills.ValueBool(), SkillIds: ids, McpSkills: mcpSkills})
 	if err != nil {
 		diags.AddError("API Error", fmt.Sprintf("Unable to replace gateway skill publication: %s", err))
 		return false
@@ -173,7 +179,8 @@ func (r *MCPGatewaySkillPublicationResource) replace(ctx context.Context, plan *
 	}
 	set, d := types.SetValueFrom(ctx, types.StringType, actual)
 	diags.Append(d...)
-	if !set.Equal(plan.SkillIDs) || result.JSON200.AccessAllSkills != plan.AccessAllSkills.ValueBool() {
+	persistedMcpSkills := mcpSkills == nil || sameGatewayMcpSkills(*mcpSkills, result.JSON200.McpSkills)
+	if !set.Equal(plan.SkillIDs) || result.JSON200.AccessAllSkills != plan.AccessAllSkills.ValueBool() || !persistedMcpSkills {
 		diags.AddError("Incomplete Skill Publication", "The API did not persist the complete requested publication policy.")
 		return false
 	}
