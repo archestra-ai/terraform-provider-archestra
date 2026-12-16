@@ -58,7 +58,7 @@ Terraform resource exposed by Crossplane. The added links are:
 | Team | Parent → Team; roles → Role slugs |
 | ServiceAccount | Role → Role slug |
 | Agent | Model pool → ModelPool; pinned/fast/smart models → Model; allowed/excluded external skills → MCP Server or Plugin |
-| Gateway | Environment → Environment; knowledge bases → KnowledgeBase |
+| Gateway | Environment → Environment; knowledge bases → KnowledgeBase; republished upstream MCP skills → MCP Server |
 | RegistryEntry | Environment → Environment; default dynamic connection → MCP Server; enterprise credential issuer → identity Provider |
 | MCP Server | Owning team → Team |
 | BatteryInstall | Governed catalog → RegistryEntry |
@@ -90,7 +90,7 @@ The remaining raw inputs are intentional or deferred:
 | Inputs | Reason |
 | --- | --- |
 | Generic `permissions.subject_id` (users, roles, the organization), default-permission subjects, generic Limit `entity_id` (organization, user), VirtualKey `owner_id`, OAuthClient `allowed_gateway_ids` | Polymorphic targets or special principals such as `*`; a single-kind reference would change their meaning. |
-| Team members' `user_id`, server `user_id`, SSO `external_group_ids`, GitHub app/installation IDs, OIDC/SAML IDs | External or human identities without a corresponding managed resource. Team member `role` is a member/admin enum, not a custom Role link. |
+| Team members' `user_id`, server `user_id`, SSO `external_group_ids`, GitHub app/installation IDs, OIDC/SAML IDs | External or human identities without a corresponding managed resource. |
 | Connector IDs/exclusions, tool IDs/exclusions, stored-secret IDs | No corresponding independent managed-resource identity. Tool UUIDs are discovered from server outputs. |
 | ModelPool member `model_id`, model `model_id`, identity-provider `provider_id`, OAuth upstream client IDs | Provider-facing identifiers, distinct from Archestra database object IDs. |
 | Organization `connection_default_client_id` / JSON shown-client configuration | Connection client identifiers are configuration values, not one unambiguous managed resource type. |

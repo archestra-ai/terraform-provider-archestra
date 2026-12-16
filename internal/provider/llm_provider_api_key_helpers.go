@@ -21,6 +21,7 @@ var llmProviderApiKeyAttrSpec = []AttrSpec{
 	{TFName: "shared", JSONName: "shared", Kind: Scalar, OmitOnNull: true},
 	{TFName: "extra_headers", JSONName: "extraHeaders", Kind: Map, Sensitive: true},
 	{TFName: "inference_base_url", JSONName: "inferenceBaseUrl", Kind: Scalar},
+	azureIdentityAttrSpec,
 	{TFName: "labels", JSONName: "labels", Kind: Set, OmitOnNull: true, Children: []AttrSpec{{TFName: "key", JSONName: "key", Kind: Scalar}, {TFName: "value", JSONName: "value", Kind: Scalar}}},
 	{TFName: "name", JSONName: "name", Kind: Scalar},
 	{TFName: "llm_provider", JSONName: "provider", Kind: Scalar},
@@ -90,6 +91,7 @@ func (r *LLMProviderApiKeyResource) flattenKey(ctx context.Context, data *LLMPro
 	data.BaseUrl = types.StringPointerValue(wire.BaseUrl)
 	data.TeamID = types.StringPointerValue(wire.TeamId)
 	data.InferenceBaseURL = types.StringPointerValue(wire.InferenceBaseUrl)
+	data.AzureIdentity = flattenAzureIdentity(data.AzureIdentity, wire.AzureIdentity, diags)
 	if wire.ExtraHeaders == nil {
 		data.ExtraHeaders = types.MapNull(types.StringType)
 	} else {

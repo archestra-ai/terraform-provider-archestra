@@ -10,7 +10,7 @@ resource "archestra_mcp_gateway" "default" {
   excluded_tool_ids      = []
   excluded_subagent_ids  = []
   excluded_connector_ids = []
-  skills                 = { mode = "manual", ids = [], excluded_ids = [] }
+  skills                 = { mode = "manual", ids = [], excluded_ids = [], mcp_skills = [] }
 
   name        = "production-mcp"
   description = "Default MCP gateway exposed to org clients."

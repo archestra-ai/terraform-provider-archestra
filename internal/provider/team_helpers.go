@@ -56,10 +56,6 @@ func (r *TeamResource) flattenCurrentTeam(ctx context.Context, data *TeamResourc
 	if wire.CreatedByServiceAccountId != nil {
 		data.CreatedByServiceAccountID = types.StringValue(wire.CreatedByServiceAccountId.String())
 	}
-	data.MyRole = types.StringNull()
-	if wire.MyRole != nil {
-		data.MyRole = types.StringValue(string(*wire.MyRole))
-	}
 	roles := wire.Roles
 	if roles == nil {
 		roles = []string{}

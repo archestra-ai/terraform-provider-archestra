@@ -68,7 +68,7 @@ resource "archestra_team" "test" {
 }
 `, token.JSON200.Token, members)
 	}
-	withMember := fmt.Sprintf(`[{ user_id = %q, role = "member" }]`, userID)
+	withMember := fmt.Sprintf(`[{ user_id = %q }]`, userID)
 	const team = "archestra_team.test"
 	resource.Test(t, resource.TestCase{ProtoV6ProviderFactories: testAccProtoV6ProviderFactories, Steps: []resource.TestStep{
 		{Config: config(withMember), Check: resource.ComposeTestCheckFunc(

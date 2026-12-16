@@ -269,6 +269,7 @@ func configureAdditionalRelationships(p *ujconfig.Provider) {
 		},
 		"archestra_mcp_gateway": {
 			"environment_id": "archestra_environment", "knowledge_base_ids": "archestra_knowledge_base",
+			"skills.mcp_skills.mcp_server_id": "archestra_mcp_server",
 		},
 		"archestra_mcp_registry_entry": {
 			"environment_id": "archestra_environment", "dynamic_connection_mcp_server_id": "archestra_mcp_server",

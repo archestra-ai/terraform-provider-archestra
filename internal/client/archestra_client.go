@@ -7170,6 +7170,27 @@ func (e UpdateAgentSkillExclusions500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
+// Defines values for GetAgentSkills200JSONResponseBodyMcpSkillsScope.
+const (
+	GetAgentSkills200JSONResponseBodyMcpSkillsScopeOrg      GetAgentSkills200JSONResponseBodyMcpSkillsScope = "org"
+	GetAgentSkills200JSONResponseBodyMcpSkillsScopePersonal GetAgentSkills200JSONResponseBodyMcpSkillsScope = "personal"
+	GetAgentSkills200JSONResponseBodyMcpSkillsScopeTeam     GetAgentSkills200JSONResponseBodyMcpSkillsScope = "team"
+)
+
+// Valid indicates whether the value is a known member of the GetAgentSkills200JSONResponseBodyMcpSkillsScope enum.
+func (e GetAgentSkills200JSONResponseBodyMcpSkillsScope) Valid() bool {
+	switch e {
+	case GetAgentSkills200JSONResponseBodyMcpSkillsScopeOrg:
+		return true
+	case GetAgentSkills200JSONResponseBodyMcpSkillsScopePersonal:
+		return true
+	case GetAgentSkills200JSONResponseBodyMcpSkillsScopeTeam:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetAgentSkills200JSONResponseBodySkillsScope.
 const (
 	GetAgentSkills200JSONResponseBodySkillsScopeOrg      GetAgentSkills200JSONResponseBodySkillsScope = "org"
@@ -7275,6 +7296,27 @@ const (
 func (e GetAgentSkills500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
 	case GetAgentSkills500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateAgentSkills200JSONResponseBodyMcpSkillsScope.
+const (
+	UpdateAgentSkills200JSONResponseBodyMcpSkillsScopeOrg      UpdateAgentSkills200JSONResponseBodyMcpSkillsScope = "org"
+	UpdateAgentSkills200JSONResponseBodyMcpSkillsScopePersonal UpdateAgentSkills200JSONResponseBodyMcpSkillsScope = "personal"
+	UpdateAgentSkills200JSONResponseBodyMcpSkillsScopeTeam     UpdateAgentSkills200JSONResponseBodyMcpSkillsScope = "team"
+)
+
+// Valid indicates whether the value is a known member of the UpdateAgentSkills200JSONResponseBodyMcpSkillsScope enum.
+func (e UpdateAgentSkills200JSONResponseBodyMcpSkillsScope) Valid() bool {
+	switch e {
+	case UpdateAgentSkills200JSONResponseBodyMcpSkillsScopeOrg:
+		return true
+	case UpdateAgentSkills200JSONResponseBodyMcpSkillsScopePersonal:
+		return true
+	case UpdateAgentSkills200JSONResponseBodyMcpSkillsScopeTeam:
 		return true
 	default:
 		return false
@@ -41504,6 +41546,7 @@ const (
 	GetResourcePermissionsParamsResourceProject            GetResourcePermissionsParamsResource = "project"
 	GetResourcePermissionsParamsResourceServiceAccount     GetResourcePermissionsParamsResource = "serviceAccount"
 	GetResourcePermissionsParamsResourceSkill              GetResourcePermissionsParamsResource = "skill"
+	GetResourcePermissionsParamsResourceTeam               GetResourcePermissionsParamsResource = "team"
 )
 
 // Valid indicates whether the value is a known member of the GetResourcePermissionsParamsResource enum.
@@ -41550,6 +41593,8 @@ func (e GetResourcePermissionsParamsResource) Valid() bool {
 	case GetResourcePermissionsParamsResourceServiceAccount:
 		return true
 	case GetResourcePermissionsParamsResourceSkill:
+		return true
+	case GetResourcePermissionsParamsResourceTeam:
 		return true
 	default:
 		return false
@@ -42047,6 +42092,7 @@ const (
 	GetResourcePermissions200JSONResponseBodyResourceProject            GetResourcePermissions200JSONResponseBodyResource = "project"
 	GetResourcePermissions200JSONResponseBodyResourceServiceAccount     GetResourcePermissions200JSONResponseBodyResource = "serviceAccount"
 	GetResourcePermissions200JSONResponseBodyResourceSkill              GetResourcePermissions200JSONResponseBodyResource = "skill"
+	GetResourcePermissions200JSONResponseBodyResourceTeam               GetResourcePermissions200JSONResponseBodyResource = "team"
 )
 
 // Valid indicates whether the value is a known member of the GetResourcePermissions200JSONResponseBodyResource enum.
@@ -42093,6 +42139,8 @@ func (e GetResourcePermissions200JSONResponseBodyResource) Valid() bool {
 	case GetResourcePermissions200JSONResponseBodyResourceServiceAccount:
 		return true
 	case GetResourcePermissions200JSONResponseBodyResourceSkill:
+		return true
+	case GetResourcePermissions200JSONResponseBodyResourceTeam:
 		return true
 	default:
 		return false
@@ -42212,6 +42260,7 @@ const (
 	UpdateResourcePermissionsParamsResourceProject            UpdateResourcePermissionsParamsResource = "project"
 	UpdateResourcePermissionsParamsResourceServiceAccount     UpdateResourcePermissionsParamsResource = "serviceAccount"
 	UpdateResourcePermissionsParamsResourceSkill              UpdateResourcePermissionsParamsResource = "skill"
+	UpdateResourcePermissionsParamsResourceTeam               UpdateResourcePermissionsParamsResource = "team"
 )
 
 // Valid indicates whether the value is a known member of the UpdateResourcePermissionsParamsResource enum.
@@ -42258,6 +42307,8 @@ func (e UpdateResourcePermissionsParamsResource) Valid() bool {
 	case UpdateResourcePermissionsParamsResourceServiceAccount:
 		return true
 	case UpdateResourcePermissionsParamsResourceSkill:
+		return true
+	case UpdateResourcePermissionsParamsResourceTeam:
 		return true
 	default:
 		return false
@@ -42911,6 +42962,7 @@ const (
 	UpdateResourcePermissions200JSONResponseBodyResourceProject            UpdateResourcePermissions200JSONResponseBodyResource = "project"
 	UpdateResourcePermissions200JSONResponseBodyResourceServiceAccount     UpdateResourcePermissions200JSONResponseBodyResource = "serviceAccount"
 	UpdateResourcePermissions200JSONResponseBodyResourceSkill              UpdateResourcePermissions200JSONResponseBodyResource = "skill"
+	UpdateResourcePermissions200JSONResponseBodyResourceTeam               UpdateResourcePermissions200JSONResponseBodyResource = "team"
 )
 
 // Valid indicates whether the value is a known member of the UpdateResourcePermissions200JSONResponseBodyResource enum.
@@ -42957,6 +43009,8 @@ func (e UpdateResourcePermissions200JSONResponseBodyResource) Valid() bool {
 	case UpdateResourcePermissions200JSONResponseBodyResourceServiceAccount:
 		return true
 	case UpdateResourcePermissions200JSONResponseBodyResourceSkill:
+		return true
+	case UpdateResourcePermissions200JSONResponseBodyResourceTeam:
 		return true
 	default:
 		return false
@@ -48155,16 +48209,16 @@ func (e UpdateSkillGithubSyncJSONBodySyncNow) Valid() bool {
 
 // Defines values for UpdateSkillGithubSync200JSONResponseBodyCreatedByType.
 const (
-	UpdateSkillGithubSync200JSONResponseBodyCreatedByTypeServiceAccount UpdateSkillGithubSync200JSONResponseBodyCreatedByType = "service_account"
-	UpdateSkillGithubSync200JSONResponseBodyCreatedByTypeUser           UpdateSkillGithubSync200JSONResponseBodyCreatedByType = "user"
+	ServiceAccount UpdateSkillGithubSync200JSONResponseBodyCreatedByType = "service_account"
+	User           UpdateSkillGithubSync200JSONResponseBodyCreatedByType = "user"
 )
 
 // Valid indicates whether the value is a known member of the UpdateSkillGithubSync200JSONResponseBodyCreatedByType enum.
 func (e UpdateSkillGithubSync200JSONResponseBodyCreatedByType) Valid() bool {
 	switch e {
-	case UpdateSkillGithubSync200JSONResponseBodyCreatedByTypeServiceAccount:
+	case ServiceAccount:
 		return true
-	case UpdateSkillGithubSync200JSONResponseBodyCreatedByTypeUser:
+	case User:
 		return true
 	default:
 		return false
@@ -48387,24 +48441,6 @@ func (e UpdateSkillGithubSync500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
-// Defines values for GetTeams200JSONResponseBodyDataMyRole.
-const (
-	GetTeams200JSONResponseBodyDataMyRoleAdmin  GetTeams200JSONResponseBodyDataMyRole = "admin"
-	GetTeams200JSONResponseBodyDataMyRoleMember GetTeams200JSONResponseBodyDataMyRole = "member"
-)
-
-// Valid indicates whether the value is a known member of the GetTeams200JSONResponseBodyDataMyRole enum.
-func (e GetTeams200JSONResponseBodyDataMyRole) Valid() bool {
-	switch e {
-	case GetTeams200JSONResponseBodyDataMyRoleAdmin:
-		return true
-	case GetTeams200JSONResponseBodyDataMyRoleMember:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for GetTeams400JSONResponseBodyErrorType.
 const (
 	GetTeams400JSONResponseBodyErrorTypeApiValidationError GetTeams400JSONResponseBodyErrorType = "api_validation_error"
@@ -48489,24 +48525,6 @@ const (
 func (e GetTeams500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
 	case GetTeams500JSONResponseBodyErrorTypeApiInternalServerError:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateTeam200JSONResponseBodyMyRole.
-const (
-	CreateTeam200JSONResponseBodyMyRoleAdmin  CreateTeam200JSONResponseBodyMyRole = "admin"
-	CreateTeam200JSONResponseBodyMyRoleMember CreateTeam200JSONResponseBodyMyRole = "member"
-)
-
-// Valid indicates whether the value is a known member of the CreateTeam200JSONResponseBodyMyRole enum.
-func (e CreateTeam200JSONResponseBodyMyRole) Valid() bool {
-	switch e {
-	case CreateTeam200JSONResponseBodyMyRoleAdmin:
-		return true
-	case CreateTeam200JSONResponseBodyMyRoleMember:
 		return true
 	default:
 		return false
@@ -48693,24 +48711,6 @@ func (e DeleteTeam500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
-// Defines values for GetTeam200JSONResponseBodyMyRole.
-const (
-	GetTeam200JSONResponseBodyMyRoleAdmin  GetTeam200JSONResponseBodyMyRole = "admin"
-	GetTeam200JSONResponseBodyMyRoleMember GetTeam200JSONResponseBodyMyRole = "member"
-)
-
-// Valid indicates whether the value is a known member of the GetTeam200JSONResponseBodyMyRole enum.
-func (e GetTeam200JSONResponseBodyMyRole) Valid() bool {
-	switch e {
-	case GetTeam200JSONResponseBodyMyRoleAdmin:
-		return true
-	case GetTeam200JSONResponseBodyMyRoleMember:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for GetTeam400JSONResponseBodyErrorType.
 const (
 	GetTeam400JSONResponseBodyErrorTypeApiValidationError GetTeam400JSONResponseBodyErrorType = "api_validation_error"
@@ -48795,24 +48795,6 @@ const (
 func (e GetTeam500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
 	case GetTeam500JSONResponseBodyErrorTypeApiInternalServerError:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateTeam200JSONResponseBodyMyRole.
-const (
-	UpdateTeam200JSONResponseBodyMyRoleAdmin  UpdateTeam200JSONResponseBodyMyRole = "admin"
-	UpdateTeam200JSONResponseBodyMyRoleMember UpdateTeam200JSONResponseBodyMyRole = "member"
-)
-
-// Valid indicates whether the value is a known member of the UpdateTeam200JSONResponseBodyMyRole enum.
-func (e UpdateTeam200JSONResponseBodyMyRole) Valid() bool {
-	switch e {
-	case UpdateTeam200JSONResponseBodyMyRoleAdmin:
-		return true
-	case UpdateTeam200JSONResponseBodyMyRoleMember:
 		return true
 	default:
 		return false
@@ -48909,24 +48891,6 @@ func (e UpdateTeam500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
-// Defines values for GetTeamExternalGroups200JSONResponseBodyRole.
-const (
-	GetTeamExternalGroups200JSONResponseBodyRoleAdmin  GetTeamExternalGroups200JSONResponseBodyRole = "admin"
-	GetTeamExternalGroups200JSONResponseBodyRoleMember GetTeamExternalGroups200JSONResponseBodyRole = "member"
-)
-
-// Valid indicates whether the value is a known member of the GetTeamExternalGroups200JSONResponseBodyRole enum.
-func (e GetTeamExternalGroups200JSONResponseBodyRole) Valid() bool {
-	switch e {
-	case GetTeamExternalGroups200JSONResponseBodyRoleAdmin:
-		return true
-	case GetTeamExternalGroups200JSONResponseBodyRoleMember:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for GetTeamExternalGroups400JSONResponseBodyErrorType.
 const (
 	GetTeamExternalGroups400JSONResponseBodyErrorTypeApiValidationError GetTeamExternalGroups400JSONResponseBodyErrorType = "api_validation_error"
@@ -49011,42 +48975,6 @@ const (
 func (e GetTeamExternalGroups500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
 	case GetTeamExternalGroups500JSONResponseBodyErrorTypeApiInternalServerError:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AddTeamExternalGroupJSONBodyRole.
-const (
-	AddTeamExternalGroupJSONBodyRoleAdmin  AddTeamExternalGroupJSONBodyRole = "admin"
-	AddTeamExternalGroupJSONBodyRoleMember AddTeamExternalGroupJSONBodyRole = "member"
-)
-
-// Valid indicates whether the value is a known member of the AddTeamExternalGroupJSONBodyRole enum.
-func (e AddTeamExternalGroupJSONBodyRole) Valid() bool {
-	switch e {
-	case AddTeamExternalGroupJSONBodyRoleAdmin:
-		return true
-	case AddTeamExternalGroupJSONBodyRoleMember:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AddTeamExternalGroup200JSONResponseBodyRole.
-const (
-	AddTeamExternalGroup200JSONResponseBodyRoleAdmin  AddTeamExternalGroup200JSONResponseBodyRole = "admin"
-	AddTeamExternalGroup200JSONResponseBodyRoleMember AddTeamExternalGroup200JSONResponseBodyRole = "member"
-)
-
-// Valid indicates whether the value is a known member of the AddTeamExternalGroup200JSONResponseBodyRole enum.
-func (e AddTeamExternalGroup200JSONResponseBodyRole) Valid() bool {
-	switch e {
-	case AddTeamExternalGroup200JSONResponseBodyRoleAdmin:
-		return true
-	case AddTeamExternalGroup200JSONResponseBodyRoleMember:
 		return true
 	default:
 		return false
@@ -49323,24 +49251,6 @@ func (e GetTeamMembers500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
-// Defines values for AddTeamMemberJSONBodyRole.
-const (
-	AddTeamMemberJSONBodyRoleAdmin  AddTeamMemberJSONBodyRole = "admin"
-	AddTeamMemberJSONBodyRoleMember AddTeamMemberJSONBodyRole = "member"
-)
-
-// Valid indicates whether the value is a known member of the AddTeamMemberJSONBodyRole enum.
-func (e AddTeamMemberJSONBodyRole) Valid() bool {
-	switch e {
-	case AddTeamMemberJSONBodyRoleAdmin:
-		return true
-	case AddTeamMemberJSONBodyRoleMember:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for AddTeamMember400JSONResponseBodyErrorType.
 const (
 	AddTeamMember400JSONResponseBodyErrorTypeApiValidationError AddTeamMember400JSONResponseBodyErrorType = "api_validation_error"
@@ -49521,114 +49431,6 @@ func (e RemoveTeamMember500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
-// Defines values for UpdateTeamMemberJSONBodyRole.
-const (
-	Admin  UpdateTeamMemberJSONBodyRole = "admin"
-	Member UpdateTeamMemberJSONBodyRole = "member"
-)
-
-// Valid indicates whether the value is a known member of the UpdateTeamMemberJSONBodyRole enum.
-func (e UpdateTeamMemberJSONBodyRole) Valid() bool {
-	switch e {
-	case Admin:
-		return true
-	case Member:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateTeamMember400JSONResponseBodyErrorType.
-const (
-	UpdateTeamMember400JSONResponseBodyErrorTypeApiValidationError UpdateTeamMember400JSONResponseBodyErrorType = "api_validation_error"
-)
-
-// Valid indicates whether the value is a known member of the UpdateTeamMember400JSONResponseBodyErrorType enum.
-func (e UpdateTeamMember400JSONResponseBodyErrorType) Valid() bool {
-	switch e {
-	case UpdateTeamMember400JSONResponseBodyErrorTypeApiValidationError:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateTeamMember401JSONResponseBodyErrorType.
-const (
-	UpdateTeamMember401JSONResponseBodyErrorTypeApiAuthenticationError UpdateTeamMember401JSONResponseBodyErrorType = "api_authentication_error"
-)
-
-// Valid indicates whether the value is a known member of the UpdateTeamMember401JSONResponseBodyErrorType enum.
-func (e UpdateTeamMember401JSONResponseBodyErrorType) Valid() bool {
-	switch e {
-	case UpdateTeamMember401JSONResponseBodyErrorTypeApiAuthenticationError:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateTeamMember403JSONResponseBodyErrorType.
-const (
-	UpdateTeamMember403JSONResponseBodyErrorTypeApiAuthorizationError UpdateTeamMember403JSONResponseBodyErrorType = "api_authorization_error"
-)
-
-// Valid indicates whether the value is a known member of the UpdateTeamMember403JSONResponseBodyErrorType enum.
-func (e UpdateTeamMember403JSONResponseBodyErrorType) Valid() bool {
-	switch e {
-	case UpdateTeamMember403JSONResponseBodyErrorTypeApiAuthorizationError:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateTeamMember404JSONResponseBodyErrorType.
-const (
-	UpdateTeamMember404JSONResponseBodyErrorTypeApiNotFoundError UpdateTeamMember404JSONResponseBodyErrorType = "api_not_found_error"
-)
-
-// Valid indicates whether the value is a known member of the UpdateTeamMember404JSONResponseBodyErrorType enum.
-func (e UpdateTeamMember404JSONResponseBodyErrorType) Valid() bool {
-	switch e {
-	case UpdateTeamMember404JSONResponseBodyErrorTypeApiNotFoundError:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateTeamMember409JSONResponseBodyErrorType.
-const (
-	UpdateTeamMember409JSONResponseBodyErrorTypeApiConflictError UpdateTeamMember409JSONResponseBodyErrorType = "api_conflict_error"
-)
-
-// Valid indicates whether the value is a known member of the UpdateTeamMember409JSONResponseBodyErrorType enum.
-func (e UpdateTeamMember409JSONResponseBodyErrorType) Valid() bool {
-	switch e {
-	case UpdateTeamMember409JSONResponseBodyErrorTypeApiConflictError:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateTeamMember500JSONResponseBodyErrorType.
-const (
-	UpdateTeamMember500JSONResponseBodyErrorTypeApiInternalServerError UpdateTeamMember500JSONResponseBodyErrorType = "api_internal_server_error"
-)
-
-// Valid indicates whether the value is a known member of the UpdateTeamMember500JSONResponseBodyErrorType enum.
-func (e UpdateTeamMember500JSONResponseBodyErrorType) Valid() bool {
-	switch e {
-	case UpdateTeamMember500JSONResponseBodyErrorTypeApiInternalServerError:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for GetToolsWithAssignmentsParamsSortBy.
 const (
 	GetToolsWithAssignmentsParamsSortByAssignmentCount GetToolsWithAssignmentsParamsSortBy = "assignmentCount"
@@ -49739,19 +49541,19 @@ func (e GetToolsWithAssignments200JSONResponseBodyDataAssignmentsCredentialResol
 
 // Defines values for GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope.
 const (
-	Org      GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope = "org"
-	Personal GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope = "personal"
-	Team     GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope = "team"
+	GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScopeOrg      GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope = "org"
+	GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScopePersonal GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope = "personal"
+	GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScopeTeam     GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope = "team"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope enum.
 func (e GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope) Valid() bool {
 	switch e {
-	case Org:
+	case GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScopeOrg:
 		return true
-	case Personal:
+	case GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScopePersonal:
 		return true
-	case Team:
+	case GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScopeTeam:
 		return true
 	default:
 		return false
@@ -49760,13 +49562,13 @@ func (e GetToolsWithAssignments200JSONResponseBodyDataDelegateToAgentScope) Vali
 
 // Defines values for GetToolsWithAssignments400JSONResponseBodyErrorType.
 const (
-	ApiValidationError GetToolsWithAssignments400JSONResponseBodyErrorType = "api_validation_error"
+	GetToolsWithAssignments400JSONResponseBodyErrorTypeApiValidationError GetToolsWithAssignments400JSONResponseBodyErrorType = "api_validation_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments400JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments400JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case ApiValidationError:
+	case GetToolsWithAssignments400JSONResponseBodyErrorTypeApiValidationError:
 		return true
 	default:
 		return false
@@ -49775,13 +49577,13 @@ func (e GetToolsWithAssignments400JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetToolsWithAssignments401JSONResponseBodyErrorType.
 const (
-	ApiAuthenticationError GetToolsWithAssignments401JSONResponseBodyErrorType = "api_authentication_error"
+	GetToolsWithAssignments401JSONResponseBodyErrorTypeApiAuthenticationError GetToolsWithAssignments401JSONResponseBodyErrorType = "api_authentication_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments401JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments401JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case ApiAuthenticationError:
+	case GetToolsWithAssignments401JSONResponseBodyErrorTypeApiAuthenticationError:
 		return true
 	default:
 		return false
@@ -49790,13 +49592,13 @@ func (e GetToolsWithAssignments401JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetToolsWithAssignments403JSONResponseBodyErrorType.
 const (
-	ApiAuthorizationError GetToolsWithAssignments403JSONResponseBodyErrorType = "api_authorization_error"
+	GetToolsWithAssignments403JSONResponseBodyErrorTypeApiAuthorizationError GetToolsWithAssignments403JSONResponseBodyErrorType = "api_authorization_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments403JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments403JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case ApiAuthorizationError:
+	case GetToolsWithAssignments403JSONResponseBodyErrorTypeApiAuthorizationError:
 		return true
 	default:
 		return false
@@ -49805,13 +49607,13 @@ func (e GetToolsWithAssignments403JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetToolsWithAssignments404JSONResponseBodyErrorType.
 const (
-	ApiNotFoundError GetToolsWithAssignments404JSONResponseBodyErrorType = "api_not_found_error"
+	GetToolsWithAssignments404JSONResponseBodyErrorTypeApiNotFoundError GetToolsWithAssignments404JSONResponseBodyErrorType = "api_not_found_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments404JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments404JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case ApiNotFoundError:
+	case GetToolsWithAssignments404JSONResponseBodyErrorTypeApiNotFoundError:
 		return true
 	default:
 		return false
@@ -49820,13 +49622,13 @@ func (e GetToolsWithAssignments404JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetToolsWithAssignments409JSONResponseBodyErrorType.
 const (
-	ApiConflictError GetToolsWithAssignments409JSONResponseBodyErrorType = "api_conflict_error"
+	GetToolsWithAssignments409JSONResponseBodyErrorTypeApiConflictError GetToolsWithAssignments409JSONResponseBodyErrorType = "api_conflict_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments409JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments409JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case ApiConflictError:
+	case GetToolsWithAssignments409JSONResponseBodyErrorTypeApiConflictError:
 		return true
 	default:
 		return false
@@ -49835,13 +49637,13 @@ func (e GetToolsWithAssignments409JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetToolsWithAssignments500JSONResponseBodyErrorType.
 const (
-	ApiInternalServerError GetToolsWithAssignments500JSONResponseBodyErrorType = "api_internal_server_error"
+	GetToolsWithAssignments500JSONResponseBodyErrorTypeApiInternalServerError GetToolsWithAssignments500JSONResponseBodyErrorType = "api_internal_server_error"
 )
 
 // Valid indicates whether the value is a known member of the GetToolsWithAssignments500JSONResponseBodyErrorType enum.
 func (e GetToolsWithAssignments500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
-	case ApiInternalServerError:
+	case GetToolsWithAssignments500JSONResponseBodyErrorTypeApiInternalServerError:
 		return true
 	default:
 		return false
@@ -52280,6 +52082,9 @@ type UpdateAgentSkillExclusions409JSONResponseBodyErrorType string
 // UpdateAgentSkillExclusions500JSONResponseBodyErrorType defines parameters for UpdateAgentSkillExclusions.
 type UpdateAgentSkillExclusions500JSONResponseBodyErrorType string
 
+// GetAgentSkills200JSONResponseBodyMcpSkillsScope defines parameters for GetAgentSkills.
+type GetAgentSkills200JSONResponseBodyMcpSkillsScope string
+
 // GetAgentSkills200JSONResponseBodySkillsScope defines parameters for GetAgentSkills.
 type GetAgentSkills200JSONResponseBodySkillsScope string
 
@@ -52306,9 +52111,21 @@ type UpdateAgentSkillsJSONBody struct {
 	// AccessAllSkills Auto mode: expose every org-scoped skill visible in the agent's environment
 	AccessAllSkills bool `json:"accessAllSkills"`
 
+	// McpSkills Upstream MCP skills the gateway republishes (full replace). Always an explicit opt-in: Auto mode never publishes an upstream skill. Omit to leave the stored selection unchanged.
+	McpSkills *[]struct {
+		// McpServerId The MCP installation serving the skill
+		McpServerId openapi_types.UUID `json:"mcpServerId"`
+
+		// Uri The upstream server's URI of the skill's SKILL.md
+		Uri string `json:"uri"`
+	} `json:"mcpSkills,omitempty"`
+
 	// SkillIds Skills explicitly assigned to the agent (Custom mode)
 	SkillIds []openapi_types.UUID `json:"skillIds"`
 }
+
+// UpdateAgentSkills200JSONResponseBodyMcpSkillsScope defines parameters for UpdateAgentSkills.
+type UpdateAgentSkills200JSONResponseBodyMcpSkillsScope string
 
 // UpdateAgentSkills200JSONResponseBodySkillsScope defines parameters for UpdateAgentSkills.
 type UpdateAgentSkills200JSONResponseBodySkillsScope string
@@ -56926,14 +56743,21 @@ type GetLlmProviderApiKeys500JSONResponseBodyErrorType string
 
 // CreateLlmProviderApiKeyJSONBody defines parameters for CreateLlmProviderApiKey.
 type CreateLlmProviderApiKeyJSONBody struct {
-	ApiKey             *string            `json:"apiKey,omitempty"`
-	AwsAccessKeyId     *string            `json:"awsAccessKeyId,omitempty"`
-	AwsSecretAccessKey *string            `json:"awsSecretAccessKey,omitempty"`
-	AwsSessionToken    *string            `json:"awsSessionToken,omitempty"`
-	BaseUrl            *string            `json:"baseUrl,omitempty"`
-	ExtraHeaders       *map[string]string `json:"extraHeaders,omitempty"`
-	InferenceBaseUrl   *string            `json:"inferenceBaseUrl,omitempty"`
-	InitialGrants      *[]struct {
+	ApiKey             *string `json:"apiKey,omitempty"`
+	AwsAccessKeyId     *string `json:"awsAccessKeyId,omitempty"`
+	AwsSecretAccessKey *string `json:"awsSecretAccessKey,omitempty"`
+	AwsSessionToken    *string `json:"awsSessionToken,omitempty"`
+
+	// AzureIdentity Azure AI Foundry only, for a connection without an API key: the Microsoft Entra tenant and managed identity client ID it signs in as, and the subscription its deployment discovery is limited to. A value left out comes from the deployment's own identity.
+	AzureIdentity *struct {
+		ClientId       *openapi_types.UUID `json:"clientId,omitempty"`
+		SubscriptionId *openapi_types.UUID `json:"subscriptionId,omitempty"`
+		TenantId       *openapi_types.UUID `json:"tenantId,omitempty"`
+	} `json:"azureIdentity,omitempty"`
+	BaseUrl          *string            `json:"baseUrl,omitempty"`
+	ExtraHeaders     *map[string]string `json:"extraHeaders,omitempty"`
+	InferenceBaseUrl *string            `json:"inferenceBaseUrl,omitempty"`
+	InitialGrants    *[]struct {
 		Actions []CreateLlmProviderApiKeyJSONBodyInitialGrantsActions `json:"actions"`
 		Subject CreateLlmProviderApiKeyJSONBody_InitialGrants_Subject `json:"subject"`
 	} `json:"initialGrants,omitempty"`
@@ -57113,14 +56937,21 @@ type GetLlmProviderApiKey500JSONResponseBodyErrorType string
 
 // UpdateLlmProviderApiKeyJSONBody defines parameters for UpdateLlmProviderApiKey.
 type UpdateLlmProviderApiKeyJSONBody struct {
-	ApiKey             *string            `json:"apiKey,omitempty"`
-	AwsAccessKeyId     *string            `json:"awsAccessKeyId,omitempty"`
-	AwsSecretAccessKey *string            `json:"awsSecretAccessKey,omitempty"`
-	AwsSessionToken    *string            `json:"awsSessionToken,omitempty"`
-	BaseUrl            *string            `json:"baseUrl,omitempty"`
-	ExtraHeaders       *map[string]string `json:"extraHeaders,omitempty"`
-	InferenceBaseUrl   *string            `json:"inferenceBaseUrl,omitempty"`
-	IsPrimary          *bool              `json:"isPrimary,omitempty"`
+	ApiKey             *string `json:"apiKey,omitempty"`
+	AwsAccessKeyId     *string `json:"awsAccessKeyId,omitempty"`
+	AwsSecretAccessKey *string `json:"awsSecretAccessKey,omitempty"`
+	AwsSessionToken    *string `json:"awsSessionToken,omitempty"`
+
+	// AzureIdentity Azure AI Foundry only, for a connection without an API key: the Microsoft Entra tenant and managed identity client ID it signs in as, and the subscription its deployment discovery is limited to. A value left out comes from the deployment's own identity.
+	AzureIdentity *struct {
+		ClientId       *openapi_types.UUID `json:"clientId,omitempty"`
+		SubscriptionId *openapi_types.UUID `json:"subscriptionId,omitempty"`
+		TenantId       *openapi_types.UUID `json:"tenantId,omitempty"`
+	} `json:"azureIdentity,omitempty"`
+	BaseUrl          *string            `json:"baseUrl,omitempty"`
+	ExtraHeaders     *map[string]string `json:"extraHeaders,omitempty"`
+	InferenceBaseUrl *string            `json:"inferenceBaseUrl,omitempty"`
+	IsPrimary        *bool              `json:"isPrimary,omitempty"`
 
 	// Labels Key/value labels. Omit to leave existing labels untouched; pass [] to clear them.
 	Labels *[]struct {
@@ -58601,11 +58432,15 @@ type UpdateAppearanceSettings500JSONResponseBodyErrorType string
 // UpdateAuthSettingsJSONBody defines parameters for UpdateAuthSettings.
 type UpdateAuthSettingsJSONBody struct {
 	// DefaultMemberRole One or more organization role identifiers, separated by commas
-	DefaultMemberRole               *string `json:"defaultMemberRole,omitempty"`
-	DepartingMemberOwnerId          *string `json:"departingMemberOwnerId,omitempty"`
-	OauthAccessTokenLifetimeSeconds *int    `json:"oauthAccessTokenLifetimeSeconds,omitempty"`
-	RequireTwoFactor                *bool   `json:"requireTwoFactor,omitempty"`
-	SessionMaxAgeSeconds            *int    `json:"sessionMaxAgeSeconds,omitempty"`
+	DefaultMemberRole      *string `json:"defaultMemberRole,omitempty"`
+	DepartingMemberOwnerId *string `json:"departingMemberOwnerId,omitempty"`
+	IacManagedLabel        *struct {
+		Key   string `json:"key"`
+		Value string `json:"value"`
+	} `json:"iacManagedLabel,omitempty"`
+	OauthAccessTokenLifetimeSeconds *int  `json:"oauthAccessTokenLifetimeSeconds,omitempty"`
+	RequireTwoFactor                *bool `json:"requireTwoFactor,omitempty"`
+	SessionMaxAgeSeconds            *int  `json:"sessionMaxAgeSeconds,omitempty"`
 }
 
 // UpdateAuthSettings200JSONResponseBodyConnectionClientProviderKeysProvider defines parameters for UpdateAuthSettings.
@@ -62033,9 +61868,6 @@ type GetTeamsParams struct {
 	Mine           *bool   `form:"mine,omitempty" json:"mine,omitempty"`
 }
 
-// GetTeams200JSONResponseBodyDataMyRole defines parameters for GetTeams.
-type GetTeams200JSONResponseBodyDataMyRole string
-
 // GetTeams400JSONResponseBodyErrorType defines parameters for GetTeams.
 type GetTeams400JSONResponseBodyErrorType string
 
@@ -62067,9 +61899,6 @@ type CreateTeamJSONBody struct {
 	ParentId *string   `json:"parentId,omitempty"`
 	Roles    *[]string `json:"roles,omitempty"`
 }
-
-// CreateTeam200JSONResponseBodyMyRole defines parameters for CreateTeam.
-type CreateTeam200JSONResponseBodyMyRole string
 
 // CreateTeam400JSONResponseBodyErrorType defines parameters for CreateTeam.
 type CreateTeam400JSONResponseBodyErrorType string
@@ -62113,9 +61942,6 @@ type GetTeamParams struct {
 	IncludeMembers *bool `form:"includeMembers,omitempty" json:"includeMembers,omitempty"`
 }
 
-// GetTeam200JSONResponseBodyMyRole defines parameters for GetTeam.
-type GetTeam200JSONResponseBodyMyRole string
-
 // GetTeam400JSONResponseBodyErrorType defines parameters for GetTeam.
 type GetTeam400JSONResponseBodyErrorType string
 
@@ -62148,9 +61974,6 @@ type UpdateTeamJSONBody struct {
 	Roles    *[]string `json:"roles,omitempty"`
 }
 
-// UpdateTeam200JSONResponseBodyMyRole defines parameters for UpdateTeam.
-type UpdateTeam200JSONResponseBodyMyRole string
-
 // UpdateTeam400JSONResponseBodyErrorType defines parameters for UpdateTeam.
 type UpdateTeam400JSONResponseBodyErrorType string
 
@@ -62168,9 +61991,6 @@ type UpdateTeam409JSONResponseBodyErrorType string
 
 // UpdateTeam500JSONResponseBodyErrorType defines parameters for UpdateTeam.
 type UpdateTeam500JSONResponseBodyErrorType string
-
-// GetTeamExternalGroups200JSONResponseBodyRole defines parameters for GetTeamExternalGroups.
-type GetTeamExternalGroups200JSONResponseBodyRole string
 
 // GetTeamExternalGroups400JSONResponseBodyErrorType defines parameters for GetTeamExternalGroups.
 type GetTeamExternalGroups400JSONResponseBodyErrorType string
@@ -62196,16 +62016,7 @@ type AddTeamExternalGroupJSONBody struct {
 
 	// IdentityProviderId Match the group only for sign-ins through this identity provider. Omit to match it from any provider.
 	IdentityProviderId *string `json:"identityProviderId,omitempty"`
-
-	// Role The team role members of this group receive.
-	Role *AddTeamExternalGroupJSONBodyRole `json:"role,omitempty"`
 }
-
-// AddTeamExternalGroupJSONBodyRole defines parameters for AddTeamExternalGroup.
-type AddTeamExternalGroupJSONBodyRole string
-
-// AddTeamExternalGroup200JSONResponseBodyRole defines parameters for AddTeamExternalGroup.
-type AddTeamExternalGroup200JSONResponseBodyRole string
 
 // AddTeamExternalGroup400JSONResponseBodyErrorType defines parameters for AddTeamExternalGroup.
 type AddTeamExternalGroup400JSONResponseBodyErrorType string
@@ -62263,12 +62074,8 @@ type GetTeamMembers500JSONResponseBodyErrorType string
 
 // AddTeamMemberJSONBody defines parameters for AddTeamMember.
 type AddTeamMemberJSONBody struct {
-	Role   *AddTeamMemberJSONBodyRole `json:"role,omitempty"`
-	UserId string                     `json:"userId"`
+	UserId string `json:"userId"`
 }
-
-// AddTeamMemberJSONBodyRole defines parameters for AddTeamMember.
-type AddTeamMemberJSONBodyRole string
 
 // AddTeamMember400JSONResponseBodyErrorType defines parameters for AddTeamMember.
 type AddTeamMember400JSONResponseBodyErrorType string
@@ -62305,32 +62112,6 @@ type RemoveTeamMember409JSONResponseBodyErrorType string
 
 // RemoveTeamMember500JSONResponseBodyErrorType defines parameters for RemoveTeamMember.
 type RemoveTeamMember500JSONResponseBodyErrorType string
-
-// UpdateTeamMemberJSONBody defines parameters for UpdateTeamMember.
-type UpdateTeamMemberJSONBody struct {
-	Role UpdateTeamMemberJSONBodyRole `json:"role"`
-}
-
-// UpdateTeamMemberJSONBodyRole defines parameters for UpdateTeamMember.
-type UpdateTeamMemberJSONBodyRole string
-
-// UpdateTeamMember400JSONResponseBodyErrorType defines parameters for UpdateTeamMember.
-type UpdateTeamMember400JSONResponseBodyErrorType string
-
-// UpdateTeamMember401JSONResponseBodyErrorType defines parameters for UpdateTeamMember.
-type UpdateTeamMember401JSONResponseBodyErrorType string
-
-// UpdateTeamMember403JSONResponseBodyErrorType defines parameters for UpdateTeamMember.
-type UpdateTeamMember403JSONResponseBodyErrorType string
-
-// UpdateTeamMember404JSONResponseBodyErrorType defines parameters for UpdateTeamMember.
-type UpdateTeamMember404JSONResponseBodyErrorType string
-
-// UpdateTeamMember409JSONResponseBodyErrorType defines parameters for UpdateTeamMember.
-type UpdateTeamMember409JSONResponseBodyErrorType string
-
-// UpdateTeamMember500JSONResponseBodyErrorType defines parameters for UpdateTeamMember.
-type UpdateTeamMember500JSONResponseBodyErrorType string
 
 // GetToolsWithAssignmentsParams defines parameters for GetToolsWithAssignments.
 type GetToolsWithAssignmentsParams struct {
@@ -62724,9 +62505,6 @@ type AddTeamExternalGroupJSONRequestBody AddTeamExternalGroupJSONBody
 
 // AddTeamMemberJSONRequestBody defines body for AddTeamMember for application/json ContentType.
 type AddTeamMemberJSONRequestBody AddTeamMemberJSONBody
-
-// UpdateTeamMemberJSONRequestBody defines body for UpdateTeamMember for application/json ContentType.
-type UpdateTeamMemberJSONRequestBody UpdateTeamMemberJSONBody
 
 // AsCreateA2aRemoteAgentJSONBodyAuth0 returns the union data inside the CreateA2aRemoteAgentJSONBody_Auth as a CreateA2aRemoteAgentJSONBodyAuth0
 func (t CreateA2aRemoteAgentJSONBody_Auth) AsCreateA2aRemoteAgentJSONBodyAuth0() (CreateA2aRemoteAgentJSONBodyAuth0, error) {
@@ -70562,11 +70340,6 @@ type ClientInterface interface {
 	// RemoveTeamMember request
 	RemoveTeamMember(ctx context.Context, id string, userId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateTeamMemberWithBody request with any body
-	UpdateTeamMemberWithBody(ctx context.Context, id string, userId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	UpdateTeamMember(ctx context.Context, id string, userId string, body UpdateTeamMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// GetToolsWithAssignments request
 	GetToolsWithAssignments(ctx context.Context, params *GetToolsWithAssignmentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
@@ -74893,30 +74666,6 @@ func (c *Client) AddTeamMember(ctx context.Context, id string, body AddTeamMembe
 
 func (c *Client) RemoveTeamMember(ctx context.Context, id string, userId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRemoveTeamMemberRequest(c.Server, id, userId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) UpdateTeamMemberWithBody(ctx context.Context, id string, userId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateTeamMemberRequestWithBody(c.Server, id, userId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) UpdateTeamMember(ctx context.Context, id string, userId string, body UpdateTeamMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateTeamMemberRequest(c.Server, id, userId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -86673,60 +86422,6 @@ func NewRemoveTeamMemberRequest(server string, id string, userId string) (*http.
 	return req, nil
 }
 
-// NewUpdateTeamMemberRequest calls the generic UpdateTeamMember builder with application/json body
-func NewUpdateTeamMemberRequest(server string, id string, userId string, body UpdateTeamMemberJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateTeamMemberRequestWithBody(server, id, userId, "application/json", bodyReader)
-}
-
-// NewUpdateTeamMemberRequestWithBody generates requests for UpdateTeamMember with any type of body
-func NewUpdateTeamMemberRequestWithBody(server string, id string, userId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "userId", userId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/teams/%s/members/%s", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
 // NewGetToolsWithAssignmentsRequest generates requests for GetToolsWithAssignments
 func NewGetToolsWithAssignmentsRequest(server string, params *GetToolsWithAssignmentsParams) (*http.Request, error) {
 	var err error
@@ -87902,11 +87597,6 @@ type ClientWithResponsesInterface interface {
 
 	// RemoveTeamMemberWithResponse request
 	RemoveTeamMemberWithResponse(ctx context.Context, id string, userId string, reqEditors ...RequestEditorFn) (*RemoveTeamMemberResponse, error)
-
-	// UpdateTeamMemberWithBodyWithResponse request with any body
-	UpdateTeamMemberWithBodyWithResponse(ctx context.Context, id string, userId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateTeamMemberResponse, error)
-
-	UpdateTeamMemberWithResponse(ctx context.Context, id string, userId string, body UpdateTeamMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateTeamMemberResponse, error)
 
 	// GetToolsWithAssignmentsWithResponse request
 	GetToolsWithAssignmentsWithResponse(ctx context.Context, params *GetToolsWithAssignmentsParams, reqEditors ...RequestEditorFn) (*GetToolsWithAssignmentsResponse, error)
@@ -90894,6 +90584,28 @@ type GetAgentSkillsResponse struct {
 		// AccessAllSkills Auto mode: expose every org-scoped skill visible in the agent's environment
 		AccessAllSkills bool `json:"accessAllSkills"`
 
+		// McpSkills The upstream MCP skills the gateway republishes
+		McpSkills []struct {
+			CatalogId   *openapi_types.UUID `json:"catalogId"`
+			Description *string             `json:"description"`
+
+			// McpServerId The MCP installation serving the skill
+			McpServerId openapi_types.UUID `json:"mcpServerId"`
+
+			// Name Null while the upstream's synced listing no longer carries it
+			Name *string `json:"name"`
+
+			// Published Whether the gateway serves this skill right now
+			Published bool                                             `json:"published"`
+			Scope     *GetAgentSkills200JSONResponseBodyMcpSkillsScope `json:"scope"`
+
+			// ServerName Null once the installation has been removed
+			ServerName *string `json:"serverName"`
+
+			// Uri The upstream server's URI of the skill's SKILL.md
+			Uri string `json:"uri"`
+		} `json:"mcpSkills"`
+
 		// SkillIds Skills explicitly assigned to the agent (Custom mode)
 		SkillIds []openapi_types.UUID `json:"skillIds"`
 
@@ -90983,6 +90695,28 @@ type UpdateAgentSkillsResponse struct {
 	JSON200      *struct {
 		// AccessAllSkills Auto mode: expose every org-scoped skill visible in the agent's environment
 		AccessAllSkills bool `json:"accessAllSkills"`
+
+		// McpSkills The upstream MCP skills the gateway republishes
+		McpSkills []struct {
+			CatalogId   *openapi_types.UUID `json:"catalogId"`
+			Description *string             `json:"description"`
+
+			// McpServerId The MCP installation serving the skill
+			McpServerId openapi_types.UUID `json:"mcpServerId"`
+
+			// Name Null while the upstream's synced listing no longer carries it
+			Name *string `json:"name"`
+
+			// Published Whether the gateway serves this skill right now
+			Published bool                                                `json:"published"`
+			Scope     *UpdateAgentSkills200JSONResponseBodyMcpSkillsScope `json:"scope"`
+
+			// ServerName Null once the installation has been removed
+			ServerName *string `json:"serverName"`
+
+			// Uri The upstream server's URI of the skill's SKILL.md
+			Uri string `json:"uri"`
+		} `json:"mcpSkills"`
 
 		// SkillIds Skills explicitly assigned to the agent (Custom mode)
 		SkillIds []openapi_types.UUID `json:"skillIds"`
@@ -101041,6 +100775,11 @@ type GetLlmProviderApiKeysResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *[]struct {
+		AzureIdentity *struct {
+			ClientId       *openapi_types.UUID `json:"clientId,omitempty"`
+			SubscriptionId *openapi_types.UUID `json:"subscriptionId,omitempty"`
+			TenantId       *openapi_types.UUID `json:"tenantId,omitempty"`
+		} `json:"azureIdentity"`
 		BaseUrl     *string   `json:"baseUrl"`
 		BestModelId *string   `json:"bestModelId,omitempty"`
 		CreatedAt   time.Time `json:"createdAt"`
@@ -101154,6 +100893,11 @@ type CreateLlmProviderApiKeyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *struct {
+		AzureIdentity *struct {
+			ClientId       *openapi_types.UUID `json:"clientId,omitempty"`
+			SubscriptionId *openapi_types.UUID `json:"subscriptionId,omitempty"`
+			TenantId       *openapi_types.UUID `json:"tenantId,omitempty"`
+		} `json:"azureIdentity"`
 		BaseUrl     *string   `json:"baseUrl"`
 		BestModelId *string   `json:"bestModelId,omitempty"`
 		CreatedAt   time.Time `json:"createdAt"`
@@ -101342,6 +101086,11 @@ type GetLlmProviderApiKeyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *struct {
+		AzureIdentity *struct {
+			ClientId       *openapi_types.UUID `json:"clientId,omitempty"`
+			SubscriptionId *openapi_types.UUID `json:"subscriptionId,omitempty"`
+			TenantId       *openapi_types.UUID `json:"tenantId,omitempty"`
+		} `json:"azureIdentity"`
 		BaseUrl     *string   `json:"baseUrl"`
 		BestModelId *string   `json:"bestModelId,omitempty"`
 		CreatedAt   time.Time `json:"createdAt"`
@@ -101455,6 +101204,11 @@ type UpdateLlmProviderApiKeyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *struct {
+		AzureIdentity *struct {
+			ClientId       *openapi_types.UUID `json:"clientId,omitempty"`
+			SubscriptionId *openapi_types.UUID `json:"subscriptionId,omitempty"`
+			TenantId       *openapi_types.UUID `json:"tenantId,omitempty"`
+		} `json:"azureIdentity"`
 		BaseUrl     *string   `json:"baseUrl"`
 		BestModelId *string   `json:"bestModelId,omitempty"`
 		CreatedAt   time.Time `json:"createdAt"`
@@ -104338,14 +104092,18 @@ type GetOrganizationResponse struct {
 		Favicon                            *string                                                            `json:"favicon"`
 		FirstRunSetupCompletedAt           *time.Time                                                         `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                            `json:"footerText"`
-		IconLogo                           *string                                                            `json:"iconLogo"`
-		IconLogoDark                       *string                                                            `json:"iconLogoDark"`
-		Id                                 string                                                             `json:"id"`
-		KbBm25B                            *float32                                                           `json:"kbBm25B"`
-		KbBm25K1                           *float32                                                           `json:"kbBm25K1"`
-		KbContextualRetrievalMode          *ContextualRetrievalMode                                           `json:"kbContextualRetrievalMode"`
-		KeepMediaInLogs                    bool                                                               `json:"keepMediaInLogs"`
-		KnowledgeConnectorOverrides        *map[string]struct {
+		IacManagedLabel                    *struct {
+			Key   string `json:"key"`
+			Value string `json:"value"`
+		} `json:"iacManagedLabel"`
+		IconLogo                    *string                  `json:"iconLogo"`
+		IconLogoDark                *string                  `json:"iconLogoDark"`
+		Id                          string                   `json:"id"`
+		KbBm25B                     *float32                 `json:"kbBm25B"`
+		KbBm25K1                    *float32                 `json:"kbBm25K1"`
+		KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+		KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+		KnowledgeConnectorOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"knowledgeConnectorOverrides"`
 		Logo                      *string `json:"logo"`
@@ -104656,14 +104414,18 @@ type UpdateAgentSettingsResponse struct {
 		Favicon                            *string                                                                `json:"favicon"`
 		FirstRunSetupCompletedAt           *time.Time                                                             `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                                `json:"footerText"`
-		IconLogo                           *string                                                                `json:"iconLogo"`
-		IconLogoDark                       *string                                                                `json:"iconLogoDark"`
-		Id                                 string                                                                 `json:"id"`
-		KbBm25B                            *float32                                                               `json:"kbBm25B"`
-		KbBm25K1                           *float32                                                               `json:"kbBm25K1"`
-		KbContextualRetrievalMode          *ContextualRetrievalMode                                               `json:"kbContextualRetrievalMode"`
-		KeepMediaInLogs                    bool                                                                   `json:"keepMediaInLogs"`
-		KnowledgeConnectorOverrides        *map[string]struct {
+		IacManagedLabel                    *struct {
+			Key   string `json:"key"`
+			Value string `json:"value"`
+		} `json:"iacManagedLabel"`
+		IconLogo                    *string                  `json:"iconLogo"`
+		IconLogoDark                *string                  `json:"iconLogoDark"`
+		Id                          string                   `json:"id"`
+		KbBm25B                     *float32                 `json:"kbBm25B"`
+		KbBm25K1                    *float32                 `json:"kbBm25K1"`
+		KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+		KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+		KnowledgeConnectorOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"knowledgeConnectorOverrides"`
 		Logo                      *string `json:"logo"`
@@ -104876,14 +104638,18 @@ type UpdateAppearanceSettingsResponse struct {
 		Favicon                            *string                                                                     `json:"favicon"`
 		FirstRunSetupCompletedAt           *time.Time                                                                  `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                                     `json:"footerText"`
-		IconLogo                           *string                                                                     `json:"iconLogo"`
-		IconLogoDark                       *string                                                                     `json:"iconLogoDark"`
-		Id                                 string                                                                      `json:"id"`
-		KbBm25B                            *float32                                                                    `json:"kbBm25B"`
-		KbBm25K1                           *float32                                                                    `json:"kbBm25K1"`
-		KbContextualRetrievalMode          *ContextualRetrievalMode                                                    `json:"kbContextualRetrievalMode"`
-		KeepMediaInLogs                    bool                                                                        `json:"keepMediaInLogs"`
-		KnowledgeConnectorOverrides        *map[string]struct {
+		IacManagedLabel                    *struct {
+			Key   string `json:"key"`
+			Value string `json:"value"`
+		} `json:"iacManagedLabel"`
+		IconLogo                    *string                  `json:"iconLogo"`
+		IconLogoDark                *string                  `json:"iconLogoDark"`
+		Id                          string                   `json:"id"`
+		KbBm25B                     *float32                 `json:"kbBm25B"`
+		KbBm25K1                    *float32                 `json:"kbBm25K1"`
+		KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+		KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+		KnowledgeConnectorOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"knowledgeConnectorOverrides"`
 		Logo                      *string `json:"logo"`
@@ -105096,14 +104862,18 @@ type UpdateAuthSettingsResponse struct {
 		Favicon                            *string                                                               `json:"favicon"`
 		FirstRunSetupCompletedAt           *time.Time                                                            `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                               `json:"footerText"`
-		IconLogo                           *string                                                               `json:"iconLogo"`
-		IconLogoDark                       *string                                                               `json:"iconLogoDark"`
-		Id                                 string                                                                `json:"id"`
-		KbBm25B                            *float32                                                              `json:"kbBm25B"`
-		KbBm25K1                           *float32                                                              `json:"kbBm25K1"`
-		KbContextualRetrievalMode          *ContextualRetrievalMode                                              `json:"kbContextualRetrievalMode"`
-		KeepMediaInLogs                    bool                                                                  `json:"keepMediaInLogs"`
-		KnowledgeConnectorOverrides        *map[string]struct {
+		IacManagedLabel                    *struct {
+			Key   string `json:"key"`
+			Value string `json:"value"`
+		} `json:"iacManagedLabel"`
+		IconLogo                    *string                  `json:"iconLogo"`
+		IconLogoDark                *string                  `json:"iconLogoDark"`
+		Id                          string                   `json:"id"`
+		KbBm25B                     *float32                 `json:"kbBm25B"`
+		KbBm25K1                    *float32                 `json:"kbBm25K1"`
+		KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+		KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+		KnowledgeConnectorOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"knowledgeConnectorOverrides"`
 		Logo                      *string `json:"logo"`
@@ -105316,14 +105086,18 @@ type CompleteOnboardingResponse struct {
 		Favicon                            *string                                                               `json:"favicon"`
 		FirstRunSetupCompletedAt           *time.Time                                                            `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                               `json:"footerText"`
-		IconLogo                           *string                                                               `json:"iconLogo"`
-		IconLogoDark                       *string                                                               `json:"iconLogoDark"`
-		Id                                 string                                                                `json:"id"`
-		KbBm25B                            *float32                                                              `json:"kbBm25B"`
-		KbBm25K1                           *float32                                                              `json:"kbBm25K1"`
-		KbContextualRetrievalMode          *ContextualRetrievalMode                                              `json:"kbContextualRetrievalMode"`
-		KeepMediaInLogs                    bool                                                                  `json:"keepMediaInLogs"`
-		KnowledgeConnectorOverrides        *map[string]struct {
+		IacManagedLabel                    *struct {
+			Key   string `json:"key"`
+			Value string `json:"value"`
+		} `json:"iacManagedLabel"`
+		IconLogo                    *string                  `json:"iconLogo"`
+		IconLogoDark                *string                  `json:"iconLogoDark"`
+		Id                          string                   `json:"id"`
+		KbBm25B                     *float32                 `json:"kbBm25B"`
+		KbBm25K1                    *float32                 `json:"kbBm25K1"`
+		KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+		KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+		KnowledgeConnectorOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"knowledgeConnectorOverrides"`
 		Logo                      *string `json:"logo"`
@@ -105536,14 +105310,18 @@ type UpdateConnectionSettingsResponse struct {
 		Favicon                            *string                                                                     `json:"favicon"`
 		FirstRunSetupCompletedAt           *time.Time                                                                  `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                                     `json:"footerText"`
-		IconLogo                           *string                                                                     `json:"iconLogo"`
-		IconLogoDark                       *string                                                                     `json:"iconLogoDark"`
-		Id                                 string                                                                      `json:"id"`
-		KbBm25B                            *float32                                                                    `json:"kbBm25B"`
-		KbBm25K1                           *float32                                                                    `json:"kbBm25K1"`
-		KbContextualRetrievalMode          *ContextualRetrievalMode                                                    `json:"kbContextualRetrievalMode"`
-		KeepMediaInLogs                    bool                                                                        `json:"keepMediaInLogs"`
-		KnowledgeConnectorOverrides        *map[string]struct {
+		IacManagedLabel                    *struct {
+			Key   string `json:"key"`
+			Value string `json:"value"`
+		} `json:"iacManagedLabel"`
+		IconLogo                    *string                  `json:"iconLogo"`
+		IconLogoDark                *string                  `json:"iconLogoDark"`
+		Id                          string                   `json:"id"`
+		KbBm25B                     *float32                 `json:"kbBm25B"`
+		KbBm25K1                    *float32                 `json:"kbBm25K1"`
+		KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+		KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+		KnowledgeConnectorOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"knowledgeConnectorOverrides"`
 		Logo                      *string `json:"logo"`
@@ -105756,14 +105534,18 @@ type UpdateDefaultEnvironmentResponse struct {
 		Favicon                            *string                                                                     `json:"favicon"`
 		FirstRunSetupCompletedAt           *time.Time                                                                  `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                                     `json:"footerText"`
-		IconLogo                           *string                                                                     `json:"iconLogo"`
-		IconLogoDark                       *string                                                                     `json:"iconLogoDark"`
-		Id                                 string                                                                      `json:"id"`
-		KbBm25B                            *float32                                                                    `json:"kbBm25B"`
-		KbBm25K1                           *float32                                                                    `json:"kbBm25K1"`
-		KbContextualRetrievalMode          *ContextualRetrievalMode                                                    `json:"kbContextualRetrievalMode"`
-		KeepMediaInLogs                    bool                                                                        `json:"keepMediaInLogs"`
-		KnowledgeConnectorOverrides        *map[string]struct {
+		IacManagedLabel                    *struct {
+			Key   string `json:"key"`
+			Value string `json:"value"`
+		} `json:"iacManagedLabel"`
+		IconLogo                    *string                  `json:"iconLogo"`
+		IconLogoDark                *string                  `json:"iconLogoDark"`
+		Id                          string                   `json:"id"`
+		KbBm25B                     *float32                 `json:"kbBm25B"`
+		KbBm25K1                    *float32                 `json:"kbBm25K1"`
+		KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+		KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+		KnowledgeConnectorOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"knowledgeConnectorOverrides"`
 		Logo                      *string `json:"logo"`
@@ -105976,14 +105758,18 @@ type UpdateIntegrationSettingsResponse struct {
 		Favicon                            *string                                                                      `json:"favicon"`
 		FirstRunSetupCompletedAt           *time.Time                                                                   `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                                      `json:"footerText"`
-		IconLogo                           *string                                                                      `json:"iconLogo"`
-		IconLogoDark                       *string                                                                      `json:"iconLogoDark"`
-		Id                                 string                                                                       `json:"id"`
-		KbBm25B                            *float32                                                                     `json:"kbBm25B"`
-		KbBm25K1                           *float32                                                                     `json:"kbBm25K1"`
-		KbContextualRetrievalMode          *ContextualRetrievalMode                                                     `json:"kbContextualRetrievalMode"`
-		KeepMediaInLogs                    bool                                                                         `json:"keepMediaInLogs"`
-		KnowledgeConnectorOverrides        *map[string]struct {
+		IacManagedLabel                    *struct {
+			Key   string `json:"key"`
+			Value string `json:"value"`
+		} `json:"iacManagedLabel"`
+		IconLogo                    *string                  `json:"iconLogo"`
+		IconLogoDark                *string                  `json:"iconLogoDark"`
+		Id                          string                   `json:"id"`
+		KbBm25B                     *float32                 `json:"kbBm25B"`
+		KbBm25K1                    *float32                 `json:"kbBm25K1"`
+		KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+		KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+		KnowledgeConnectorOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"knowledgeConnectorOverrides"`
 		Logo                      *string `json:"logo"`
@@ -106196,14 +105982,18 @@ type UpdateKnowledgeSettingsResponse struct {
 		Favicon                            *string                                                                    `json:"favicon"`
 		FirstRunSetupCompletedAt           *time.Time                                                                 `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                                    `json:"footerText"`
-		IconLogo                           *string                                                                    `json:"iconLogo"`
-		IconLogoDark                       *string                                                                    `json:"iconLogoDark"`
-		Id                                 string                                                                     `json:"id"`
-		KbBm25B                            *float32                                                                   `json:"kbBm25B"`
-		KbBm25K1                           *float32                                                                   `json:"kbBm25K1"`
-		KbContextualRetrievalMode          *ContextualRetrievalMode                                                   `json:"kbContextualRetrievalMode"`
-		KeepMediaInLogs                    bool                                                                       `json:"keepMediaInLogs"`
-		KnowledgeConnectorOverrides        *map[string]struct {
+		IacManagedLabel                    *struct {
+			Key   string `json:"key"`
+			Value string `json:"value"`
+		} `json:"iacManagedLabel"`
+		IconLogo                    *string                  `json:"iconLogo"`
+		IconLogoDark                *string                  `json:"iconLogoDark"`
+		Id                          string                   `json:"id"`
+		KbBm25B                     *float32                 `json:"kbBm25B"`
+		KbBm25K1                    *float32                 `json:"kbBm25K1"`
+		KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+		KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+		KnowledgeConnectorOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"knowledgeConnectorOverrides"`
 		Logo                      *string `json:"logo"`
@@ -106728,14 +106518,18 @@ type UpdateMcpSettingsResponse struct {
 		Favicon                            *string                                                              `json:"favicon"`
 		FirstRunSetupCompletedAt           *time.Time                                                           `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                              `json:"footerText"`
-		IconLogo                           *string                                                              `json:"iconLogo"`
-		IconLogoDark                       *string                                                              `json:"iconLogoDark"`
-		Id                                 string                                                               `json:"id"`
-		KbBm25B                            *float32                                                             `json:"kbBm25B"`
-		KbBm25K1                           *float32                                                             `json:"kbBm25K1"`
-		KbContextualRetrievalMode          *ContextualRetrievalMode                                             `json:"kbContextualRetrievalMode"`
-		KeepMediaInLogs                    bool                                                                 `json:"keepMediaInLogs"`
-		KnowledgeConnectorOverrides        *map[string]struct {
+		IacManagedLabel                    *struct {
+			Key   string `json:"key"`
+			Value string `json:"value"`
+		} `json:"iacManagedLabel"`
+		IconLogo                    *string                  `json:"iconLogo"`
+		IconLogoDark                *string                  `json:"iconLogoDark"`
+		Id                          string                   `json:"id"`
+		KbBm25B                     *float32                 `json:"kbBm25B"`
+		KbBm25K1                    *float32                 `json:"kbBm25K1"`
+		KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+		KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+		KnowledgeConnectorOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"knowledgeConnectorOverrides"`
 		Logo                      *string `json:"logo"`
@@ -107026,14 +106820,18 @@ type UpdateSecuritySettingsResponse struct {
 		Favicon                            *string                                                                   `json:"favicon"`
 		FirstRunSetupCompletedAt           *time.Time                                                                `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                                   `json:"footerText"`
-		IconLogo                           *string                                                                   `json:"iconLogo"`
-		IconLogoDark                       *string                                                                   `json:"iconLogoDark"`
-		Id                                 string                                                                    `json:"id"`
-		KbBm25B                            *float32                                                                  `json:"kbBm25B"`
-		KbBm25K1                           *float32                                                                  `json:"kbBm25K1"`
-		KbContextualRetrievalMode          *ContextualRetrievalMode                                                  `json:"kbContextualRetrievalMode"`
-		KeepMediaInLogs                    bool                                                                      `json:"keepMediaInLogs"`
-		KnowledgeConnectorOverrides        *map[string]struct {
+		IacManagedLabel                    *struct {
+			Key   string `json:"key"`
+			Value string `json:"value"`
+		} `json:"iacManagedLabel"`
+		IconLogo                    *string                  `json:"iconLogo"`
+		IconLogoDark                *string                  `json:"iconLogoDark"`
+		Id                          string                   `json:"id"`
+		KbBm25B                     *float32                 `json:"kbBm25B"`
+		KbBm25K1                    *float32                 `json:"kbBm25K1"`
+		KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+		KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+		KnowledgeConnectorOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"knowledgeConnectorOverrides"`
 		Logo                      *string `json:"logo"`
@@ -107246,14 +107044,18 @@ type UpdateSkillsSettingsResponse struct {
 		Favicon                            *string                                                                 `json:"favicon"`
 		FirstRunSetupCompletedAt           *time.Time                                                              `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                                 `json:"footerText"`
-		IconLogo                           *string                                                                 `json:"iconLogo"`
-		IconLogoDark                       *string                                                                 `json:"iconLogoDark"`
-		Id                                 string                                                                  `json:"id"`
-		KbBm25B                            *float32                                                                `json:"kbBm25B"`
-		KbBm25K1                           *float32                                                                `json:"kbBm25K1"`
-		KbContextualRetrievalMode          *ContextualRetrievalMode                                                `json:"kbContextualRetrievalMode"`
-		KeepMediaInLogs                    bool                                                                    `json:"keepMediaInLogs"`
-		KnowledgeConnectorOverrides        *map[string]struct {
+		IacManagedLabel                    *struct {
+			Key   string `json:"key"`
+			Value string `json:"value"`
+		} `json:"iacManagedLabel"`
+		IconLogo                    *string                  `json:"iconLogo"`
+		IconLogoDark                *string                  `json:"iconLogoDark"`
+		Id                          string                   `json:"id"`
+		KbBm25B                     *float32                 `json:"kbBm25B"`
+		KbBm25K1                    *float32                 `json:"kbBm25K1"`
+		KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+		KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+		KnowledgeConnectorOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"knowledgeConnectorOverrides"`
 		Logo                      *string `json:"logo"`
@@ -112886,20 +112688,17 @@ type GetTeamsResponse struct {
 			} `json:"labels,omitempty"`
 			MemberCount int `json:"memberCount"`
 			Members     *[]struct {
-				CreatedAt         time.Time `json:"createdAt"`
-				Id                string    `json:"id"`
-				Role              string    `json:"role"`
-				RoleSyncedFromSso bool      `json:"roleSyncedFromSso"`
-				SyncedFromSso     bool      `json:"syncedFromSso"`
-				TeamId            string    `json:"teamId"`
-				UserId            string    `json:"userId"`
+				CreatedAt     time.Time `json:"createdAt"`
+				Id            string    `json:"id"`
+				SyncedFromSso bool      `json:"syncedFromSso"`
+				TeamId        string    `json:"teamId"`
+				UserId        string    `json:"userId"`
 			} `json:"members,omitempty"`
-			MyRole         *GetTeams200JSONResponseBodyDataMyRole `json:"myRole,omitempty"`
-			Name           string                                 `json:"name"`
-			OrganizationId string                                 `json:"organizationId"`
-			ParentId       *string                                `json:"parentId"`
-			Roles          []string                               `json:"roles"`
-			UpdatedAt      time.Time                              `json:"updatedAt"`
+			Name           string    `json:"name"`
+			OrganizationId string    `json:"organizationId"`
+			ParentId       *string   `json:"parentId"`
+			Roles          []string  `json:"roles"`
+			UpdatedAt      time.Time `json:"updatedAt"`
 		} `json:"data"`
 		Pagination struct {
 			CurrentPage int  `json:"currentPage"`
@@ -112999,20 +112798,17 @@ type CreateTeamResponse struct {
 			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 		} `json:"labels,omitempty"`
 		Members *[]struct {
-			CreatedAt         time.Time `json:"createdAt"`
-			Id                string    `json:"id"`
-			Role              string    `json:"role"`
-			RoleSyncedFromSso bool      `json:"roleSyncedFromSso"`
-			SyncedFromSso     bool      `json:"syncedFromSso"`
-			TeamId            string    `json:"teamId"`
-			UserId            string    `json:"userId"`
+			CreatedAt     time.Time `json:"createdAt"`
+			Id            string    `json:"id"`
+			SyncedFromSso bool      `json:"syncedFromSso"`
+			TeamId        string    `json:"teamId"`
+			UserId        string    `json:"userId"`
 		} `json:"members,omitempty"`
-		MyRole         *CreateTeam200JSONResponseBodyMyRole `json:"myRole,omitempty"`
-		Name           string                               `json:"name"`
-		OrganizationId string                               `json:"organizationId"`
-		ParentId       *string                              `json:"parentId"`
-		Roles          []string                             `json:"roles"`
-		UpdatedAt      time.Time                            `json:"updatedAt"`
+		Name           string    `json:"name"`
+		OrganizationId string    `json:"organizationId"`
+		ParentId       *string   `json:"parentId"`
+		Roles          []string  `json:"roles"`
+		UpdatedAt      time.Time `json:"updatedAt"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -113178,20 +112974,17 @@ type GetTeamResponse struct {
 			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 		} `json:"labels,omitempty"`
 		Members *[]struct {
-			CreatedAt         time.Time `json:"createdAt"`
-			Id                string    `json:"id"`
-			Role              string    `json:"role"`
-			RoleSyncedFromSso bool      `json:"roleSyncedFromSso"`
-			SyncedFromSso     bool      `json:"syncedFromSso"`
-			TeamId            string    `json:"teamId"`
-			UserId            string    `json:"userId"`
+			CreatedAt     time.Time `json:"createdAt"`
+			Id            string    `json:"id"`
+			SyncedFromSso bool      `json:"syncedFromSso"`
+			TeamId        string    `json:"teamId"`
+			UserId        string    `json:"userId"`
 		} `json:"members,omitempty"`
-		MyRole         *GetTeam200JSONResponseBodyMyRole `json:"myRole,omitempty"`
-		Name           string                            `json:"name"`
-		OrganizationId string                            `json:"organizationId"`
-		ParentId       *string                           `json:"parentId"`
-		Roles          []string                          `json:"roles"`
-		UpdatedAt      time.Time                         `json:"updatedAt"`
+		Name           string    `json:"name"`
+		OrganizationId string    `json:"organizationId"`
+		ParentId       *string   `json:"parentId"`
+		Roles          []string  `json:"roles"`
+		UpdatedAt      time.Time `json:"updatedAt"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -113282,20 +113075,17 @@ type UpdateTeamResponse struct {
 			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 		} `json:"labels,omitempty"`
 		Members *[]struct {
-			CreatedAt         time.Time `json:"createdAt"`
-			Id                string    `json:"id"`
-			Role              string    `json:"role"`
-			RoleSyncedFromSso bool      `json:"roleSyncedFromSso"`
-			SyncedFromSso     bool      `json:"syncedFromSso"`
-			TeamId            string    `json:"teamId"`
-			UserId            string    `json:"userId"`
+			CreatedAt     time.Time `json:"createdAt"`
+			Id            string    `json:"id"`
+			SyncedFromSso bool      `json:"syncedFromSso"`
+			TeamId        string    `json:"teamId"`
+			UserId        string    `json:"userId"`
 		} `json:"members,omitempty"`
-		MyRole         *UpdateTeam200JSONResponseBodyMyRole `json:"myRole,omitempty"`
-		Name           string                               `json:"name"`
-		OrganizationId string                               `json:"organizationId"`
-		ParentId       *string                              `json:"parentId"`
-		Roles          []string                             `json:"roles"`
-		UpdatedAt      time.Time                            `json:"updatedAt"`
+		Name           string    `json:"name"`
+		OrganizationId string    `json:"organizationId"`
+		ParentId       *string   `json:"parentId"`
+		Roles          []string  `json:"roles"`
+		UpdatedAt      time.Time `json:"updatedAt"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -113370,12 +113160,11 @@ type GetTeamExternalGroupsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *[]struct {
-		CreatedAt          time.Time                                    `json:"createdAt"`
-		GroupIdentifier    string                                       `json:"groupIdentifier"`
-		Id                 string                                       `json:"id"`
-		IdentityProviderId *string                                      `json:"identityProviderId"`
-		Role               GetTeamExternalGroups200JSONResponseBodyRole `json:"role"`
-		TeamId             string                                       `json:"teamId"`
+		CreatedAt          time.Time `json:"createdAt"`
+		GroupIdentifier    string    `json:"groupIdentifier"`
+		Id                 string    `json:"id"`
+		IdentityProviderId *string   `json:"identityProviderId"`
+		TeamId             string    `json:"teamId"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -113450,12 +113239,11 @@ type AddTeamExternalGroupResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *struct {
-		CreatedAt          time.Time                                   `json:"createdAt"`
-		GroupIdentifier    string                                      `json:"groupIdentifier"`
-		Id                 string                                      `json:"id"`
-		IdentityProviderId *string                                     `json:"identityProviderId"`
-		Role               AddTeamExternalGroup200JSONResponseBodyRole `json:"role"`
-		TeamId             string                                      `json:"teamId"`
+		CreatedAt          time.Time `json:"createdAt"`
+		GroupIdentifier    string    `json:"groupIdentifier"`
+		Id                 string    `json:"id"`
+		IdentityProviderId *string   `json:"identityProviderId"`
+		TeamId             string    `json:"teamId"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -113605,16 +113393,14 @@ type GetTeamMembersResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *[]struct {
-		CreatedAt         time.Time `json:"createdAt"`
-		Email             string    `json:"email"`
-		Id                string    `json:"id"`
-		Image             *string   `json:"image"`
-		Name              *string   `json:"name"`
-		Role              string    `json:"role"`
-		RoleSyncedFromSso bool      `json:"roleSyncedFromSso"`
-		SyncedFromSso     bool      `json:"syncedFromSso"`
-		TeamId            string    `json:"teamId"`
-		UserId            string    `json:"userId"`
+		CreatedAt     time.Time `json:"createdAt"`
+		Email         string    `json:"email"`
+		Id            string    `json:"id"`
+		Image         *string   `json:"image"`
+		Name          *string   `json:"name"`
+		SyncedFromSso bool      `json:"syncedFromSso"`
+		TeamId        string    `json:"teamId"`
+		UserId        string    `json:"userId"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -113689,13 +113475,11 @@ type AddTeamMemberResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *struct {
-		CreatedAt         time.Time `json:"createdAt"`
-		Id                string    `json:"id"`
-		Role              string    `json:"role"`
-		RoleSyncedFromSso bool      `json:"roleSyncedFromSso"`
-		SyncedFromSso     bool      `json:"syncedFromSso"`
-		TeamId            string    `json:"teamId"`
-		UserId            string    `json:"userId"`
+		CreatedAt     time.Time `json:"createdAt"`
+		Id            string    `json:"id"`
+		SyncedFromSso bool      `json:"syncedFromSso"`
+		TeamId        string    `json:"teamId"`
+		UserId        string    `json:"userId"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -113835,87 +113619,6 @@ func (r RemoveTeamMemberResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RemoveTeamMemberResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateTeamMemberResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	JSON200      *struct {
-		CreatedAt         time.Time `json:"createdAt"`
-		Id                string    `json:"id"`
-		Role              string    `json:"role"`
-		RoleSyncedFromSso bool      `json:"roleSyncedFromSso"`
-		SyncedFromSso     bool      `json:"syncedFromSso"`
-		TeamId            string    `json:"teamId"`
-		UserId            string    `json:"userId"`
-	}
-	JSON400 *struct {
-		Error struct {
-			InternalCode *string                                      `json:"internal_code,omitempty"`
-			Message      string                                       `json:"message"`
-			Type         UpdateTeamMember400JSONResponseBodyErrorType `json:"type"`
-		} `json:"error"`
-	}
-	JSON401 *struct {
-		Error struct {
-			InternalCode *string                                      `json:"internal_code,omitempty"`
-			Message      string                                       `json:"message"`
-			Type         UpdateTeamMember401JSONResponseBodyErrorType `json:"type"`
-		} `json:"error"`
-	}
-	JSON403 *struct {
-		Error struct {
-			Details      *map[string]interface{}                      `json:"details,omitempty"`
-			InternalCode *string                                      `json:"internal_code,omitempty"`
-			Message      string                                       `json:"message"`
-			Type         UpdateTeamMember403JSONResponseBodyErrorType `json:"type"`
-		} `json:"error"`
-	}
-	JSON404 *struct {
-		Error struct {
-			InternalCode *string                                      `json:"internal_code,omitempty"`
-			Message      string                                       `json:"message"`
-			Type         UpdateTeamMember404JSONResponseBodyErrorType `json:"type"`
-		} `json:"error"`
-	}
-	JSON409 *struct {
-		Error struct {
-			InternalCode *string                                      `json:"internal_code,omitempty"`
-			Message      string                                       `json:"message"`
-			Type         UpdateTeamMember409JSONResponseBodyErrorType `json:"type"`
-		} `json:"error"`
-	}
-	JSON500 *struct {
-		Error struct {
-			InternalCode *string                                      `json:"internal_code,omitempty"`
-			Message      string                                       `json:"message"`
-			Type         UpdateTeamMember500JSONResponseBodyErrorType `json:"type"`
-		} `json:"error"`
-	}
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateTeamMemberResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateTeamMemberResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateTeamMemberResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -117178,23 +116881,6 @@ func (c *ClientWithResponses) RemoveTeamMemberWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseRemoveTeamMemberResponse(rsp)
-}
-
-// UpdateTeamMemberWithBodyWithResponse request with arbitrary body returning *UpdateTeamMemberResponse
-func (c *ClientWithResponses) UpdateTeamMemberWithBodyWithResponse(ctx context.Context, id string, userId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateTeamMemberResponse, error) {
-	rsp, err := c.UpdateTeamMemberWithBody(ctx, id, userId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateTeamMemberResponse(rsp)
-}
-
-func (c *ClientWithResponses) UpdateTeamMemberWithResponse(ctx context.Context, id string, userId string, body UpdateTeamMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateTeamMemberResponse, error) {
-	rsp, err := c.UpdateTeamMember(ctx, id, userId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateTeamMemberResponse(rsp)
 }
 
 // GetToolsWithAssignmentsWithResponse request returning *GetToolsWithAssignmentsResponse
@@ -121096,6 +120782,28 @@ func ParseGetAgentSkillsResponse(rsp *http.Response) (*GetAgentSkillsResponse, e
 			// AccessAllSkills Auto mode: expose every org-scoped skill visible in the agent's environment
 			AccessAllSkills bool `json:"accessAllSkills"`
 
+			// McpSkills The upstream MCP skills the gateway republishes
+			McpSkills []struct {
+				CatalogId   *openapi_types.UUID `json:"catalogId"`
+				Description *string             `json:"description"`
+
+				// McpServerId The MCP installation serving the skill
+				McpServerId openapi_types.UUID `json:"mcpServerId"`
+
+				// Name Null while the upstream's synced listing no longer carries it
+				Name *string `json:"name"`
+
+				// Published Whether the gateway serves this skill right now
+				Published bool                                             `json:"published"`
+				Scope     *GetAgentSkills200JSONResponseBodyMcpSkillsScope `json:"scope"`
+
+				// ServerName Null once the installation has been removed
+				ServerName *string `json:"serverName"`
+
+				// Uri The upstream server's URI of the skill's SKILL.md
+				Uri string `json:"uri"`
+			} `json:"mcpSkills"`
+
 			// SkillIds Skills explicitly assigned to the agent (Custom mode)
 			SkillIds []openapi_types.UUID `json:"skillIds"`
 
@@ -121217,6 +120925,28 @@ func ParseUpdateAgentSkillsResponse(rsp *http.Response) (*UpdateAgentSkillsRespo
 		var dest struct {
 			// AccessAllSkills Auto mode: expose every org-scoped skill visible in the agent's environment
 			AccessAllSkills bool `json:"accessAllSkills"`
+
+			// McpSkills The upstream MCP skills the gateway republishes
+			McpSkills []struct {
+				CatalogId   *openapi_types.UUID `json:"catalogId"`
+				Description *string             `json:"description"`
+
+				// McpServerId The MCP installation serving the skill
+				McpServerId openapi_types.UUID `json:"mcpServerId"`
+
+				// Name Null while the upstream's synced listing no longer carries it
+				Name *string `json:"name"`
+
+				// Published Whether the gateway serves this skill right now
+				Published bool                                                `json:"published"`
+				Scope     *UpdateAgentSkills200JSONResponseBodyMcpSkillsScope `json:"scope"`
+
+				// ServerName Null once the installation has been removed
+				ServerName *string `json:"serverName"`
+
+				// Uri The upstream server's URI of the skill's SKILL.md
+				Uri string `json:"uri"`
+			} `json:"mcpSkills"`
 
 			// SkillIds Skills explicitly assigned to the agent (Custom mode)
 			SkillIds []openapi_types.UUID `json:"skillIds"`
@@ -134462,6 +134192,11 @@ func ParseGetLlmProviderApiKeysResponse(rsp *http.Response) (*GetLlmProviderApiK
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest []struct {
+			AzureIdentity *struct {
+				ClientId       *openapi_types.UUID `json:"clientId,omitempty"`
+				SubscriptionId *openapi_types.UUID `json:"subscriptionId,omitempty"`
+				TenantId       *openapi_types.UUID `json:"tenantId,omitempty"`
+			} `json:"azureIdentity"`
 			BaseUrl     *string   `json:"baseUrl"`
 			BestModelId *string   `json:"bestModelId,omitempty"`
 			CreatedAt   time.Time `json:"createdAt"`
@@ -134607,6 +134342,11 @@ func ParseCreateLlmProviderApiKeyResponse(rsp *http.Response) (*CreateLlmProvide
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			AzureIdentity *struct {
+				ClientId       *openapi_types.UUID `json:"clientId,omitempty"`
+				SubscriptionId *openapi_types.UUID `json:"subscriptionId,omitempty"`
+				TenantId       *openapi_types.UUID `json:"tenantId,omitempty"`
+			} `json:"azureIdentity"`
 			BaseUrl     *string   `json:"baseUrl"`
 			BestModelId *string   `json:"bestModelId,omitempty"`
 			CreatedAt   time.Time `json:"createdAt"`
@@ -134859,6 +134599,11 @@ func ParseGetLlmProviderApiKeyResponse(rsp *http.Response) (*GetLlmProviderApiKe
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			AzureIdentity *struct {
+				ClientId       *openapi_types.UUID `json:"clientId,omitempty"`
+				SubscriptionId *openapi_types.UUID `json:"subscriptionId,omitempty"`
+				TenantId       *openapi_types.UUID `json:"tenantId,omitempty"`
+			} `json:"azureIdentity"`
 			BaseUrl     *string   `json:"baseUrl"`
 			BestModelId *string   `json:"bestModelId,omitempty"`
 			CreatedAt   time.Time `json:"createdAt"`
@@ -135004,6 +134749,11 @@ func ParseUpdateLlmProviderApiKeyResponse(rsp *http.Response) (*UpdateLlmProvide
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			AzureIdentity *struct {
+				ClientId       *openapi_types.UUID `json:"clientId,omitempty"`
+				SubscriptionId *openapi_types.UUID `json:"subscriptionId,omitempty"`
+				TenantId       *openapi_types.UUID `json:"tenantId,omitempty"`
+			} `json:"azureIdentity"`
 			BaseUrl     *string   `json:"baseUrl"`
 			BestModelId *string   `json:"bestModelId,omitempty"`
 			CreatedAt   time.Time `json:"createdAt"`
@@ -138783,14 +138533,18 @@ func ParseGetOrganizationResponse(rsp *http.Response) (*GetOrganizationResponse,
 			Favicon                            *string                                                            `json:"favicon"`
 			FirstRunSetupCompletedAt           *time.Time                                                         `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                            `json:"footerText"`
-			IconLogo                           *string                                                            `json:"iconLogo"`
-			IconLogoDark                       *string                                                            `json:"iconLogoDark"`
-			Id                                 string                                                             `json:"id"`
-			KbBm25B                            *float32                                                           `json:"kbBm25B"`
-			KbBm25K1                           *float32                                                           `json:"kbBm25K1"`
-			KbContextualRetrievalMode          *ContextualRetrievalMode                                           `json:"kbContextualRetrievalMode"`
-			KeepMediaInLogs                    bool                                                               `json:"keepMediaInLogs"`
-			KnowledgeConnectorOverrides        *map[string]struct {
+			IacManagedLabel                    *struct {
+				Key   string `json:"key"`
+				Value string `json:"value"`
+			} `json:"iacManagedLabel"`
+			IconLogo                    *string                  `json:"iconLogo"`
+			IconLogoDark                *string                  `json:"iconLogoDark"`
+			Id                          string                   `json:"id"`
+			KbBm25B                     *float32                 `json:"kbBm25B"`
+			KbBm25K1                    *float32                 `json:"kbBm25K1"`
+			KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+			KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+			KnowledgeConnectorOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"knowledgeConnectorOverrides"`
 			Logo                      *string `json:"logo"`
@@ -139165,14 +138919,18 @@ func ParseUpdateAgentSettingsResponse(rsp *http.Response) (*UpdateAgentSettingsR
 			Favicon                            *string                                                                `json:"favicon"`
 			FirstRunSetupCompletedAt           *time.Time                                                             `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                                `json:"footerText"`
-			IconLogo                           *string                                                                `json:"iconLogo"`
-			IconLogoDark                       *string                                                                `json:"iconLogoDark"`
-			Id                                 string                                                                 `json:"id"`
-			KbBm25B                            *float32                                                               `json:"kbBm25B"`
-			KbBm25K1                           *float32                                                               `json:"kbBm25K1"`
-			KbContextualRetrievalMode          *ContextualRetrievalMode                                               `json:"kbContextualRetrievalMode"`
-			KeepMediaInLogs                    bool                                                                   `json:"keepMediaInLogs"`
-			KnowledgeConnectorOverrides        *map[string]struct {
+			IacManagedLabel                    *struct {
+				Key   string `json:"key"`
+				Value string `json:"value"`
+			} `json:"iacManagedLabel"`
+			IconLogo                    *string                  `json:"iconLogo"`
+			IconLogoDark                *string                  `json:"iconLogoDark"`
+			Id                          string                   `json:"id"`
+			KbBm25B                     *float32                 `json:"kbBm25B"`
+			KbBm25K1                    *float32                 `json:"kbBm25K1"`
+			KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+			KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+			KnowledgeConnectorOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"knowledgeConnectorOverrides"`
 			Logo                      *string `json:"logo"`
@@ -139417,14 +139175,18 @@ func ParseUpdateAppearanceSettingsResponse(rsp *http.Response) (*UpdateAppearanc
 			Favicon                            *string                                                                     `json:"favicon"`
 			FirstRunSetupCompletedAt           *time.Time                                                                  `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                                     `json:"footerText"`
-			IconLogo                           *string                                                                     `json:"iconLogo"`
-			IconLogoDark                       *string                                                                     `json:"iconLogoDark"`
-			Id                                 string                                                                      `json:"id"`
-			KbBm25B                            *float32                                                                    `json:"kbBm25B"`
-			KbBm25K1                           *float32                                                                    `json:"kbBm25K1"`
-			KbContextualRetrievalMode          *ContextualRetrievalMode                                                    `json:"kbContextualRetrievalMode"`
-			KeepMediaInLogs                    bool                                                                        `json:"keepMediaInLogs"`
-			KnowledgeConnectorOverrides        *map[string]struct {
+			IacManagedLabel                    *struct {
+				Key   string `json:"key"`
+				Value string `json:"value"`
+			} `json:"iacManagedLabel"`
+			IconLogo                    *string                  `json:"iconLogo"`
+			IconLogoDark                *string                  `json:"iconLogoDark"`
+			Id                          string                   `json:"id"`
+			KbBm25B                     *float32                 `json:"kbBm25B"`
+			KbBm25K1                    *float32                 `json:"kbBm25K1"`
+			KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+			KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+			KnowledgeConnectorOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"knowledgeConnectorOverrides"`
 			Logo                      *string `json:"logo"`
@@ -139669,14 +139431,18 @@ func ParseUpdateAuthSettingsResponse(rsp *http.Response) (*UpdateAuthSettingsRes
 			Favicon                            *string                                                               `json:"favicon"`
 			FirstRunSetupCompletedAt           *time.Time                                                            `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                               `json:"footerText"`
-			IconLogo                           *string                                                               `json:"iconLogo"`
-			IconLogoDark                       *string                                                               `json:"iconLogoDark"`
-			Id                                 string                                                                `json:"id"`
-			KbBm25B                            *float32                                                              `json:"kbBm25B"`
-			KbBm25K1                           *float32                                                              `json:"kbBm25K1"`
-			KbContextualRetrievalMode          *ContextualRetrievalMode                                              `json:"kbContextualRetrievalMode"`
-			KeepMediaInLogs                    bool                                                                  `json:"keepMediaInLogs"`
-			KnowledgeConnectorOverrides        *map[string]struct {
+			IacManagedLabel                    *struct {
+				Key   string `json:"key"`
+				Value string `json:"value"`
+			} `json:"iacManagedLabel"`
+			IconLogo                    *string                  `json:"iconLogo"`
+			IconLogoDark                *string                  `json:"iconLogoDark"`
+			Id                          string                   `json:"id"`
+			KbBm25B                     *float32                 `json:"kbBm25B"`
+			KbBm25K1                    *float32                 `json:"kbBm25K1"`
+			KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+			KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+			KnowledgeConnectorOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"knowledgeConnectorOverrides"`
 			Logo                      *string `json:"logo"`
@@ -139921,14 +139687,18 @@ func ParseCompleteOnboardingResponse(rsp *http.Response) (*CompleteOnboardingRes
 			Favicon                            *string                                                               `json:"favicon"`
 			FirstRunSetupCompletedAt           *time.Time                                                            `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                               `json:"footerText"`
-			IconLogo                           *string                                                               `json:"iconLogo"`
-			IconLogoDark                       *string                                                               `json:"iconLogoDark"`
-			Id                                 string                                                                `json:"id"`
-			KbBm25B                            *float32                                                              `json:"kbBm25B"`
-			KbBm25K1                           *float32                                                              `json:"kbBm25K1"`
-			KbContextualRetrievalMode          *ContextualRetrievalMode                                              `json:"kbContextualRetrievalMode"`
-			KeepMediaInLogs                    bool                                                                  `json:"keepMediaInLogs"`
-			KnowledgeConnectorOverrides        *map[string]struct {
+			IacManagedLabel                    *struct {
+				Key   string `json:"key"`
+				Value string `json:"value"`
+			} `json:"iacManagedLabel"`
+			IconLogo                    *string                  `json:"iconLogo"`
+			IconLogoDark                *string                  `json:"iconLogoDark"`
+			Id                          string                   `json:"id"`
+			KbBm25B                     *float32                 `json:"kbBm25B"`
+			KbBm25K1                    *float32                 `json:"kbBm25K1"`
+			KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+			KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+			KnowledgeConnectorOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"knowledgeConnectorOverrides"`
 			Logo                      *string `json:"logo"`
@@ -140173,14 +139943,18 @@ func ParseUpdateConnectionSettingsResponse(rsp *http.Response) (*UpdateConnectio
 			Favicon                            *string                                                                     `json:"favicon"`
 			FirstRunSetupCompletedAt           *time.Time                                                                  `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                                     `json:"footerText"`
-			IconLogo                           *string                                                                     `json:"iconLogo"`
-			IconLogoDark                       *string                                                                     `json:"iconLogoDark"`
-			Id                                 string                                                                      `json:"id"`
-			KbBm25B                            *float32                                                                    `json:"kbBm25B"`
-			KbBm25K1                           *float32                                                                    `json:"kbBm25K1"`
-			KbContextualRetrievalMode          *ContextualRetrievalMode                                                    `json:"kbContextualRetrievalMode"`
-			KeepMediaInLogs                    bool                                                                        `json:"keepMediaInLogs"`
-			KnowledgeConnectorOverrides        *map[string]struct {
+			IacManagedLabel                    *struct {
+				Key   string `json:"key"`
+				Value string `json:"value"`
+			} `json:"iacManagedLabel"`
+			IconLogo                    *string                  `json:"iconLogo"`
+			IconLogoDark                *string                  `json:"iconLogoDark"`
+			Id                          string                   `json:"id"`
+			KbBm25B                     *float32                 `json:"kbBm25B"`
+			KbBm25K1                    *float32                 `json:"kbBm25K1"`
+			KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+			KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+			KnowledgeConnectorOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"knowledgeConnectorOverrides"`
 			Logo                      *string `json:"logo"`
@@ -140425,14 +140199,18 @@ func ParseUpdateDefaultEnvironmentResponse(rsp *http.Response) (*UpdateDefaultEn
 			Favicon                            *string                                                                     `json:"favicon"`
 			FirstRunSetupCompletedAt           *time.Time                                                                  `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                                     `json:"footerText"`
-			IconLogo                           *string                                                                     `json:"iconLogo"`
-			IconLogoDark                       *string                                                                     `json:"iconLogoDark"`
-			Id                                 string                                                                      `json:"id"`
-			KbBm25B                            *float32                                                                    `json:"kbBm25B"`
-			KbBm25K1                           *float32                                                                    `json:"kbBm25K1"`
-			KbContextualRetrievalMode          *ContextualRetrievalMode                                                    `json:"kbContextualRetrievalMode"`
-			KeepMediaInLogs                    bool                                                                        `json:"keepMediaInLogs"`
-			KnowledgeConnectorOverrides        *map[string]struct {
+			IacManagedLabel                    *struct {
+				Key   string `json:"key"`
+				Value string `json:"value"`
+			} `json:"iacManagedLabel"`
+			IconLogo                    *string                  `json:"iconLogo"`
+			IconLogoDark                *string                  `json:"iconLogoDark"`
+			Id                          string                   `json:"id"`
+			KbBm25B                     *float32                 `json:"kbBm25B"`
+			KbBm25K1                    *float32                 `json:"kbBm25K1"`
+			KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+			KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+			KnowledgeConnectorOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"knowledgeConnectorOverrides"`
 			Logo                      *string `json:"logo"`
@@ -140677,14 +140455,18 @@ func ParseUpdateIntegrationSettingsResponse(rsp *http.Response) (*UpdateIntegrat
 			Favicon                            *string                                                                      `json:"favicon"`
 			FirstRunSetupCompletedAt           *time.Time                                                                   `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                                      `json:"footerText"`
-			IconLogo                           *string                                                                      `json:"iconLogo"`
-			IconLogoDark                       *string                                                                      `json:"iconLogoDark"`
-			Id                                 string                                                                       `json:"id"`
-			KbBm25B                            *float32                                                                     `json:"kbBm25B"`
-			KbBm25K1                           *float32                                                                     `json:"kbBm25K1"`
-			KbContextualRetrievalMode          *ContextualRetrievalMode                                                     `json:"kbContextualRetrievalMode"`
-			KeepMediaInLogs                    bool                                                                         `json:"keepMediaInLogs"`
-			KnowledgeConnectorOverrides        *map[string]struct {
+			IacManagedLabel                    *struct {
+				Key   string `json:"key"`
+				Value string `json:"value"`
+			} `json:"iacManagedLabel"`
+			IconLogo                    *string                  `json:"iconLogo"`
+			IconLogoDark                *string                  `json:"iconLogoDark"`
+			Id                          string                   `json:"id"`
+			KbBm25B                     *float32                 `json:"kbBm25B"`
+			KbBm25K1                    *float32                 `json:"kbBm25K1"`
+			KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+			KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+			KnowledgeConnectorOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"knowledgeConnectorOverrides"`
 			Logo                      *string `json:"logo"`
@@ -140929,14 +140711,18 @@ func ParseUpdateKnowledgeSettingsResponse(rsp *http.Response) (*UpdateKnowledgeS
 			Favicon                            *string                                                                    `json:"favicon"`
 			FirstRunSetupCompletedAt           *time.Time                                                                 `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                                    `json:"footerText"`
-			IconLogo                           *string                                                                    `json:"iconLogo"`
-			IconLogoDark                       *string                                                                    `json:"iconLogoDark"`
-			Id                                 string                                                                     `json:"id"`
-			KbBm25B                            *float32                                                                   `json:"kbBm25B"`
-			KbBm25K1                           *float32                                                                   `json:"kbBm25K1"`
-			KbContextualRetrievalMode          *ContextualRetrievalMode                                                   `json:"kbContextualRetrievalMode"`
-			KeepMediaInLogs                    bool                                                                       `json:"keepMediaInLogs"`
-			KnowledgeConnectorOverrides        *map[string]struct {
+			IacManagedLabel                    *struct {
+				Key   string `json:"key"`
+				Value string `json:"value"`
+			} `json:"iacManagedLabel"`
+			IconLogo                    *string                  `json:"iconLogo"`
+			IconLogoDark                *string                  `json:"iconLogoDark"`
+			Id                          string                   `json:"id"`
+			KbBm25B                     *float32                 `json:"kbBm25B"`
+			KbBm25K1                    *float32                 `json:"kbBm25K1"`
+			KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+			KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+			KnowledgeConnectorOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"knowledgeConnectorOverrides"`
 			Logo                      *string `json:"logo"`
@@ -141621,14 +141407,18 @@ func ParseUpdateMcpSettingsResponse(rsp *http.Response) (*UpdateMcpSettingsRespo
 			Favicon                            *string                                                              `json:"favicon"`
 			FirstRunSetupCompletedAt           *time.Time                                                           `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                              `json:"footerText"`
-			IconLogo                           *string                                                              `json:"iconLogo"`
-			IconLogoDark                       *string                                                              `json:"iconLogoDark"`
-			Id                                 string                                                               `json:"id"`
-			KbBm25B                            *float32                                                             `json:"kbBm25B"`
-			KbBm25K1                           *float32                                                             `json:"kbBm25K1"`
-			KbContextualRetrievalMode          *ContextualRetrievalMode                                             `json:"kbContextualRetrievalMode"`
-			KeepMediaInLogs                    bool                                                                 `json:"keepMediaInLogs"`
-			KnowledgeConnectorOverrides        *map[string]struct {
+			IacManagedLabel                    *struct {
+				Key   string `json:"key"`
+				Value string `json:"value"`
+			} `json:"iacManagedLabel"`
+			IconLogo                    *string                  `json:"iconLogo"`
+			IconLogoDark                *string                  `json:"iconLogoDark"`
+			Id                          string                   `json:"id"`
+			KbBm25B                     *float32                 `json:"kbBm25B"`
+			KbBm25K1                    *float32                 `json:"kbBm25K1"`
+			KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+			KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+			KnowledgeConnectorOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"knowledgeConnectorOverrides"`
 			Logo                      *string `json:"logo"`
@@ -141983,14 +141773,18 @@ func ParseUpdateSecuritySettingsResponse(rsp *http.Response) (*UpdateSecuritySet
 			Favicon                            *string                                                                   `json:"favicon"`
 			FirstRunSetupCompletedAt           *time.Time                                                                `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                                   `json:"footerText"`
-			IconLogo                           *string                                                                   `json:"iconLogo"`
-			IconLogoDark                       *string                                                                   `json:"iconLogoDark"`
-			Id                                 string                                                                    `json:"id"`
-			KbBm25B                            *float32                                                                  `json:"kbBm25B"`
-			KbBm25K1                           *float32                                                                  `json:"kbBm25K1"`
-			KbContextualRetrievalMode          *ContextualRetrievalMode                                                  `json:"kbContextualRetrievalMode"`
-			KeepMediaInLogs                    bool                                                                      `json:"keepMediaInLogs"`
-			KnowledgeConnectorOverrides        *map[string]struct {
+			IacManagedLabel                    *struct {
+				Key   string `json:"key"`
+				Value string `json:"value"`
+			} `json:"iacManagedLabel"`
+			IconLogo                    *string                  `json:"iconLogo"`
+			IconLogoDark                *string                  `json:"iconLogoDark"`
+			Id                          string                   `json:"id"`
+			KbBm25B                     *float32                 `json:"kbBm25B"`
+			KbBm25K1                    *float32                 `json:"kbBm25K1"`
+			KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+			KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+			KnowledgeConnectorOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"knowledgeConnectorOverrides"`
 			Logo                      *string `json:"logo"`
@@ -142235,14 +142029,18 @@ func ParseUpdateSkillsSettingsResponse(rsp *http.Response) (*UpdateSkillsSetting
 			Favicon                            *string                                                                 `json:"favicon"`
 			FirstRunSetupCompletedAt           *time.Time                                                              `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                                 `json:"footerText"`
-			IconLogo                           *string                                                                 `json:"iconLogo"`
-			IconLogoDark                       *string                                                                 `json:"iconLogoDark"`
-			Id                                 string                                                                  `json:"id"`
-			KbBm25B                            *float32                                                                `json:"kbBm25B"`
-			KbBm25K1                           *float32                                                                `json:"kbBm25K1"`
-			KbContextualRetrievalMode          *ContextualRetrievalMode                                                `json:"kbContextualRetrievalMode"`
-			KeepMediaInLogs                    bool                                                                    `json:"keepMediaInLogs"`
-			KnowledgeConnectorOverrides        *map[string]struct {
+			IacManagedLabel                    *struct {
+				Key   string `json:"key"`
+				Value string `json:"value"`
+			} `json:"iacManagedLabel"`
+			IconLogo                    *string                  `json:"iconLogo"`
+			IconLogoDark                *string                  `json:"iconLogoDark"`
+			Id                          string                   `json:"id"`
+			KbBm25B                     *float32                 `json:"kbBm25B"`
+			KbBm25K1                    *float32                 `json:"kbBm25K1"`
+			KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+			KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+			KnowledgeConnectorOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"knowledgeConnectorOverrides"`
 			Logo                      *string `json:"logo"`
@@ -149718,20 +149516,17 @@ func ParseGetTeamsResponse(rsp *http.Response) (*GetTeamsResponse, error) {
 				} `json:"labels,omitempty"`
 				MemberCount int `json:"memberCount"`
 				Members     *[]struct {
-					CreatedAt         time.Time `json:"createdAt"`
-					Id                string    `json:"id"`
-					Role              string    `json:"role"`
-					RoleSyncedFromSso bool      `json:"roleSyncedFromSso"`
-					SyncedFromSso     bool      `json:"syncedFromSso"`
-					TeamId            string    `json:"teamId"`
-					UserId            string    `json:"userId"`
+					CreatedAt     time.Time `json:"createdAt"`
+					Id            string    `json:"id"`
+					SyncedFromSso bool      `json:"syncedFromSso"`
+					TeamId        string    `json:"teamId"`
+					UserId        string    `json:"userId"`
 				} `json:"members,omitempty"`
-				MyRole         *GetTeams200JSONResponseBodyDataMyRole `json:"myRole,omitempty"`
-				Name           string                                 `json:"name"`
-				OrganizationId string                                 `json:"organizationId"`
-				ParentId       *string                                `json:"parentId"`
-				Roles          []string                               `json:"roles"`
-				UpdatedAt      time.Time                              `json:"updatedAt"`
+				Name           string    `json:"name"`
+				OrganizationId string    `json:"organizationId"`
+				ParentId       *string   `json:"parentId"`
+				Roles          []string  `json:"roles"`
+				UpdatedAt      time.Time `json:"updatedAt"`
 			} `json:"data"`
 			Pagination struct {
 				CurrentPage int  `json:"currentPage"`
@@ -149863,20 +149658,17 @@ func ParseCreateTeamResponse(rsp *http.Response) (*CreateTeamResponse, error) {
 				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 			} `json:"labels,omitempty"`
 			Members *[]struct {
-				CreatedAt         time.Time `json:"createdAt"`
-				Id                string    `json:"id"`
-				Role              string    `json:"role"`
-				RoleSyncedFromSso bool      `json:"roleSyncedFromSso"`
-				SyncedFromSso     bool      `json:"syncedFromSso"`
-				TeamId            string    `json:"teamId"`
-				UserId            string    `json:"userId"`
+				CreatedAt     time.Time `json:"createdAt"`
+				Id            string    `json:"id"`
+				SyncedFromSso bool      `json:"syncedFromSso"`
+				TeamId        string    `json:"teamId"`
+				UserId        string    `json:"userId"`
 			} `json:"members,omitempty"`
-			MyRole         *CreateTeam200JSONResponseBodyMyRole `json:"myRole,omitempty"`
-			Name           string                               `json:"name"`
-			OrganizationId string                               `json:"organizationId"`
-			ParentId       *string                              `json:"parentId"`
-			Roles          []string                             `json:"roles"`
-			UpdatedAt      time.Time                            `json:"updatedAt"`
+			Name           string    `json:"name"`
+			OrganizationId string    `json:"organizationId"`
+			ParentId       *string   `json:"parentId"`
+			Roles          []string  `json:"roles"`
+			UpdatedAt      time.Time `json:"updatedAt"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -150106,20 +149898,17 @@ func ParseGetTeamResponse(rsp *http.Response) (*GetTeamResponse, error) {
 				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 			} `json:"labels,omitempty"`
 			Members *[]struct {
-				CreatedAt         time.Time `json:"createdAt"`
-				Id                string    `json:"id"`
-				Role              string    `json:"role"`
-				RoleSyncedFromSso bool      `json:"roleSyncedFromSso"`
-				SyncedFromSso     bool      `json:"syncedFromSso"`
-				TeamId            string    `json:"teamId"`
-				UserId            string    `json:"userId"`
+				CreatedAt     time.Time `json:"createdAt"`
+				Id            string    `json:"id"`
+				SyncedFromSso bool      `json:"syncedFromSso"`
+				TeamId        string    `json:"teamId"`
+				UserId        string    `json:"userId"`
 			} `json:"members,omitempty"`
-			MyRole         *GetTeam200JSONResponseBodyMyRole `json:"myRole,omitempty"`
-			Name           string                            `json:"name"`
-			OrganizationId string                            `json:"organizationId"`
-			ParentId       *string                           `json:"parentId"`
-			Roles          []string                          `json:"roles"`
-			UpdatedAt      time.Time                         `json:"updatedAt"`
+			Name           string    `json:"name"`
+			OrganizationId string    `json:"organizationId"`
+			ParentId       *string   `json:"parentId"`
+			Roles          []string  `json:"roles"`
+			UpdatedAt      time.Time `json:"updatedAt"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -150242,20 +150031,17 @@ func ParseUpdateTeamResponse(rsp *http.Response) (*UpdateTeamResponse, error) {
 				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 			} `json:"labels,omitempty"`
 			Members *[]struct {
-				CreatedAt         time.Time `json:"createdAt"`
-				Id                string    `json:"id"`
-				Role              string    `json:"role"`
-				RoleSyncedFromSso bool      `json:"roleSyncedFromSso"`
-				SyncedFromSso     bool      `json:"syncedFromSso"`
-				TeamId            string    `json:"teamId"`
-				UserId            string    `json:"userId"`
+				CreatedAt     time.Time `json:"createdAt"`
+				Id            string    `json:"id"`
+				SyncedFromSso bool      `json:"syncedFromSso"`
+				TeamId        string    `json:"teamId"`
+				UserId        string    `json:"userId"`
 			} `json:"members,omitempty"`
-			MyRole         *UpdateTeam200JSONResponseBodyMyRole `json:"myRole,omitempty"`
-			Name           string                               `json:"name"`
-			OrganizationId string                               `json:"organizationId"`
-			ParentId       *string                              `json:"parentId"`
-			Roles          []string                             `json:"roles"`
-			UpdatedAt      time.Time                            `json:"updatedAt"`
+			Name           string    `json:"name"`
+			OrganizationId string    `json:"organizationId"`
+			ParentId       *string   `json:"parentId"`
+			Roles          []string  `json:"roles"`
+			UpdatedAt      time.Time `json:"updatedAt"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -150362,12 +150148,11 @@ func ParseGetTeamExternalGroupsResponse(rsp *http.Response) (*GetTeamExternalGro
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest []struct {
-			CreatedAt          time.Time                                    `json:"createdAt"`
-			GroupIdentifier    string                                       `json:"groupIdentifier"`
-			Id                 string                                       `json:"id"`
-			IdentityProviderId *string                                      `json:"identityProviderId"`
-			Role               GetTeamExternalGroups200JSONResponseBodyRole `json:"role"`
-			TeamId             string                                       `json:"teamId"`
+			CreatedAt          time.Time `json:"createdAt"`
+			GroupIdentifier    string    `json:"groupIdentifier"`
+			Id                 string    `json:"id"`
+			IdentityProviderId *string   `json:"identityProviderId"`
+			TeamId             string    `json:"teamId"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -150474,12 +150259,11 @@ func ParseAddTeamExternalGroupResponse(rsp *http.Response) (*AddTeamExternalGrou
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			CreatedAt          time.Time                                   `json:"createdAt"`
-			GroupIdentifier    string                                      `json:"groupIdentifier"`
-			Id                 string                                      `json:"id"`
-			IdentityProviderId *string                                     `json:"identityProviderId"`
-			Role               AddTeamExternalGroup200JSONResponseBodyRole `json:"role"`
-			TeamId             string                                      `json:"teamId"`
+			CreatedAt          time.Time `json:"createdAt"`
+			GroupIdentifier    string    `json:"groupIdentifier"`
+			Id                 string    `json:"id"`
+			IdentityProviderId *string   `json:"identityProviderId"`
+			TeamId             string    `json:"teamId"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -150693,16 +150477,14 @@ func ParseGetTeamMembersResponse(rsp *http.Response) (*GetTeamMembersResponse, e
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest []struct {
-			CreatedAt         time.Time `json:"createdAt"`
-			Email             string    `json:"email"`
-			Id                string    `json:"id"`
-			Image             *string   `json:"image"`
-			Name              *string   `json:"name"`
-			Role              string    `json:"role"`
-			RoleSyncedFromSso bool      `json:"roleSyncedFromSso"`
-			SyncedFromSso     bool      `json:"syncedFromSso"`
-			TeamId            string    `json:"teamId"`
-			UserId            string    `json:"userId"`
+			CreatedAt     time.Time `json:"createdAt"`
+			Email         string    `json:"email"`
+			Id            string    `json:"id"`
+			Image         *string   `json:"image"`
+			Name          *string   `json:"name"`
+			SyncedFromSso bool      `json:"syncedFromSso"`
+			TeamId        string    `json:"teamId"`
+			UserId        string    `json:"userId"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -150809,13 +150591,11 @@ func ParseAddTeamMemberResponse(rsp *http.Response) (*AddTeamMemberResponse, err
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			CreatedAt         time.Time `json:"createdAt"`
-			Id                string    `json:"id"`
-			Role              string    `json:"role"`
-			RoleSyncedFromSso bool      `json:"roleSyncedFromSso"`
-			SyncedFromSso     bool      `json:"syncedFromSso"`
-			TeamId            string    `json:"teamId"`
-			UserId            string    `json:"userId"`
+			CreatedAt     time.Time `json:"createdAt"`
+			Id            string    `json:"id"`
+			SyncedFromSso bool      `json:"syncedFromSso"`
+			TeamId        string    `json:"teamId"`
+			UserId        string    `json:"userId"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -151001,119 +150781,6 @@ func ParseRemoveTeamMemberResponse(rsp *http.Response) (*RemoveTeamMemberRespons
 				InternalCode *string                                      `json:"internal_code,omitempty"`
 				Message      string                                       `json:"message"`
 				Type         RemoveTeamMember500JSONResponseBodyErrorType `json:"type"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateTeamMemberResponse parses an HTTP response from a UpdateTeamMemberWithResponse call
-func ParseUpdateTeamMemberResponse(rsp *http.Response) (*UpdateTeamMemberResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateTeamMemberResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			CreatedAt         time.Time `json:"createdAt"`
-			Id                string    `json:"id"`
-			Role              string    `json:"role"`
-			RoleSyncedFromSso bool      `json:"roleSyncedFromSso"`
-			SyncedFromSso     bool      `json:"syncedFromSso"`
-			TeamId            string    `json:"teamId"`
-			UserId            string    `json:"userId"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest struct {
-			Error struct {
-				InternalCode *string                                      `json:"internal_code,omitempty"`
-				Message      string                                       `json:"message"`
-				Type         UpdateTeamMember400JSONResponseBodyErrorType `json:"type"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest struct {
-			Error struct {
-				InternalCode *string                                      `json:"internal_code,omitempty"`
-				Message      string                                       `json:"message"`
-				Type         UpdateTeamMember401JSONResponseBodyErrorType `json:"type"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest struct {
-			Error struct {
-				Details      *map[string]interface{}                      `json:"details,omitempty"`
-				InternalCode *string                                      `json:"internal_code,omitempty"`
-				Message      string                                       `json:"message"`
-				Type         UpdateTeamMember403JSONResponseBodyErrorType `json:"type"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest struct {
-			Error struct {
-				InternalCode *string                                      `json:"internal_code,omitempty"`
-				Message      string                                       `json:"message"`
-				Type         UpdateTeamMember404JSONResponseBodyErrorType `json:"type"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest struct {
-			Error struct {
-				InternalCode *string                                      `json:"internal_code,omitempty"`
-				Message      string                                       `json:"message"`
-				Type         UpdateTeamMember409JSONResponseBodyErrorType `json:"type"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON409 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest struct {
-			Error struct {
-				InternalCode *string                                      `json:"internal_code,omitempty"`
-				Message      string                                       `json:"message"`
-				Type         UpdateTeamMember500JSONResponseBodyErrorType `json:"type"`
 			} `json:"error"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
