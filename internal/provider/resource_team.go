@@ -12,7 +12,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/setplanmodifier"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
@@ -33,7 +32,6 @@ type TeamResource struct {
 
 type TeamMemberModel struct {
 	UserID types.String `tfsdk:"user_id"`
-	Role   types.String `tfsdk:"role"`
 }
 
 type TeamDescendantModel struct {
@@ -47,7 +45,6 @@ type TeamResourceModel struct {
 	Labels                    []AgentLabelModel `tfsdk:"labels"`
 	CreatedByServiceAccountID types.String      `tfsdk:"created_by_service_account_id"`
 	DescendantTeams           types.List        `tfsdk:"descendant_teams"`
-	MyRole                    types.String      `tfsdk:"my_role"`
 	Roles                     types.Set         `tfsdk:"roles"`
 	ID                        types.String      `tfsdk:"id"`
 	Name                      types.String      `tfsdk:"name"`
@@ -70,7 +67,6 @@ func (r *TeamResource) Schema(ctx context.Context, req resource.SchemaRequest, r
 			"parent_id":                     schema.StringAttribute{Optional: true, MarkdownDescription: "Parent team identifier in the team hierarchy."},
 			"labels":                        schema.SetNestedAttribute{Optional: true, MarkdownDescription: "Resource labels.", NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"key": schema.StringAttribute{Required: true}, "value": schema.StringAttribute{Required: true}}}},
 			"created_by_service_account_id": schema.StringAttribute{Computed: true, MarkdownDescription: "Service account that created the team."},
-			"my_role":                       schema.StringAttribute{Computed: true, MarkdownDescription: "Effective role of the current API caller."},
 			"roles":                         schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, PlanModifiers: []planmodifier.Set{setplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Role identifiers assigned to the team; omit to preserve existing assignments, or set an empty set to revoke them."},
 			"descendant_teams":              schema.ListNestedAttribute{Computed: true, MarkdownDescription: "Descendant teams in the hierarchy.", NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"id": schema.StringAttribute{Computed: true}, "name": schema.StringAttribute{Computed: true}}}},
 			"id": schema.StringAttribute{
@@ -110,12 +106,6 @@ func (r *TeamResource) Schema(ctx context.Context, req resource.SchemaRequest, r
 						"user_id": schema.StringAttribute{
 							MarkdownDescription: "User ID of the team member",
 							Required:            true,
-						},
-						"role": schema.StringAttribute{
-							MarkdownDescription: "Role of the team member (default: member)",
-							Optional:            true,
-							Computed:            true,
-							Default:             stringdefault.StaticString("member"),
 						},
 					},
 				},
@@ -198,17 +188,8 @@ func (r *TeamResource) Create(ctx context.Context, req resource.CreateRequest, r
 	// Add team members
 	if len(data.Members) > 0 {
 		for _, member := range data.Members {
-			role := "member"
-			if !member.Role.IsNull() {
-				role = member.Role.ValueString()
-			}
-
 			memberBody := client.AddTeamMemberJSONRequestBody{
 				UserId: member.UserID.ValueString(),
-			}
-			if role != "" {
-				typedRole := client.AddTeamMemberJSONBodyRole(role)
-				memberBody.Role = &typedRole
 			}
 
 			memberResp, err := r.client.AddTeamMemberWithResponse(ctx, apiResp.JSON200.Id, memberBody)
@@ -306,7 +287,6 @@ func (r *TeamResource) Read(ctx context.Context, req resource.ReadRequest, resp 
 		for i, member := range *membersResp.JSON200 {
 			data.Members[i] = TeamMemberModel{
 				UserID: types.StringValue(member.UserId),
-				Role:   types.StringValue(member.Role),
 			}
 		}
 	}
@@ -393,13 +373,9 @@ func (r *TeamResource) Update(ctx context.Context, req resource.UpdateRequest, r
 		}
 
 		// Create a map of desired members
-		desiredMembers := make(map[string]string) // userID -> role
+		desiredMembers := make(map[string]bool)
 		for _, member := range data.Members {
-			role := "member"
-			if !member.Role.IsNull() {
-				role = member.Role.ValueString()
-			}
-			desiredMembers[member.UserID.ValueString()] = role
+			desiredMembers[member.UserID.ValueString()] = true
 		}
 
 		// Remove members not in desired state
@@ -421,19 +397,15 @@ func (r *TeamResource) Update(ctx context.Context, req resource.UpdateRequest, r
 		}
 
 		// Add new members
-		currentMemberRoles := make(map[string]string)
+		currentMembers := make(map[string]bool)
 		for _, member := range *membersResp.JSON200 {
-			currentMemberRoles[member.UserId] = member.Role
+			currentMembers[member.UserId] = true
 		}
 
-		for userID, role := range desiredMembers {
-			if currentRole, exists := currentMemberRoles[userID]; !exists {
+		for userID := range desiredMembers {
+			if !currentMembers[userID] {
 				memberBody := client.AddTeamMemberJSONRequestBody{
 					UserId: userID,
-				}
-				if role != "" {
-					typedRole := client.AddTeamMemberJSONBodyRole(role)
-					memberBody.Role = &typedRole
 				}
 
 				addResp, err := r.client.AddTeamMemberWithResponse(ctx, data.ID.ValueString(), memberBody)
@@ -446,16 +418,6 @@ func (r *TeamResource) Update(ctx context.Context, req resource.UpdateRequest, r
 						"Unexpected API Response",
 						fmt.Sprintf("Unable to add team member, got status %d", addResp.StatusCode()),
 					)
-					return
-				}
-			} else if currentRole != role {
-				updated, err := r.client.UpdateTeamMemberWithResponse(ctx, data.ID.ValueString(), userID, client.UpdateTeamMemberJSONRequestBody{Role: client.UpdateTeamMemberJSONBodyRole(role)})
-				if err != nil {
-					resp.Diagnostics.AddError("API Error", fmt.Sprintf("Unable to update team member role: %s", err))
-					return
-				}
-				if updated.JSON200 == nil {
-					resp.Diagnostics.AddError("Unexpected API Response", fmt.Sprintf("Unable to update team member role, got status %d", updated.StatusCode()))
 					return
 				}
 			}

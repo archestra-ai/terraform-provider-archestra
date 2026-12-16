@@ -145,9 +145,6 @@ func knownTeamState(data TeamResourceModel) TeamResourceModel {
 	if data.DescendantTeams.IsUnknown() {
 		data.DescendantTeams = types.ListNull(types.ObjectType{AttrTypes: map[string]attr.Type{"id": types.StringType, "name": types.StringType}})
 	}
-	if data.MyRole.IsUnknown() {
-		data.MyRole = types.StringNull()
-	}
 	if data.CreatedByServiceAccountID.IsUnknown() {
 		data.CreatedByServiceAccountID = types.StringNull()
 	}

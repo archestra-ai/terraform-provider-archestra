@@ -63,5 +63,4 @@ data "archestra_team" "platform" {
 
 Read-Only:
 
-- `role` (String) Role of the team member
 - `user_id` (String) User ID of the team member

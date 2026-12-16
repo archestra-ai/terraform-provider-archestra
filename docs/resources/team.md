@@ -51,7 +51,6 @@ resource "archestra_team" "support" {
 - `created_by_service_account_id` (String) Service account that created the team.
 - `descendant_teams` (Attributes List) Descendant teams in the hierarchy. (see [below for nested schema](#nestedatt--descendant_teams))
 - `id` (String) Team identifier
-- `my_role` (String) Effective role of the current API caller.
 - `organization_id` (String) The organization ID this team belongs to
 
 <a id="nestedatt--labels"></a>
@@ -69,10 +68,6 @@ Required:
 Required:
 
 - `user_id` (String) User ID of the team member
-
-Optional:
-
-- `role` (String) Role of the team member (default: member)
 
 
 <a id="nestedatt--descendant_teams"></a>

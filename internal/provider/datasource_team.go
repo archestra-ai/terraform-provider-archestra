@@ -71,10 +71,6 @@ func (d *TeamDataSource) Schema(ctx context.Context, req datasource.SchemaReques
 							MarkdownDescription: "User ID of the team member",
 							Computed:            true,
 						},
-						"role": schema.StringAttribute{
-							MarkdownDescription: "Role of the team member",
-							Computed:            true,
-						},
 					},
 				},
 			},
@@ -158,7 +154,6 @@ func (d *TeamDataSource) Read(ctx context.Context, req datasource.ReadRequest, r
 	for i, member := range *membersResp.JSON200 {
 		data.Members[i] = TeamMemberModel{
 			UserID: types.StringValue(member.UserId),
-			Role:   types.StringValue(member.Role),
 		}
 	}
 
