@@ -42,3 +42,18 @@ resource "archestra_model_provider" "azure_openai" {
   llm_provider = "azure"
   base_url     = "https://acme-openai-eastus.openai.azure.com/"
 }
+
+# Keyless Azure AI Foundry connection that signs in with Microsoft Entra ID
+# as its own managed identity. Leave api_key unset; Entra ID sign-in must be
+# enabled on the deployment.
+resource "archestra_model_provider" "azure_foundry_entra" {
+  name         = "Azure AI Foundry (partner tenant)"
+  llm_provider = "azure"
+  base_url     = "https://partner-foundry.openai.azure.com/openai"
+
+  azure_identity = {
+    tenant_id       = "00000000-0000-0000-0000-000000000001"
+    client_id       = "00000000-0000-0000-0000-000000000002"
+    subscription_id = "00000000-0000-0000-0000-000000000003"
+  }
+}
