@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.0.0...v4.1.0) (2026-12-16)
+
+
+### Features
+
+* **built_in_agent:** add permissions ([#353](https://github.com/archestra-ai/terraform-provider-archestra/issues/353)) ([97c3e18](https://github.com/archestra-ai/terraform-provider-archestra/commit/97c3e18ddc6f587d4ed9d39a0d67294337ad9e9f))
+
 ## [4.0.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.22.1...v4.0.0) (2026-12-16)
 
 
