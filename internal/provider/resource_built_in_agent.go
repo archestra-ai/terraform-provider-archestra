@@ -22,14 +22,18 @@ import (
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 )
 
-var _ resource.ResourceWithImportState = &BuiltInAgentResource{}
+var (
+	_ resource.ResourceWithImportState = &BuiltInAgentResource{}
+	_ resource.ResourceWithModifyPlan  = &BuiltInAgentResource{}
+)
 
 func NewBuiltInAgentResource() resource.Resource { return &BuiltInAgentResource{} }
 
 // BuiltInAgentResource owns the settings the API accepts on a built-in agent:
-// its provider key, model, system prompt and labels. The platform makes the agent and
-// refuses every other change and its deletion, so creating the resource adopts
-// the agent and destroying it leaves the agent in place.
+// its provider key, model, system prompt and labels, and the direct grants on
+// it. The platform makes the agent and refuses every other change and its
+// deletion, so creating the resource adopts the agent and destroying it leaves
+// the agent in place.
 type BuiltInAgentResource struct{ client *client.ClientWithResponses }
 
 type BuiltInAgentResourceModel struct {
@@ -40,11 +44,14 @@ type BuiltInAgentResourceModel struct {
 	LlmApiKeyId  types.String      `tfsdk:"llm_api_key_id"`
 	ModelId      types.String      `tfsdk:"model_id"`
 	Labels       []AgentLabelModel `tfsdk:"labels"`
+	Permissions  types.Set         `tfsdk:"permissions"`
 }
 
 var builtInAgentAttrSpec = []AttrSpec{
 	// Selects the agent; never sent.
 	{TFName: "name", Kind: Synthetic},
+	// Written through the agent's permission policy, not the agent update.
+	{TFName: "permissions", Kind: Synthetic},
 	{TFName: "system_prompt", JSONName: "systemPrompt", Kind: Scalar},
 	{TFName: "llm_api_key_id", JSONName: "llmApiKeyId", Kind: Scalar},
 	{TFName: "model_id", JSONName: "modelId", Kind: Scalar},
@@ -65,7 +72,7 @@ func (r *BuiltInAgentResource) Metadata(_ context.Context, req resource.Metadata
 
 func (r *BuiltInAgentResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "The provider key, model, system prompt and labels of a built-in agent, such as the one that generates chat titles. The platform makes built-in agents and owns everything else about them: creating this resource adopts the agent, and destroying it leaves the agent and its settings as they are.",
+		MarkdownDescription: "The provider key, model, system prompt, labels and direct grants of a built-in agent, such as the one that generates chat titles. The platform makes built-in agents and owns everything else about them: creating this resource adopts the agent, and destroying it leaves the agent and its settings as they are.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Agent ID."},
 			"name": schema.StringAttribute{
@@ -91,6 +98,7 @@ func (r *BuiltInAgentResource) Schema(_ context.Context, _ resource.SchemaReques
 				Validators:          []validator.String{stringvalidator.AlsoRequires(path.MatchRoot("llm_api_key_id"))},
 				MarkdownDescription: "Database UUID of the model the agent uses, the `id` of an `archestra_model`; unset follows the organization's default. Set together with `llm_api_key_id`.",
 			},
+			"permissions": nonAtomicPermissionsAttribute(),
 			"labels": schema.SetNestedAttribute{
 				Optional:            true,
 				MarkdownDescription: "Key/value labels on the agent. The organization's `iac_managed_label` among them makes the agent read-only in the app.",
@@ -110,6 +118,7 @@ func (r *BuiltInAgentResource) Configure(_ context.Context, req resource.Configu
 }
 
 func (r *BuiltInAgentResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	defer finishParentCreate(ctx, r.client, "agent", "id", resp)
 	var data BuiltInAgentResourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &data)...)
 	if resp.Diagnostics.HasError() {
@@ -135,6 +144,7 @@ func (r *BuiltInAgentResource) Create(ctx context.Context, req resource.CreateRe
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	resolveInitialGrants(&data.Permissions)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 }
 
@@ -166,10 +176,19 @@ func (r *BuiltInAgentResource) Read(ctx context.Context, req resource.ReadReques
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	readParentPermissions(ctx, r.client, "agent", data.ID.ValueString(), &data.Permissions, &resp.Diagnostics)
+	if resp.Diagnostics.HasError() {
+		return
+	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 }
 
 func (r *BuiltInAgentResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	finishPermissions := beginParentPermissionUpdate(ctx, r.client, "agent", "id", req, resp)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	defer finishPermissions()
 	var data, state BuiltInAgentResourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &data)...)
 	resp.Diagnostics.Append(req.State.Get(ctx, &state)...)
@@ -185,15 +204,27 @@ func (r *BuiltInAgentResource) Update(ctx context.Context, req resource.UpdateRe
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	// Only the grants changed: finishPermissions writes them.
+	if len(patch) == 0 {
+		resp.State = req.State
+		return
+	}
 	r.save(ctx, id, patch, &data, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	// Grants a reader could not see stay unset; finishPermissions writes any change.
+	resolveInitialGrants(&data.Permissions)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 }
 
 func (r *BuiltInAgentResource) Delete(_ context.Context, _ resource.DeleteRequest, resp *resource.DeleteResponse) {
-	resp.Diagnostics.AddWarning("Built-in agent left in place", "Built-in agents cannot be deleted. Terraform stopped managing the agent; its provider key, model, system prompt and labels are unchanged.")
+	resp.Diagnostics.AddWarning("Built-in agent left in place", "Built-in agents cannot be deleted. Terraform stopped managing the agent; its provider key, model, system prompt, labels and grants are unchanged.")
+}
+
+// Reading the grants must not turn unchanged settings into an update.
+func (r *BuiltInAgentResource) ModifyPlan(_ context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	preserveManagedNoopPlan(req, resp)
 }
 
 // ImportState takes the built-in identifier (the same value as `name`) or the

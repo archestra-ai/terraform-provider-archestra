@@ -3,12 +3,12 @@
 page_title: "archestra_built_in_agent Resource - archestra"
 subcategory: ""
 description: |-
-  The provider key, model, system prompt and labels of a built-in agent, such as the one that generates chat titles. The platform makes built-in agents and owns everything else about them: creating this resource adopts the agent, and destroying it leaves the agent and its settings as they are.
+  The provider key, model, system prompt, labels and direct grants of a built-in agent, such as the one that generates chat titles. The platform makes built-in agents and owns everything else about them: creating this resource adopts the agent, and destroying it leaves the agent and its settings as they are.
 ---
 
 # archestra_built_in_agent (Resource)
 
-The provider key, model, system prompt and labels of a built-in agent, such as the one that generates chat titles. The platform makes built-in agents and owns everything else about them: creating this resource adopts the agent, and destroying it leaves the agent and its settings as they are.
+The provider key, model, system prompt, labels and direct grants of a built-in agent, such as the one that generates chat titles. The platform makes built-in agents and owns everything else about them: creating this resource adopts the agent, and destroying it leaves the agent and its settings as they are.
 
 ## Example Usage
 
@@ -50,6 +50,7 @@ resource "archestra_built_in_agent" "chat_titles" {
 - `labels` (Attributes Set) Key/value labels on the agent. The organization's `iac_managed_label` among them makes the agent read-only in the app. (see [below for nested schema](#nestedatt--labels))
 - `llm_api_key_id` (String) ID of the LLM provider API key the agent uses; unset follows the organization's default. Set together with `model_id`.
 - `model_id` (String) Database UUID of the model the agent uses, the `id` of an `archestra_model`; unset follows the organization's default. Set together with `llm_api_key_id`.
+- `permissions` (Attributes Set) Additional direct sharing grants. Applied after the parent identity exists, then reconciled in place. Omit to preserve grants; [] clears additional grants while retaining the owner's existing access. (see [below for nested schema](#nestedatt--permissions))
 - `system_prompt` (String) System prompt of the agent; unset keeps the prompt it has.
 
 ### Read-Only
@@ -64,6 +65,21 @@ Required:
 
 - `key` (String) Label key.
 - `value` (String) Label value.
+
+
+<a id="nestedatt--permissions"></a>
+### Nested Schema for `permissions`
+
+Required:
+
+- `actions` (Set of String) Actions granted to the principal.
+
+Optional:
+
+- `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
+- `subject_id` (String) Principal ID; use * for the organization principal.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 ## Import
 
