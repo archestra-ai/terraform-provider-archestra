@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.0.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.22.1...v4.0.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* sync platform API to 1.6.0-rc.2: per-team permission grants, Azure Entra identity and republished MCP skills ([#351](https://github.com/archestra-ai/terraform-provider-archestra/issues/351))
+
+### Features
+
+* sync platform API to 1.6.0-rc.2: per-team permission grants, Azure Entra identity and republished MCP skills ([#351](https://github.com/archestra-ai/terraform-provider-archestra/issues/351)) ([7801d3c](https://github.com/archestra-ai/terraform-provider-archestra/commit/7801d3c37115245ebc9b27be2a46922c4b9cc924))
+
 ## [3.22.1](https://github.com/archestra-ai/terraform-provider-archestra/compare/v3.22.0...v3.22.1) (2026-12-15)
 
 
