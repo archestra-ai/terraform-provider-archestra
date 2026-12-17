@@ -261,9 +261,12 @@ func TestAccOauthClientA2ATraceMode(t *testing.T) {
 		t.Skip("a2a_trace_mode requires API 1.6.0-rc.3")
 	}
 	config := func(mode string) string {
-		return fmt.Sprintf(`resource "archestra_oauth_client" "test" {
+		// A client-credentials client with the a2a scope needs an agent to call.
+		return fmt.Sprintf(`resource "archestra_agent" "a2a_trace" {name="tf-a2a-trace-agent"}
+resource "archestra_oauth_client" "test" {
 name="tf-a2a-trace-oauth"
  scopes=["a2a"]
+ allowed_gateway_ids=[archestra_agent.a2a_trace.id]
  %s
 }`, mode)
 	}
