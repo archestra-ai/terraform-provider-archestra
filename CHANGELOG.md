@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.1.0...v4.2.0) (2026-12-17)
+
+
+### Features
+
+* sync platform API to 1.6.0-rc.3: unpriced-model blocking, Vertex AI settings, A2A trace mode and web crawler basic auth ([#355](https://github.com/archestra-ai/terraform-provider-archestra/issues/355)) ([67a5da2](https://github.com/archestra-ai/terraform-provider-archestra/commit/67a5da2f53b12a860522248e2310be83808102a4))
+
 ## [4.1.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.0.0...v4.1.0) (2026-12-16)
 
 
