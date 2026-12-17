@@ -10,7 +10,8 @@ resource "archestra_knowledge_base" "docs" {
   name = "Product Docs"
 }
 
-# Web crawler: needs no credentials.
+# Web crawler: anonymous unless `credentials` sets an HTTP Basic username
+# (`email`) and password (`api_token`).
 resource "archestra_knowledge_connector" "docs_site" {
   name           = "Docs site"
   connector_type = "web_crawler"

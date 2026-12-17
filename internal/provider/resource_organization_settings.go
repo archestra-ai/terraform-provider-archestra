@@ -79,6 +79,7 @@ type OrganizationSettingsResourceModel struct {
 	ConnectionLlmProxyEnabled                types.Bool           `tfsdk:"connection_llm_proxy_enabled"`
 	ConnectionPluginsEnabled                 types.Bool           `tfsdk:"connection_plugins_enabled"`
 	ConnectionPageHidden                     types.Bool           `tfsdk:"connection_page_hidden"`
+	ConnectionAppEnabled                     types.Bool           `tfsdk:"connection_app_enabled"`
 	AutoRoutingEnabled                       types.Bool           `tfsdk:"auto_routing_enabled"`
 	ConnectionRuntimeHandoffEnabled          types.Bool           `tfsdk:"connection_runtime_handoff_enabled"`
 	ConnectionRuntimeHandoffInstructions     types.String         `tfsdk:"connection_runtime_handoff_instructions"`
@@ -98,6 +99,7 @@ type OrganizationSettingsResourceModel struct {
 	NewAppsDisabledByDefault                 types.Bool           `tfsdk:"new_apps_disabled_by_default"`
 	NewAppsLockedByDefault                   types.Bool           `tfsdk:"new_apps_locked_by_default"`
 	AllowUnauthenticatedLlmProxyRequests     types.Bool           `tfsdk:"allow_unauthenticated_llm_proxy_requests"`
+	BlockUnpricedModels                      types.Bool           `tfsdk:"block_unpriced_models"`
 	IacManagedLabel                          types.Object         `tfsdk:"iac_managed_label"`
 	ID                                       types.String         `tfsdk:"id"`
 	Font                                     types.String         `tfsdk:"font"`

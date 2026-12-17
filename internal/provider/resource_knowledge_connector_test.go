@@ -80,3 +80,47 @@ resource "archestra_knowledge_connector" "test" {
 }
 `, name, maxPages, kb)
 }
+
+func TestAccKnowledgeConnectorWebCrawlerBasicAuth(t *testing.T) {
+	rName := acctest.RandomWithPrefix("tf-acc-connector-auth")
+	config := func(credentials string) string {
+		return fmt.Sprintf(`
+resource "archestra_knowledge_connector" "test" {
+  name           = %q
+  connector_type = "web_crawler"
+  config         = jsonencode({ startUrl = "https://example.com/" })
+  enabled        = false
+  %s
+}
+`, rName, credentials)
+	}
+	const name = "archestra_knowledge_connector.test"
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			testAccPreCheck(t)
+			if !testAccAPIVersionAtLeast(t, "1.6.0-rc.3") {
+				t.Skip("web crawler basic authentication needs Archestra 1.6.0-rc.3 or later")
+			}
+		},
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: config(`credentials = { email = "reader", api_token = "synthetic-password" }`),
+				Check:  resource.TestCheckResourceAttr(name, "credentials.email", "reader"),
+			},
+			{
+				Config: config(`credentials = { email = "reader", api_token = "synthetic-password-two" }`),
+				Check:  resource.TestCheckResourceAttr(name, "credentials.api_token", "synthetic-password-two"),
+			},
+			// Removing the block deletes the stored basic authentication.
+			{
+				Config: config(""),
+				Check:  resource.TestCheckNoResourceAttr(name, "credentials.email"),
+			},
+			{
+				Config:           config(""),
+				ConfigPlanChecks: resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()}},
+			},
+		},
+	})
+}

@@ -33,6 +33,7 @@ func (r *LLMProviderApiKeyResource) ValidateConfig(ctx context.Context, req reso
 		resp.Diagnostics.AddAttributeError(path.Root("aws_access_key_id"), "Invalid Credential Provider", "AWS SigV4 credentials require llm_provider = bedrock.")
 	}
 	validateAzureIdentity(&data, &resp.Diagnostics)
+	validateVertexAiSettings(&data, &resp.Diagnostics)
 }
 
 // The API replaces the complete SigV4 secret. A session-token-only rotation

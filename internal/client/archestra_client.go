@@ -20684,6 +20684,7 @@ const (
 	GetKnowledgeBases200JSONResponseBodyDataConnectorsConnectorTypeServicenow GetKnowledgeBases200JSONResponseBodyDataConnectorsConnectorType = "servicenow"
 	GetKnowledgeBases200JSONResponseBodyDataConnectorsConnectorTypeSharepoint GetKnowledgeBases200JSONResponseBodyDataConnectorsConnectorType = "sharepoint"
 	GetKnowledgeBases200JSONResponseBodyDataConnectorsConnectorTypeWebCrawler GetKnowledgeBases200JSONResponseBodyDataConnectorsConnectorType = "web_crawler"
+	GetKnowledgeBases200JSONResponseBodyDataConnectorsConnectorTypeZendesk    GetKnowledgeBases200JSONResponseBodyDataConnectorsConnectorType = "zendesk"
 )
 
 // Valid indicates whether the value is a known member of the GetKnowledgeBases200JSONResponseBodyDataConnectorsConnectorType enum.
@@ -20724,6 +20725,8 @@ func (e GetKnowledgeBases200JSONResponseBodyDataConnectorsConnectorType) Valid()
 	case GetKnowledgeBases200JSONResponseBodyDataConnectorsConnectorTypeSharepoint:
 		return true
 	case GetKnowledgeBases200JSONResponseBodyDataConnectorsConnectorTypeWebCrawler:
+		return true
+	case GetKnowledgeBases200JSONResponseBodyDataConnectorsConnectorTypeZendesk:
 		return true
 	default:
 		return false
@@ -23528,10 +23531,13 @@ func (e GetModelsWithApiKeys200JSONResponseBodyCachePriceSource) Valid() bool {
 
 // Defines values for GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffort.
 const (
-	GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortHigh   GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffort = "high"
-	GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortLow    GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffort = "low"
-	GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortMedium GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffort = "medium"
-	GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortNone   GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffort = "none"
+	GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortHigh    GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffort = "high"
+	GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortLow     GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffort = "low"
+	GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortMax     GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffort = "max"
+	GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortMedium  GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffort = "medium"
+	GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortMinimal GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffort = "minimal"
+	GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortNone    GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffort = "none"
+	GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortXhigh   GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffort = "xhigh"
 )
 
 // Valid indicates whether the value is a known member of the GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffort enum.
@@ -23541,9 +23547,48 @@ func (e GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffo
 		return true
 	case GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortLow:
 		return true
+	case GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortMax:
+		return true
 	case GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortMedium:
 		return true
+	case GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortMinimal:
+		return true
 	case GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortNone:
+		return true
+	case GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffortXhigh:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevels.
+const (
+	GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevelsHigh    GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevels = "high"
+	GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevelsLow     GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevels = "low"
+	GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevelsMax     GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevels = "max"
+	GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevelsMedium  GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevels = "medium"
+	GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevelsMinimal GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevels = "minimal"
+	GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevelsNone    GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevels = "none"
+	GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevelsXhigh   GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevels = "xhigh"
+)
+
+// Valid indicates whether the value is a known member of the GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevels enum.
+func (e GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevels) Valid() bool {
+	switch e {
+	case GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevelsHigh:
+		return true
+	case GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevelsLow:
+		return true
+	case GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevelsMax:
+		return true
+	case GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevelsMedium:
+		return true
+	case GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevelsMinimal:
+		return true
+	case GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevelsNone:
+		return true
+	case GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevelsXhigh:
 		return true
 	default:
 		return false
@@ -23912,10 +23957,13 @@ func (e GetModelsWithApiKeys500JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for UpdateModelJSONBodyConfiguredParametersReasoningEffort.
 const (
-	UpdateModelJSONBodyConfiguredParametersReasoningEffortHigh   UpdateModelJSONBodyConfiguredParametersReasoningEffort = "high"
-	UpdateModelJSONBodyConfiguredParametersReasoningEffortLow    UpdateModelJSONBodyConfiguredParametersReasoningEffort = "low"
-	UpdateModelJSONBodyConfiguredParametersReasoningEffortMedium UpdateModelJSONBodyConfiguredParametersReasoningEffort = "medium"
-	UpdateModelJSONBodyConfiguredParametersReasoningEffortNone   UpdateModelJSONBodyConfiguredParametersReasoningEffort = "none"
+	UpdateModelJSONBodyConfiguredParametersReasoningEffortHigh    UpdateModelJSONBodyConfiguredParametersReasoningEffort = "high"
+	UpdateModelJSONBodyConfiguredParametersReasoningEffortLow     UpdateModelJSONBodyConfiguredParametersReasoningEffort = "low"
+	UpdateModelJSONBodyConfiguredParametersReasoningEffortMax     UpdateModelJSONBodyConfiguredParametersReasoningEffort = "max"
+	UpdateModelJSONBodyConfiguredParametersReasoningEffortMedium  UpdateModelJSONBodyConfiguredParametersReasoningEffort = "medium"
+	UpdateModelJSONBodyConfiguredParametersReasoningEffortMinimal UpdateModelJSONBodyConfiguredParametersReasoningEffort = "minimal"
+	UpdateModelJSONBodyConfiguredParametersReasoningEffortNone    UpdateModelJSONBodyConfiguredParametersReasoningEffort = "none"
+	UpdateModelJSONBodyConfiguredParametersReasoningEffortXhigh   UpdateModelJSONBodyConfiguredParametersReasoningEffort = "xhigh"
 )
 
 // Valid indicates whether the value is a known member of the UpdateModelJSONBodyConfiguredParametersReasoningEffort enum.
@@ -23925,9 +23973,15 @@ func (e UpdateModelJSONBodyConfiguredParametersReasoningEffort) Valid() bool {
 		return true
 	case UpdateModelJSONBodyConfiguredParametersReasoningEffortLow:
 		return true
+	case UpdateModelJSONBodyConfiguredParametersReasoningEffortMax:
+		return true
 	case UpdateModelJSONBodyConfiguredParametersReasoningEffortMedium:
 		return true
+	case UpdateModelJSONBodyConfiguredParametersReasoningEffortMinimal:
+		return true
 	case UpdateModelJSONBodyConfiguredParametersReasoningEffortNone:
+		return true
+	case UpdateModelJSONBodyConfiguredParametersReasoningEffortXhigh:
 		return true
 	default:
 		return false
@@ -23987,10 +24041,13 @@ func (e UpdateModelJSONBodyOutputModalities) Valid() bool {
 
 // Defines values for UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffort.
 const (
-	UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortHigh   UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffort = "high"
-	UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortLow    UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffort = "low"
-	UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortMedium UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffort = "medium"
-	UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortNone   UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffort = "none"
+	UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortHigh    UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffort = "high"
+	UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortLow     UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffort = "low"
+	UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortMax     UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffort = "max"
+	UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortMedium  UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffort = "medium"
+	UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortMinimal UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffort = "minimal"
+	UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortNone    UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffort = "none"
+	UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortXhigh   UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffort = "xhigh"
 )
 
 // Valid indicates whether the value is a known member of the UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffort enum.
@@ -24000,9 +24057,15 @@ func (e UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffort) Valid
 		return true
 	case UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortLow:
 		return true
+	case UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortMax:
+		return true
 	case UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortMedium:
 		return true
+	case UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortMinimal:
+		return true
 	case UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortNone:
+		return true
+	case UpdateModel200JSONResponseBodyConfiguredParametersReasoningEffortXhigh:
 		return true
 	default:
 		return false
@@ -27287,31 +27350,31 @@ func (e GetVirtualApiKeyValue500JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetMcpToolCalls200JSONResponseBodyDataAuthMethod.
 const (
-	ExternalIdp         GetMcpToolCalls200JSONResponseBodyDataAuthMethod = "external_idp"
-	Oauth               GetMcpToolCalls200JSONResponseBodyDataAuthMethod = "oauth"
-	OrgToken            GetMcpToolCalls200JSONResponseBodyDataAuthMethod = "org_token"
-	ServiceAccountToken GetMcpToolCalls200JSONResponseBodyDataAuthMethod = "service_account_token"
-	Session             GetMcpToolCalls200JSONResponseBodyDataAuthMethod = "session"
-	TeamToken           GetMcpToolCalls200JSONResponseBodyDataAuthMethod = "team_token"
-	UserToken           GetMcpToolCalls200JSONResponseBodyDataAuthMethod = "user_token"
+	GetMcpToolCalls200JSONResponseBodyDataAuthMethodExternalIdp         GetMcpToolCalls200JSONResponseBodyDataAuthMethod = "external_idp"
+	GetMcpToolCalls200JSONResponseBodyDataAuthMethodOauth               GetMcpToolCalls200JSONResponseBodyDataAuthMethod = "oauth"
+	GetMcpToolCalls200JSONResponseBodyDataAuthMethodOrgToken            GetMcpToolCalls200JSONResponseBodyDataAuthMethod = "org_token"
+	GetMcpToolCalls200JSONResponseBodyDataAuthMethodServiceAccountToken GetMcpToolCalls200JSONResponseBodyDataAuthMethod = "service_account_token"
+	GetMcpToolCalls200JSONResponseBodyDataAuthMethodSession             GetMcpToolCalls200JSONResponseBodyDataAuthMethod = "session"
+	GetMcpToolCalls200JSONResponseBodyDataAuthMethodTeamToken           GetMcpToolCalls200JSONResponseBodyDataAuthMethod = "team_token"
+	GetMcpToolCalls200JSONResponseBodyDataAuthMethodUserToken           GetMcpToolCalls200JSONResponseBodyDataAuthMethod = "user_token"
 )
 
 // Valid indicates whether the value is a known member of the GetMcpToolCalls200JSONResponseBodyDataAuthMethod enum.
 func (e GetMcpToolCalls200JSONResponseBodyDataAuthMethod) Valid() bool {
 	switch e {
-	case ExternalIdp:
+	case GetMcpToolCalls200JSONResponseBodyDataAuthMethodExternalIdp:
 		return true
-	case Oauth:
+	case GetMcpToolCalls200JSONResponseBodyDataAuthMethodOauth:
 		return true
-	case OrgToken:
+	case GetMcpToolCalls200JSONResponseBodyDataAuthMethodOrgToken:
 		return true
-	case ServiceAccountToken:
+	case GetMcpToolCalls200JSONResponseBodyDataAuthMethodServiceAccountToken:
 		return true
-	case Session:
+	case GetMcpToolCalls200JSONResponseBodyDataAuthMethodSession:
 		return true
-	case TeamToken:
+	case GetMcpToolCalls200JSONResponseBodyDataAuthMethodTeamToken:
 		return true
-	case UserToken:
+	case GetMcpToolCalls200JSONResponseBodyDataAuthMethodUserToken:
 		return true
 	default:
 		return false
@@ -29091,6 +29154,24 @@ func (e GetOauthClientsParamsAccess) Valid() bool {
 	}
 }
 
+// Defines values for GetOauthClients200JSONResponseBodyDataA2aTraceMode.
+const (
+	GetOauthClients200JSONResponseBodyDataA2aTraceModeCaller  GetOauthClients200JSONResponseBodyDataA2aTraceMode = "caller"
+	GetOauthClients200JSONResponseBodyDataA2aTraceModeSession GetOauthClients200JSONResponseBodyDataA2aTraceMode = "session"
+)
+
+// Valid indicates whether the value is a known member of the GetOauthClients200JSONResponseBodyDataA2aTraceMode enum.
+func (e GetOauthClients200JSONResponseBodyDataA2aTraceMode) Valid() bool {
+	switch e {
+	case GetOauthClients200JSONResponseBodyDataA2aTraceModeCaller:
+		return true
+	case GetOauthClients200JSONResponseBodyDataA2aTraceModeSession:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetOauthClients200JSONResponseBodyDataCreatedByType.
 const (
 	GetOauthClients200JSONResponseBodyDataCreatedByTypeServiceAccount GetOauthClients200JSONResponseBodyDataCreatedByType = "service_account"
@@ -29358,6 +29439,24 @@ const (
 func (e GetOauthClients500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
 	case GetOauthClients500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateOauthClientJSONBodyA2aTraceMode.
+const (
+	CreateOauthClientJSONBodyA2aTraceModeCaller  CreateOauthClientJSONBodyA2aTraceMode = "caller"
+	CreateOauthClientJSONBodyA2aTraceModeSession CreateOauthClientJSONBodyA2aTraceMode = "session"
+)
+
+// Valid indicates whether the value is a known member of the CreateOauthClientJSONBodyA2aTraceMode enum.
+func (e CreateOauthClientJSONBodyA2aTraceMode) Valid() bool {
+	switch e {
+	case CreateOauthClientJSONBodyA2aTraceModeCaller:
+		return true
+	case CreateOauthClientJSONBodyA2aTraceModeSession:
 		return true
 	default:
 		return false
@@ -29679,6 +29778,24 @@ func (e CreateOauthClientJSONBodySpendCapCleanupInterval) Valid() bool {
 	case CreateOauthClientJSONBodySpendCapCleanupIntervalN1w:
 		return true
 	case CreateOauthClientJSONBodySpendCapCleanupIntervalN24h:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateOauthClient200JSONResponseBodyA2aTraceMode.
+const (
+	CreateOauthClient200JSONResponseBodyA2aTraceModeCaller  CreateOauthClient200JSONResponseBodyA2aTraceMode = "caller"
+	CreateOauthClient200JSONResponseBodyA2aTraceModeSession CreateOauthClient200JSONResponseBodyA2aTraceMode = "session"
+)
+
+// Valid indicates whether the value is a known member of the CreateOauthClient200JSONResponseBodyA2aTraceMode enum.
+func (e CreateOauthClient200JSONResponseBodyA2aTraceMode) Valid() bool {
+	switch e {
+	case CreateOauthClient200JSONResponseBodyA2aTraceModeCaller:
+		return true
+	case CreateOauthClient200JSONResponseBodyA2aTraceModeSession:
 		return true
 	default:
 		return false
@@ -30048,6 +30165,24 @@ func (e DeleteOauthClient500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
+// Defines values for UpdateOauthClientJSONBodyA2aTraceMode.
+const (
+	UpdateOauthClientJSONBodyA2aTraceModeCaller  UpdateOauthClientJSONBodyA2aTraceMode = "caller"
+	UpdateOauthClientJSONBodyA2aTraceModeSession UpdateOauthClientJSONBodyA2aTraceMode = "session"
+)
+
+// Valid indicates whether the value is a known member of the UpdateOauthClientJSONBodyA2aTraceMode enum.
+func (e UpdateOauthClientJSONBodyA2aTraceMode) Valid() bool {
+	switch e {
+	case UpdateOauthClientJSONBodyA2aTraceModeCaller:
+		return true
+	case UpdateOauthClientJSONBodyA2aTraceModeSession:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UpdateOauthClientJSONBodyGrantType.
 const (
 	UpdateOauthClientJSONBodyGrantTypeAuthorizationCode UpdateOauthClientJSONBodyGrantType = "authorization_code"
@@ -30207,6 +30342,24 @@ func (e UpdateOauthClientJSONBodySpendCapCleanupInterval) Valid() bool {
 	case UpdateOauthClientJSONBodySpendCapCleanupIntervalN1w:
 		return true
 	case UpdateOauthClientJSONBodySpendCapCleanupIntervalN24h:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateOauthClient200JSONResponseBodyA2aTraceMode.
+const (
+	UpdateOauthClient200JSONResponseBodyA2aTraceModeCaller  UpdateOauthClient200JSONResponseBodyA2aTraceMode = "caller"
+	UpdateOauthClient200JSONResponseBodyA2aTraceModeSession UpdateOauthClient200JSONResponseBodyA2aTraceMode = "session"
+)
+
+// Valid indicates whether the value is a known member of the UpdateOauthClient200JSONResponseBodyA2aTraceMode enum.
+func (e UpdateOauthClient200JSONResponseBodyA2aTraceMode) Valid() bool {
+	switch e {
+	case UpdateOauthClient200JSONResponseBodyA2aTraceModeCaller:
+		return true
+	case UpdateOauthClient200JSONResponseBodyA2aTraceModeSession:
 		return true
 	default:
 		return false
@@ -30840,6 +30993,24 @@ const (
 func (e UpdateOauthClientFederatedCredential500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
 	case UpdateOauthClientFederatedCredential500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RotateOauthClientSecret200JSONResponseBodyA2aTraceMode.
+const (
+	Caller  RotateOauthClientSecret200JSONResponseBodyA2aTraceMode = "caller"
+	Session RotateOauthClientSecret200JSONResponseBodyA2aTraceMode = "session"
+)
+
+// Valid indicates whether the value is a known member of the RotateOauthClientSecret200JSONResponseBodyA2aTraceMode enum.
+func (e RotateOauthClientSecret200JSONResponseBodyA2aTraceMode) Valid() bool {
+	switch e {
+	case Caller:
+		return true
+	case Session:
 		return true
 	default:
 		return false
@@ -37973,19 +38144,19 @@ func (e UpdateSkillsSettings200JSONResponseBodyDefaultLlmProvider) Valid() bool 
 
 // Defines values for UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyDomainPreset.
 const (
-	UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyDomainPresetCommonDependencies UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyDomainPreset = "common_dependencies"
-	UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyDomainPresetNone               UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyDomainPreset = "none"
-	UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyDomainPresetPackageManagers    UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyDomainPreset = "package_managers"
+	CommonDependencies UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyDomainPreset = "common_dependencies"
+	None               UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyDomainPreset = "none"
+	PackageManagers    UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyDomainPreset = "package_managers"
 )
 
 // Valid indicates whether the value is a known member of the UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyDomainPreset enum.
 func (e UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyDomainPreset) Valid() bool {
 	switch e {
-	case UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyDomainPresetCommonDependencies:
+	case CommonDependencies:
 		return true
-	case UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyDomainPresetNone:
+	case None:
 		return true
-	case UpdateSkillsSettings200JSONResponseBodyDefaultNetworkPolicyDomainPresetPackageManagers:
+	case PackageManagers:
 		return true
 	default:
 		return false
@@ -43124,15 +43295,16 @@ func (e GetRolesParamsKind) Valid() bool {
 
 // Defines values for GetRoles200JSONResponseBodyDataPermission.
 const (
-	GetRoles200JSONResponseBodyDataPermissionAdmin       GetRoles200JSONResponseBodyDataPermission = "admin"
-	GetRoles200JSONResponseBodyDataPermissionCancel      GetRoles200JSONResponseBodyDataPermission = "cancel"
-	GetRoles200JSONResponseBodyDataPermissionCreate      GetRoles200JSONResponseBodyDataPermission = "create"
-	GetRoles200JSONResponseBodyDataPermissionDelete      GetRoles200JSONResponseBodyDataPermission = "delete"
-	GetRoles200JSONResponseBodyDataPermissionFullView    GetRoles200JSONResponseBodyDataPermission = "full-view"
-	GetRoles200JSONResponseBodyDataPermissionImpersonate GetRoles200JSONResponseBodyDataPermission = "impersonate"
-	GetRoles200JSONResponseBodyDataPermissionQuery       GetRoles200JSONResponseBodyDataPermission = "query"
-	GetRoles200JSONResponseBodyDataPermissionRead        GetRoles200JSONResponseBodyDataPermission = "read"
-	GetRoles200JSONResponseBodyDataPermissionUpdate      GetRoles200JSONResponseBodyDataPermission = "update"
+	GetRoles200JSONResponseBodyDataPermissionAdmin        GetRoles200JSONResponseBodyDataPermission = "admin"
+	GetRoles200JSONResponseBodyDataPermissionCancel       GetRoles200JSONResponseBodyDataPermission = "cancel"
+	GetRoles200JSONResponseBodyDataPermissionCreate       GetRoles200JSONResponseBodyDataPermission = "create"
+	GetRoles200JSONResponseBodyDataPermissionDelete       GetRoles200JSONResponseBodyDataPermission = "delete"
+	GetRoles200JSONResponseBodyDataPermissionFullView     GetRoles200JSONResponseBodyDataPermission = "full-view"
+	GetRoles200JSONResponseBodyDataPermissionImpersonate  GetRoles200JSONResponseBodyDataPermission = "impersonate"
+	GetRoles200JSONResponseBodyDataPermissionQuery        GetRoles200JSONResponseBodyDataPermission = "query"
+	GetRoles200JSONResponseBodyDataPermissionRead         GetRoles200JSONResponseBodyDataPermission = "read"
+	GetRoles200JSONResponseBodyDataPermissionReadMetadata GetRoles200JSONResponseBodyDataPermission = "read-metadata"
+	GetRoles200JSONResponseBodyDataPermissionUpdate       GetRoles200JSONResponseBodyDataPermission = "update"
 )
 
 // Valid indicates whether the value is a known member of the GetRoles200JSONResponseBodyDataPermission enum.
@@ -43153,6 +43325,8 @@ func (e GetRoles200JSONResponseBodyDataPermission) Valid() bool {
 	case GetRoles200JSONResponseBodyDataPermissionQuery:
 		return true
 	case GetRoles200JSONResponseBodyDataPermissionRead:
+		return true
+	case GetRoles200JSONResponseBodyDataPermissionReadMetadata:
 		return true
 	case GetRoles200JSONResponseBodyDataPermissionUpdate:
 		return true
@@ -43253,15 +43427,16 @@ func (e GetRoles500JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for CreateRoleJSONBodyPermission.
 const (
-	CreateRoleJSONBodyPermissionAdmin       CreateRoleJSONBodyPermission = "admin"
-	CreateRoleJSONBodyPermissionCancel      CreateRoleJSONBodyPermission = "cancel"
-	CreateRoleJSONBodyPermissionCreate      CreateRoleJSONBodyPermission = "create"
-	CreateRoleJSONBodyPermissionDelete      CreateRoleJSONBodyPermission = "delete"
-	CreateRoleJSONBodyPermissionFullView    CreateRoleJSONBodyPermission = "full-view"
-	CreateRoleJSONBodyPermissionImpersonate CreateRoleJSONBodyPermission = "impersonate"
-	CreateRoleJSONBodyPermissionQuery       CreateRoleJSONBodyPermission = "query"
-	CreateRoleJSONBodyPermissionRead        CreateRoleJSONBodyPermission = "read"
-	CreateRoleJSONBodyPermissionUpdate      CreateRoleJSONBodyPermission = "update"
+	CreateRoleJSONBodyPermissionAdmin        CreateRoleJSONBodyPermission = "admin"
+	CreateRoleJSONBodyPermissionCancel       CreateRoleJSONBodyPermission = "cancel"
+	CreateRoleJSONBodyPermissionCreate       CreateRoleJSONBodyPermission = "create"
+	CreateRoleJSONBodyPermissionDelete       CreateRoleJSONBodyPermission = "delete"
+	CreateRoleJSONBodyPermissionFullView     CreateRoleJSONBodyPermission = "full-view"
+	CreateRoleJSONBodyPermissionImpersonate  CreateRoleJSONBodyPermission = "impersonate"
+	CreateRoleJSONBodyPermissionQuery        CreateRoleJSONBodyPermission = "query"
+	CreateRoleJSONBodyPermissionRead         CreateRoleJSONBodyPermission = "read"
+	CreateRoleJSONBodyPermissionReadMetadata CreateRoleJSONBodyPermission = "read-metadata"
+	CreateRoleJSONBodyPermissionUpdate       CreateRoleJSONBodyPermission = "update"
 )
 
 // Valid indicates whether the value is a known member of the CreateRoleJSONBodyPermission enum.
@@ -43283,6 +43458,8 @@ func (e CreateRoleJSONBodyPermission) Valid() bool {
 		return true
 	case CreateRoleJSONBodyPermissionRead:
 		return true
+	case CreateRoleJSONBodyPermissionReadMetadata:
+		return true
 	case CreateRoleJSONBodyPermissionUpdate:
 		return true
 	default:
@@ -43292,15 +43469,16 @@ func (e CreateRoleJSONBodyPermission) Valid() bool {
 
 // Defines values for CreateRole200JSONResponseBodyPermission.
 const (
-	CreateRole200JSONResponseBodyPermissionAdmin       CreateRole200JSONResponseBodyPermission = "admin"
-	CreateRole200JSONResponseBodyPermissionCancel      CreateRole200JSONResponseBodyPermission = "cancel"
-	CreateRole200JSONResponseBodyPermissionCreate      CreateRole200JSONResponseBodyPermission = "create"
-	CreateRole200JSONResponseBodyPermissionDelete      CreateRole200JSONResponseBodyPermission = "delete"
-	CreateRole200JSONResponseBodyPermissionFullView    CreateRole200JSONResponseBodyPermission = "full-view"
-	CreateRole200JSONResponseBodyPermissionImpersonate CreateRole200JSONResponseBodyPermission = "impersonate"
-	CreateRole200JSONResponseBodyPermissionQuery       CreateRole200JSONResponseBodyPermission = "query"
-	CreateRole200JSONResponseBodyPermissionRead        CreateRole200JSONResponseBodyPermission = "read"
-	CreateRole200JSONResponseBodyPermissionUpdate      CreateRole200JSONResponseBodyPermission = "update"
+	CreateRole200JSONResponseBodyPermissionAdmin        CreateRole200JSONResponseBodyPermission = "admin"
+	CreateRole200JSONResponseBodyPermissionCancel       CreateRole200JSONResponseBodyPermission = "cancel"
+	CreateRole200JSONResponseBodyPermissionCreate       CreateRole200JSONResponseBodyPermission = "create"
+	CreateRole200JSONResponseBodyPermissionDelete       CreateRole200JSONResponseBodyPermission = "delete"
+	CreateRole200JSONResponseBodyPermissionFullView     CreateRole200JSONResponseBodyPermission = "full-view"
+	CreateRole200JSONResponseBodyPermissionImpersonate  CreateRole200JSONResponseBodyPermission = "impersonate"
+	CreateRole200JSONResponseBodyPermissionQuery        CreateRole200JSONResponseBodyPermission = "query"
+	CreateRole200JSONResponseBodyPermissionRead         CreateRole200JSONResponseBodyPermission = "read"
+	CreateRole200JSONResponseBodyPermissionReadMetadata CreateRole200JSONResponseBodyPermission = "read-metadata"
+	CreateRole200JSONResponseBodyPermissionUpdate       CreateRole200JSONResponseBodyPermission = "update"
 )
 
 // Valid indicates whether the value is a known member of the CreateRole200JSONResponseBodyPermission enum.
@@ -43321,6 +43499,8 @@ func (e CreateRole200JSONResponseBodyPermission) Valid() bool {
 	case CreateRole200JSONResponseBodyPermissionQuery:
 		return true
 	case CreateRole200JSONResponseBodyPermissionRead:
+		return true
+	case CreateRole200JSONResponseBodyPermissionReadMetadata:
 		return true
 	case CreateRole200JSONResponseBodyPermissionUpdate:
 		return true
@@ -43511,15 +43691,16 @@ func (e DeleteRole500JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetRole200JSONResponseBodyPermission.
 const (
-	GetRole200JSONResponseBodyPermissionAdmin       GetRole200JSONResponseBodyPermission = "admin"
-	GetRole200JSONResponseBodyPermissionCancel      GetRole200JSONResponseBodyPermission = "cancel"
-	GetRole200JSONResponseBodyPermissionCreate      GetRole200JSONResponseBodyPermission = "create"
-	GetRole200JSONResponseBodyPermissionDelete      GetRole200JSONResponseBodyPermission = "delete"
-	GetRole200JSONResponseBodyPermissionFullView    GetRole200JSONResponseBodyPermission = "full-view"
-	GetRole200JSONResponseBodyPermissionImpersonate GetRole200JSONResponseBodyPermission = "impersonate"
-	GetRole200JSONResponseBodyPermissionQuery       GetRole200JSONResponseBodyPermission = "query"
-	GetRole200JSONResponseBodyPermissionRead        GetRole200JSONResponseBodyPermission = "read"
-	GetRole200JSONResponseBodyPermissionUpdate      GetRole200JSONResponseBodyPermission = "update"
+	GetRole200JSONResponseBodyPermissionAdmin        GetRole200JSONResponseBodyPermission = "admin"
+	GetRole200JSONResponseBodyPermissionCancel       GetRole200JSONResponseBodyPermission = "cancel"
+	GetRole200JSONResponseBodyPermissionCreate       GetRole200JSONResponseBodyPermission = "create"
+	GetRole200JSONResponseBodyPermissionDelete       GetRole200JSONResponseBodyPermission = "delete"
+	GetRole200JSONResponseBodyPermissionFullView     GetRole200JSONResponseBodyPermission = "full-view"
+	GetRole200JSONResponseBodyPermissionImpersonate  GetRole200JSONResponseBodyPermission = "impersonate"
+	GetRole200JSONResponseBodyPermissionQuery        GetRole200JSONResponseBodyPermission = "query"
+	GetRole200JSONResponseBodyPermissionRead         GetRole200JSONResponseBodyPermission = "read"
+	GetRole200JSONResponseBodyPermissionReadMetadata GetRole200JSONResponseBodyPermission = "read-metadata"
+	GetRole200JSONResponseBodyPermissionUpdate       GetRole200JSONResponseBodyPermission = "update"
 )
 
 // Valid indicates whether the value is a known member of the GetRole200JSONResponseBodyPermission enum.
@@ -43540,6 +43721,8 @@ func (e GetRole200JSONResponseBodyPermission) Valid() bool {
 	case GetRole200JSONResponseBodyPermissionQuery:
 		return true
 	case GetRole200JSONResponseBodyPermissionRead:
+		return true
+	case GetRole200JSONResponseBodyPermissionReadMetadata:
 		return true
 	case GetRole200JSONResponseBodyPermissionUpdate:
 		return true
@@ -43640,15 +43823,16 @@ func (e GetRole500JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for UpdateRoleJSONBodyPermission.
 const (
-	UpdateRoleJSONBodyPermissionAdmin       UpdateRoleJSONBodyPermission = "admin"
-	UpdateRoleJSONBodyPermissionCancel      UpdateRoleJSONBodyPermission = "cancel"
-	UpdateRoleJSONBodyPermissionCreate      UpdateRoleJSONBodyPermission = "create"
-	UpdateRoleJSONBodyPermissionDelete      UpdateRoleJSONBodyPermission = "delete"
-	UpdateRoleJSONBodyPermissionFullView    UpdateRoleJSONBodyPermission = "full-view"
-	UpdateRoleJSONBodyPermissionImpersonate UpdateRoleJSONBodyPermission = "impersonate"
-	UpdateRoleJSONBodyPermissionQuery       UpdateRoleJSONBodyPermission = "query"
-	UpdateRoleJSONBodyPermissionRead        UpdateRoleJSONBodyPermission = "read"
-	UpdateRoleJSONBodyPermissionUpdate      UpdateRoleJSONBodyPermission = "update"
+	UpdateRoleJSONBodyPermissionAdmin        UpdateRoleJSONBodyPermission = "admin"
+	UpdateRoleJSONBodyPermissionCancel       UpdateRoleJSONBodyPermission = "cancel"
+	UpdateRoleJSONBodyPermissionCreate       UpdateRoleJSONBodyPermission = "create"
+	UpdateRoleJSONBodyPermissionDelete       UpdateRoleJSONBodyPermission = "delete"
+	UpdateRoleJSONBodyPermissionFullView     UpdateRoleJSONBodyPermission = "full-view"
+	UpdateRoleJSONBodyPermissionImpersonate  UpdateRoleJSONBodyPermission = "impersonate"
+	UpdateRoleJSONBodyPermissionQuery        UpdateRoleJSONBodyPermission = "query"
+	UpdateRoleJSONBodyPermissionRead         UpdateRoleJSONBodyPermission = "read"
+	UpdateRoleJSONBodyPermissionReadMetadata UpdateRoleJSONBodyPermission = "read-metadata"
+	UpdateRoleJSONBodyPermissionUpdate       UpdateRoleJSONBodyPermission = "update"
 )
 
 // Valid indicates whether the value is a known member of the UpdateRoleJSONBodyPermission enum.
@@ -43670,6 +43854,8 @@ func (e UpdateRoleJSONBodyPermission) Valid() bool {
 		return true
 	case UpdateRoleJSONBodyPermissionRead:
 		return true
+	case UpdateRoleJSONBodyPermissionReadMetadata:
+		return true
 	case UpdateRoleJSONBodyPermissionUpdate:
 		return true
 	default:
@@ -43679,15 +43865,16 @@ func (e UpdateRoleJSONBodyPermission) Valid() bool {
 
 // Defines values for UpdateRole200JSONResponseBodyPermission.
 const (
-	UpdateRole200JSONResponseBodyPermissionAdmin       UpdateRole200JSONResponseBodyPermission = "admin"
-	UpdateRole200JSONResponseBodyPermissionCancel      UpdateRole200JSONResponseBodyPermission = "cancel"
-	UpdateRole200JSONResponseBodyPermissionCreate      UpdateRole200JSONResponseBodyPermission = "create"
-	UpdateRole200JSONResponseBodyPermissionDelete      UpdateRole200JSONResponseBodyPermission = "delete"
-	UpdateRole200JSONResponseBodyPermissionFullView    UpdateRole200JSONResponseBodyPermission = "full-view"
-	UpdateRole200JSONResponseBodyPermissionImpersonate UpdateRole200JSONResponseBodyPermission = "impersonate"
-	UpdateRole200JSONResponseBodyPermissionQuery       UpdateRole200JSONResponseBodyPermission = "query"
-	UpdateRole200JSONResponseBodyPermissionRead        UpdateRole200JSONResponseBodyPermission = "read"
-	UpdateRole200JSONResponseBodyPermissionUpdate      UpdateRole200JSONResponseBodyPermission = "update"
+	UpdateRole200JSONResponseBodyPermissionAdmin        UpdateRole200JSONResponseBodyPermission = "admin"
+	UpdateRole200JSONResponseBodyPermissionCancel       UpdateRole200JSONResponseBodyPermission = "cancel"
+	UpdateRole200JSONResponseBodyPermissionCreate       UpdateRole200JSONResponseBodyPermission = "create"
+	UpdateRole200JSONResponseBodyPermissionDelete       UpdateRole200JSONResponseBodyPermission = "delete"
+	UpdateRole200JSONResponseBodyPermissionFullView     UpdateRole200JSONResponseBodyPermission = "full-view"
+	UpdateRole200JSONResponseBodyPermissionImpersonate  UpdateRole200JSONResponseBodyPermission = "impersonate"
+	UpdateRole200JSONResponseBodyPermissionQuery        UpdateRole200JSONResponseBodyPermission = "query"
+	UpdateRole200JSONResponseBodyPermissionRead         UpdateRole200JSONResponseBodyPermission = "read"
+	UpdateRole200JSONResponseBodyPermissionReadMetadata UpdateRole200JSONResponseBodyPermission = "read-metadata"
+	UpdateRole200JSONResponseBodyPermissionUpdate       UpdateRole200JSONResponseBodyPermission = "update"
 )
 
 // Valid indicates whether the value is a known member of the UpdateRole200JSONResponseBodyPermission enum.
@@ -43708,6 +43895,8 @@ func (e UpdateRole200JSONResponseBodyPermission) Valid() bool {
 	case UpdateRole200JSONResponseBodyPermissionQuery:
 		return true
 	case UpdateRole200JSONResponseBodyPermissionRead:
+		return true
+	case UpdateRole200JSONResponseBodyPermissionReadMetadata:
 		return true
 	case UpdateRole200JSONResponseBodyPermissionUpdate:
 		return true
@@ -56560,6 +56749,9 @@ type GetModelsWithApiKeys200JSONResponseBodyCachePriceSource string
 // GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffort defines parameters for GetModelsWithApiKeys.
 type GetModelsWithApiKeys200JSONResponseBodyConfiguredParametersReasoningEffort string
 
+// GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevels defines parameters for GetModelsWithApiKeys.
+type GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevels string
+
 // GetModelsWithApiKeys200JSONResponseBodyInputModalities defines parameters for GetModelsWithApiKeys.
 type GetModelsWithApiKeys200JSONResponseBodyInputModalities string
 
@@ -56775,6 +56967,14 @@ type CreateLlmProviderApiKeyJSONBody struct {
 
 	// Shared Omitted or false: the key is yours alone (you own it and only you use it). True: a shared key with no owner, used by whoever its initialGrants reach. A service account cannot own a key, so it must send true.
 	Shared *bool `json:"shared,omitempty"`
+
+	// VertexAiSettings Gemini on Vertex AI only, for a connection without an API key: the Google Cloud project and Vertex AI location it uses, and the workload identity pool provider (and service account to impersonate) it signs in through with Workload Identity Federation. A value left out comes from the deployment's own Vertex AI settings.
+	VertexAiSettings *struct {
+		Location                 *string `json:"location,omitempty"`
+		Project                  *string `json:"project,omitempty"`
+		ServiceAccount           *string `json:"serviceAccount,omitempty"`
+		WorkloadIdentityProvider *string `json:"workloadIdentityProvider,omitempty"`
+	} `json:"vertexAiSettings,omitempty"`
 }
 
 // CreateLlmProviderApiKeyJSONBodyInitialGrantsActions defines parameters for CreateLlmProviderApiKey.
@@ -56961,6 +57161,14 @@ type UpdateLlmProviderApiKeyJSONBody struct {
 		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 	} `json:"labels,omitempty"`
 	Name *string `json:"name,omitempty"`
+
+	// VertexAiSettings Gemini on Vertex AI only, for a connection without an API key: the Google Cloud project and Vertex AI location it uses, and the workload identity pool provider (and service account to impersonate) it signs in through with Workload Identity Federation. A value left out comes from the deployment's own Vertex AI settings.
+	VertexAiSettings *struct {
+		Location                 *string `json:"location,omitempty"`
+		Project                  *string `json:"project,omitempty"`
+		ServiceAccount           *string `json:"serviceAccount,omitempty"`
+		WorkloadIdentityProvider *string `json:"workloadIdentityProvider,omitempty"`
+	} `json:"vertexAiSettings,omitempty"`
 }
 
 // UpdateLlmProviderApiKey200JSONResponseBodyCreatedByType defines parameters for UpdateLlmProviderApiKey.
@@ -57659,6 +57867,9 @@ type GetOauthClientsParamsGrantType string
 // GetOauthClientsParamsAccess defines parameters for GetOauthClients.
 type GetOauthClientsParamsAccess string
 
+// GetOauthClients200JSONResponseBodyDataA2aTraceMode defines parameters for GetOauthClients.
+type GetOauthClients200JSONResponseBodyDataA2aTraceMode string
+
 // GetOauthClients200JSONResponseBodyDataCreatedByType defines parameters for GetOauthClients.
 type GetOauthClients200JSONResponseBodyDataCreatedByType string
 
@@ -57694,7 +57905,9 @@ type GetOauthClients500JSONResponseBodyErrorType string
 
 // CreateOauthClientJSONBody defines parameters for CreateOauthClient.
 type CreateOauthClientJSONBody struct {
-	AllowedGatewayIds *[]openapi_types.UUID `json:"allowedGatewayIds,omitempty"`
+	// A2aTraceMode Which trace the spans of an A2A run started by this client belong to. `caller` continues the trace named by the request's W3C `traceparent` header; `session` groups them by session, as for every other caller. Defaults to `session` on creation; omit on update to keep it. `caller` needs the a2a scope.
+	A2aTraceMode      *CreateOauthClientJSONBodyA2aTraceMode `json:"a2aTraceMode,omitempty"`
+	AllowedGatewayIds *[]openapi_types.UUID                  `json:"allowedGatewayIds,omitempty"`
 
 	// AutoRouterIds Auto routers the client may call by name, on the routers' own provider keys. Omit on update to keep them. Only applies to client_credentials clients.
 	AutoRouterIds *[]openapi_types.UUID `json:"autoRouterIds,omitempty"`
@@ -57740,6 +57953,9 @@ type CreateOauthClientJSONBody struct {
 		LimitValue      int                                              `json:"limitValue"`
 	} `json:"spendCap,omitempty"`
 }
+
+// CreateOauthClientJSONBodyA2aTraceMode defines parameters for CreateOauthClient.
+type CreateOauthClientJSONBodyA2aTraceMode string
 
 // CreateOauthClientJSONBodyGrantType defines parameters for CreateOauthClient.
 type CreateOauthClientJSONBodyGrantType string
@@ -57818,6 +58034,9 @@ type CreateOauthClientJSONBodyScopes string
 // CreateOauthClientJSONBodySpendCapCleanupInterval defines parameters for CreateOauthClient.
 type CreateOauthClientJSONBodySpendCapCleanupInterval string
 
+// CreateOauthClient200JSONResponseBodyA2aTraceMode defines parameters for CreateOauthClient.
+type CreateOauthClient200JSONResponseBodyA2aTraceMode string
+
 // CreateOauthClient200JSONResponseBodyCreatedByType defines parameters for CreateOauthClient.
 type CreateOauthClient200JSONResponseBodyCreatedByType string
 
@@ -57871,7 +58090,9 @@ type DeleteOauthClient500JSONResponseBodyErrorType string
 
 // UpdateOauthClientJSONBody defines parameters for UpdateOauthClient.
 type UpdateOauthClientJSONBody struct {
-	AllowedGatewayIds *[]openapi_types.UUID `json:"allowedGatewayIds,omitempty"`
+	// A2aTraceMode Which trace the spans of an A2A run started by this client belong to. `caller` continues the trace named by the request's W3C `traceparent` header; `session` groups them by session, as for every other caller. Defaults to `session` on creation; omit on update to keep it. `caller` needs the a2a scope.
+	A2aTraceMode      *UpdateOauthClientJSONBodyA2aTraceMode `json:"a2aTraceMode,omitempty"`
+	AllowedGatewayIds *[]openapi_types.UUID                  `json:"allowedGatewayIds,omitempty"`
 
 	// AutoRouterIds Auto routers the client may call by name, on the routers' own provider keys. Omit on update to keep them. Only applies to client_credentials clients.
 	AutoRouterIds *[]openapi_types.UUID `json:"autoRouterIds,omitempty"`
@@ -57912,6 +58133,9 @@ type UpdateOauthClientJSONBody struct {
 	} `json:"spendCap,omitempty"`
 }
 
+// UpdateOauthClientJSONBodyA2aTraceMode defines parameters for UpdateOauthClient.
+type UpdateOauthClientJSONBodyA2aTraceMode string
+
 // UpdateOauthClientJSONBodyGrantType defines parameters for UpdateOauthClient.
 type UpdateOauthClientJSONBodyGrantType string
 
@@ -57923,6 +58147,9 @@ type UpdateOauthClientJSONBodyScopes string
 
 // UpdateOauthClientJSONBodySpendCapCleanupInterval defines parameters for UpdateOauthClient.
 type UpdateOauthClientJSONBodySpendCapCleanupInterval string
+
+// UpdateOauthClient200JSONResponseBodyA2aTraceMode defines parameters for UpdateOauthClient.
+type UpdateOauthClient200JSONResponseBodyA2aTraceMode string
 
 // UpdateOauthClient200JSONResponseBodyCreatedByType defines parameters for UpdateOauthClient.
 type UpdateOauthClient200JSONResponseBodyCreatedByType string
@@ -58046,6 +58273,9 @@ type UpdateOauthClientFederatedCredential409JSONResponseBodyErrorType string
 
 // UpdateOauthClientFederatedCredential500JSONResponseBodyErrorType defines parameters for UpdateOauthClientFederatedCredential.
 type UpdateOauthClientFederatedCredential500JSONResponseBodyErrorType string
+
+// RotateOauthClientSecret200JSONResponseBodyA2aTraceMode defines parameters for RotateOauthClientSecret.
+type RotateOauthClientSecret200JSONResponseBodyA2aTraceMode string
 
 // RotateOauthClientSecret200JSONResponseBodyCreatedByType defines parameters for RotateOauthClientSecret.
 type RotateOauthClientSecret200JSONResponseBodyCreatedByType string
@@ -58531,7 +58761,9 @@ type CompleteOnboarding500JSONResponseBodyErrorType string
 
 // UpdateConnectionSettingsJSONBody defines parameters for UpdateConnectionSettings.
 type UpdateConnectionSettingsJSONBody struct {
-	ConnectionBaseUrls *[]struct {
+	// ConnectionAppEnabled Beta: the Connect page offers the desktop app and CLI. False offers only the bash and PowerShell installers. Has effect only where ARCHESTRA_CONNECT_APP_ENABLED is true.
+	ConnectionAppEnabled *bool `json:"connectionAppEnabled,omitempty"`
+	ConnectionBaseUrls   *[]struct {
 		Description *string `json:"description,omitempty"`
 		IsDefault   *bool   `json:"isDefault,omitempty"`
 		Url         string  `json:"url"`
@@ -58972,10 +59204,13 @@ type UpdateSecuritySettingsJSONBody struct {
 	AllowChatFileUploads                 *bool `json:"allowChatFileUploads,omitempty"`
 	AllowToolAutoAssignment              *bool `json:"allowToolAutoAssignment,omitempty"`
 	AllowUnauthenticatedLlmProxyRequests *bool `json:"allowUnauthenticatedLlmProxyRequests,omitempty"`
-	KeepMediaInLogs                      *bool `json:"keepMediaInLogs,omitempty"`
-	NewAppsDisabledByDefault             *bool `json:"newAppsDisabledByDefault,omitempty"`
-	NewAppsLockedByDefault               *bool `json:"newAppsLockedByDefault,omitempty"`
-	PlaywrightMcpEnabled                 *bool `json:"playwrightMcpEnabled,omitempty"`
+
+	// BlockUnpricedModels Refuse LLM proxy requests to models with no price (the ones charged at the default estimate) with a 403, until an administrator sets the model's price.
+	BlockUnpricedModels      *bool `json:"blockUnpricedModels,omitempty"`
+	KeepMediaInLogs          *bool `json:"keepMediaInLogs,omitempty"`
+	NewAppsDisabledByDefault *bool `json:"newAppsDisabledByDefault,omitempty"`
+	NewAppsLockedByDefault   *bool `json:"newAppsLockedByDefault,omitempty"`
+	PlaywrightMcpEnabled     *bool `json:"playwrightMcpEnabled,omitempty"`
 }
 
 // UpdateSecuritySettings200JSONResponseBodyConnectionClientProviderKeysProvider defines parameters for UpdateSecuritySettings.
@@ -61866,6 +62101,9 @@ type GetTeamsParams struct {
 	IncludeMembers *bool   `form:"includeMembers,omitempty" json:"includeMembers,omitempty"`
 	Labels         *string `form:"labels,omitempty" json:"labels,omitempty"`
 	Mine           *bool   `form:"mine,omitempty" json:"mine,omitempty"`
+
+	// Managed Return only the teams the caller has edit access to, whether or not they are a member. Ignored when mine is true.
+	Managed *bool `form:"managed,omitempty" json:"managed,omitempty"`
 }
 
 // GetTeams400JSONResponseBodyErrorType defines parameters for GetTeams.
@@ -85982,6 +86220,18 @@ func NewGetTeamsRequest(server string, params *GetTeamsParams) (*http.Request, e
 
 		}
 
+		if params.Managed != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "managed", *params.Managed, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -100499,27 +100749,28 @@ type GetModelsWithApiKeysResponse struct {
 			TopK            *int                                                                        `json:"top_k,omitempty"`
 			TopP            *float32                                                                    `json:"top_p,omitempty"`
 		} `json:"configuredParameters"`
-		ContextLength                   *int                                                      `json:"contextLength"`
-		CreatedAt                       time.Time                                                 `json:"createdAt"`
-		CustomContextLength             *int                                                      `json:"customContextLength"`
-		CustomOutputLength              *int                                                      `json:"customOutputLength"`
-		CustomPricePerMillionCacheRead  *string                                                   `json:"customPricePerMillionCacheRead"`
-		CustomPricePerMillionCacheWrite *string                                                   `json:"customPricePerMillionCacheWrite"`
-		CustomPricePerMillionInput      *string                                                   `json:"customPricePerMillionInput"`
-		CustomPricePerMillionOutput     *string                                                   `json:"customPricePerMillionOutput"`
-		DefaultParameters               *map[string]interface{}                                   `json:"defaultParameters"`
-		Description                     *string                                                   `json:"description"`
-		DiscoveredViaLlmProxy           bool                                                      `json:"discoveredViaLlmProxy"`
-		EffectiveContextLength          *float32                                                  `json:"effectiveContextLength"`
-		EmbeddingClientImageCapable     *bool                                                     `json:"embeddingClientImageCapable"`
-		EmbeddingDimensions             *EmbeddingDimensions                                      `json:"embeddingDimensions"`
-		ExternalId                      string                                                    `json:"externalId"`
-		Id                              openapi_types.UUID                                        `json:"id"`
-		Ignored                         bool                                                      `json:"ignored"`
-		InputModalities                 *[]GetModelsWithApiKeys200JSONResponseBodyInputModalities `json:"inputModalities"`
-		IsBest                          bool                                                      `json:"isBest"`
-		IsCustomPrice                   bool                                                      `json:"isCustomPrice"`
-		IsFree                          bool                                                      `json:"isFree"`
+		ContextLength                   *int                                                                  `json:"contextLength"`
+		CreatedAt                       time.Time                                                             `json:"createdAt"`
+		CustomContextLength             *int                                                                  `json:"customContextLength"`
+		CustomOutputLength              *int                                                                  `json:"customOutputLength"`
+		CustomPricePerMillionCacheRead  *string                                                               `json:"customPricePerMillionCacheRead"`
+		CustomPricePerMillionCacheWrite *string                                                               `json:"customPricePerMillionCacheWrite"`
+		CustomPricePerMillionInput      *string                                                               `json:"customPricePerMillionInput"`
+		CustomPricePerMillionOutput     *string                                                               `json:"customPricePerMillionOutput"`
+		DefaultParameters               *map[string]interface{}                                               `json:"defaultParameters"`
+		DefaultReasoningEffortLevels    []GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevels `json:"defaultReasoningEffortLevels"`
+		Description                     *string                                                               `json:"description"`
+		DiscoveredViaLlmProxy           bool                                                                  `json:"discoveredViaLlmProxy"`
+		EffectiveContextLength          *float32                                                              `json:"effectiveContextLength"`
+		EmbeddingClientImageCapable     *bool                                                                 `json:"embeddingClientImageCapable"`
+		EmbeddingDimensions             *EmbeddingDimensions                                                  `json:"embeddingDimensions"`
+		ExternalId                      string                                                                `json:"externalId"`
+		Id                              openapi_types.UUID                                                    `json:"id"`
+		Ignored                         bool                                                                  `json:"ignored"`
+		InputModalities                 *[]GetModelsWithApiKeys200JSONResponseBodyInputModalities             `json:"inputModalities"`
+		IsBest                          bool                                                                  `json:"isBest"`
+		IsCustomPrice                   bool                                                                  `json:"isCustomPrice"`
+		IsFree                          bool                                                                  `json:"isFree"`
 		Labels                          []struct {
 			Key     string              `json:"key"`
 			KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
@@ -100819,6 +101070,12 @@ type GetLlmProviderApiKeysResponse struct {
 		UpdatedAt                time.Time                                                  `json:"updatedAt"`
 		UserId                   *string                                                    `json:"userId"`
 		UserName                 *string                                                    `json:"userName,omitempty"`
+		VertexAiSettings         *struct {
+			Location                 *string `json:"location,omitempty"`
+			Project                  *string `json:"project,omitempty"`
+			ServiceAccount           *string `json:"serviceAccount,omitempty"`
+			WorkloadIdentityProvider *string `json:"workloadIdentityProvider,omitempty"`
+		} `json:"vertexAiSettings"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -100937,6 +101194,12 @@ type CreateLlmProviderApiKeyResponse struct {
 		UpdatedAt                time.Time                                                    `json:"updatedAt"`
 		UserId                   *string                                                      `json:"userId"`
 		UserName                 *string                                                      `json:"userName,omitempty"`
+		VertexAiSettings         *struct {
+			Location                 *string `json:"location,omitempty"`
+			Project                  *string `json:"project,omitempty"`
+			ServiceAccount           *string `json:"serviceAccount,omitempty"`
+			WorkloadIdentityProvider *string `json:"workloadIdentityProvider,omitempty"`
+		} `json:"vertexAiSettings"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -101130,6 +101393,12 @@ type GetLlmProviderApiKeyResponse struct {
 		UpdatedAt                time.Time                                                 `json:"updatedAt"`
 		UserId                   *string                                                   `json:"userId"`
 		UserName                 *string                                                   `json:"userName,omitempty"`
+		VertexAiSettings         *struct {
+			Location                 *string `json:"location,omitempty"`
+			Project                  *string `json:"project,omitempty"`
+			ServiceAccount           *string `json:"serviceAccount,omitempty"`
+			WorkloadIdentityProvider *string `json:"workloadIdentityProvider,omitempty"`
+		} `json:"vertexAiSettings"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -101248,6 +101517,12 @@ type UpdateLlmProviderApiKeyResponse struct {
 		UpdatedAt                time.Time                                                    `json:"updatedAt"`
 		UserId                   *string                                                      `json:"userId"`
 		UserName                 *string                                                      `json:"userName,omitempty"`
+		VertexAiSettings         *struct {
+			Location                 *string `json:"location,omitempty"`
+			Project                  *string `json:"project,omitempty"`
+			ServiceAccount           *string `json:"serviceAccount,omitempty"`
+			WorkloadIdentityProvider *string `json:"workloadIdentityProvider,omitempty"`
+		} `json:"vertexAiSettings"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -102684,10 +102959,11 @@ type GetOauthClientsResponse struct {
 	HTTPResponse *http.Response
 	JSON200      *struct {
 		Data []struct {
-			AllowedGatewayIds []openapi_types.UUID `json:"allowedGatewayIds"`
-			AuthorId          *string              `json:"authorId"`
-			AuthorName        *string              `json:"authorName"`
-			AutoRouterIds     []openapi_types.UUID `json:"autoRouterIds"`
+			A2aTraceMode      GetOauthClients200JSONResponseBodyDataA2aTraceMode `json:"a2aTraceMode"`
+			AllowedGatewayIds []openapi_types.UUID                               `json:"allowedGatewayIds"`
+			AuthorId          *string                                            `json:"authorId"`
+			AuthorName        *string                                            `json:"authorName"`
+			AutoRouterIds     []openapi_types.UUID                               `json:"autoRouterIds"`
 			BillingTeam       *struct {
 				Id   string `json:"id"`
 				Name string `json:"name"`
@@ -102813,10 +103089,11 @@ type CreateOauthClientResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *struct {
-		AllowedGatewayIds []openapi_types.UUID `json:"allowedGatewayIds"`
-		AuthorId          *string              `json:"authorId"`
-		AuthorName        *string              `json:"authorName"`
-		AutoRouterIds     []openapi_types.UUID `json:"autoRouterIds"`
+		A2aTraceMode      CreateOauthClient200JSONResponseBodyA2aTraceMode `json:"a2aTraceMode"`
+		AllowedGatewayIds []openapi_types.UUID                             `json:"allowedGatewayIds"`
+		AuthorId          *string                                          `json:"authorId"`
+		AuthorName        *string                                          `json:"authorName"`
+		AutoRouterIds     []openapi_types.UUID                             `json:"autoRouterIds"`
 		BillingTeam       *struct {
 			Id   string `json:"id"`
 			Name string `json:"name"`
@@ -103009,10 +103286,11 @@ type UpdateOauthClientResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *struct {
-		AllowedGatewayIds []openapi_types.UUID `json:"allowedGatewayIds"`
-		AuthorId          *string              `json:"authorId"`
-		AuthorName        *string              `json:"authorName"`
-		AutoRouterIds     []openapi_types.UUID `json:"autoRouterIds"`
+		A2aTraceMode      UpdateOauthClient200JSONResponseBodyA2aTraceMode `json:"a2aTraceMode"`
+		AllowedGatewayIds []openapi_types.UUID                             `json:"allowedGatewayIds"`
+		AuthorId          *string                                          `json:"authorId"`
+		AuthorName        *string                                          `json:"authorName"`
+		AutoRouterIds     []openapi_types.UUID                             `json:"autoRouterIds"`
 		BillingTeam       *struct {
 			Id   string `json:"id"`
 			Name string `json:"name"`
@@ -103456,10 +103734,11 @@ type RotateOauthClientSecretResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *struct {
-		AllowedGatewayIds []openapi_types.UUID `json:"allowedGatewayIds"`
-		AuthorId          *string              `json:"authorId"`
-		AuthorName        *string              `json:"authorName"`
-		AutoRouterIds     []openapi_types.UUID `json:"autoRouterIds"`
+		A2aTraceMode      RotateOauthClientSecret200JSONResponseBodyA2aTraceMode `json:"a2aTraceMode"`
+		AllowedGatewayIds []openapi_types.UUID                                   `json:"allowedGatewayIds"`
+		AuthorId          *string                                                `json:"authorId"`
+		AuthorName        *string                                                `json:"authorName"`
+		AutoRouterIds     []openapi_types.UUID                                   `json:"autoRouterIds"`
 		BillingTeam       *struct {
 			Id   string `json:"id"`
 			Name string `json:"name"`
@@ -104030,13 +104309,15 @@ type GetOrganizationResponse struct {
 		AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 		AppName                              *string                 `json:"appName"`
 		AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+		BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 		ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 		ChatLinks                            *[]struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-		ConnectionBaseUrls *[]struct {
+		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+		ConnectionBaseUrls   *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -104352,13 +104633,15 @@ type UpdateAgentSettingsResponse struct {
 		AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 		AppName                              *string                 `json:"appName"`
 		AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+		BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 		ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 		ChatLinks                            *[]struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-		ConnectionBaseUrls *[]struct {
+		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+		ConnectionBaseUrls   *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -104576,13 +104859,15 @@ type UpdateAppearanceSettingsResponse struct {
 		AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 		AppName                              *string                 `json:"appName"`
 		AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+		BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 		ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 		ChatLinks                            *[]struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-		ConnectionBaseUrls *[]struct {
+		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+		ConnectionBaseUrls   *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -104800,13 +105085,15 @@ type UpdateAuthSettingsResponse struct {
 		AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 		AppName                              *string                 `json:"appName"`
 		AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+		BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 		ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 		ChatLinks                            *[]struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-		ConnectionBaseUrls *[]struct {
+		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+		ConnectionBaseUrls   *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -105024,13 +105311,15 @@ type CompleteOnboardingResponse struct {
 		AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 		AppName                              *string                 `json:"appName"`
 		AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+		BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 		ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 		ChatLinks                            *[]struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-		ConnectionBaseUrls *[]struct {
+		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+		ConnectionBaseUrls   *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -105248,13 +105537,15 @@ type UpdateConnectionSettingsResponse struct {
 		AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 		AppName                              *string                 `json:"appName"`
 		AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+		BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 		ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 		ChatLinks                            *[]struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-		ConnectionBaseUrls *[]struct {
+		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+		ConnectionBaseUrls   *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -105472,13 +105763,15 @@ type UpdateDefaultEnvironmentResponse struct {
 		AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 		AppName                              *string                 `json:"appName"`
 		AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+		BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 		ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 		ChatLinks                            *[]struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-		ConnectionBaseUrls *[]struct {
+		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+		ConnectionBaseUrls   *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -105696,13 +105989,15 @@ type UpdateIntegrationSettingsResponse struct {
 		AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 		AppName                              *string                 `json:"appName"`
 		AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+		BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 		ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 		ChatLinks                            *[]struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-		ConnectionBaseUrls *[]struct {
+		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+		ConnectionBaseUrls   *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -105920,13 +106215,15 @@ type UpdateKnowledgeSettingsResponse struct {
 		AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 		AppName                              *string                 `json:"appName"`
 		AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+		BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 		ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 		ChatLinks                            *[]struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-		ConnectionBaseUrls *[]struct {
+		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+		ConnectionBaseUrls   *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -106456,13 +106753,15 @@ type UpdateMcpSettingsResponse struct {
 		AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 		AppName                              *string                 `json:"appName"`
 		AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+		BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 		ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 		ChatLinks                            *[]struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-		ConnectionBaseUrls *[]struct {
+		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+		ConnectionBaseUrls   *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -106758,13 +107057,15 @@ type UpdateSecuritySettingsResponse struct {
 		AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 		AppName                              *string                 `json:"appName"`
 		AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+		BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 		ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 		ChatLinks                            *[]struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-		ConnectionBaseUrls *[]struct {
+		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+		ConnectionBaseUrls   *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -106982,13 +107283,15 @@ type UpdateSkillsSettingsResponse struct {
 		AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 		AppName                              *string                 `json:"appName"`
 		AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+		BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 		ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 		ChatLinks                            *[]struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-		ConnectionBaseUrls *[]struct {
+		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+		ConnectionBaseUrls   *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -133852,27 +134155,28 @@ func ParseGetModelsWithApiKeysResponse(rsp *http.Response) (*GetModelsWithApiKey
 				TopK            *int                                                                        `json:"top_k,omitempty"`
 				TopP            *float32                                                                    `json:"top_p,omitempty"`
 			} `json:"configuredParameters"`
-			ContextLength                   *int                                                      `json:"contextLength"`
-			CreatedAt                       time.Time                                                 `json:"createdAt"`
-			CustomContextLength             *int                                                      `json:"customContextLength"`
-			CustomOutputLength              *int                                                      `json:"customOutputLength"`
-			CustomPricePerMillionCacheRead  *string                                                   `json:"customPricePerMillionCacheRead"`
-			CustomPricePerMillionCacheWrite *string                                                   `json:"customPricePerMillionCacheWrite"`
-			CustomPricePerMillionInput      *string                                                   `json:"customPricePerMillionInput"`
-			CustomPricePerMillionOutput     *string                                                   `json:"customPricePerMillionOutput"`
-			DefaultParameters               *map[string]interface{}                                   `json:"defaultParameters"`
-			Description                     *string                                                   `json:"description"`
-			DiscoveredViaLlmProxy           bool                                                      `json:"discoveredViaLlmProxy"`
-			EffectiveContextLength          *float32                                                  `json:"effectiveContextLength"`
-			EmbeddingClientImageCapable     *bool                                                     `json:"embeddingClientImageCapable"`
-			EmbeddingDimensions             *EmbeddingDimensions                                      `json:"embeddingDimensions"`
-			ExternalId                      string                                                    `json:"externalId"`
-			Id                              openapi_types.UUID                                        `json:"id"`
-			Ignored                         bool                                                      `json:"ignored"`
-			InputModalities                 *[]GetModelsWithApiKeys200JSONResponseBodyInputModalities `json:"inputModalities"`
-			IsBest                          bool                                                      `json:"isBest"`
-			IsCustomPrice                   bool                                                      `json:"isCustomPrice"`
-			IsFree                          bool                                                      `json:"isFree"`
+			ContextLength                   *int                                                                  `json:"contextLength"`
+			CreatedAt                       time.Time                                                             `json:"createdAt"`
+			CustomContextLength             *int                                                                  `json:"customContextLength"`
+			CustomOutputLength              *int                                                                  `json:"customOutputLength"`
+			CustomPricePerMillionCacheRead  *string                                                               `json:"customPricePerMillionCacheRead"`
+			CustomPricePerMillionCacheWrite *string                                                               `json:"customPricePerMillionCacheWrite"`
+			CustomPricePerMillionInput      *string                                                               `json:"customPricePerMillionInput"`
+			CustomPricePerMillionOutput     *string                                                               `json:"customPricePerMillionOutput"`
+			DefaultParameters               *map[string]interface{}                                               `json:"defaultParameters"`
+			DefaultReasoningEffortLevels    []GetModelsWithApiKeys200JSONResponseBodyDefaultReasoningEffortLevels `json:"defaultReasoningEffortLevels"`
+			Description                     *string                                                               `json:"description"`
+			DiscoveredViaLlmProxy           bool                                                                  `json:"discoveredViaLlmProxy"`
+			EffectiveContextLength          *float32                                                              `json:"effectiveContextLength"`
+			EmbeddingClientImageCapable     *bool                                                                 `json:"embeddingClientImageCapable"`
+			EmbeddingDimensions             *EmbeddingDimensions                                                  `json:"embeddingDimensions"`
+			ExternalId                      string                                                                `json:"externalId"`
+			Id                              openapi_types.UUID                                                    `json:"id"`
+			Ignored                         bool                                                                  `json:"ignored"`
+			InputModalities                 *[]GetModelsWithApiKeys200JSONResponseBodyInputModalities             `json:"inputModalities"`
+			IsBest                          bool                                                                  `json:"isBest"`
+			IsCustomPrice                   bool                                                                  `json:"isCustomPrice"`
+			IsFree                          bool                                                                  `json:"isFree"`
 			Labels                          []struct {
 				Key     string              `json:"key"`
 				KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
@@ -134236,6 +134540,12 @@ func ParseGetLlmProviderApiKeysResponse(rsp *http.Response) (*GetLlmProviderApiK
 			UpdatedAt                time.Time                                                  `json:"updatedAt"`
 			UserId                   *string                                                    `json:"userId"`
 			UserName                 *string                                                    `json:"userName,omitempty"`
+			VertexAiSettings         *struct {
+				Location                 *string `json:"location,omitempty"`
+				Project                  *string `json:"project,omitempty"`
+				ServiceAccount           *string `json:"serviceAccount,omitempty"`
+				WorkloadIdentityProvider *string `json:"workloadIdentityProvider,omitempty"`
+			} `json:"vertexAiSettings"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -134386,6 +134696,12 @@ func ParseCreateLlmProviderApiKeyResponse(rsp *http.Response) (*CreateLlmProvide
 			UpdatedAt                time.Time                                                    `json:"updatedAt"`
 			UserId                   *string                                                      `json:"userId"`
 			UserName                 *string                                                      `json:"userName,omitempty"`
+			VertexAiSettings         *struct {
+				Location                 *string `json:"location,omitempty"`
+				Project                  *string `json:"project,omitempty"`
+				ServiceAccount           *string `json:"serviceAccount,omitempty"`
+				WorkloadIdentityProvider *string `json:"workloadIdentityProvider,omitempty"`
+			} `json:"vertexAiSettings"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -134643,6 +134959,12 @@ func ParseGetLlmProviderApiKeyResponse(rsp *http.Response) (*GetLlmProviderApiKe
 			UpdatedAt                time.Time                                                 `json:"updatedAt"`
 			UserId                   *string                                                   `json:"userId"`
 			UserName                 *string                                                   `json:"userName,omitempty"`
+			VertexAiSettings         *struct {
+				Location                 *string `json:"location,omitempty"`
+				Project                  *string `json:"project,omitempty"`
+				ServiceAccount           *string `json:"serviceAccount,omitempty"`
+				WorkloadIdentityProvider *string `json:"workloadIdentityProvider,omitempty"`
+			} `json:"vertexAiSettings"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -134793,6 +135115,12 @@ func ParseUpdateLlmProviderApiKeyResponse(rsp *http.Response) (*UpdateLlmProvide
 			UpdatedAt                time.Time                                                    `json:"updatedAt"`
 			UserId                   *string                                                      `json:"userId"`
 			UserName                 *string                                                      `json:"userName,omitempty"`
+			VertexAiSettings         *struct {
+				Location                 *string `json:"location,omitempty"`
+				Project                  *string `json:"project,omitempty"`
+				ServiceAccount           *string `json:"serviceAccount,omitempty"`
+				WorkloadIdentityProvider *string `json:"workloadIdentityProvider,omitempty"`
+			} `json:"vertexAiSettings"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -136677,10 +137005,11 @@ func ParseGetOauthClientsResponse(rsp *http.Response) (*GetOauthClientsResponse,
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
 			Data []struct {
-				AllowedGatewayIds []openapi_types.UUID `json:"allowedGatewayIds"`
-				AuthorId          *string              `json:"authorId"`
-				AuthorName        *string              `json:"authorName"`
-				AutoRouterIds     []openapi_types.UUID `json:"autoRouterIds"`
+				A2aTraceMode      GetOauthClients200JSONResponseBodyDataA2aTraceMode `json:"a2aTraceMode"`
+				AllowedGatewayIds []openapi_types.UUID                               `json:"allowedGatewayIds"`
+				AuthorId          *string                                            `json:"authorId"`
+				AuthorName        *string                                            `json:"authorName"`
+				AutoRouterIds     []openapi_types.UUID                               `json:"autoRouterIds"`
 				BillingTeam       *struct {
 					Id   string `json:"id"`
 					Name string `json:"name"`
@@ -136838,10 +137167,11 @@ func ParseCreateOauthClientResponse(rsp *http.Response) (*CreateOauthClientRespo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			AllowedGatewayIds []openapi_types.UUID `json:"allowedGatewayIds"`
-			AuthorId          *string              `json:"authorId"`
-			AuthorName        *string              `json:"authorName"`
-			AutoRouterIds     []openapi_types.UUID `json:"autoRouterIds"`
+			A2aTraceMode      CreateOauthClient200JSONResponseBodyA2aTraceMode `json:"a2aTraceMode"`
+			AllowedGatewayIds []openapi_types.UUID                             `json:"allowedGatewayIds"`
+			AuthorId          *string                                          `json:"authorId"`
+			AuthorName        *string                                          `json:"authorName"`
+			AutoRouterIds     []openapi_types.UUID                             `json:"autoRouterIds"`
 			BillingTeam       *struct {
 				Id   string `json:"id"`
 				Name string `json:"name"`
@@ -137098,10 +137428,11 @@ func ParseUpdateOauthClientResponse(rsp *http.Response) (*UpdateOauthClientRespo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			AllowedGatewayIds []openapi_types.UUID `json:"allowedGatewayIds"`
-			AuthorId          *string              `json:"authorId"`
-			AuthorName        *string              `json:"authorName"`
-			AutoRouterIds     []openapi_types.UUID `json:"autoRouterIds"`
+			A2aTraceMode      UpdateOauthClient200JSONResponseBodyA2aTraceMode `json:"a2aTraceMode"`
+			AllowedGatewayIds []openapi_types.UUID                             `json:"allowedGatewayIds"`
+			AuthorId          *string                                          `json:"authorId"`
+			AuthorName        *string                                          `json:"authorName"`
+			AutoRouterIds     []openapi_types.UUID                             `json:"autoRouterIds"`
 			BillingTeam       *struct {
 				Id   string `json:"id"`
 				Name string `json:"name"`
@@ -137705,10 +138036,11 @@ func ParseRotateOauthClientSecretResponse(rsp *http.Response) (*RotateOauthClien
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			AllowedGatewayIds []openapi_types.UUID `json:"allowedGatewayIds"`
-			AuthorId          *string              `json:"authorId"`
-			AuthorName        *string              `json:"authorName"`
-			AutoRouterIds     []openapi_types.UUID `json:"autoRouterIds"`
+			A2aTraceMode      RotateOauthClientSecret200JSONResponseBodyA2aTraceMode `json:"a2aTraceMode"`
+			AllowedGatewayIds []openapi_types.UUID                                   `json:"allowedGatewayIds"`
+			AuthorId          *string                                                `json:"authorId"`
+			AuthorName        *string                                                `json:"authorName"`
+			AutoRouterIds     []openapi_types.UUID                                   `json:"autoRouterIds"`
 			BillingTeam       *struct {
 				Id   string `json:"id"`
 				Name string `json:"name"`
@@ -138471,13 +138803,15 @@ func ParseGetOrganizationResponse(rsp *http.Response) (*GetOrganizationResponse,
 			AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 			AppName                              *string                 `json:"appName"`
 			AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+			BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 			ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 			ChatLinks                            *[]struct {
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-			ConnectionBaseUrls *[]struct {
+			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+			ConnectionBaseUrls   *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -138857,13 +139191,15 @@ func ParseUpdateAgentSettingsResponse(rsp *http.Response) (*UpdateAgentSettingsR
 			AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 			AppName                              *string                 `json:"appName"`
 			AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+			BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 			ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 			ChatLinks                            *[]struct {
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-			ConnectionBaseUrls *[]struct {
+			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+			ConnectionBaseUrls   *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -139113,13 +139449,15 @@ func ParseUpdateAppearanceSettingsResponse(rsp *http.Response) (*UpdateAppearanc
 			AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 			AppName                              *string                 `json:"appName"`
 			AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+			BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 			ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 			ChatLinks                            *[]struct {
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-			ConnectionBaseUrls *[]struct {
+			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+			ConnectionBaseUrls   *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -139369,13 +139707,15 @@ func ParseUpdateAuthSettingsResponse(rsp *http.Response) (*UpdateAuthSettingsRes
 			AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 			AppName                              *string                 `json:"appName"`
 			AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+			BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 			ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 			ChatLinks                            *[]struct {
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-			ConnectionBaseUrls *[]struct {
+			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+			ConnectionBaseUrls   *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -139625,13 +139965,15 @@ func ParseCompleteOnboardingResponse(rsp *http.Response) (*CompleteOnboardingRes
 			AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 			AppName                              *string                 `json:"appName"`
 			AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+			BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 			ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 			ChatLinks                            *[]struct {
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-			ConnectionBaseUrls *[]struct {
+			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+			ConnectionBaseUrls   *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -139881,13 +140223,15 @@ func ParseUpdateConnectionSettingsResponse(rsp *http.Response) (*UpdateConnectio
 			AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 			AppName                              *string                 `json:"appName"`
 			AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+			BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 			ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 			ChatLinks                            *[]struct {
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-			ConnectionBaseUrls *[]struct {
+			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+			ConnectionBaseUrls   *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -140137,13 +140481,15 @@ func ParseUpdateDefaultEnvironmentResponse(rsp *http.Response) (*UpdateDefaultEn
 			AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 			AppName                              *string                 `json:"appName"`
 			AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+			BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 			ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 			ChatLinks                            *[]struct {
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-			ConnectionBaseUrls *[]struct {
+			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+			ConnectionBaseUrls   *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -140393,13 +140739,15 @@ func ParseUpdateIntegrationSettingsResponse(rsp *http.Response) (*UpdateIntegrat
 			AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 			AppName                              *string                 `json:"appName"`
 			AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+			BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 			ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 			ChatLinks                            *[]struct {
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-			ConnectionBaseUrls *[]struct {
+			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+			ConnectionBaseUrls   *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -140649,13 +140997,15 @@ func ParseUpdateKnowledgeSettingsResponse(rsp *http.Response) (*UpdateKnowledgeS
 			AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 			AppName                              *string                 `json:"appName"`
 			AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+			BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 			ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 			ChatLinks                            *[]struct {
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-			ConnectionBaseUrls *[]struct {
+			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+			ConnectionBaseUrls   *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -141345,13 +141695,15 @@ func ParseUpdateMcpSettingsResponse(rsp *http.Response) (*UpdateMcpSettingsRespo
 			AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 			AppName                              *string                 `json:"appName"`
 			AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+			BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 			ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 			ChatLinks                            *[]struct {
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-			ConnectionBaseUrls *[]struct {
+			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+			ConnectionBaseUrls   *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -141711,13 +142063,15 @@ func ParseUpdateSecuritySettingsResponse(rsp *http.Response) (*UpdateSecuritySet
 			AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 			AppName                              *string                 `json:"appName"`
 			AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+			BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 			ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 			ChatLinks                            *[]struct {
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-			ConnectionBaseUrls *[]struct {
+			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+			ConnectionBaseUrls   *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -141967,13 +142321,15 @@ func ParseUpdateSkillsSettingsResponse(rsp *http.Response) (*UpdateSkillsSetting
 			AnimateChatPlaceholders              bool                    `json:"animateChatPlaceholders"`
 			AppName                              *string                 `json:"appName"`
 			AutoRoutingEnabled                   bool                    `json:"autoRoutingEnabled"`
+			BlockUnpricedModels                  bool                    `json:"blockUnpricedModels"`
 			ChatErrorSupportMessage              *string                 `json:"chatErrorSupportMessage"`
 			ChatLinks                            *[]struct {
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
-			ConnectionBaseUrls *[]struct {
+			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
+			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
+			ConnectionBaseUrls   *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`

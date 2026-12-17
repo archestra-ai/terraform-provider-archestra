@@ -1,4 +1,4 @@
-// Code generated from Archestra allAvailableActions (ec8027234f4fcafe7400b48165401911f3fd9b2c). DO NOT EDIT.
+// Code generated from Archestra allAvailableActions (fb4117bdd4843a1716253e5759529eb7a3655dc2). DO NOT EDIT.
 package provider
 
 var currentRoleActions = map[string][]string{
@@ -22,7 +22,7 @@ var currentRoleActions = map[string][]string{
 	"llmProviderApiKey":     {"read", "create"},
 	"llmProxy":              {"read", "update"},
 	"llmVirtualKey":         {"read", "create"},
-	"log":                   {"read", "admin"},
+	"log":                   {"read", "read-metadata", "admin"},
 	"mcpGateway":            {"read", "create", "delete"},
 	"mcpRegistry":           {"read", "create"},
 	"mcpServerInstallation": {"read", "create", "update", "delete"},

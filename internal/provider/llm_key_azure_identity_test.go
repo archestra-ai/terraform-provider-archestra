@@ -82,7 +82,7 @@ func TestAzureIdentityMergePatch(t *testing.T) {
 		s := tfsdk.State{Schema: schemaResp.Schema, Raw: tftypes.NewValue(schemaResp.Schema.Type().TerraformType(ctx), nil)}
 		if diags := s.Set(ctx, &LLMProviderApiKeyResourceModel{
 			Name: types.StringValue("k"), LLMProvider: types.StringValue("azure"), AzureIdentity: identity,
-			InitialGrants: types.SetNull(permissionGrantObjectType), ExtraHeaders: types.MapNull(types.StringType),
+			InitialGrants: types.SetNull(permissionGrantObjectType), ExtraHeaders: types.MapNull(types.StringType), VertexAiSettings: types.ObjectNull(vertexAiSettingsAttrTypes),
 		}); diags.HasError() {
 			t.Fatal(diags)
 		}

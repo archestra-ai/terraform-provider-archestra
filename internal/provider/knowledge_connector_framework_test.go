@@ -296,11 +296,17 @@ func TestKnowledgeConnectorCredentialsWriteOnly(t *testing.T) {
 
 func TestKnowledgeConnectorValidation(t *testing.T) {
 	for name, tc := range map[string]struct{ body, want string }{
-		"web crawler credentials": {
+		"web crawler password without username": {
 			body: `connector_type = "web_crawler"
   config = jsonencode({ startUrl = "https://example.com" })
   credentials = { api_token = "x" }`,
-			want: "Web crawler connectors take no credentials",
+			want: "needs a username in credentials.email",
+		},
+		"web crawler username with colon": {
+			body: `connector_type = "web_crawler"
+  config = jsonencode({ startUrl = "https://example.com" })
+  credentials = { email = "a:b", api_token = "x" }`,
+			want: "cannot contain a colon",
 		},
 		"conflicting type": {
 			body: `connector_type = "jira"
@@ -362,4 +368,43 @@ func TestKnowledgeConnectorConfigFromAPI(t *testing.T) {
 	if err != nil || imported.ValueString() != `{"isCloud":true}` {
 		t.Fatalf("import config = %q, %v", imported.ValueString(), err)
 	}
+}
+
+// Removing a web crawler's credentials sends null, which deletes its basic
+// authentication; the API refuses null credentials for other types.
+func TestKnowledgeConnectorWebCrawlerBasicAuthRemoval(t *testing.T) {
+	fake := &fakeConnectorAPI{t: t}
+	server := httptest.NewServer(http.HandlerFunc(fake.serve))
+	defer server.Close()
+	config := func(name, credentials string) string {
+		return connectorTestConfig(server.URL, fmt.Sprintf(`resource "archestra_knowledge_connector" "test" {
+  name           = %q
+  connector_type = "web_crawler"
+  config         = jsonencode({ startUrl = "https://docs.example.com" })
+  %s
+}`, name, credentials))
+	}
+	credentials := `credentials = { email = "reader", api_token = "password-one" }`
+	tfresource.UnitTest(t, tfresource.TestCase{
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []tfresource.TestStep{
+			{Config: config("Docs", credentials), Check: func(_ *terraform.State) error {
+				if body := fake.lastWrite(t, http.MethodPost); body["credentials"] == nil {
+					return fmt.Errorf("create did not send credentials: %v", body)
+				}
+				return nil
+			}},
+			{Config: config("Docs", ""), Check: tfresource.ComposeTestCheckFunc(
+				func(_ *terraform.State) error {
+					body := fake.lastWrite(t, http.MethodPut)
+					if value, sent := body["credentials"]; !sent || value != nil {
+						return fmt.Errorf("removal sent credentials %v (present %t), want null", value, sent)
+					}
+					return nil
+				},
+				tfresource.TestCheckNoResourceAttr("archestra_knowledge_connector.test", "credentials.api_token"),
+			)},
+			{Config: config("Docs", ""), PlanOnly: true},
+		},
+	})
 }

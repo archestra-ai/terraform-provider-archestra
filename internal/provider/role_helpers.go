@@ -39,4 +39,4 @@ func (r *RoleResource) KnownIntentionallySkipped() []string {
 // validRoleActions enumerates the action values the backend permission
 // map accepts. Driven by the generated client's enum so a backend bump
 // flips the validator with the codegen instead of silent drift.
-var validRoleActions = []string{"create", "read", "update", "delete", "cancel", "query", "impersonate", "full-view", "admin"}
+var validRoleActions = []string{"create", "read", "update", "delete", "cancel", "query", "impersonate", "full-view", "read-metadata", "admin"}

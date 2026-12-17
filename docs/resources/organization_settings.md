@@ -139,10 +139,12 @@ resource "archestra_organization_settings" "main" {
 - `animate_chat_placeholders` (Boolean) Whether to animate chat placeholders in the UI
 - `app_name` (String) Custom application name displayed in the UI
 - `apps_hackathon_recorder_enabled` (Boolean) Whether the app recorder is enabled.
+- `block_unpriced_models` (Boolean) Whether the LLM proxy refuses requests to models that have no price.
 - `chat_error_support_message` (String) Custom error support message displayed in the chat UI
 - `chat_links` (Attributes List) Chat links displayed in the chat UI (see [below for nested schema](#nestedatt--chat_links))
 - `chat_placeholders` (List of String) Chat placeholder texts displayed in the chat input
 - `color_theme` (String) Color theme for the organization UI
+- `connection_app_enabled` (Boolean) BETA. Whether the connection page offers the Archestra desktop app and CLI instead of the installer scripts; takes effect only where the deployment enables the app.
 - `connection_base_urls` (Attributes List) Connection endpoints shown to clients. (see [below for nested schema](#nestedatt--connection_base_urls))
 - `connection_client_future_providers` (String) JSON configuration for connection client future providers.
 - `connection_client_order` (String) JSON configuration for connection client order.

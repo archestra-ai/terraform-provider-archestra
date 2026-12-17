@@ -9,3 +9,10 @@ resource "archestra_oauth_client" "example" {
   # Changing this value rotates the secret and preserves the client ID.
   rotation_nonce = "1"
 }
+
+resource "archestra_oauth_client" "a2a_application" {
+  name   = "traced-a2a-application"
+  scopes = ["a2a"]
+  # Agent runs continue the trace named in each request's traceparent header.
+  a2a_trace_mode = "caller"
+}
