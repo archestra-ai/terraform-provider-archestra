@@ -57,3 +57,18 @@ resource "archestra_model_provider" "azure_foundry_entra" {
     subscription_id = "00000000-0000-0000-0000-000000000003"
   }
 }
+
+# Keyless Gemini connection on Vertex AI that reaches a second Google Cloud
+# project through Workload Identity Federation. Leave api_key unset; the
+# deployment must run Gemini on Vertex AI.
+resource "archestra_model_provider" "gemini_vertex_partner" {
+  name         = "Gemini (partner project)"
+  llm_provider = "gemini"
+
+  vertex_ai_settings = {
+    project                    = "partner-project-123"
+    location                   = "europe-west4"
+    workload_identity_provider = "//iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/archestra/providers/cluster-oidc"
+    service_account            = "vertex@partner-project-123.iam.gserviceaccount.com"
+  }
+}

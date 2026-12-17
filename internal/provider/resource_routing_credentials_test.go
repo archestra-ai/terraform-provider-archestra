@@ -256,3 +256,24 @@ name=%q
 		{Config: config("tf-future-oauth-renamed"), ConfigPlanChecks: resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()}}},
 	}})
 }
+func TestAccOauthClientA2ATraceMode(t *testing.T) {
+	if os.Getenv("TF_ACC") != "" && !testAccAPIVersionAtLeast(t, "1.6.0-rc.3") {
+		t.Skip("a2a_trace_mode requires API 1.6.0-rc.3")
+	}
+	config := func(mode string) string {
+		return fmt.Sprintf(`resource "archestra_oauth_client" "test" {
+name="tf-a2a-trace-oauth"
+ scopes=["a2a"]
+ %s
+}`, mode)
+	}
+	const name = "archestra_oauth_client.test"
+	resource.Test(t, resource.TestCase{PreCheck: func() { testAccPreCheck(t) }, ProtoV6ProviderFactories: testAccProtoV6ProviderFactories, Steps: []resource.TestStep{
+		{Config: config(""), Check: resource.TestCheckResourceAttr(name, "a2a_trace_mode", "session")},
+		{Config: config(`a2a_trace_mode="caller"`), Check: resource.TestCheckResourceAttr(name, "a2a_trace_mode", "caller")},
+		{ResourceName: name, ImportState: true, ImportStateVerify: true, ImportStateVerifyIgnore: []string{"client_secret"}},
+		// Omission keeps the server value.
+		{Config: config(""), ConfigPlanChecks: resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()}}},
+		{Config: config(`a2a_trace_mode="session"`), Check: resource.TestCheckResourceAttr(name, "a2a_trace_mode", "session")},
+	}})
+}

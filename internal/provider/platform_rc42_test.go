@@ -20,3 +20,16 @@ func TestModelSupportedReasoningEfforts(t *testing.T) {
 		t.Fatal("stale reasoning efforts", data.SupportedReasoningEfforts, ds)
 	}
 }
+
+func TestModelDefaultReasoningEffortLevels(t *testing.T) {
+	var ds diag.Diagnostics
+	data := LlmModelResourceModel{}
+	flattenCurrentModelFields(t.Context(), &data, json.RawMessage(`{"defaultReasoningEffortLevels":["low","medium","high","max"]}`), &ds)
+	if ds.HasError() || len(data.DefaultReasoningEffortLevels.Elements()) != 4 {
+		t.Fatal("missing default reasoning effort levels", data.DefaultReasoningEffortLevels, ds)
+	}
+	flattenCurrentModelFields(t.Context(), &data, json.RawMessage(`{}`), &ds)
+	if ds.HasError() || !data.DefaultReasoningEffortLevels.IsNull() {
+		t.Fatal("stale default reasoning effort levels", data.DefaultReasoningEffortLevels, ds)
+	}
+}

@@ -44,6 +44,7 @@ func currentModelAttributes() map[string]schema.Attribute {
 		"effective_context_length":                   schema.Float64Attribute{Computed: true, MarkdownDescription: "Context window after applying configured limits."},
 		"supported_endpoints":                        schema.ListAttribute{Computed: true, ElementType: types.StringType, MarkdownDescription: "Supported inference endpoints."},
 		"supported_reasoning_efforts":                schema.ListAttribute{Computed: true, ElementType: types.StringType, MarkdownDescription: "Reasoning effort levels the model accepts."},
+		"default_reasoning_effort_levels":            schema.ListAttribute{Computed: true, ElementType: types.StringType, MarkdownDescription: "Levels `configured_parameters.reasoning_effort` accepts as the model's default reasoning effort."},
 		"labels":                                     schema.SetNestedAttribute{Optional: true, MarkdownDescription: "Labels assigned to the model.", NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"key": schema.StringAttribute{Required: true}, "value": schema.StringAttribute{Required: true}}}},
 	}
 }
@@ -83,6 +84,7 @@ func flattenCurrentModelFields(ctx context.Context, data *LlmModelResourceModel,
 		EffectiveContextLength               *float64        `json:"effectiveContextLength"`
 		SupportedEndpoints                   []string        `json:"supportedEndpoints"`
 		SupportedReasoningEfforts            []string        `json:"supportedReasoningEfforts"`
+		DefaultReasoningEffortLevels         []string        `json:"defaultReasoningEffortLevels"`
 		Labels                               []struct {
 			Key     string              `json:"key"`
 			KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
@@ -175,6 +177,12 @@ func flattenCurrentModelFields(ctx context.Context, data *LlmModelResourceModel,
 		value, ds := types.ListValueFrom(ctx, types.StringType, wire.SupportedReasoningEfforts)
 		diags.Append(ds...)
 		data.SupportedReasoningEfforts = value
+	}
+	data.DefaultReasoningEffortLevels = types.ListNull(types.StringType)
+	if wire.DefaultReasoningEffortLevels != nil {
+		value, ds := types.ListValueFrom(ctx, types.StringType, wire.DefaultReasoningEffortLevels)
+		diags.Append(ds...)
+		data.DefaultReasoningEffortLevels = value
 	}
 	data.Labels = flattenAgentLabels(data.Labels, wire.Labels)
 	data.EffectiveInputModalities = types.ListNull(types.StringType)

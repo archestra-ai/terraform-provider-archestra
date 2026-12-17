@@ -39,6 +39,7 @@ type OauthClientResourceModel struct {
 	AllowedGatewayIDs      types.Set    `tfsdk:"allowed_gateway_ids"`
 	ProviderAPIKeys        types.Set    `tfsdk:"provider_api_keys"`
 	IncludeFutureProviders types.Bool   `tfsdk:"include_future_providers"`
+	A2ATraceMode           types.String `tfsdk:"a2a_trace_mode"`
 	RedirectURIs           types.Set    `tfsdk:"redirect_uris"`
 	ServiceAccountID       types.String `tfsdk:"service_account_id"`
 	Labels                 types.Set    `tfsdk:"labels"`
@@ -67,6 +68,7 @@ var oauthClientAttrSpec = []AttrSpec{
 	{TFName: "allowed_gateway_ids", JSONName: "allowedGatewayIds", Kind: Set, OmitOnNull: true},
 	{TFName: "redirect_uris", JSONName: "redirectUris", Kind: Set, OmitOnNull: true},
 	{TFName: "include_future_providers", JSONName: "includeFutureProviders", Kind: Scalar, OmitOnNull: true},
+	{TFName: "a2a_trace_mode", JSONName: "a2aTraceMode", Kind: Scalar, OmitOnNull: true},
 	{TFName: "service_account_id", JSONName: "serviceAccountId", Kind: Scalar},
 	{TFName: "billing_team_id", JSONName: "billingTeamId", Kind: Scalar},
 	credentialProviderKeySpec, credentialLabelsSpec, credentialSpendCapSpec, initialGrantsAttrSpec,
@@ -100,6 +102,7 @@ func (r *OauthClientResource) Schema(_ context.Context, _ resource.SchemaRequest
 		"redirect_uris":       schema.SetAttribute{Optional: true, Computed: true, ElementType: types.StringType, MarkdownDescription: "Authorization-code redirect URIs; an empty set clears them when the selected mode permits it."},
 		"provider_api_keys":   credentialProviderKeysAttribute(), "labels": credentialLabelsAttribute(), "spend_cap": credentialSpendCapAttribute(),
 		"include_future_providers": schema.BoolAttribute{Optional: true, Computed: true, MarkdownDescription: "Use current and future shared primary provider keys with explicit mappings as overrides."},
+		"a2a_trace_mode":           schema.StringAttribute{Optional: true, Computed: true, Validators: []validator.String{stringvalidator.OneOf("session", "caller")}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Trace that A2A runs started by this client join: `session` or `caller`, which continues the request's W3C `traceparent` and needs the `a2a` scope. Omit to keep the current mode."},
 		"service_account_id":       schema.StringAttribute{Optional: true, MarkdownDescription: "Service account this client acts as; removing the value clears the binding."},
 		"billing_team_id":          schema.StringAttribute{Optional: true, MarkdownDescription: "Team billed for client-credentials usage; removing the value clears billing."},
 		"billing_team_name":        schema.StringAttribute{Computed: true, MarkdownDescription: "Billing team display name."},
@@ -324,6 +327,7 @@ func (r *OauthClientResource) flatten(ctx context.Context, data *OauthClientReso
 		AllowedGatewayIDs      []string        `json:"allowedGatewayIds"`
 		RedirectURIs           []string        `json:"redirectUris"`
 		IncludeFutureProviders bool            `json:"includeFutureProviders"`
+		A2ATraceMode           *string         `json:"a2aTraceMode"`
 		ServiceAccountID       *string         `json:"serviceAccountId"`
 		Disabled               bool            `json:"disabled"`
 		AuthorID               *string         `json:"authorId"`
@@ -343,6 +347,7 @@ func (r *OauthClientResource) flatten(ctx context.Context, data *OauthClientReso
 	data.ClientID = types.StringValue(raw.ClientID)
 	data.GrantType = types.StringValue(raw.GrantType)
 	data.IncludeFutureProviders = types.BoolValue(raw.IncludeFutureProviders)
+	data.A2ATraceMode = types.StringPointerValue(raw.A2ATraceMode)
 	var d diag.Diagnostics
 	data.Scopes, d = types.SetValueFrom(ctx, types.StringType, raw.Scopes)
 	diags.Append(d...)

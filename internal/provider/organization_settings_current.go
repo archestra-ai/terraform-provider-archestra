@@ -54,6 +54,7 @@ func currentOrganizationAttributes() map[string]schema.Attribute {
 		"connection_llm_proxy_enabled":                 schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether connection setup offers the LLM proxy."},
 		"connection_plugins_enabled":                   schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether connection setup offers plugins."},
 		"connection_page_hidden":                       schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether the connection page is hidden from members."},
+		"connection_app_enabled":                       schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "BETA. Whether the connection page offers the Archestra desktop app and CLI instead of the installer scripts; takes effect only where the deployment enables the app."},
 		"auto_routing_enabled":                         schema.BoolAttribute{Computed: true, MarkdownDescription: "Whether auto routers route sessions (ALPHA; toggled from the auto-routing settings)."},
 		"connection_runtime_handoff_enabled":           schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether clients can hand work to an agent runtime."},
 		"connection_runtime_handoff_instructions":      schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Instructions shown during runtime handoff."},
@@ -73,6 +74,7 @@ func currentOrganizationAttributes() map[string]schema.Attribute {
 		"new_apps_disabled_by_default":                 schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether new apps start disabled."},
 		"new_apps_locked_by_default":                   schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether new apps start locked."},
 		"allow_unauthenticated_llm_proxy_requests":     schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether the LLM proxy accepts requests without an Archestra credential."},
+		"block_unpriced_models":                        schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether the LLM proxy refuses requests to models that have no price."},
 	}
 }
 func currentOrganizationSpecs(domain string) []AttrSpec {
@@ -97,6 +99,7 @@ func currentOrganizationSpecs(domain string) []AttrSpec {
 			{TFName: "new_apps_disabled_by_default", JSONName: "newAppsDisabledByDefault", Kind: Scalar},
 			{TFName: "new_apps_locked_by_default", JSONName: "newAppsLockedByDefault", Kind: Scalar},
 			{TFName: "allow_unauthenticated_llm_proxy_requests", JSONName: "allowUnauthenticatedLlmProxyRequests", Kind: Scalar},
+			{TFName: "block_unpriced_models", JSONName: "blockUnpricedModels", Kind: Scalar, OmitOnNull: true},
 		}
 	case "knowledge-settings":
 		return []AttrSpec{
@@ -140,6 +143,7 @@ func currentOrganizationSpecs(domain string) []AttrSpec {
 			{TFName: "connection_llm_proxy_enabled", JSONName: "connectionLlmProxyEnabled", Kind: Scalar},
 			{TFName: "connection_plugins_enabled", JSONName: "connectionPluginsEnabled", Kind: Scalar},
 			{TFName: "connection_page_hidden", JSONName: "connectionPageHidden", Kind: Scalar, OmitOnNull: true},
+			{TFName: "connection_app_enabled", JSONName: "connectionAppEnabled", Kind: Scalar, OmitOnNull: true},
 			{TFName: "connection_runtime_handoff_enabled", JSONName: "connectionRuntimeHandoffEnabled", Kind: Scalar},
 			{TFName: "connection_runtime_handoff_instructions", JSONName: "connectionRuntimeHandoffInstructions", Kind: Scalar},
 		}
@@ -521,6 +525,16 @@ func flattenCurrentOrganizationSettings(data *OrganizationSettingsResourceModel,
 	}
 	{
 		var value *bool
+		if raw := values["connectionAppEnabled"]; len(raw) > 0 {
+			if err := json.Unmarshal(raw, &value); err != nil {
+				diags.AddError("Invalid Organization Response", "Unexpected type for connectionAppEnabled.")
+				return
+			}
+		}
+		data.ConnectionAppEnabled = types.BoolPointerValue(value)
+	}
+	{
+		var value *bool
 		if raw := values["autoRoutingEnabled"]; len(raw) > 0 {
 			if err := json.Unmarshal(raw, &value); err != nil {
 				diags.AddError("Invalid Organization Response", "Unexpected type for autoRoutingEnabled.")
@@ -708,6 +722,16 @@ func flattenCurrentOrganizationSettings(data *OrganizationSettingsResourceModel,
 			}
 		}
 		data.AllowUnauthenticatedLlmProxyRequests = types.BoolPointerValue(value)
+	}
+	{
+		var value *bool
+		if raw := values["blockUnpricedModels"]; len(raw) > 0 {
+			if err := json.Unmarshal(raw, &value); err != nil {
+				diags.AddError("Invalid Organization Response", "Unexpected type for blockUnpricedModels.")
+				return
+			}
+		}
+		data.BlockUnpricedModels = types.BoolPointerValue(value)
 	}
 }
 

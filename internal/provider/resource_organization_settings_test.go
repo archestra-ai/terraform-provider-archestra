@@ -1,6 +1,7 @@
 package provider
 
 import (
+	"os"
 	"regexp"
 	"testing"
 
@@ -281,6 +282,45 @@ resource "archestra_organization_settings" "test" {
 			{Config: config(""), Check: resource.TestCheckResourceAttr("archestra_organization_settings.test", attr, "true")},
 			{Config: config(""), PlanOnly: true},
 			{Config: config(attr + " = false"), Check: resource.TestCheckResourceAttr("archestra_organization_settings.test", attr, "false")},
+			{Config: config(""), PlanOnly: true},
+		},
+	})
+}
+
+func TestAccOrganizationSettingsUnpricedModelsAndConnectionApp(t *testing.T) {
+	if os.Getenv("TF_ACC") != "" && !testAccAPIVersionAtLeast(t, "1.6.0-rc.3") {
+		t.Skip("block_unpriced_models and connection_app_enabled require API 1.6.0-rc.3")
+	}
+	config := func(settings string) string {
+		return `
+resource "archestra_organization_settings" "test" {
+ font = "lato"
+ color_theme = "cosmic-night"
+` + settings + `
+}
+`
+	}
+	const name = "archestra_organization_settings.test"
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() { testAccPreCheck(t) }, ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: config("block_unpriced_models = true\nconnection_app_enabled = false"),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr(name, "block_unpriced_models", "true"),
+					resource.TestCheckResourceAttr(name, "connection_app_enabled", "false"),
+				),
+			},
+			{ResourceName: name, ImportState: true, ImportStateVerify: true},
+			// Omission preserves the server value instead of resetting it.
+			{Config: config(""), PlanOnly: true},
+			{
+				Config: config("block_unpriced_models = false\nconnection_app_enabled = true"),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr(name, "block_unpriced_models", "false"),
+					resource.TestCheckResourceAttr(name, "connection_app_enabled", "true"),
+				),
+			},
 			{Config: config(""), PlanOnly: true},
 		},
 	})

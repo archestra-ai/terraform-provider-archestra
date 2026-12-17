@@ -62,7 +62,7 @@ type KnowledgeConnectorResourceModel struct {
 // `file_upload` is internal: the knowledge-files page creates it implicitly.
 var knowledgeConnectorTypes = []string{
 	"jira", "confluence", "github", "gitlab", "servicenow", "notion", "sharepoint", "gdrive",
-	"dropbox", "onedrive", "asana", "linear", "outline", "salesforce", "web_crawler", "perforce", "mfiles",
+	"dropbox", "onedrive", "asana", "linear", "outline", "salesforce", "web_crawler", "perforce", "mfiles", "zendesk",
 }
 
 var knowledgeConnectorFtsLanguages = []string{
@@ -172,10 +172,11 @@ func (r *KnowledgeConnectorResource) Schema(_ context.Context, _ resource.Schema
 			"credentials": schema.SingleNestedAttribute{
 				Optional: true,
 				MarkdownDescription: "Inline credentials for the source. Write-only: the API never returns them, so Terraform cannot detect out-of-band changes. " +
-					"Required by most types; not allowed for `web_crawler`, GitHub App connectors or Google Drive in `oauth` mode. Removing the block leaves the stored credentials in place.",
+					"Required by most types; optional for `web_crawler`, where they are the HTTP Basic username (`email`) and password (`api_token`) sent to the start URL's origin; not allowed for GitHub App connectors or Google Drive in `oauth` mode. " +
+					"Removing the block removes a web crawler's basic authentication and leaves other types' stored credentials in place.",
 				Attributes: map[string]schema.Attribute{
-					"email":         schema.StringAttribute{Optional: true, MarkdownDescription: "Account email, for sources that authenticate with email plus token (Jira, Confluence)."},
-					"api_token":     schema.StringAttribute{Required: true, Sensitive: true, MarkdownDescription: "API token, password or private key, depending on the source."},
+					"email":         schema.StringAttribute{Optional: true, MarkdownDescription: "Account email or username, for sources that authenticate with a user plus token or password (Jira, Confluence, web crawler basic authentication)."},
+					"api_token":     schema.StringAttribute{Required: true, Sensitive: true, MarkdownDescription: "API token, password, client secret or private key, depending on the source."},
 					"admin_api_key": schema.StringAttribute{Optional: true, Sensitive: true, MarkdownDescription: "Atlassian organization admin API key, used to resolve managed-account emails during permission sync."},
 				},
 			},
@@ -264,7 +265,15 @@ func (r *KnowledgeConnectorResource) ValidateConfig(ctx context.Context, req res
 			fmt.Sprintf("config.type is %q but connector_type is %q. Leave `type` out of config; the provider adds it.", kind, data.ConnectorType.ValueString()))
 	}
 	if data.ConnectorType.ValueString() == "web_crawler" && !data.Credentials.IsNull() && !data.Credentials.IsUnknown() {
-		resp.Diagnostics.AddAttributeError(path.Root("credentials"), "Credentials Not Allowed", "Web crawler connectors take no credentials.")
+		// Basic authentication: the API refuses a password without a username
+		// and, per RFC 7617, a username containing a colon.
+		if username, ok := data.Credentials.Attributes()["email"].(types.String); ok && !username.IsUnknown() {
+			if username.IsNull() || username.ValueString() == "" {
+				resp.Diagnostics.AddAttributeError(path.Root("credentials").AtName("email"), "Missing Username", "Web crawler basic authentication needs a username in credentials.email.")
+			} else if strings.Contains(username.ValueString(), ":") {
+				resp.Diagnostics.AddAttributeError(path.Root("credentials").AtName("email"), "Invalid Username", "A basic authentication username cannot contain a colon.")
+			}
+		}
 	}
 }
 
@@ -345,6 +354,11 @@ func (r *KnowledgeConnectorResource) Update(ctx context.Context, req resource.Up
 	patch := MergePatch(ctx, req.Plan.Raw, req.State.Raw, knowledgeConnectorAttrSpec, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
+	}
+	// Only web crawlers accept null credentials, which removes their basic
+	// authentication; other types keep stored credentials when the block goes.
+	if prior.ConnectorType.ValueString() == "web_crawler" && data.Credentials.IsNull() && !prior.Credentials.IsNull() {
+		patch["credentials"] = nil
 	}
 	// The update API switches permission sync through the legacy visibility
 	// input; access itself is owned by `permissions`.

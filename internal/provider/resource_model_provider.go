@@ -43,6 +43,7 @@ type LLMProviderApiKeyResourceModel struct {
 	ExtraHeaders              types.Map         `tfsdk:"extra_headers"`
 	InferenceBaseURL          types.String      `tfsdk:"inference_base_url"`
 	AzureIdentity             types.Object      `tfsdk:"azure_identity"`
+	VertexAiSettings          types.Object      `tfsdk:"vertex_ai_settings"`
 	Labels                    []AgentLabelModel `tfsdk:"labels"`
 	CreatedBy                 types.String      `tfsdk:"created_by"`
 	CreatedByServiceAccountID types.String      `tfsdk:"created_by_service_account_id"`
@@ -80,6 +81,7 @@ func (r *LLMProviderApiKeyResource) Schema(ctx context.Context, req resource.Sch
 			"extra_headers":                 schema.MapAttribute{Optional: true, Sensitive: true, ElementType: types.StringType, MarkdownDescription: "Additional HTTP headers sent to the provider endpoint."},
 			"inference_base_url":            schema.StringAttribute{Optional: true, MarkdownDescription: "Runtime endpoint override, separate from the discovery base URL."},
 			"azure_identity":                azureIdentitySchemaAttribute(),
+			"vertex_ai_settings":            vertexAiSettingsSchemaAttribute(),
 			"labels":                        schema.SetNestedAttribute{Optional: true, MarkdownDescription: "Labels assigned to the provider key.", NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"key": schema.StringAttribute{Required: true}, "value": schema.StringAttribute{Required: true}}}},
 			"created_by":                    schema.StringAttribute{Computed: true, MarkdownDescription: "Creator identity metadata as JSON."},
 			"created_by_service_account_id": schema.StringAttribute{Computed: true, MarkdownDescription: "Service account that created the key."},

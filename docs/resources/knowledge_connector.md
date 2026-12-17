@@ -25,7 +25,8 @@ resource "archestra_knowledge_base" "docs" {
   name = "Product Docs"
 }
 
-# Web crawler: needs no credentials.
+# Web crawler: anonymous unless `credentials` sets an HTTP Basic username
+# (`email`) and password (`api_token`).
 resource "archestra_knowledge_connector" "docs_site" {
   name           = "Docs site"
   connector_type = "web_crawler"
@@ -75,12 +76,12 @@ resource "archestra_knowledge_connector" "drive" {
 ### Required
 
 - `config` (String) Type-specific settings as a JSON object, usually written with `jsonencode()`, using the API's camelCase keys (for example `{ startUrl = "https://docs.example.com", maxPages = 200 }` for `web_crawler`). Leave out the `type` key: the provider adds it from `connector_type`. Keys you leave out keep their server defaults and are not tracked; URL normalization by the API is not reported as drift.
-- `connector_type` (String) Source type: `jira`, `confluence`, `github`, `gitlab`, `servicenow`, `notion`, `sharepoint`, `gdrive`, `dropbox`, `onedrive`, `asana`, `linear`, `outline`, `salesforce`, `web_crawler`, `perforce`, `mfiles`. Changing it replaces the connector.
+- `connector_type` (String) Source type: `jira`, `confluence`, `github`, `gitlab`, `servicenow`, `notion`, `sharepoint`, `gdrive`, `dropbox`, `onedrive`, `asana`, `linear`, `outline`, `salesforce`, `web_crawler`, `perforce`, `mfiles`, `zendesk`. Changing it replaces the connector.
 - `name` (String) Connector name.
 
 ### Optional
 
-- `credentials` (Attributes) Inline credentials for the source. Write-only: the API never returns them, so Terraform cannot detect out-of-band changes. Required by most types; not allowed for `web_crawler`, GitHub App connectors or Google Drive in `oauth` mode. Removing the block leaves the stored credentials in place. (see [below for nested schema](#nestedatt--credentials))
+- `credentials` (Attributes) Inline credentials for the source. Write-only: the API never returns them, so Terraform cannot detect out-of-band changes. Required by most types; optional for `web_crawler`, where they are the HTTP Basic username (`email`) and password (`api_token`) sent to the start URL's origin; not allowed for GitHub App connectors or Google Drive in `oauth` mode. Removing the block removes a web crawler's basic authentication and leaves other types' stored credentials in place. (see [below for nested schema](#nestedatt--credentials))
 - `description` (String) Free-form description.
 - `enabled` (Boolean) Whether scheduled syncs run (server default `true`). Omit to keep the current value; the API has no reset, so removing it from configuration leaves the server value in place.
 - `environment_id` (String) Deployment environment the connector syncs in. The API picks the default environment when omitted. Omit to keep the current value; the API has no reset, so removing it from configuration leaves the server value in place.
@@ -102,12 +103,12 @@ resource "archestra_knowledge_connector" "drive" {
 
 Required:
 
-- `api_token` (String, Sensitive) API token, password or private key, depending on the source.
+- `api_token` (String, Sensitive) API token, password, client secret or private key, depending on the source.
 
 Optional:
 
 - `admin_api_key` (String, Sensitive) Atlassian organization admin API key, used to resolve managed-account emails during permission sync.
-- `email` (String) Account email, for sources that authenticate with email plus token (Jira, Confluence).
+- `email` (String) Account email or username, for sources that authenticate with a user plus token or password (Jira, Confluence, web crawler basic authentication).
 
 
 <a id="nestedatt--labels"></a>

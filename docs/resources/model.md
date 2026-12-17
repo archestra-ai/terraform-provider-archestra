@@ -87,6 +87,7 @@ output "gpt4o_price_source" {
 - `cache_write_price_per_token` (String) Cache write price per token.
 - `context_length` (Number) Maximum context length in tokens
 - `default_parameters` (String) Default parameters as JSON.
+- `default_reasoning_effort_levels` (List of String) Levels `configured_parameters.reasoning_effort` accepts as the model's default reasoning effort.
 - `description` (String) Model description
 - `effective_context_length` (Number) Context window after applying configured limits.
 - `effective_embedding_dimensions` (Number) Current dimensions reported by the model API.

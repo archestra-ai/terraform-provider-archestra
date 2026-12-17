@@ -40,7 +40,7 @@ var useStateForUnknownAllowlist = map[string]map[string]string{
 	"archestra_github_pat":              {"token": "Omission preserves the write-only stored credential; supply a new value to rotate or destroy to revoke the registration."}, //nolint:gosec // G101 false-positive: token is a schema attribute name.
 	"archestra_github_app":              {"private_key": "Omission preserves the write-only stored credential; supply a new value to rotate or destroy to revoke the registration."},
 	"archestra_virtual_key":             {"permissions": "Omission leaves direct sharing unmanaged; explicit empty clears additional grants while preserving ownership."},
-	"archestra_oauth_client":            {"permissions": "Omission leaves direct sharing unmanaged; explicit empty clears additional grants while preserving ownership."},
+	"archestra_oauth_client":            {"permissions": "Omission leaves direct sharing unmanaged; explicit empty clears additional grants while preserving ownership.", "a2a_trace_mode": "The API keeps the current mode when it is omitted and has no reset; set `session` explicitly to return to the default."},
 	"archestra_remote_agent":            {"enabled": "Omission preserves the observed setting; explicitly set true or false to manage it.", "permissions": "Omission leaves direct sharing unmanaged; explicit empty clears additional grants while preserving ownership."},
 	"archestra_service_account":         {"permissions": "Omission leaves direct sharing unmanaged; explicit empty clears additional grants while preserving ownership."},
 	"archestra_llm_proxy_profile":       {"permissions": "Omission leaves direct sharing unmanaged; explicit empty clears additional grants while preserving ownership."},
@@ -118,6 +118,7 @@ var useStateForUnknownAllowlist = map[string]map[string]string{
 		"connection_llm_proxy_enabled",
 		"connection_plugins_enabled",
 		"connection_page_hidden",
+		"connection_app_enabled",
 		"connection_runtime_handoff_enabled",
 		"connection_runtime_handoff_instructions",
 		"model_provider_overrides",
@@ -136,6 +137,7 @@ var useStateForUnknownAllowlist = map[string]map[string]string{
 		"new_apps_disabled_by_default",
 		"new_apps_locked_by_default",
 		"allow_unauthenticated_llm_proxy_requests",
+		"block_unpriced_models",
 
 		"connection_base_urls",
 		// Documented contract: omitting one of these fields is sticky —
