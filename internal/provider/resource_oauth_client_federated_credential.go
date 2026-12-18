@@ -150,20 +150,17 @@ func (r *OauthClientFederatedCredentialResource) Read(ctx context.Context, req r
 		resp.Diagnostics.AddError("Federated Credential Read Failed", fmt.Sprintf("API returned status %d", result.StatusCode()))
 		return
 	}
-	for _, item := range *result.JSON200 {
-		if item.Id != credential {
-			continue
-		}
-		body, err := json.Marshal(item)
-		if err != nil {
-			resp.Diagnostics.AddError("Response Encoding Failed", err.Error())
-			return
-		}
-		r.flatten(ctx, &data, body, &resp.Diagnostics)
-		resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+	body, found, err := federatedCredentialFromList(result.Body, credential.String())
+	if err != nil {
+		resp.Diagnostics.AddError("Invalid Federated Credential Response", err.Error())
 		return
 	}
-	resp.State.RemoveResource(ctx)
+	if !found {
+		resp.State.RemoveResource(ctx)
+		return
+	}
+	r.flatten(ctx, &data, body, &resp.Diagnostics)
+	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 }
 func (r *OauthClientFederatedCredentialResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
 	var data OauthClientFederatedCredentialResourceModel

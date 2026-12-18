@@ -20,7 +20,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
-const testWorkloadIdentityJwks = `{"keys":[{"kty":"RSA","use":"sig","alg":"RS256","kid":"tf-acc","e":"AQAB","n":"sl3hCdxyc_2jGjEmXAsvwpZI8FgpgaDtujMlUQSee4QiMEx_xSeZ6gXsk3QV1znJUku9IsI93T5JyuRupdGBohpJZ6ufu97rwHeQkbCRn1IcHQuzf-QvbfLeAJmiFUiBJy6orORig9lCtEMJrvgTtAbv5tR1lngKXb3Fyo9jIOCZ_sx9c0aaZdUMay7U0kFRrtPgNxjq2_TNJCWmW8wnHAJ1UIXaYT6HzZ-enMlUSsWS8jo5tC9boIEAnYY_59txmhfNXZzWu0wVRSH-NxGnLH4_d_f39v7DlsN7qJ-QI8ApY2iH6OtbclWyGJNaUKOImf7j-40M1qD3E75weeB-mw"}]}`
+const testWorkloadIdentityJwks = `{"keys":[{"alg":"RS256","e":"AQAB","kid":"tf-acc","kty":"RSA","n":"sl3hCdxyc_2jGjEmXAsvwpZI8FgpgaDtujMlUQSee4QiMEx_xSeZ6gXsk3QV1znJUku9IsI93T5JyuRupdGBohpJZ6ufu97rwHeQkbCRn1IcHQuzf-QvbfLeAJmiFUiBJy6orORig9lCtEMJrvgTtAbv5tR1lngKXb3Fyo9jIOCZ_sx9c0aaZdUMay7U0kFRrtPgNxjq2_TNJCWmW8wnHAJ1UIXaYT6HzZ-enMlUSsWS8jo5tC9boIEAnYY_59txmhfNXZzWu0wVRSH-NxGnLH4_d_f39v7DlsN7qJ-QI8ApY2iH6OtbclWyGJNaUKOImf7j-40M1qD3E75weeB-mw","use":"sig"}]}`
 
 func TestFlattenWorkloadIdentityProvider(t *testing.T) {
 	t.Parallel()
@@ -34,7 +34,7 @@ func TestFlattenWorkloadIdentityProvider(t *testing.T) {
 	if diags.HasError() {
 		t.Fatal(diags)
 	}
-	if data.KeySource.ValueString() != "inline_jwks" || !data.JwksURL.IsNull() || data.Jwks.ValueString() != `{"keys": [{"kty": "EC"}]}` {
+	if data.KeySource.ValueString() != "inline_jwks" || !data.JwksURL.IsNull() || data.Jwks.ValueString() != `{"keys":[{"kty":"EC"}]}` {
 		t.Errorf("got %+v", data)
 	}
 	flattenWorkloadIdentityProvider(&data, []byte(`{"id": "x", "keySource": "jwks_url", "jwksUrl": "https://ci.example.com/jwks", "jwks": null, "createdAt": "", "updatedAt": ""}`), &diags)

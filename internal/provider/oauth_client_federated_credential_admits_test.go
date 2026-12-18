@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
@@ -80,5 +81,31 @@ func TestAdmitsSubjectWhenRemoved(t *testing.T) {
 				t.Errorf("plan = %s, want %s", resp.PlanValue, tc.want)
 			}
 		})
+	}
+}
+
+// A release without workload identity providers sends no providerId, admits
+// or agentCount; reading its list must leave them null, not zero values.
+func TestFederatedCredentialReadFromOlderRelease(t *testing.T) {
+	t.Parallel()
+	list := []byte(`[
+		{"id": "00000000-0000-4000-8000-000000000001", "oauthClientId": "client", "name": "other", "issuer": "https://a.example.com", "audience": "a", "subject": "s", "claimConditions": {}, "lastUsedAt": null, "createdAt": "2026-12-18T10:00:00.000Z", "updatedAt": "2026-12-18T10:00:00.000Z"},
+		{"id": "00000000-0000-4000-8000-000000000002", "oauthClientId": "client", "name": "main", "issuer": "https://token.actions.githubusercontent.com", "audience": "a", "subject": "s", "claimConditions": {}, "lastUsedAt": null, "createdAt": "2026-12-18T10:00:00.000Z", "updatedAt": "2026-12-18T10:00:00.000Z"}
+	]`)
+	body, found, err := federatedCredentialFromList(list, "00000000-0000-4000-8000-000000000002")
+	if err != nil || !found {
+		t.Fatalf("found=%v err=%v", found, err)
+	}
+	var data OauthClientFederatedCredentialResourceModel
+	var diags diag.Diagnostics
+	(&OauthClientFederatedCredentialResource{}).flatten(context.Background(), &data, body, &diags)
+	if diags.HasError() {
+		t.Fatal(diags)
+	}
+	if data.Name.ValueString() != "main" || !data.ProviderID.IsNull() || !data.Admits.IsNull() || !data.AgentCount.IsNull() {
+		t.Errorf("got name=%s provider_id=%s admits=%s agent_count=%s", data.Name, data.ProviderID, data.Admits, data.AgentCount)
+	}
+	if _, found, _ := federatedCredentialFromList(list, "00000000-0000-4000-8000-000000000009"); found {
+		t.Error("a missing credential was found")
 	}
 }

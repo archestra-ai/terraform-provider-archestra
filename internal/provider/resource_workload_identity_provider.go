@@ -266,7 +266,19 @@ func flattenWorkloadIdentityProvider(data *WorkloadIdentityProviderResourceModel
 	data.JwksURL = types.StringPointerValue(value.JwksURL)
 	data.Jwks = jsontypes.NewNormalizedNull()
 	if len(value.Jwks) > 0 && string(value.Jwks) != "null" {
-		data.Jwks = jsontypes.NewNormalizedValue(string(value.Jwks))
+		// The API stores the set as jsonb, which reorders keys; sorting them
+		// keeps an import equal to a configuration written in sorted order.
+		var jwks any
+		if err := json.Unmarshal(value.Jwks, &jwks); err != nil {
+			diags.AddError("Invalid Workload Identity Provider Response", err.Error())
+			return
+		}
+		canonical, err := json.Marshal(jwks)
+		if err != nil {
+			diags.AddError("Invalid Workload Identity Provider Response", err.Error())
+			return
+		}
+		data.Jwks = jsontypes.NewNormalizedValue(string(canonical))
 	}
 	data.CreatedAt = canonicalTokenTime(&value.CreatedAt)
 	data.UpdatedAt = canonicalTokenTime(&value.UpdatedAt)
