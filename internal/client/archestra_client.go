@@ -58761,9 +58761,7 @@ type CompleteOnboarding500JSONResponseBodyErrorType string
 
 // UpdateConnectionSettingsJSONBody defines parameters for UpdateConnectionSettings.
 type UpdateConnectionSettingsJSONBody struct {
-	// ConnectionAppEnabled Beta: the Connect page offers the desktop app and CLI. False offers only the bash and PowerShell installers. Has effect only where ARCHESTRA_CONNECT_APP_ENABLED is true.
-	ConnectionAppEnabled *bool `json:"connectionAppEnabled,omitempty"`
-	ConnectionBaseUrls   *[]struct {
+	ConnectionBaseUrls *[]struct {
 		Description *string `json:"description,omitempty"`
 		IsDefault   *bool   `json:"isDefault,omitempty"`
 		Url         string  `json:"url"`
@@ -104315,9 +104313,8 @@ type GetOrganizationResponse struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-		ConnectionBaseUrls   *[]struct {
+		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+		ConnectionBaseUrls *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -104639,9 +104636,8 @@ type UpdateAgentSettingsResponse struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-		ConnectionBaseUrls   *[]struct {
+		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+		ConnectionBaseUrls *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -104865,9 +104861,8 @@ type UpdateAppearanceSettingsResponse struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-		ConnectionBaseUrls   *[]struct {
+		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+		ConnectionBaseUrls *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -105091,9 +105086,8 @@ type UpdateAuthSettingsResponse struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-		ConnectionBaseUrls   *[]struct {
+		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+		ConnectionBaseUrls *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -105317,9 +105311,8 @@ type CompleteOnboardingResponse struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-		ConnectionBaseUrls   *[]struct {
+		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+		ConnectionBaseUrls *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -105543,9 +105536,8 @@ type UpdateConnectionSettingsResponse struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-		ConnectionBaseUrls   *[]struct {
+		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+		ConnectionBaseUrls *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -105769,9 +105761,8 @@ type UpdateDefaultEnvironmentResponse struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-		ConnectionBaseUrls   *[]struct {
+		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+		ConnectionBaseUrls *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -105995,9 +105986,8 @@ type UpdateIntegrationSettingsResponse struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-		ConnectionBaseUrls   *[]struct {
+		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+		ConnectionBaseUrls *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -106221,9 +106211,8 @@ type UpdateKnowledgeSettingsResponse struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-		ConnectionBaseUrls   *[]struct {
+		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+		ConnectionBaseUrls *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -106759,9 +106748,8 @@ type UpdateMcpSettingsResponse struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-		ConnectionBaseUrls   *[]struct {
+		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+		ConnectionBaseUrls *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -107063,9 +107051,8 @@ type UpdateSecuritySettingsResponse struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-		ConnectionBaseUrls   *[]struct {
+		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+		ConnectionBaseUrls *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -107289,9 +107276,8 @@ type UpdateSkillsSettingsResponse struct {
 			Label string `json:"label"`
 			Url   string `json:"url"`
 		} `json:"chatLinks"`
-		ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-		ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-		ConnectionBaseUrls   *[]struct {
+		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+		ConnectionBaseUrls *[]struct {
 			Description string `json:"description"`
 			IsDefault   bool   `json:"isDefault"`
 			Url         string `json:"url"`
@@ -138809,9 +138795,8 @@ func ParseGetOrganizationResponse(rsp *http.Response) (*GetOrganizationResponse,
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-			ConnectionBaseUrls   *[]struct {
+			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+			ConnectionBaseUrls *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -139197,9 +139182,8 @@ func ParseUpdateAgentSettingsResponse(rsp *http.Response) (*UpdateAgentSettingsR
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-			ConnectionBaseUrls   *[]struct {
+			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+			ConnectionBaseUrls *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -139455,9 +139439,8 @@ func ParseUpdateAppearanceSettingsResponse(rsp *http.Response) (*UpdateAppearanc
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-			ConnectionBaseUrls   *[]struct {
+			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+			ConnectionBaseUrls *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -139713,9 +139696,8 @@ func ParseUpdateAuthSettingsResponse(rsp *http.Response) (*UpdateAuthSettingsRes
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-			ConnectionBaseUrls   *[]struct {
+			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+			ConnectionBaseUrls *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -139971,9 +139953,8 @@ func ParseCompleteOnboardingResponse(rsp *http.Response) (*CompleteOnboardingRes
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-			ConnectionBaseUrls   *[]struct {
+			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+			ConnectionBaseUrls *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -140229,9 +140210,8 @@ func ParseUpdateConnectionSettingsResponse(rsp *http.Response) (*UpdateConnectio
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-			ConnectionBaseUrls   *[]struct {
+			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+			ConnectionBaseUrls *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -140487,9 +140467,8 @@ func ParseUpdateDefaultEnvironmentResponse(rsp *http.Response) (*UpdateDefaultEn
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-			ConnectionBaseUrls   *[]struct {
+			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+			ConnectionBaseUrls *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -140745,9 +140724,8 @@ func ParseUpdateIntegrationSettingsResponse(rsp *http.Response) (*UpdateIntegrat
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-			ConnectionBaseUrls   *[]struct {
+			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+			ConnectionBaseUrls *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -141003,9 +140981,8 @@ func ParseUpdateKnowledgeSettingsResponse(rsp *http.Response) (*UpdateKnowledgeS
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-			ConnectionBaseUrls   *[]struct {
+			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+			ConnectionBaseUrls *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -141701,9 +141678,8 @@ func ParseUpdateMcpSettingsResponse(rsp *http.Response) (*UpdateMcpSettingsRespo
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-			ConnectionBaseUrls   *[]struct {
+			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+			ConnectionBaseUrls *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -142069,9 +142045,8 @@ func ParseUpdateSecuritySettingsResponse(rsp *http.Response) (*UpdateSecuritySet
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-			ConnectionBaseUrls   *[]struct {
+			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+			ConnectionBaseUrls *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`
@@ -142327,9 +142302,8 @@ func ParseUpdateSkillsSettingsResponse(rsp *http.Response) (*UpdateSkillsSetting
 				Label string `json:"label"`
 				Url   string `json:"url"`
 			} `json:"chatLinks"`
-			ChatPlaceholders     *[]string `json:"chatPlaceholders"`
-			ConnectionAppEnabled bool      `json:"connectionAppEnabled"`
-			ConnectionBaseUrls   *[]struct {
+			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+			ConnectionBaseUrls *[]struct {
 				Description string `json:"description"`
 				IsDefault   bool   `json:"isDefault"`
 				Url         string `json:"url"`

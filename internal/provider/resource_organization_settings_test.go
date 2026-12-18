@@ -301,6 +301,12 @@ resource "archestra_organization_settings" "test" {
 `
 	}
 	const name = "archestra_organization_settings.test"
+	// An API without the retired switch neither stores nor reports it, so an
+	// import cannot recover the configured value.
+	var importIgnore []string
+	if os.Getenv("TF_ACC") != "" && testAccAPIVersionAtLeast(t, "1.6.0-rc.4") {
+		importIgnore = []string{"connection_app_enabled"}
+	}
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() { testAccPreCheck(t) }, ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -311,7 +317,7 @@ resource "archestra_organization_settings" "test" {
 					resource.TestCheckResourceAttr(name, "connection_app_enabled", "false"),
 				),
 			},
-			{ResourceName: name, ImportState: true, ImportStateVerify: true},
+			{ResourceName: name, ImportState: true, ImportStateVerify: true, ImportStateVerifyIgnore: importIgnore},
 			// Omission preserves the server value instead of resetting it.
 			{Config: config(""), PlanOnly: true},
 			{

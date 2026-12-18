@@ -126,3 +126,31 @@ resource "archestra_organization_settings" "test" {
 		{Config: config, PlanOnly: true},
 	}})
 }
+
+func TestFlattenCurrentOrganizationSettingsRetiredConnectionApp(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name        string
+		body        string
+		prior, want types.Bool
+	}{
+		{"reported", `{"connectionAppEnabled":true}`, types.BoolValue(false), types.BoolValue(true)},
+		{"absent keeps configured", `{}`, types.BoolValue(false), types.BoolValue(false)},
+		{"absent keeps unset", `{}`, types.BoolNull(), types.BoolNull()},
+		{"absent resolves unknown", `{}`, types.BoolUnknown(), types.BoolNull()},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			data := OrganizationSettingsResourceModel{ConnectionAppEnabled: tt.prior}
+			var diags diag.Diagnostics
+			flattenCurrentOrganizationSettings(&data, []byte(tt.body), &diags)
+			if diags.HasError() {
+				t.Fatalf("flatten: %v", diags)
+			}
+			if !data.ConnectionAppEnabled.Equal(tt.want) {
+				t.Errorf("got %s, want %s", data.ConnectionAppEnabled, tt.want)
+			}
+		})
+	}
+}

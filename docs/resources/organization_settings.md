@@ -144,7 +144,7 @@ resource "archestra_organization_settings" "main" {
 - `chat_links` (Attributes List) Chat links displayed in the chat UI (see [below for nested schema](#nestedatt--chat_links))
 - `chat_placeholders` (List of String) Chat placeholder texts displayed in the chat input
 - `color_theme` (String) Color theme for the organization UI
-- `connection_app_enabled` (Boolean) BETA. Whether the connection page offers the Archestra desktop app and CLI instead of the installer scripts; takes effect only where the deployment enables the app.
+- `connection_app_enabled` (Boolean, Deprecated) Deprecated switch for offering the Archestra app on the connection page; the API ignores it.
 - `connection_base_urls` (Attributes List) Connection endpoints shown to clients. (see [below for nested schema](#nestedatt--connection_base_urls))
 - `connection_client_future_providers` (String) JSON configuration for connection client future providers.
 - `connection_client_order` (String) JSON configuration for connection client order.
