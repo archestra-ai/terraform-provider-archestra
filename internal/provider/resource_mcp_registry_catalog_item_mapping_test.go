@@ -181,6 +181,54 @@ func TestFlattenCatalogAwsIamConfigAndToolPrefix(t *testing.T) {
 	})
 }
 
+func TestFlattenCatalogWorkloadGrantConfig(t *testing.T) {
+	t.Parallel()
+
+	t.Run("absent is null", func(t *testing.T) {
+		var data MCPServerRegistryResourceModel
+		var diags diag.Diagnostics
+		flattenCurrentCatalogFields(&data, parseCatalogResp(t, `{"workloadGrantConfig": null}`), &diags)
+		if diags.HasError() || data.WorkloadGrantConfig != nil {
+			t.Errorf("got workload_grant_config=%+v diags=%v, want null", data.WorkloadGrantConfig, diags)
+		}
+	})
+
+	t.Run("empty object keeps every setting null", func(t *testing.T) {
+		var data MCPServerRegistryResourceModel
+		var diags diag.Diagnostics
+		flattenCurrentCatalogFields(&data, parseCatalogResp(t, `{"workloadGrantConfig": {}}`), &diags)
+		got := data.WorkloadGrantConfig
+		if diags.HasError() || got == nil || !got.Scopes.IsNull() || !got.AccessTokenScopes.IsNull() ||
+			!got.AuthorizationServer.IsNull() || !got.Audience.IsNull() || got.WorkloadIdentityProvider != nil {
+			t.Errorf("WorkloadGrantConfig = %+v diags=%v", got, diags)
+		}
+	})
+
+	t.Run("populated maps each field", func(t *testing.T) {
+		var data MCPServerRegistryResourceModel
+		var diags diag.Diagnostics
+		flattenCurrentCatalogFields(&data, parseCatalogResp(t, `{"workloadGrantConfig": {
+			"scopes": ["tickets:read", "tickets:write"],
+			"accessTokenScopes": ["tickets:read"],
+			"authorizationServer": "https://auth.example.com",
+			"audience": "https://auth.example.com/token",
+			"workloadIdentityProvider": {"tokenEndpoint": "https://idp.example.com/token"}
+		}}`), &diags)
+		if diags.HasError() {
+			t.Fatal(diags)
+		}
+		got := data.WorkloadGrantConfig
+		if got == nil || len(got.Scopes.Elements()) != 2 || len(got.AccessTokenScopes.Elements()) != 1 ||
+			got.AuthorizationServer.ValueString() != "https://auth.example.com" ||
+			got.Audience.ValueString() != "https://auth.example.com/token" ||
+			got.WorkloadIdentityProvider == nil ||
+			got.WorkloadIdentityProvider.TokenEndpoint.ValueString() != "https://idp.example.com/token" ||
+			!got.WorkloadIdentityProvider.SubjectTokenAudience.IsNull() {
+			t.Errorf("WorkloadGrantConfig = %+v", got)
+		}
+	})
+}
+
 func TestMapCatalogLabels(t *testing.T) {
 	t.Parallel()
 

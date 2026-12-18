@@ -3,12 +3,12 @@
 page_title: "archestra_service_account_federated_credential Resource - archestra"
 subcategory: ""
 description: |-
-  Workload identity federation trust for a service account: an OIDC token whose issuer, audience, subject and listed claims all match exactly can be exchanged at /api/workload-identity/token for a short-lived token of the account, so a CI job or workload holds no API key. Changing the issuer, audience, subject or claim conditions revokes the tokens the credential already issued, as does destroying it. Requires an Enterprise license.
+  Workload identity federation trust for a service account: an OIDC token from the credential's workload identity provider whose audience, subject and listed claims all match exactly can be exchanged at /api/workload-identity/token for a short-lived token of the account, so a CI job or workload holds no API key. Changing the provider, audience, subject or claim conditions revokes the tokens the credential already issued, as does destroying it. Requires an Enterprise license.
 ---
 
 # archestra_service_account_federated_credential (Resource)
 
-Workload identity federation trust for a service account: an OIDC token whose issuer, audience, subject and listed claims all match exactly can be exchanged at `/api/workload-identity/token` for a short-lived token of the account, so a CI job or workload holds no API key. Changing the issuer, audience, subject or claim conditions revokes the tokens the credential already issued, as does destroying it. Requires an Enterprise license.
+Workload identity federation trust for a service account: an OIDC token from the credential's workload identity provider whose audience, subject and listed claims all match exactly can be exchanged at `/api/workload-identity/token` for a short-lived token of the account, so a CI job or workload holds no API key. Changing the provider, audience, subject or claim conditions revokes the tokens the credential already issued, as does destroying it. Requires an Enterprise license.
 
 ## Example Usage
 
@@ -27,7 +27,10 @@ resource "archestra_service_account" "deployer" {
 resource "archestra_service_account_federated_credential" "example" {
   service_account_id = archestra_service_account.deployer.id
   name               = "acme/infra deploy workflow on main"
-  issuer             = "https://token.actions.githubusercontent.com"
+  # Name the trusted issuer, or set `provider_id` to an
+  # `archestra_workload_identity_provider`. An issuer the organization has no
+  # provider for gets one that reads keys from the issuer's metadata.
+  issuer = "https://token.actions.githubusercontent.com"
   # The job requests its token with this audience, usually the Archestra URL.
   audience = "https://archestra.example.com"
   subject  = "repo:acme/infra:ref:refs/heads/main"
@@ -48,7 +51,6 @@ resource "archestra_service_account_federated_credential" "example" {
 ### Required
 
 - `audience` (String) Value the token's `aud` claim must carry, usually the Archestra URL.
-- `issuer` (String) OIDC issuer URL, exactly as the token's `iss` claim carries it (for GitHub Actions, `https://token.actions.githubusercontent.com`). Must be reachable over https at a public address.
 - `name` (String) Credential display name, unique within the service account.
 - `service_account_id` (String) Service account the exchanged token acts as.
 - `subject` (String) Value the token's `sub` claim must equal (for GitHub Actions, for example `repo:acme/infra:ref:refs/heads/main`). No wildcards.
@@ -56,6 +58,8 @@ resource "archestra_service_account_federated_credential" "example" {
 ### Optional
 
 - `claim_conditions` (Map of String) Other claims the token must carry, each with the exact value required (for example `job_workflow_ref` or `repository_id`). Defaults to none.
+- `issuer` (String) OIDC issuer URL, exactly as the token's `iss` claim carries it (for GitHub Actions, `https://token.actions.githubusercontent.com`). Set this or `provider_id`.
+- `provider_id` (String) `archestra_workload_identity_provider` whose tokens the credential trusts. Set this or `issuer`.
 
 ### Read-Only
 

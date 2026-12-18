@@ -29,6 +29,7 @@ type ServiceAccountFederatedCredentialResourceModel struct {
 	ID               types.String `tfsdk:"id"`
 	ServiceAccountID types.String `tfsdk:"service_account_id"`
 	Name             types.String `tfsdk:"name"`
+	ProviderID       types.String `tfsdk:"provider_id"`
 	Issuer           types.String `tfsdk:"issuer"`
 	Audience         types.String `tfsdk:"audience"`
 	Subject          types.String `tfsdk:"subject"`
@@ -41,7 +42,8 @@ type ServiceAccountFederatedCredentialResourceModel struct {
 var serviceAccountFederatedCredentialAttrSpec = []AttrSpec{
 	{TFName: "service_account_id", Kind: Synthetic},
 	{TFName: "name", JSONName: "name", Kind: Scalar},
-	{TFName: "issuer", JSONName: "issuer", Kind: Scalar},
+	{TFName: "provider_id", JSONName: "providerId", Kind: Scalar, OmitOnNull: true},
+	{TFName: "issuer", JSONName: "issuer", Kind: Scalar, OmitOnNull: true},
 	{TFName: "audience", JSONName: "audience", Kind: Scalar},
 	{TFName: "subject", JSONName: "subject", Kind: Scalar},
 	{TFName: "claim_conditions", JSONName: "claimConditions", Kind: Map},
@@ -59,11 +61,12 @@ func (r *ServiceAccountFederatedCredentialResource) Metadata(_ context.Context, 
 	resp.TypeName = req.ProviderTypeName + "_service_account_federated_credential"
 }
 func (r *ServiceAccountFederatedCredentialResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
-	resp.Schema = schema.Schema{MarkdownDescription: "Workload identity federation trust for a service account: an OIDC token whose issuer, audience, subject and listed claims all match exactly can be exchanged at `/api/workload-identity/token` for a short-lived token of the account, so a CI job or workload holds no API key. Changing the issuer, audience, subject or claim conditions revokes the tokens the credential already issued, as does destroying it. Requires an Enterprise license.", Attributes: map[string]schema.Attribute{
+	resp.Schema = schema.Schema{MarkdownDescription: "Workload identity federation trust for a service account: an OIDC token from the credential's workload identity provider whose audience, subject and listed claims all match exactly can be exchanged at `/api/workload-identity/token` for a short-lived token of the account, so a CI job or workload holds no API key. Changing the provider, audience, subject or claim conditions revokes the tokens the credential already issued, as does destroying it. Requires an Enterprise license.", Attributes: map[string]schema.Attribute{
 		"id":                 schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Composite service-account UUID and credential UUID."},
 		"service_account_id": schema.StringAttribute{Required: true, PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()}, MarkdownDescription: "Service account the exchanged token acts as."},
 		"name":               schema.StringAttribute{Required: true, MarkdownDescription: "Credential display name, unique within the service account."},
-		"issuer":             schema.StringAttribute{Required: true, MarkdownDescription: "OIDC issuer URL, exactly as the token's `iss` claim carries it (for GitHub Actions, `https://token.actions.githubusercontent.com`). Must be reachable over https at a public address."},
+		"provider_id":        federatedCredentialProviderIDAttribute(),
+		"issuer":             federatedCredentialIssuerAttribute(),
 		"audience":           schema.StringAttribute{Required: true, MarkdownDescription: "Value the token's `aud` claim must carry, usually the Archestra URL."},
 		"subject":            schema.StringAttribute{Required: true, MarkdownDescription: "Value the token's `sub` claim must equal (for GitHub Actions, for example `repo:acme/infra:ref:refs/heads/main`). No wildcards."},
 		"claim_conditions":   schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Default: mapdefault.StaticValue(types.MapValueMust(types.StringType, map[string]attr.Value{})), MarkdownDescription: "Other claims the token must carry, each with the exact value required (for example `job_workflow_ref` or `repository_id`). Defaults to none."},
@@ -223,6 +226,7 @@ func (r *ServiceAccountFederatedCredentialResource) flatten(ctx context.Context,
 		ID               string            `json:"id"`
 		ServiceAccountID string            `json:"serviceAccountId"`
 		Name             string            `json:"name"`
+		ProviderID       *string           `json:"providerId"`
 		Issuer           string            `json:"issuer"`
 		Audience         string            `json:"audience"`
 		Subject          string            `json:"subject"`
@@ -238,6 +242,7 @@ func (r *ServiceAccountFederatedCredentialResource) flatten(ctx context.Context,
 	data.ID = types.StringValue(value.ServiceAccountID + ":" + value.ID)
 	data.ServiceAccountID = types.StringValue(value.ServiceAccountID)
 	data.Name = types.StringValue(value.Name)
+	data.ProviderID = types.StringPointerValue(value.ProviderID)
 	data.Issuer = types.StringValue(value.Issuer)
 	data.Audience = types.StringValue(value.Audience)
 	data.Subject = types.StringValue(value.Subject)

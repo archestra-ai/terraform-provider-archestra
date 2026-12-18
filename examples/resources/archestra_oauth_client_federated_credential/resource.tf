@@ -29,3 +29,24 @@ resource "archestra_oauth_client_federated_credential" "example" {
     repository_id    = "123456789"
   }
 }
+
+# Let any agent that a workload identity provider vouches for with a Workload
+# Authorization Grant sign in, for an MCP gateway, as this client. Claim
+# conditions pick which grants the credential takes; two such credentials on
+# one provider must differ in a claim's value.
+resource "archestra_workload_identity_provider" "agents" {
+  name       = "Agent platform"
+  issuer     = "https://agents.example.com"
+  key_source = "issuer_metadata"
+}
+
+resource "archestra_oauth_client_federated_credential" "agents" {
+  oauth_client_id = archestra_oauth_client.deployer.id
+  name            = "Agents of the platform team"
+  provider_id     = archestra_workload_identity_provider.agents.id
+  admits          = "any_agent"
+
+  claim_conditions = {
+    team = "platform"
+  }
+}

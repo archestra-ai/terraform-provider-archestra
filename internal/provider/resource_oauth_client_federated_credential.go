@@ -9,6 +9,7 @@ import (
 
 	"github.com/archestra-ai/archestra/terraform-provider-archestra/internal/client"
 	"github.com/google/uuid"
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -17,6 +18,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 )
@@ -30,10 +32,13 @@ type OauthClientFederatedCredentialResourceModel struct {
 	ID              types.String `tfsdk:"id"`
 	OauthClientID   types.String `tfsdk:"oauth_client_id"`
 	Name            types.String `tfsdk:"name"`
+	ProviderID      types.String `tfsdk:"provider_id"`
 	Issuer          types.String `tfsdk:"issuer"`
+	Admits          types.String `tfsdk:"admits"`
 	Audience        types.String `tfsdk:"audience"`
 	Subject         types.String `tfsdk:"subject"`
 	ClaimConditions types.Map    `tfsdk:"claim_conditions"`
+	AgentCount      types.Int64  `tfsdk:"agent_count"`
 	LastUsedAt      types.String `tfsdk:"last_used_at"`
 	CreatedAt       types.String `tfsdk:"created_at"`
 	UpdatedAt       types.String `tfsdk:"updated_at"`
@@ -42,7 +47,9 @@ type OauthClientFederatedCredentialResourceModel struct {
 var oauthClientFederatedCredentialAttrSpec = []AttrSpec{
 	{TFName: "oauth_client_id", Kind: Synthetic},
 	{TFName: "name", JSONName: "name", Kind: Scalar},
-	{TFName: "issuer", JSONName: "issuer", Kind: Scalar},
+	{TFName: "provider_id", JSONName: "providerId", Kind: Scalar, OmitOnNull: true},
+	{TFName: "issuer", JSONName: "issuer", Kind: Scalar, OmitOnNull: true},
+	{TFName: "admits", JSONName: "admits", Kind: Scalar, OmitOnNull: true},
 	{TFName: "audience", JSONName: "audience", Kind: Scalar},
 	{TFName: "subject", JSONName: "subject", Kind: Scalar},
 	{TFName: "claim_conditions", JSONName: "claimConditions", Kind: Map},
@@ -60,14 +67,17 @@ func (r *OauthClientFederatedCredentialResource) Metadata(_ context.Context, req
 	resp.TypeName = req.ProviderTypeName + "_oauth_client_federated_credential"
 }
 func (r *OauthClientFederatedCredentialResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
-	resp.Schema = schema.Schema{MarkdownDescription: "Workload identity federation trust for an `archestra_oauth_client` with `grant_type = \"client_credentials\"`: an OIDC token whose issuer, audience, subject and listed claims all match exactly can be sent as the `client_assertion` of a client credentials grant at `/api/auth/oauth2/token` instead of the client secret. Changing the issuer, audience, subject or claim conditions revokes the access tokens the credential already issued, as does destroying it. Requires an Enterprise license.", Attributes: map[string]schema.Attribute{
+	resp.Schema = schema.Schema{MarkdownDescription: "Workload identity federation trust for an `archestra_oauth_client` with `grant_type = \"client_credentials\"`: an OIDC token from the credential's workload identity provider whose audience, subject and listed claims all match exactly can be sent as the `client_assertion` of a client credentials grant at `/api/auth/oauth2/token` instead of the client secret. With `admits = \"any_agent\"`, any agent the provider vouches for with a Workload Authorization Grant whose claims match can sign in instead. Changing the provider, audience, subject or claim conditions revokes the access tokens the credential already issued, as does destroying it. Requires an Enterprise license.", Attributes: map[string]schema.Attribute{
 		"id":               schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Composite OAuth client ID and credential UUID."},
 		"oauth_client_id":  schema.StringAttribute{Required: true, PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()}, MarkdownDescription: "`archestra_oauth_client` the token signs in as."},
 		"name":             schema.StringAttribute{Required: true, MarkdownDescription: "Credential display name, unique within the OAuth client."},
-		"issuer":           schema.StringAttribute{Required: true, MarkdownDescription: "OIDC issuer URL, exactly as the token's `iss` claim carries it (for GitHub Actions, `https://token.actions.githubusercontent.com`). Must be reachable over https at a public address."},
-		"audience":         schema.StringAttribute{Required: true, MarkdownDescription: "Value the token's `aud` claim must carry, usually the Archestra URL."},
-		"subject":          schema.StringAttribute{Required: true, MarkdownDescription: "Value the token's `sub` claim must equal (for GitHub Actions, for example `repo:acme/infra:ref:refs/heads/main`). No wildcards."},
+		"provider_id":      federatedCredentialProviderIDAttribute(),
+		"issuer":           federatedCredentialIssuerAttribute(),
+		"admits":           schema.StringAttribute{Optional: true, Computed: true, Validators: []validator.String{stringvalidator.OneOf("subject", "any_agent")}, PlanModifiers: []planmodifier.String{admitsSubjectWhenRemoved{}}, MarkdownDescription: "Who signs in with the credential: `subject` (default), one workload with the given `audience` and `subject`, or `any_agent` the provider vouches for with a Workload Authorization Grant."},
+		"audience":         schema.StringAttribute{Optional: true, MarkdownDescription: "Value the token's `aud` claim must carry, usually the Archestra URL. Required when `admits` is `subject`, unset otherwise."},
+		"subject":          schema.StringAttribute{Optional: true, MarkdownDescription: "Value the token's `sub` claim must equal (for GitHub Actions, for example `repo:acme/infra:ref:refs/heads/main`). No wildcards. Required when `admits` is `subject`, unset otherwise."},
 		"claim_conditions": schema.MapAttribute{Optional: true, Computed: true, ElementType: types.StringType, Default: mapdefault.StaticValue(types.MapValueMust(types.StringType, map[string]attr.Value{})), MarkdownDescription: "Other claims the token must carry, each with the exact value required (for example `job_workflow_ref` or `repository_id`). Defaults to none."},
+		"agent_count":      schema.Int64Attribute{Computed: true, MarkdownDescription: "Agents admitted so far; always 0 when `admits` is `subject`."},
 		"last_used_at":     schema.StringAttribute{Computed: true, MarkdownDescription: "Most recent successful sign-in with the credential."},
 		"created_at":       schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Creation timestamp."},
 		"updated_at":       schema.StringAttribute{Computed: true, MarkdownDescription: "Last-update timestamp."},
@@ -207,6 +217,48 @@ func (r *OauthClientFederatedCredentialResource) Delete(ctx context.Context, req
 		resp.Diagnostics.AddError("Federated Credential Deletion Failed", fmt.Sprintf("API returned status %d", result.StatusCode()))
 	}
 }
+func (r *OauthClientFederatedCredentialResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
+	var data OauthClientFederatedCredentialResourceModel
+	resp.Diagnostics.Append(req.Config.Get(ctx, &data)...)
+	if resp.Diagnostics.HasError() || data.Admits.IsUnknown() || data.Audience.IsUnknown() || data.Subject.IsUnknown() {
+		return
+	}
+	anyAgent := data.Admits.ValueString() == "any_agent"
+	for _, field := range []struct {
+		name  string
+		value types.String
+	}{{"audience", data.Audience}, {"subject", data.Subject}} {
+		switch {
+		case anyAgent && !field.value.IsNull():
+			resp.Diagnostics.AddAttributeError(path.Root(field.name), "Unexpected Attribute", field.name+" applies only when admits is \"subject\".")
+		case !anyAgent && field.value.IsNull():
+			resp.Diagnostics.AddAttributeError(path.Root(field.name), "Missing Attribute", field.name+" is required when admits is \"subject\".")
+		}
+	}
+}
+
+// admitsSubjectWhenRemoved plans the API default, `subject`, when `admits` is
+// removed from the configuration of an existing credential. A credential read
+// from a release without `admits` keeps null, so it is never sent there.
+type admitsSubjectWhenRemoved struct{}
+
+func (admitsSubjectWhenRemoved) Description(context.Context) string {
+	return "Plans subject when admits is removed from an existing credential."
+}
+func (m admitsSubjectWhenRemoved) MarkdownDescription(ctx context.Context) string {
+	return m.Description(ctx)
+}
+func (admitsSubjectWhenRemoved) PlanModifyString(_ context.Context, req planmodifier.StringRequest, resp *planmodifier.StringResponse) {
+	if !req.ConfigValue.IsNull() || req.State.Raw.IsNull() {
+		return
+	}
+	if req.StateValue.IsNull() {
+		resp.PlanValue = types.StringNull()
+		return
+	}
+	resp.PlanValue = types.StringValue("subject")
+}
+
 func (r *OauthClientFederatedCredentialResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	if _, _, err := oauthClientFederatedCredentialIDs(req.ID); err != nil {
 		resp.Diagnostics.AddError("Invalid Import ID", err.Error())
@@ -232,10 +284,13 @@ func (r *OauthClientFederatedCredentialResource) flatten(ctx context.Context, da
 		ID              string            `json:"id"`
 		OauthClientID   string            `json:"oauthClientId"`
 		Name            string            `json:"name"`
+		ProviderID      *string           `json:"providerId"`
 		Issuer          string            `json:"issuer"`
-		Audience        string            `json:"audience"`
-		Subject         string            `json:"subject"`
+		Admits          *string           `json:"admits"`
+		Audience        *string           `json:"audience"`
+		Subject         *string           `json:"subject"`
 		ClaimConditions map[string]string `json:"claimConditions"`
+		AgentCount      *int64            `json:"agentCount"`
 		LastUsedAt      *string           `json:"lastUsedAt"`
 		CreatedAt       string            `json:"createdAt"`
 		UpdatedAt       string            `json:"updatedAt"`
@@ -247,15 +302,18 @@ func (r *OauthClientFederatedCredentialResource) flatten(ctx context.Context, da
 	data.ID = types.StringValue(value.OauthClientID + ":" + value.ID)
 	data.OauthClientID = types.StringValue(value.OauthClientID)
 	data.Name = types.StringValue(value.Name)
+	data.ProviderID = types.StringPointerValue(value.ProviderID)
 	data.Issuer = types.StringValue(value.Issuer)
-	data.Audience = types.StringValue(value.Audience)
-	data.Subject = types.StringValue(value.Subject)
+	data.Admits = types.StringPointerValue(value.Admits)
+	data.Audience = types.StringPointerValue(value.Audience)
+	data.Subject = types.StringPointerValue(value.Subject)
 	if value.ClaimConditions == nil {
 		value.ClaimConditions = map[string]string{}
 	}
 	conditions, d := types.MapValueFrom(ctx, types.StringType, value.ClaimConditions)
 	diags.Append(d...)
 	data.ClaimConditions = conditions
+	data.AgentCount = types.Int64PointerValue(value.AgentCount)
 	data.LastUsedAt = canonicalTokenTime(value.LastUsedAt)
 	data.CreatedAt = canonicalTokenTime(&value.CreatedAt)
 	data.UpdatedAt = canonicalTokenTime(&value.UpdatedAt)

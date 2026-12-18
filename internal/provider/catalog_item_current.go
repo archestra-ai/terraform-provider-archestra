@@ -3,11 +3,15 @@ package provider
 import (
 	"encoding/json"
 	"github.com/archestra-ai/archestra/terraform-provider-archestra/internal/client"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"time"
 )
@@ -38,7 +42,51 @@ func currentCatalogAttributes() map[string]schema.Attribute {
 				"audience": schema.StringAttribute{Optional: true, MarkdownDescription: "Audience of the agent's JWT-SVID; the platform defaults to `sts.amazonaws.com`."},
 			},
 		},
+		"workload_grant_config": schema.SingleNestedAttribute{
+			Optional:            true,
+			MarkdownDescription: "Workload Authorization Grant sign-in for a remote MCP server: each agent signs in with a grant naming it. Set `{}` to use the defaults. Replaces OAuth, enterprise-managed credentials and AWS IAM sign-in.",
+			Attributes: map[string]schema.Attribute{
+				"scopes":               schema.ListAttribute{Optional: true, ElementType: types.StringType, Validators: []validator.List{listvalidator.SizeAtMost(50)}, MarkdownDescription: "Scopes the grant asserts for the agent."},
+				"access_token_scopes":  schema.ListAttribute{Optional: true, ElementType: types.StringType, Validators: []validator.List{listvalidator.SizeAtMost(50)}, MarkdownDescription: "Scopes requested with the access token, a subset of `scopes`; unset, none are requested."},
+				"authorization_server": schema.StringAttribute{Optional: true, Validators: []validator.String{stringvalidator.LengthBetween(1, 2048)}, MarkdownDescription: "Issuer identifier of the authorization server, for a server that does not publish protected resource metadata naming it."},
+				"audience":             schema.StringAttribute{Optional: true, Validators: []validator.String{stringvalidator.LengthBetween(1, 2048)}, MarkdownDescription: "Audience of the grant, when the authorization server expects one other than its issuer identifier."},
+				"workload_identity_provider": schema.SingleNestedAttribute{
+					Optional:            true,
+					MarkdownDescription: "External workload identity provider that issues the grants in exchange for the agent's JWT-SVID (RFC 8693), in place of Archestra.",
+					Attributes: map[string]schema.Attribute{
+						"token_endpoint":         schema.StringAttribute{Required: true, Validators: []validator.String{stringvalidator.LengthBetween(1, 2048)}, MarkdownDescription: "Token exchange endpoint of the provider."},
+						"subject_token_audience": schema.StringAttribute{Optional: true, Validators: []validator.String{stringvalidator.LengthBetween(1, 2048)}, MarkdownDescription: "Audience of the JWT-SVID sent to the provider; the platform defaults to the token endpoint's origin."},
+					},
+				},
+			},
+		},
 	}
+}
+
+// WorkloadGrantConfigModel mirrors a catalog item's workloadGrantConfig.
+type WorkloadGrantConfigModel struct {
+	Scopes                   types.List                          `tfsdk:"scopes"`
+	AccessTokenScopes        types.List                          `tfsdk:"access_token_scopes"`
+	AuthorizationServer      types.String                        `tfsdk:"authorization_server"`
+	Audience                 types.String                        `tfsdk:"audience"`
+	WorkloadIdentityProvider *WorkloadGrantIdentityProviderModel `tfsdk:"workload_identity_provider"`
+}
+
+// WorkloadGrantIdentityProviderModel mirrors workloadGrantConfig.workloadIdentityProvider.
+type WorkloadGrantIdentityProviderModel struct {
+	TokenEndpoint        types.String `tfsdk:"token_endpoint"`
+	SubjectTokenAudience types.String `tfsdk:"subject_token_audience"`
+}
+
+func stringListOrNull(values *[]string) types.List {
+	if values == nil {
+		return types.ListNull(types.StringType)
+	}
+	elements := make([]attr.Value, 0, len(*values))
+	for _, value := range *values {
+		elements = append(elements, types.StringValue(value))
+	}
+	return types.ListValueMust(types.StringType, elements)
 }
 
 // AwsIamConfigModel mirrors a catalog item's awsIamConfig.
@@ -65,6 +113,21 @@ func flattenCurrentCatalogFields(data *MCPServerRegistryResourceModel, response 
 			Region:   types.StringValue(j.AwsIamConfig.Region),
 			Service:  types.StringValue(j.AwsIamConfig.Service),
 			Audience: types.StringPointerValue(j.AwsIamConfig.Audience),
+		}
+	}
+	data.WorkloadGrantConfig = nil
+	if w := j.WorkloadGrantConfig; w != nil {
+		data.WorkloadGrantConfig = &WorkloadGrantConfigModel{
+			Scopes:              stringListOrNull(w.Scopes),
+			AccessTokenScopes:   stringListOrNull(w.AccessTokenScopes),
+			AuthorizationServer: types.StringPointerValue(w.AuthorizationServer),
+			Audience:            types.StringPointerValue(w.Audience),
+		}
+		if p := w.WorkloadIdentityProvider; p != nil {
+			data.WorkloadGrantConfig.WorkloadIdentityProvider = &WorkloadGrantIdentityProviderModel{
+				TokenEndpoint:        types.StringValue(p.TokenEndpoint),
+				SubjectTokenAudience: types.StringPointerValue(p.SubjectTokenAudience),
+			}
 		}
 	}
 	data.CatalogItemApprovalReviewedAt = types.StringNull()
