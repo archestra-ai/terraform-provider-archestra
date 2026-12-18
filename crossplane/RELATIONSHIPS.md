@@ -67,6 +67,7 @@ Terraform resource exposed by Crossplane. The added links are:
 | Every resource with `permissions` | Grant `teamId` → Team; grant `serviceAccountId` → ServiceAccount |
 | Limit | `teamId` → Team; `virtualKeyId` → VirtualKey; `agentId` → Agent; `environmentId` → Environment; `llmOauthClientId` → OAuthClient |
 | VirtualKey | Model pool grants → ModelPool |
+| ServiceAccountFederatedCredential, OAuthClientFederatedCredential | Trusted provider → WorkloadIdentityProvider |
 
 A grant or limit can still name its target with the generic pair
 (`subjectType`/`subjectId`, `entityType`/`entityId`). The typed fields exist
