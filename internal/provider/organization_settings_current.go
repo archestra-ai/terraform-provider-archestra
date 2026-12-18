@@ -54,7 +54,7 @@ func currentOrganizationAttributes() map[string]schema.Attribute {
 		"connection_llm_proxy_enabled":                 schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether connection setup offers the LLM proxy."},
 		"connection_plugins_enabled":                   schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether connection setup offers plugins."},
 		"connection_page_hidden":                       schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether the connection page is hidden from members."},
-		"connection_app_enabled":                       schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "BETA. Whether the connection page offers the Archestra desktop app and CLI instead of the installer scripts; takes effect only where the deployment enables the app."},
+		"connection_app_enabled":                       schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, DeprecationMessage: "Archestra removed the Connect with the app switch: the connection page always offers the Archestra app. An API that no longer reports the switch ignores this attribute, and the provider keeps the configured value without effect. Remove it from your configuration.", MarkdownDescription: "Deprecated switch for offering the Archestra app on the connection page; the API ignores it."},
 		"auto_routing_enabled":                         schema.BoolAttribute{Computed: true, MarkdownDescription: "Whether auto routers route sessions (ALPHA; toggled from the auto-routing settings)."},
 		"connection_runtime_handoff_enabled":           schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether clients can hand work to an agent runtime."},
 		"connection_runtime_handoff_instructions":      schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Instructions shown during runtime handoff."},
@@ -530,8 +530,12 @@ func flattenCurrentOrganizationSettings(data *OrganizationSettingsResourceModel,
 				diags.AddError("Invalid Organization Response", "Unexpected type for connectionAppEnabled.")
 				return
 			}
+			data.ConnectionAppEnabled = types.BoolPointerValue(value)
+		} else if data.ConnectionAppEnabled.IsUnknown() {
+			// An API without the retired switch does not report it; keep the
+			// configured value so applies stay consistent.
+			data.ConnectionAppEnabled = types.BoolNull()
 		}
-		data.ConnectionAppEnabled = types.BoolPointerValue(value)
 	}
 	{
 		var value *bool
