@@ -10,7 +10,9 @@ import (
 
 	"github.com/archestra-ai/archestra/terraform-provider-archestra/internal/client"
 	"github.com/google/uuid"
+	"github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
@@ -51,6 +53,8 @@ type ServiceAccountResourceModel struct {
 	SoonestExpiryAt          types.String      `tfsdk:"soonest_expiry_at"`
 	CreatedAt                types.String      `tfsdk:"created_at"`
 	UpdatedAt                types.String      `tfsdk:"updated_at"`
+	OnBehalfOf               types.Object      `tfsdk:"on_behalf_of"`
+	OnBehalfOfStatus         types.String      `tfsdk:"on_behalf_of_status"`
 }
 
 func (r *ServiceAccountResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -106,6 +110,23 @@ func (r *ServiceAccountResource) Schema(_ context.Context, _ resource.SchemaRequ
 			"updated_at": schema.StringAttribute{
 				Computed:            true,
 				MarkdownDescription: "Last-update timestamp (RFC 3339).",
+			},
+			"on_behalf_of": schema.SingleNestedAttribute{
+				Optional: true,
+				MarkdownDescription: "Let the account run these agents with one person's own MCP connections. It takes effect once that person approves it in Archestra, signed in as themselves. " +
+					"Changing the person or the agents needs their approval again; removing it stops it.",
+				Attributes: map[string]schema.Attribute{
+					"user_id": schema.StringAttribute{Required: true, MarkdownDescription: "The person the account acts on behalf of: a member of the organization.", Validators: []validator.String{stringvalidator.LengthAtLeast(1)}},
+					"agent_ids": schema.SetAttribute{
+						Required: true, ElementType: types.StringType,
+						MarkdownDescription: "The only agents whose runs by this account use the person's connections. Its other agents use the account's own.",
+						Validators:          []validator.Set{setvalidator.SizeBetween(1, 50)},
+					},
+				},
+			},
+			"on_behalf_of_status": schema.StringAttribute{
+				Computed:            true,
+				MarkdownDescription: "`pending_approval` until the person approves, then `active`. `paused` when an agent or the account's federated credentials changed, or the account has an API key, until they approve again. Null without `on_behalf_of`.",
 			},
 		},
 	}
@@ -381,6 +402,11 @@ func mapServiceAccountResponse(data *ServiceAccountResourceModel, body []byte) e
 		LastUsedAt               *string        `json:"lastUsedAt"`
 		SoonestExpiryAt          *string        `json:"soonestExpiryAt"`
 		UpdatedAt                time.Time      `json:"updatedAt"`
+		OnBehalfOf               *struct {
+			UserID   string   `json:"userId"`
+			AgentIDs []string `json:"agentIds"`
+			Status   string   `json:"status"`
+		} `json:"onBehalfOf"`
 	}
 	if err := json.Unmarshal(body, &src); err != nil {
 		return err
@@ -408,5 +434,18 @@ func mapServiceAccountResponse(data *ServiceAccountResourceModel, body []byte) e
 	data.SoonestExpiryAt = types.StringPointerValue(src.SoonestExpiryAt)
 	data.CreatedAt = types.StringValue(src.CreatedAt.Format(time.RFC3339))
 	data.UpdatedAt = types.StringValue(src.UpdatedAt.Format(time.RFC3339))
+	data.OnBehalfOf = types.ObjectNull(onBehalfOfAttrTypes)
+	data.OnBehalfOfStatus = types.StringNull()
+	if src.OnBehalfOf != nil {
+		agentIDs := make([]attr.Value, 0, len(src.OnBehalfOf.AgentIDs))
+		for _, id := range src.OnBehalfOf.AgentIDs {
+			agentIDs = append(agentIDs, types.StringValue(id))
+		}
+		data.OnBehalfOf = types.ObjectValueMust(onBehalfOfAttrTypes, map[string]attr.Value{
+			"user_id":   types.StringValue(src.OnBehalfOf.UserID),
+			"agent_ids": types.SetValueMust(types.StringType, agentIDs),
+		})
+		data.OnBehalfOfStatus = types.StringValue(src.OnBehalfOf.Status)
+	}
 	return nil
 }
