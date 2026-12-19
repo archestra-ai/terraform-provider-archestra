@@ -309,3 +309,81 @@ resource "archestra_schedule" "test" {
 }
 `, name, cron, tz, enabled)
 }
+
+// The first release that runs a schedule as a service account.
+const scheduleServiceAccountMinimumAPIVersion = "1.6.0-rc.6"
+
+// A schedule runs as the account it names, reads it back from its actor, and
+// is replaced when it names another: a schedule never changes who it runs as.
+func TestAccScheduleTriggerResource_ServiceAccount(t *testing.T) {
+	if os.Getenv("TF_ACC") == "" {
+		t.Skip("acceptance tests are disabled")
+	}
+	if !testAccAPIVersionAtLeast(t, scheduleServiceAccountMinimumAPIVersion) {
+		t.Skip("A schedule that runs as a service account requires API " + scheduleServiceAccountMinimumAPIVersion)
+	}
+	config := func(account string) string {
+		return fmt.Sprintf(`
+resource "archestra_service_account" "a" {
+  name = "tf-acc-schedule-runner-a"
+  role = "member"
+}
+
+resource "archestra_service_account" "b" {
+  name = "tf-acc-schedule-runner-b"
+  role = "member"
+}
+
+resource "archestra_agent" "test" {
+  name = "schedule-trigger-service-account-agent"
+  permissions = [
+    { subject_type = "serviceAccount", subject_id = archestra_service_account.a.id, actions = ["read", "use"] },
+    { subject_type = "serviceAccount", subject_id = archestra_service_account.b.id, actions = ["read", "use"] },
+  ]
+}
+
+resource "archestra_schedule" "test" {
+  name               = "schedule-as-service-account"
+  agent_id           = archestra_agent.test.id
+  service_account_id = archestra_service_account.%s.id
+  message_template   = "Generate the report."
+  cron_expression    = "0 9 * * *"
+  timezone           = "UTC"
+}
+`, account)
+	}
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: config("a"),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttrPair("archestra_schedule.test", "service_account_id", "archestra_service_account.a", "id"),
+					resource.TestCheckResourceAttrWith("archestra_schedule.test", "actor_user_id", func(value string) error {
+						if !regexp.MustCompile("^service-account:").MatchString(value) {
+							return fmt.Errorf("actor %q is not a service account", value)
+						}
+						return nil
+					}),
+				),
+			},
+			{Config: config("a"), PlanOnly: true},
+			{
+				Config: config("b"),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction("archestra_schedule.test", plancheck.ResourceActionDestroyBeforeCreate),
+					},
+				},
+				Check: resource.TestCheckResourceAttrPair("archestra_schedule.test", "service_account_id", "archestra_service_account.b", "id"),
+			},
+			{
+				ResourceName:            "archestra_schedule.test",
+				ImportState:             true,
+				ImportStateVerify:       true,
+				ImportStateVerifyIgnore: []string{"last_executed_at"},
+			},
+		},
+	})
+}

@@ -46,3 +46,16 @@ resource "archestra_schedule" "weekly_digest" {
   cron_expression  = "0 16 * * 5"
   timezone         = "UTC"
 }
+
+# A service account runs this one: its runs act with the account's access, not
+# the applying identity's. A schedule never changes who it runs as, so
+# changing `service_account_id` replaces it.
+resource "archestra_schedule" "nightly_triage" {
+  name               = "Nightly triage"
+  agent_id           = archestra_agent.support.id
+  project_id         = archestra_project.reports.id
+  service_account_id = archestra_service_account.triage.id
+  message_template   = "Triage the issues opened today."
+  cron_expression    = "0 2 * * *"
+  timezone           = "UTC"
+}

@@ -18,6 +18,7 @@ var scheduleTriggerAttrSpec = []AttrSpec{
 	{TFName: "cron_expression", JSONName: "cronExpression", Kind: Scalar},
 	{TFName: "timezone", JSONName: "timezone", Kind: Scalar},
 	{TFName: "enabled", JSONName: "enabled", Kind: Scalar},
+	{TFName: "service_account_id", JSONName: "serviceAccountId", Kind: Scalar, OmitOnNull: true, CreateOnly: true},
 }
 
 func (r *ScheduleTriggerResource) AttrSpecs() []AttrSpec {

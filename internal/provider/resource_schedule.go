@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/archestra-ai/archestra/terraform-provider-archestra/internal/client"
@@ -44,6 +45,7 @@ type ScheduleTriggerResourceModel struct {
 	Timezone        types.String `tfsdk:"timezone"`
 	Enabled         types.Bool   `tfsdk:"enabled"`
 	ActorUserID     types.String `tfsdk:"actor_user_id"`
+	ServiceAccount  types.String `tfsdk:"service_account_id"`
 	LastExecutedAt  types.String `tfsdk:"last_executed_at"`
 	CreatedAt       types.String `tfsdk:"created_at"`
 }
@@ -116,6 +118,16 @@ func (r *ScheduleTriggerResource) Schema(_ context.Context, _ resource.SchemaReq
 				Computed:            true,
 				MarkdownDescription: "ID of the user the trigger runs as (assigned from the API key's caller at create time).",
 				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
+			},
+			"service_account_id": schema.StringAttribute{
+				Optional:            true,
+				Computed:            true,
+				MarkdownDescription: "ID of the service account the trigger runs as. Omit to run as the identity that applies; when that is a service account, its ID is read back here. The applying identity must be able to update the account and use the agent, and the account must be able to use the agent. A trigger never changes who it runs as, so changing this replaces the trigger.",
+				Validators:          []validator.String{stringvalidator.RegexMatches(uuidRegexp, "must be a UUID")},
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.UseStateForUnknown(),
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
 			},
 			"last_executed_at": schema.StringAttribute{
 				Computed:            true,
@@ -350,6 +362,10 @@ func (r *ScheduleTriggerResource) ImportState(ctx context.Context, req resource.
 	resource.ImportStatePassthroughID(ctx, path.Root("id"), req, resp)
 }
 
+// serviceAccountActorPrefix marks an actor that is a service account:
+// `service-account:<id>`.
+const serviceAccountActorPrefix = "service-account:"
+
 // flattenScheduleTriggerBody decodes the raw API response body into
 // state via a single-shape mirror struct. Returns false after appending
 // diagnostics on decode failure.
@@ -369,6 +385,11 @@ func flattenScheduleTriggerBody(data *ScheduleTriggerResourceModel, body []byte,
 	data.Timezone = types.StringValue(src.Timezone)
 	data.Enabled = types.BoolValue(src.Enabled)
 	data.ActorUserID = types.StringValue(src.ActorUserID)
+	if accountID, ok := strings.CutPrefix(src.ActorUserID, serviceAccountActorPrefix); ok {
+		data.ServiceAccount = types.StringValue(accountID)
+	} else {
+		data.ServiceAccount = types.StringNull()
+	}
 	data.CreatedAt = types.StringValue(src.CreatedAt.Format(time.RFC3339))
 	if src.LastExecutedAt != nil {
 		data.LastExecutedAt = types.StringValue(src.LastExecutedAt.Format(time.RFC3339))
