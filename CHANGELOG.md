@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.4.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.3.0...v4.4.0) (2026-12-19)
+
+
+### Features
+
+* sync platform API to 1.6.0-rc.5: workload identity providers, any-agent federated credentials and Workload Authorization Grant sign-in ([#361](https://github.com/archestra-ai/terraform-provider-archestra/issues/361)) ([30cff4b](https://github.com/archestra-ai/terraform-provider-archestra/commit/30cff4b239a7f531b14c633d291399526e124d45))
+
+
+### Bug Fixes
+
+* deprecate organization settings connection_app_enabled; sync platform API to 1.6.0-rc.4 ([#359](https://github.com/archestra-ai/terraform-provider-archestra/issues/359)) ([0c2349d](https://github.com/archestra-ai/terraform-provider-archestra/commit/0c2349dcab4fc8ee4069d333b7a661574a28e219))
+
 ## [4.3.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.2.0...v4.3.0) (2026-12-18)
 
 
