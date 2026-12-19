@@ -40,7 +40,7 @@ jobs:
       contents: write # Read draft releases.
       actions: write # Read the release run; the sweep dispatches this workflow.
       attestations: read # Verify the published package's attestation.
-    uses: archestra-ai/.github/.github/workflows/release-finalize.yml@274cdd49a9ed5e58ac2c7e6e1ba984e999a12e31 # v1.48.0
+    uses: archestra-ai/.github/.github/workflows/release-finalize.yml@4bdcab608c379908ba10ad970a9b4c4ad73be342 # v1.50.0
     with:
       # Holds the archestra-releaser App's key; main only.
       environment: releaser
@@ -78,7 +78,7 @@ jobs:
 
       - name: Generate a publisher token
         id: publisher-token
-        uses: archestra-ai/.github/actions/github-app-token@v1.48.0
+        uses: archestra-ai/.github/actions/github-app-token@v1.50.0
         with:
           owner: archestra-ai
           repositories: release-publisher
