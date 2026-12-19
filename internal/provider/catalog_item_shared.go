@@ -73,6 +73,17 @@ var catalogItemAttrSpec = []AttrSpec{
 		{TFName: "audience", JSONName: "audience", Kind: Scalar, OmitOnNull: true},
 	}},
 
+	{TFName: "workload_grant_config", JSONName: "workloadGrantConfig", Kind: AtomicObject, Children: []AttrSpec{
+		{TFName: "scopes", JSONName: "scopes", Kind: List, OmitOnNull: true},
+		{TFName: "access_token_scopes", JSONName: "accessTokenScopes", Kind: List, OmitOnNull: true},
+		{TFName: "authorization_server", JSONName: "authorizationServer", Kind: Scalar, OmitOnNull: true},
+		{TFName: "audience", JSONName: "audience", Kind: Scalar, OmitOnNull: true},
+		{TFName: "workload_identity_provider", JSONName: "workloadIdentityProvider", Kind: AtomicObject, OmitOnNull: true, Children: []AttrSpec{
+			{TFName: "token_endpoint", JSONName: "tokenEndpoint", Kind: Scalar},
+			{TFName: "subject_token_audience", JSONName: "subjectTokenAudience", Kind: Scalar, OmitOnNull: true},
+		}},
+	}},
+
 	{TFName: "enterprise_managed_config", JSONName: "enterpriseManagedConfig", Kind: AtomicObject, Children: []AttrSpec{
 		{TFName: "identity_provider_id", JSONName: "identityProviderId", Kind: Scalar},
 		{TFName: "resource_type", JSONName: "resourceType", Kind: Scalar},

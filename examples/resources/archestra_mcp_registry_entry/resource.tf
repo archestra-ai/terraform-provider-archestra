@@ -201,6 +201,23 @@ resource "archestra_mcp_registry_entry" "remote_oauth_advanced" {
   }
 }
 
+# Remote MCP server whose authorization server trusts the organization's
+# Workload Authorization Grant issuer: each agent signs in as itself, with no
+# user and no shared secret. `workload_grant_config = {}` uses the defaults.
+resource "archestra_mcp_registry_entry" "remote_workload_grant" {
+  name        = "remote-workload-grant"
+  description = "Remote MCP server signed in with a Workload Authorization Grant"
+
+  remote_config = {
+    url = "https://tickets.example.com/mcp"
+  }
+
+  workload_grant_config = {
+    scopes              = ["tickets:read", "tickets:write"]
+    access_token_scopes = ["tickets:read"]
+  }
+}
+
 # Local MCP server pulling from a private registry using inline credentials
 # (alternative to referencing a pre-existing Kubernetes secret by name).
 resource "archestra_mcp_registry_entry" "private_registry" {

@@ -71,6 +71,7 @@ func ConfigureResources(p *ujconfig.Provider) {
 		r.ShortGroup = credentialGroup
 		r.Kind = "OAuthClientFederatedCredential"
 		r.References["oauth_client_id"] = ujconfig.Reference{TerraformName: "archestra_oauth_client"}
+		r.References["provider_id"] = ujconfig.Reference{TerraformName: "archestra_workload_identity_provider"}
 	})
 	p.AddResourceConfigurator("archestra_remote_agent", func(r *ujconfig.Resource) { r.ShortGroup = "a2a"; r.Kind = "RemoteAgent" })
 
@@ -129,6 +130,7 @@ func ConfigureResources(p *ujconfig.Provider) {
 		r.ShortGroup = "identity"
 		r.Kind = "ServiceAccountFederatedCredential"
 		r.References["service_account_id"] = ujconfig.Reference{TerraformName: "archestra_service_account"}
+		r.References["provider_id"] = ujconfig.Reference{TerraformName: "archestra_workload_identity_provider"}
 	})
 	p.AddResourceConfigurator("archestra_environment", func(r *ujconfig.Resource) { r.ShortGroup = "environment"; r.Kind = "Environment" })
 	p.AddResourceConfigurator("archestra_agent", func(r *ujconfig.Resource) {
@@ -149,6 +151,10 @@ func ConfigureResources(p *ujconfig.Provider) {
 	p.AddResourceConfigurator("archestra_identity_provider", func(r *ujconfig.Resource) {
 		r.ShortGroup = "identity"
 		r.Kind = "Provider"
+	})
+	p.AddResourceConfigurator("archestra_workload_identity_provider", func(r *ujconfig.Resource) {
+		r.ShortGroup = "identity"
+		r.Kind = "WorkloadIdentityProvider"
 	})
 	p.AddResourceConfigurator("archestra_limit", func(r *ujconfig.Resource) {
 		r.ShortGroup = "limit"

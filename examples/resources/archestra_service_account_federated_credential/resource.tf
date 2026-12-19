@@ -12,7 +12,10 @@ resource "archestra_service_account" "deployer" {
 resource "archestra_service_account_federated_credential" "example" {
   service_account_id = archestra_service_account.deployer.id
   name               = "acme/infra deploy workflow on main"
-  issuer             = "https://token.actions.githubusercontent.com"
+  # Name the trusted issuer, or set `provider_id` to an
+  # `archestra_workload_identity_provider`. An issuer the organization has no
+  # provider for gets one that reads keys from the issuer's metadata.
+  issuer = "https://token.actions.githubusercontent.com"
   # The job requests its token with this audience, usually the Archestra URL.
   audience = "https://archestra.example.com"
   subject  = "repo:acme/infra:ref:refs/heads/main"

@@ -216,6 +216,23 @@ resource "archestra_mcp_registry_entry" "remote_oauth_advanced" {
   }
 }
 
+# Remote MCP server whose authorization server trusts the organization's
+# Workload Authorization Grant issuer: each agent signs in as itself, with no
+# user and no shared secret. `workload_grant_config = {}` uses the defaults.
+resource "archestra_mcp_registry_entry" "remote_workload_grant" {
+  name        = "remote-workload-grant"
+  description = "Remote MCP server signed in with a Workload Authorization Grant"
+
+  remote_config = {
+    url = "https://tickets.example.com/mcp"
+  }
+
+  workload_grant_config = {
+    scopes              = ["tickets:read", "tickets:write"]
+    access_token_scopes = ["tickets:read"]
+  }
+}
+
 # Local MCP server pulling from a private registry using inline credentials
 # (alternative to referencing a pre-existing Kubernetes secret by name).
 resource "archestra_mcp_registry_entry" "private_registry" {
@@ -272,6 +289,7 @@ resource "archestra_mcp_registry_entry" "private_registry" {
 - `requires_auth` (Boolean) Whether the MCP server requires authentication
 - `user_config` (Attributes Map) User-configurable fields collected from the installer at install time. The map key is the field name the installer will see. (see [below for nested schema](#nestedatt--user_config))
 - `version` (String) Version string for the MCP server
+- `workload_grant_config` (Attributes) Workload Authorization Grant sign-in for a remote MCP server: each agent signs in with a grant naming it. Set `{}` to use the defaults. Replaces OAuth, enterprise-managed credentials and AWS IAM sign-in. (see [below for nested schema](#nestedatt--workload_grant_config))
 
 ### Read-Only
 
@@ -497,6 +515,29 @@ Optional:
 - `prompt_on_installation` (Boolean) Whether to prompt the user for this value during installation.
 - `required` (Boolean) Whether the installer must supply this field.
 - `sensitive` (Boolean) If true, the value is redacted in logs and UI.
+
+
+<a id="nestedatt--workload_grant_config"></a>
+### Nested Schema for `workload_grant_config`
+
+Optional:
+
+- `access_token_scopes` (List of String) Scopes requested with the access token, a subset of `scopes`; unset, none are requested.
+- `audience` (String) Audience of the grant, when the authorization server expects one other than its issuer identifier.
+- `authorization_server` (String) Issuer identifier of the authorization server, for a server that does not publish protected resource metadata naming it.
+- `scopes` (List of String) Scopes the grant asserts for the agent.
+- `workload_identity_provider` (Attributes) External workload identity provider that issues the grants in exchange for the agent's JWT-SVID (RFC 8693), in place of Archestra. (see [below for nested schema](#nestedatt--workload_grant_config--workload_identity_provider))
+
+<a id="nestedatt--workload_grant_config--workload_identity_provider"></a>
+### Nested Schema for `workload_grant_config.workload_identity_provider`
+
+Required:
+
+- `token_endpoint` (String) Token exchange endpoint of the provider.
+
+Optional:
+
+- `subject_token_audience` (String) Audience of the JWT-SVID sent to the provider; the platform defaults to the token endpoint's origin.
 
 ## Import
 

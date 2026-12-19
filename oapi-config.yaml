@@ -193,6 +193,10 @@ output-options:
     - createOauthClientFederatedCredential
     - updateOauthClientFederatedCredential
     - deleteOauthClientFederatedCredential
+    - createWorkloadIdentityProvider
+    - getWorkloadIdentityProvider
+    - updateWorkloadIdentityProvider
+    - deleteWorkloadIdentityProvider
     - getMcpRuntimeTiers
     - updateMcpRuntimeTiers
     - getAgentRuntimeTiers

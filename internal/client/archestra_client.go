@@ -30639,6 +30639,24 @@ func (e UpdateOauthClient500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
+// Defines values for GetOauthClientFederatedCredentials200JSONResponseBodyAdmits.
+const (
+	GetOauthClientFederatedCredentials200JSONResponseBodyAdmitsAnyAgent GetOauthClientFederatedCredentials200JSONResponseBodyAdmits = "any_agent"
+	GetOauthClientFederatedCredentials200JSONResponseBodyAdmitsSubject  GetOauthClientFederatedCredentials200JSONResponseBodyAdmits = "subject"
+)
+
+// Valid indicates whether the value is a known member of the GetOauthClientFederatedCredentials200JSONResponseBodyAdmits enum.
+func (e GetOauthClientFederatedCredentials200JSONResponseBodyAdmits) Valid() bool {
+	switch e {
+	case GetOauthClientFederatedCredentials200JSONResponseBodyAdmitsAnyAgent:
+		return true
+	case GetOauthClientFederatedCredentials200JSONResponseBodyAdmitsSubject:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetOauthClientFederatedCredentials400JSONResponseBodyErrorType.
 const (
 	GetOauthClientFederatedCredentials400JSONResponseBodyErrorTypeApiValidationError GetOauthClientFederatedCredentials400JSONResponseBodyErrorType = "api_validation_error"
@@ -30723,6 +30741,42 @@ const (
 func (e GetOauthClientFederatedCredentials500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
 	case GetOauthClientFederatedCredentials500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateOauthClientFederatedCredentialJSONBodyAdmits.
+const (
+	CreateOauthClientFederatedCredentialJSONBodyAdmitsAnyAgent CreateOauthClientFederatedCredentialJSONBodyAdmits = "any_agent"
+	CreateOauthClientFederatedCredentialJSONBodyAdmitsSubject  CreateOauthClientFederatedCredentialJSONBodyAdmits = "subject"
+)
+
+// Valid indicates whether the value is a known member of the CreateOauthClientFederatedCredentialJSONBodyAdmits enum.
+func (e CreateOauthClientFederatedCredentialJSONBodyAdmits) Valid() bool {
+	switch e {
+	case CreateOauthClientFederatedCredentialJSONBodyAdmitsAnyAgent:
+		return true
+	case CreateOauthClientFederatedCredentialJSONBodyAdmitsSubject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateOauthClientFederatedCredential200JSONResponseBodyAdmits.
+const (
+	CreateOauthClientFederatedCredential200JSONResponseBodyAdmitsAnyAgent CreateOauthClientFederatedCredential200JSONResponseBodyAdmits = "any_agent"
+	CreateOauthClientFederatedCredential200JSONResponseBodyAdmitsSubject  CreateOauthClientFederatedCredential200JSONResponseBodyAdmits = "subject"
+)
+
+// Valid indicates whether the value is a known member of the CreateOauthClientFederatedCredential200JSONResponseBodyAdmits enum.
+func (e CreateOauthClientFederatedCredential200JSONResponseBodyAdmits) Valid() bool {
+	switch e {
+	case CreateOauthClientFederatedCredential200JSONResponseBodyAdmitsAnyAgent:
+		return true
+	case CreateOauthClientFederatedCredential200JSONResponseBodyAdmitsSubject:
 		return true
 	default:
 		return false
@@ -30903,6 +30957,42 @@ const (
 func (e DeleteOauthClientFederatedCredential500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
 	case DeleteOauthClientFederatedCredential500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateOauthClientFederatedCredentialJSONBodyAdmits.
+const (
+	UpdateOauthClientFederatedCredentialJSONBodyAdmitsAnyAgent UpdateOauthClientFederatedCredentialJSONBodyAdmits = "any_agent"
+	UpdateOauthClientFederatedCredentialJSONBodyAdmitsSubject  UpdateOauthClientFederatedCredentialJSONBodyAdmits = "subject"
+)
+
+// Valid indicates whether the value is a known member of the UpdateOauthClientFederatedCredentialJSONBodyAdmits enum.
+func (e UpdateOauthClientFederatedCredentialJSONBodyAdmits) Valid() bool {
+	switch e {
+	case UpdateOauthClientFederatedCredentialJSONBodyAdmitsAnyAgent:
+		return true
+	case UpdateOauthClientFederatedCredentialJSONBodyAdmitsSubject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateOauthClientFederatedCredential200JSONResponseBodyAdmits.
+const (
+	AnyAgent UpdateOauthClientFederatedCredential200JSONResponseBodyAdmits = "any_agent"
+	Subject  UpdateOauthClientFederatedCredential200JSONResponseBodyAdmits = "subject"
+)
+
+// Valid indicates whether the value is a known member of the UpdateOauthClientFederatedCredential200JSONResponseBodyAdmits enum.
+func (e UpdateOauthClientFederatedCredential200JSONResponseBodyAdmits) Valid() bool {
+	switch e {
+	case AnyAgent:
+		return true
+	case Subject:
 		return true
 	default:
 		return false
@@ -44637,6 +44727,54 @@ func (e CreateServiceAccount200JSONResponseBodyCreatedByType) Valid() bool {
 	}
 }
 
+// Defines values for CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons.
+const (
+	CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsAgentChanged                CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "agent_changed"
+	CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsFederatedCredentialsChanged CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "federated_credentials_changed"
+	CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsServiceAccountHasApiKeys    CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "service_account_has_api_keys"
+	CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserInactive                CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_inactive"
+	CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserLostAgentAccess         CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_lost_agent_access"
+)
+
+// Valid indicates whether the value is a known member of the CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons enum.
+func (e CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons) Valid() bool {
+	switch e {
+	case CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsAgentChanged:
+		return true
+	case CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsFederatedCredentialsChanged:
+		return true
+	case CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsServiceAccountHasApiKeys:
+		return true
+	case CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserInactive:
+		return true
+	case CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserLostAgentAccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateServiceAccount200JSONResponseBodyOnBehalfOfStatus.
+const (
+	CreateServiceAccount200JSONResponseBodyOnBehalfOfStatusActive          CreateServiceAccount200JSONResponseBodyOnBehalfOfStatus = "active"
+	CreateServiceAccount200JSONResponseBodyOnBehalfOfStatusPaused          CreateServiceAccount200JSONResponseBodyOnBehalfOfStatus = "paused"
+	CreateServiceAccount200JSONResponseBodyOnBehalfOfStatusPendingApproval CreateServiceAccount200JSONResponseBodyOnBehalfOfStatus = "pending_approval"
+)
+
+// Valid indicates whether the value is a known member of the CreateServiceAccount200JSONResponseBodyOnBehalfOfStatus enum.
+func (e CreateServiceAccount200JSONResponseBodyOnBehalfOfStatus) Valid() bool {
+	switch e {
+	case CreateServiceAccount200JSONResponseBodyOnBehalfOfStatusActive:
+		return true
+	case CreateServiceAccount200JSONResponseBodyOnBehalfOfStatusPaused:
+		return true
+	case CreateServiceAccount200JSONResponseBodyOnBehalfOfStatusPendingApproval:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateServiceAccount400JSONResponseBodyErrorType.
 const (
 	CreateServiceAccount400JSONResponseBodyErrorTypeApiValidationError CreateServiceAccount400JSONResponseBodyErrorType = "api_validation_error"
@@ -44835,6 +44973,54 @@ func (e GetServiceAccount200JSONResponseBodyCreatedByType) Valid() bool {
 	}
 }
 
+// Defines values for GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons.
+const (
+	GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsAgentChanged                GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "agent_changed"
+	GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsFederatedCredentialsChanged GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "federated_credentials_changed"
+	GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsServiceAccountHasApiKeys    GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "service_account_has_api_keys"
+	GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserInactive                GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_inactive"
+	GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserLostAgentAccess         GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_lost_agent_access"
+)
+
+// Valid indicates whether the value is a known member of the GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons enum.
+func (e GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons) Valid() bool {
+	switch e {
+	case GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsAgentChanged:
+		return true
+	case GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsFederatedCredentialsChanged:
+		return true
+	case GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsServiceAccountHasApiKeys:
+		return true
+	case GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserInactive:
+		return true
+	case GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserLostAgentAccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetServiceAccount200JSONResponseBodyOnBehalfOfStatus.
+const (
+	GetServiceAccount200JSONResponseBodyOnBehalfOfStatusActive          GetServiceAccount200JSONResponseBodyOnBehalfOfStatus = "active"
+	GetServiceAccount200JSONResponseBodyOnBehalfOfStatusPaused          GetServiceAccount200JSONResponseBodyOnBehalfOfStatus = "paused"
+	GetServiceAccount200JSONResponseBodyOnBehalfOfStatusPendingApproval GetServiceAccount200JSONResponseBodyOnBehalfOfStatus = "pending_approval"
+)
+
+// Valid indicates whether the value is a known member of the GetServiceAccount200JSONResponseBodyOnBehalfOfStatus enum.
+func (e GetServiceAccount200JSONResponseBodyOnBehalfOfStatus) Valid() bool {
+	switch e {
+	case GetServiceAccount200JSONResponseBodyOnBehalfOfStatusActive:
+		return true
+	case GetServiceAccount200JSONResponseBodyOnBehalfOfStatusPaused:
+		return true
+	case GetServiceAccount200JSONResponseBodyOnBehalfOfStatusPendingApproval:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetServiceAccount400JSONResponseBodyErrorType.
 const (
 	GetServiceAccount400JSONResponseBodyErrorTypeApiValidationError GetServiceAccount400JSONResponseBodyErrorType = "api_validation_error"
@@ -44937,6 +45123,54 @@ func (e UpdateServiceAccount200JSONResponseBodyCreatedByType) Valid() bool {
 	case UpdateServiceAccount200JSONResponseBodyCreatedByTypeServiceAccount:
 		return true
 	case UpdateServiceAccount200JSONResponseBodyCreatedByTypeUser:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons.
+const (
+	AgentChanged                UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "agent_changed"
+	FederatedCredentialsChanged UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "federated_credentials_changed"
+	ServiceAccountHasApiKeys    UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "service_account_has_api_keys"
+	UserInactive                UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_inactive"
+	UserLostAgentAccess         UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_lost_agent_access"
+)
+
+// Valid indicates whether the value is a known member of the UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons enum.
+func (e UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons) Valid() bool {
+	switch e {
+	case AgentChanged:
+		return true
+	case FederatedCredentialsChanged:
+		return true
+	case ServiceAccountHasApiKeys:
+		return true
+	case UserInactive:
+		return true
+	case UserLostAgentAccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateServiceAccount200JSONResponseBodyOnBehalfOfStatus.
+const (
+	UpdateServiceAccount200JSONResponseBodyOnBehalfOfStatusActive          UpdateServiceAccount200JSONResponseBodyOnBehalfOfStatus = "active"
+	UpdateServiceAccount200JSONResponseBodyOnBehalfOfStatusPaused          UpdateServiceAccount200JSONResponseBodyOnBehalfOfStatus = "paused"
+	UpdateServiceAccount200JSONResponseBodyOnBehalfOfStatusPendingApproval UpdateServiceAccount200JSONResponseBodyOnBehalfOfStatus = "pending_approval"
+)
+
+// Valid indicates whether the value is a known member of the UpdateServiceAccount200JSONResponseBodyOnBehalfOfStatus enum.
+func (e UpdateServiceAccount200JSONResponseBodyOnBehalfOfStatus) Valid() bool {
+	switch e {
+	case UpdateServiceAccount200JSONResponseBodyOnBehalfOfStatusActive:
+		return true
+	case UpdateServiceAccount200JSONResponseBodyOnBehalfOfStatusPaused:
+		return true
+	case UpdateServiceAccount200JSONResponseBodyOnBehalfOfStatusPendingApproval:
 		return true
 	default:
 		return false
@@ -46694,16 +46928,16 @@ func (e GetSkillsParamsScope) Valid() bool {
 
 // Defines values for GetSkillsParamsStatus.
 const (
-	GetSkillsParamsStatusActive  GetSkillsParamsStatus = "active"
-	GetSkillsParamsStatusDeleted GetSkillsParamsStatus = "deleted"
+	Active  GetSkillsParamsStatus = "active"
+	Deleted GetSkillsParamsStatus = "deleted"
 )
 
 // Valid indicates whether the value is a known member of the GetSkillsParamsStatus enum.
 func (e GetSkillsParamsStatus) Valid() bool {
 	switch e {
-	case GetSkillsParamsStatusActive:
+	case Active:
 		return true
-	case GetSkillsParamsStatusDeleted:
+	case Deleted:
 		return true
 	default:
 		return false
@@ -47477,13 +47711,13 @@ func (e ImportGithubSkillsJSONBodyInitialGrantsSubject2Type) Valid() bool {
 
 // Defines values for ImportGithubSkillsJSONBodyInitialGrantsSubject3Type.
 const (
-	OauthClient ImportGithubSkillsJSONBodyInitialGrantsSubject3Type = "oauthClient"
+	ImportGithubSkillsJSONBodyInitialGrantsSubject3TypeOauthClient ImportGithubSkillsJSONBodyInitialGrantsSubject3Type = "oauthClient"
 )
 
 // Valid indicates whether the value is a known member of the ImportGithubSkillsJSONBodyInitialGrantsSubject3Type enum.
 func (e ImportGithubSkillsJSONBodyInitialGrantsSubject3Type) Valid() bool {
 	switch e {
-	case OauthClient:
+	case ImportGithubSkillsJSONBodyInitialGrantsSubject3TypeOauthClient:
 		return true
 	default:
 		return false
@@ -48398,16 +48632,16 @@ func (e UpdateSkillGithubSyncJSONBodySyncNow) Valid() bool {
 
 // Defines values for UpdateSkillGithubSync200JSONResponseBodyCreatedByType.
 const (
-	ServiceAccount UpdateSkillGithubSync200JSONResponseBodyCreatedByType = "service_account"
-	User           UpdateSkillGithubSync200JSONResponseBodyCreatedByType = "user"
+	UpdateSkillGithubSync200JSONResponseBodyCreatedByTypeServiceAccount UpdateSkillGithubSync200JSONResponseBodyCreatedByType = "service_account"
+	UpdateSkillGithubSync200JSONResponseBodyCreatedByTypeUser           UpdateSkillGithubSync200JSONResponseBodyCreatedByType = "user"
 )
 
 // Valid indicates whether the value is a known member of the UpdateSkillGithubSync200JSONResponseBodyCreatedByType enum.
 func (e UpdateSkillGithubSync200JSONResponseBodyCreatedByType) Valid() bool {
 	switch e {
-	case ServiceAccount:
+	case UpdateSkillGithubSync200JSONResponseBodyCreatedByTypeServiceAccount:
 		return true
-	case User:
+	case UpdateSkillGithubSync200JSONResponseBodyCreatedByTypeUser:
 		return true
 	default:
 		return false
@@ -49833,6 +50067,525 @@ const (
 func (e GetToolsWithAssignments500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
 	case GetToolsWithAssignments500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWorkloadIdentityProviderJSONBodyKeySource.
+const (
+	CreateWorkloadIdentityProviderJSONBodyKeySourceInlineJwks     CreateWorkloadIdentityProviderJSONBodyKeySource = "inline_jwks"
+	CreateWorkloadIdentityProviderJSONBodyKeySourceIssuerMetadata CreateWorkloadIdentityProviderJSONBodyKeySource = "issuer_metadata"
+	CreateWorkloadIdentityProviderJSONBodyKeySourceJwksUrl        CreateWorkloadIdentityProviderJSONBodyKeySource = "jwks_url"
+)
+
+// Valid indicates whether the value is a known member of the CreateWorkloadIdentityProviderJSONBodyKeySource enum.
+func (e CreateWorkloadIdentityProviderJSONBodyKeySource) Valid() bool {
+	switch e {
+	case CreateWorkloadIdentityProviderJSONBodyKeySourceInlineJwks:
+		return true
+	case CreateWorkloadIdentityProviderJSONBodyKeySourceIssuerMetadata:
+		return true
+	case CreateWorkloadIdentityProviderJSONBodyKeySourceJwksUrl:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWorkloadIdentityProvider200JSONResponseBodyKeySource.
+const (
+	CreateWorkloadIdentityProvider200JSONResponseBodyKeySourceInlineJwks     CreateWorkloadIdentityProvider200JSONResponseBodyKeySource = "inline_jwks"
+	CreateWorkloadIdentityProvider200JSONResponseBodyKeySourceIssuerMetadata CreateWorkloadIdentityProvider200JSONResponseBodyKeySource = "issuer_metadata"
+	CreateWorkloadIdentityProvider200JSONResponseBodyKeySourceJwksUrl        CreateWorkloadIdentityProvider200JSONResponseBodyKeySource = "jwks_url"
+)
+
+// Valid indicates whether the value is a known member of the CreateWorkloadIdentityProvider200JSONResponseBodyKeySource enum.
+func (e CreateWorkloadIdentityProvider200JSONResponseBodyKeySource) Valid() bool {
+	switch e {
+	case CreateWorkloadIdentityProvider200JSONResponseBodyKeySourceInlineJwks:
+		return true
+	case CreateWorkloadIdentityProvider200JSONResponseBodyKeySourceIssuerMetadata:
+		return true
+	case CreateWorkloadIdentityProvider200JSONResponseBodyKeySourceJwksUrl:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind.
+const (
+	CreateWorkloadIdentityProvider200JSONResponseBodyTrustedByKindOauthClient    CreateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind = "oauthClient"
+	CreateWorkloadIdentityProvider200JSONResponseBodyTrustedByKindServiceAccount CreateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind = "serviceAccount"
+)
+
+// Valid indicates whether the value is a known member of the CreateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind enum.
+func (e CreateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind) Valid() bool {
+	switch e {
+	case CreateWorkloadIdentityProvider200JSONResponseBodyTrustedByKindOauthClient:
+		return true
+	case CreateWorkloadIdentityProvider200JSONResponseBodyTrustedByKindServiceAccount:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWorkloadIdentityProvider400JSONResponseBodyErrorType.
+const (
+	CreateWorkloadIdentityProvider400JSONResponseBodyErrorTypeApiValidationError CreateWorkloadIdentityProvider400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the CreateWorkloadIdentityProvider400JSONResponseBodyErrorType enum.
+func (e CreateWorkloadIdentityProvider400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case CreateWorkloadIdentityProvider400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWorkloadIdentityProvider401JSONResponseBodyErrorType.
+const (
+	CreateWorkloadIdentityProvider401JSONResponseBodyErrorTypeApiAuthenticationError CreateWorkloadIdentityProvider401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the CreateWorkloadIdentityProvider401JSONResponseBodyErrorType enum.
+func (e CreateWorkloadIdentityProvider401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case CreateWorkloadIdentityProvider401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWorkloadIdentityProvider403JSONResponseBodyErrorType.
+const (
+	CreateWorkloadIdentityProvider403JSONResponseBodyErrorTypeApiAuthorizationError CreateWorkloadIdentityProvider403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the CreateWorkloadIdentityProvider403JSONResponseBodyErrorType enum.
+func (e CreateWorkloadIdentityProvider403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case CreateWorkloadIdentityProvider403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWorkloadIdentityProvider404JSONResponseBodyErrorType.
+const (
+	CreateWorkloadIdentityProvider404JSONResponseBodyErrorTypeApiNotFoundError CreateWorkloadIdentityProvider404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the CreateWorkloadIdentityProvider404JSONResponseBodyErrorType enum.
+func (e CreateWorkloadIdentityProvider404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case CreateWorkloadIdentityProvider404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWorkloadIdentityProvider409JSONResponseBodyErrorType.
+const (
+	CreateWorkloadIdentityProvider409JSONResponseBodyErrorTypeApiConflictError CreateWorkloadIdentityProvider409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the CreateWorkloadIdentityProvider409JSONResponseBodyErrorType enum.
+func (e CreateWorkloadIdentityProvider409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case CreateWorkloadIdentityProvider409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWorkloadIdentityProvider500JSONResponseBodyErrorType.
+const (
+	CreateWorkloadIdentityProvider500JSONResponseBodyErrorTypeApiInternalServerError CreateWorkloadIdentityProvider500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the CreateWorkloadIdentityProvider500JSONResponseBodyErrorType enum.
+func (e CreateWorkloadIdentityProvider500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case CreateWorkloadIdentityProvider500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteWorkloadIdentityProvider400JSONResponseBodyErrorType.
+const (
+	DeleteWorkloadIdentityProvider400JSONResponseBodyErrorTypeApiValidationError DeleteWorkloadIdentityProvider400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the DeleteWorkloadIdentityProvider400JSONResponseBodyErrorType enum.
+func (e DeleteWorkloadIdentityProvider400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case DeleteWorkloadIdentityProvider400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteWorkloadIdentityProvider401JSONResponseBodyErrorType.
+const (
+	DeleteWorkloadIdentityProvider401JSONResponseBodyErrorTypeApiAuthenticationError DeleteWorkloadIdentityProvider401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the DeleteWorkloadIdentityProvider401JSONResponseBodyErrorType enum.
+func (e DeleteWorkloadIdentityProvider401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case DeleteWorkloadIdentityProvider401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteWorkloadIdentityProvider403JSONResponseBodyErrorType.
+const (
+	DeleteWorkloadIdentityProvider403JSONResponseBodyErrorTypeApiAuthorizationError DeleteWorkloadIdentityProvider403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the DeleteWorkloadIdentityProvider403JSONResponseBodyErrorType enum.
+func (e DeleteWorkloadIdentityProvider403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case DeleteWorkloadIdentityProvider403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteWorkloadIdentityProvider404JSONResponseBodyErrorType.
+const (
+	DeleteWorkloadIdentityProvider404JSONResponseBodyErrorTypeApiNotFoundError DeleteWorkloadIdentityProvider404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the DeleteWorkloadIdentityProvider404JSONResponseBodyErrorType enum.
+func (e DeleteWorkloadIdentityProvider404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case DeleteWorkloadIdentityProvider404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteWorkloadIdentityProvider409JSONResponseBodyErrorType.
+const (
+	DeleteWorkloadIdentityProvider409JSONResponseBodyErrorTypeApiConflictError DeleteWorkloadIdentityProvider409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the DeleteWorkloadIdentityProvider409JSONResponseBodyErrorType enum.
+func (e DeleteWorkloadIdentityProvider409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case DeleteWorkloadIdentityProvider409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteWorkloadIdentityProvider500JSONResponseBodyErrorType.
+const (
+	DeleteWorkloadIdentityProvider500JSONResponseBodyErrorTypeApiInternalServerError DeleteWorkloadIdentityProvider500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the DeleteWorkloadIdentityProvider500JSONResponseBodyErrorType enum.
+func (e DeleteWorkloadIdentityProvider500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case DeleteWorkloadIdentityProvider500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWorkloadIdentityProvider200JSONResponseBodyKeySource.
+const (
+	GetWorkloadIdentityProvider200JSONResponseBodyKeySourceInlineJwks     GetWorkloadIdentityProvider200JSONResponseBodyKeySource = "inline_jwks"
+	GetWorkloadIdentityProvider200JSONResponseBodyKeySourceIssuerMetadata GetWorkloadIdentityProvider200JSONResponseBodyKeySource = "issuer_metadata"
+	GetWorkloadIdentityProvider200JSONResponseBodyKeySourceJwksUrl        GetWorkloadIdentityProvider200JSONResponseBodyKeySource = "jwks_url"
+)
+
+// Valid indicates whether the value is a known member of the GetWorkloadIdentityProvider200JSONResponseBodyKeySource enum.
+func (e GetWorkloadIdentityProvider200JSONResponseBodyKeySource) Valid() bool {
+	switch e {
+	case GetWorkloadIdentityProvider200JSONResponseBodyKeySourceInlineJwks:
+		return true
+	case GetWorkloadIdentityProvider200JSONResponseBodyKeySourceIssuerMetadata:
+		return true
+	case GetWorkloadIdentityProvider200JSONResponseBodyKeySourceJwksUrl:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWorkloadIdentityProvider200JSONResponseBodyTrustedByKind.
+const (
+	GetWorkloadIdentityProvider200JSONResponseBodyTrustedByKindOauthClient    GetWorkloadIdentityProvider200JSONResponseBodyTrustedByKind = "oauthClient"
+	GetWorkloadIdentityProvider200JSONResponseBodyTrustedByKindServiceAccount GetWorkloadIdentityProvider200JSONResponseBodyTrustedByKind = "serviceAccount"
+)
+
+// Valid indicates whether the value is a known member of the GetWorkloadIdentityProvider200JSONResponseBodyTrustedByKind enum.
+func (e GetWorkloadIdentityProvider200JSONResponseBodyTrustedByKind) Valid() bool {
+	switch e {
+	case GetWorkloadIdentityProvider200JSONResponseBodyTrustedByKindOauthClient:
+		return true
+	case GetWorkloadIdentityProvider200JSONResponseBodyTrustedByKindServiceAccount:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWorkloadIdentityProvider400JSONResponseBodyErrorType.
+const (
+	GetWorkloadIdentityProvider400JSONResponseBodyErrorTypeApiValidationError GetWorkloadIdentityProvider400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the GetWorkloadIdentityProvider400JSONResponseBodyErrorType enum.
+func (e GetWorkloadIdentityProvider400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetWorkloadIdentityProvider400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWorkloadIdentityProvider401JSONResponseBodyErrorType.
+const (
+	GetWorkloadIdentityProvider401JSONResponseBodyErrorTypeApiAuthenticationError GetWorkloadIdentityProvider401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the GetWorkloadIdentityProvider401JSONResponseBodyErrorType enum.
+func (e GetWorkloadIdentityProvider401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetWorkloadIdentityProvider401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWorkloadIdentityProvider403JSONResponseBodyErrorType.
+const (
+	GetWorkloadIdentityProvider403JSONResponseBodyErrorTypeApiAuthorizationError GetWorkloadIdentityProvider403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the GetWorkloadIdentityProvider403JSONResponseBodyErrorType enum.
+func (e GetWorkloadIdentityProvider403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetWorkloadIdentityProvider403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWorkloadIdentityProvider404JSONResponseBodyErrorType.
+const (
+	GetWorkloadIdentityProvider404JSONResponseBodyErrorTypeApiNotFoundError GetWorkloadIdentityProvider404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the GetWorkloadIdentityProvider404JSONResponseBodyErrorType enum.
+func (e GetWorkloadIdentityProvider404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetWorkloadIdentityProvider404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWorkloadIdentityProvider409JSONResponseBodyErrorType.
+const (
+	GetWorkloadIdentityProvider409JSONResponseBodyErrorTypeApiConflictError GetWorkloadIdentityProvider409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the GetWorkloadIdentityProvider409JSONResponseBodyErrorType enum.
+func (e GetWorkloadIdentityProvider409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetWorkloadIdentityProvider409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWorkloadIdentityProvider500JSONResponseBodyErrorType.
+const (
+	GetWorkloadIdentityProvider500JSONResponseBodyErrorTypeApiInternalServerError GetWorkloadIdentityProvider500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the GetWorkloadIdentityProvider500JSONResponseBodyErrorType enum.
+func (e GetWorkloadIdentityProvider500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetWorkloadIdentityProvider500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadIdentityProviderJSONBodyKeySource.
+const (
+	UpdateWorkloadIdentityProviderJSONBodyKeySourceInlineJwks     UpdateWorkloadIdentityProviderJSONBodyKeySource = "inline_jwks"
+	UpdateWorkloadIdentityProviderJSONBodyKeySourceIssuerMetadata UpdateWorkloadIdentityProviderJSONBodyKeySource = "issuer_metadata"
+	UpdateWorkloadIdentityProviderJSONBodyKeySourceJwksUrl        UpdateWorkloadIdentityProviderJSONBodyKeySource = "jwks_url"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadIdentityProviderJSONBodyKeySource enum.
+func (e UpdateWorkloadIdentityProviderJSONBodyKeySource) Valid() bool {
+	switch e {
+	case UpdateWorkloadIdentityProviderJSONBodyKeySourceInlineJwks:
+		return true
+	case UpdateWorkloadIdentityProviderJSONBodyKeySourceIssuerMetadata:
+		return true
+	case UpdateWorkloadIdentityProviderJSONBodyKeySourceJwksUrl:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadIdentityProvider200JSONResponseBodyKeySource.
+const (
+	InlineJwks     UpdateWorkloadIdentityProvider200JSONResponseBodyKeySource = "inline_jwks"
+	IssuerMetadata UpdateWorkloadIdentityProvider200JSONResponseBodyKeySource = "issuer_metadata"
+	JwksUrl        UpdateWorkloadIdentityProvider200JSONResponseBodyKeySource = "jwks_url"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadIdentityProvider200JSONResponseBodyKeySource enum.
+func (e UpdateWorkloadIdentityProvider200JSONResponseBodyKeySource) Valid() bool {
+	switch e {
+	case InlineJwks:
+		return true
+	case IssuerMetadata:
+		return true
+	case JwksUrl:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind.
+const (
+	OauthClient    UpdateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind = "oauthClient"
+	ServiceAccount UpdateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind = "serviceAccount"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind enum.
+func (e UpdateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind) Valid() bool {
+	switch e {
+	case OauthClient:
+		return true
+	case ServiceAccount:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadIdentityProvider400JSONResponseBodyErrorType.
+const (
+	UpdateWorkloadIdentityProvider400JSONResponseBodyErrorTypeApiValidationError UpdateWorkloadIdentityProvider400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadIdentityProvider400JSONResponseBodyErrorType enum.
+func (e UpdateWorkloadIdentityProvider400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWorkloadIdentityProvider400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadIdentityProvider401JSONResponseBodyErrorType.
+const (
+	UpdateWorkloadIdentityProvider401JSONResponseBodyErrorTypeApiAuthenticationError UpdateWorkloadIdentityProvider401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadIdentityProvider401JSONResponseBodyErrorType enum.
+func (e UpdateWorkloadIdentityProvider401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWorkloadIdentityProvider401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadIdentityProvider403JSONResponseBodyErrorType.
+const (
+	UpdateWorkloadIdentityProvider403JSONResponseBodyErrorTypeApiAuthorizationError UpdateWorkloadIdentityProvider403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadIdentityProvider403JSONResponseBodyErrorType enum.
+func (e UpdateWorkloadIdentityProvider403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWorkloadIdentityProvider403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadIdentityProvider404JSONResponseBodyErrorType.
+const (
+	UpdateWorkloadIdentityProvider404JSONResponseBodyErrorTypeApiNotFoundError UpdateWorkloadIdentityProvider404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadIdentityProvider404JSONResponseBodyErrorType enum.
+func (e UpdateWorkloadIdentityProvider404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWorkloadIdentityProvider404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadIdentityProvider409JSONResponseBodyErrorType.
+const (
+	UpdateWorkloadIdentityProvider409JSONResponseBodyErrorTypeApiConflictError UpdateWorkloadIdentityProvider409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadIdentityProvider409JSONResponseBodyErrorType enum.
+func (e UpdateWorkloadIdentityProvider409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWorkloadIdentityProvider409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadIdentityProvider500JSONResponseBodyErrorType.
+const (
+	UpdateWorkloadIdentityProvider500JSONResponseBodyErrorTypeApiInternalServerError UpdateWorkloadIdentityProvider500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadIdentityProvider500JSONResponseBodyErrorType enum.
+func (e UpdateWorkloadIdentityProvider500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWorkloadIdentityProvider500JSONResponseBodyErrorTypeApiInternalServerError:
 		return true
 	default:
 		return false
@@ -55333,14 +56086,24 @@ type CreateInternalMcpCatalogItemJSONBody struct {
 		TokenEndpoint             *string                                                   `json:"token_endpoint,omitempty"`
 		WellKnownUrl              *string                                                   `json:"well_known_url,omitempty"`
 	} `json:"oauthConfig,omitempty"`
-	Repository   *string                                        `json:"repository,omitempty"`
-	RequiresAuth *bool                                          `json:"requiresAuth,omitempty"`
-	Scope        interface{}                                    `json:"scope,omitempty"`
-	ServerType   CreateInternalMcpCatalogItemJSONBodyServerType `json:"serverType"`
-	ServerUrl    *string                                        `json:"serverUrl,omitempty"`
-	Teams        interface{}                                    `json:"teams,omitempty"`
-	UserConfig   *map[string]UserConfigFieldInput               `json:"userConfig,omitempty"`
-	Version      *string                                        `json:"version,omitempty"`
+	Repository          *string                                        `json:"repository,omitempty"`
+	RequiresAuth        *bool                                          `json:"requiresAuth,omitempty"`
+	Scope               interface{}                                    `json:"scope,omitempty"`
+	ServerType          CreateInternalMcpCatalogItemJSONBodyServerType `json:"serverType"`
+	ServerUrl           *string                                        `json:"serverUrl,omitempty"`
+	Teams               interface{}                                    `json:"teams,omitempty"`
+	UserConfig          *map[string]UserConfigFieldInput               `json:"userConfig,omitempty"`
+	Version             *string                                        `json:"version,omitempty"`
+	WorkloadGrantConfig *struct {
+		AccessTokenScopes        *[]string `json:"accessTokenScopes,omitempty"`
+		Audience                 *string   `json:"audience,omitempty"`
+		AuthorizationServer      *string   `json:"authorizationServer,omitempty"`
+		Scopes                   *[]string `json:"scopes,omitempty"`
+		WorkloadIdentityProvider *struct {
+			SubjectTokenAudience *string `json:"subjectTokenAudience,omitempty"`
+			TokenEndpoint        string  `json:"tokenEndpoint"`
+		} `json:"workloadIdentityProvider,omitempty"`
+	} `json:"workloadGrantConfig,omitempty"`
 }
 
 // CreateInternalMcpCatalogItemJSONBodyEnterpriseManagedConfigAssertionMode defines parameters for CreateInternalMcpCatalogItem.
@@ -55810,14 +56573,24 @@ type UpdateInternalMcpCatalogItemJSONBody struct {
 		TokenEndpoint             *string                                                   `json:"token_endpoint,omitempty"`
 		WellKnownUrl              *string                                                   `json:"well_known_url,omitempty"`
 	} `json:"oauthConfig,omitempty"`
-	Repository   *string                                         `json:"repository,omitempty"`
-	RequiresAuth *bool                                           `json:"requiresAuth,omitempty"`
-	Scope        interface{}                                     `json:"scope,omitempty"`
-	ServerType   *UpdateInternalMcpCatalogItemJSONBodyServerType `json:"serverType,omitempty"`
-	ServerUrl    *string                                         `json:"serverUrl,omitempty"`
-	Teams        interface{}                                     `json:"teams,omitempty"`
-	UserConfig   *map[string]UserConfigFieldInput                `json:"userConfig,omitempty"`
-	Version      *string                                         `json:"version,omitempty"`
+	Repository          *string                                         `json:"repository,omitempty"`
+	RequiresAuth        *bool                                           `json:"requiresAuth,omitempty"`
+	Scope               interface{}                                     `json:"scope,omitempty"`
+	ServerType          *UpdateInternalMcpCatalogItemJSONBodyServerType `json:"serverType,omitempty"`
+	ServerUrl           *string                                         `json:"serverUrl,omitempty"`
+	Teams               interface{}                                     `json:"teams,omitempty"`
+	UserConfig          *map[string]UserConfigFieldInput                `json:"userConfig,omitempty"`
+	Version             *string                                         `json:"version,omitempty"`
+	WorkloadGrantConfig *struct {
+		AccessTokenScopes        *[]string `json:"accessTokenScopes,omitempty"`
+		Audience                 *string   `json:"audience,omitempty"`
+		AuthorizationServer      *string   `json:"authorizationServer,omitempty"`
+		Scopes                   *[]string `json:"scopes,omitempty"`
+		WorkloadIdentityProvider *struct {
+			SubjectTokenAudience *string `json:"subjectTokenAudience,omitempty"`
+			TokenEndpoint        string  `json:"tokenEndpoint"`
+		} `json:"workloadIdentityProvider,omitempty"`
+	} `json:"workloadGrantConfig,omitempty"`
 }
 
 // UpdateInternalMcpCatalogItemJSONBodyEnterpriseManagedConfigAssertionMode defines parameters for UpdateInternalMcpCatalogItem.
@@ -58184,6 +58957,9 @@ type UpdateOauthClient409JSONResponseBodyErrorType string
 // UpdateOauthClient500JSONResponseBodyErrorType defines parameters for UpdateOauthClient.
 type UpdateOauthClient500JSONResponseBodyErrorType string
 
+// GetOauthClientFederatedCredentials200JSONResponseBodyAdmits defines parameters for GetOauthClientFederatedCredentials.
+type GetOauthClientFederatedCredentials200JSONResponseBodyAdmits string
+
 // GetOauthClientFederatedCredentials400JSONResponseBodyErrorType defines parameters for GetOauthClientFederatedCredentials.
 type GetOauthClientFederatedCredentials400JSONResponseBodyErrorType string
 
@@ -58204,12 +58980,20 @@ type GetOauthClientFederatedCredentials500JSONResponseBodyErrorType string
 
 // CreateOauthClientFederatedCredentialJSONBody defines parameters for CreateOauthClientFederatedCredential.
 type CreateOauthClientFederatedCredentialJSONBody struct {
-	Audience        string             `json:"audience"`
-	ClaimConditions *map[string]string `json:"claimConditions,omitempty"`
-	Issuer          string             `json:"issuer"`
-	Name            string             `json:"name"`
-	Subject         string             `json:"subject"`
+	Admits          *CreateOauthClientFederatedCredentialJSONBodyAdmits `json:"admits,omitempty"`
+	Audience        *string                                             `json:"audience,omitempty"`
+	ClaimConditions *map[string]string                                  `json:"claimConditions,omitempty"`
+	Issuer          *string                                             `json:"issuer,omitempty"`
+	Name            string                                              `json:"name"`
+	ProviderId      *openapi_types.UUID                                 `json:"providerId,omitempty"`
+	Subject         *string                                             `json:"subject,omitempty"`
 }
+
+// CreateOauthClientFederatedCredentialJSONBodyAdmits defines parameters for CreateOauthClientFederatedCredential.
+type CreateOauthClientFederatedCredentialJSONBodyAdmits string
+
+// CreateOauthClientFederatedCredential200JSONResponseBodyAdmits defines parameters for CreateOauthClientFederatedCredential.
+type CreateOauthClientFederatedCredential200JSONResponseBodyAdmits string
 
 // CreateOauthClientFederatedCredential400JSONResponseBodyErrorType defines parameters for CreateOauthClientFederatedCredential.
 type CreateOauthClientFederatedCredential400JSONResponseBodyErrorType string
@@ -58249,12 +59033,20 @@ type DeleteOauthClientFederatedCredential500JSONResponseBodyErrorType string
 
 // UpdateOauthClientFederatedCredentialJSONBody defines parameters for UpdateOauthClientFederatedCredential.
 type UpdateOauthClientFederatedCredentialJSONBody struct {
-	Audience        *string            `json:"audience,omitempty"`
-	ClaimConditions *map[string]string `json:"claimConditions,omitempty"`
-	Issuer          *string            `json:"issuer,omitempty"`
-	Name            *string            `json:"name,omitempty"`
-	Subject         *string            `json:"subject,omitempty"`
+	Admits          *UpdateOauthClientFederatedCredentialJSONBodyAdmits `json:"admits,omitempty"`
+	Audience        *string                                             `json:"audience,omitempty"`
+	ClaimConditions *map[string]string                                  `json:"claimConditions,omitempty"`
+	Issuer          *string                                             `json:"issuer,omitempty"`
+	Name            *string                                             `json:"name,omitempty"`
+	ProviderId      *openapi_types.UUID                                 `json:"providerId,omitempty"`
+	Subject         *string                                             `json:"subject,omitempty"`
 }
+
+// UpdateOauthClientFederatedCredentialJSONBodyAdmits defines parameters for UpdateOauthClientFederatedCredential.
+type UpdateOauthClientFederatedCredentialJSONBodyAdmits string
+
+// UpdateOauthClientFederatedCredential200JSONResponseBodyAdmits defines parameters for UpdateOauthClientFederatedCredential.
+type UpdateOauthClientFederatedCredential200JSONResponseBodyAdmits string
 
 // UpdateOauthClientFederatedCredential400JSONResponseBodyErrorType defines parameters for UpdateOauthClientFederatedCredential.
 type UpdateOauthClientFederatedCredential400JSONResponseBodyErrorType string
@@ -60945,7 +61737,14 @@ type CreateServiceAccountJSONBody struct {
 		Value   string              `json:"value"`
 		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 	} `json:"labels,omitempty"`
-	Name   string  `json:"name"`
+	Name       string `json:"name"`
+	OnBehalfOf *struct {
+		// AgentIds The only agents whose runs by this account may use them. Other agents the account runs use its own connections.
+		AgentIds []openapi_types.UUID `json:"agentIds"`
+
+		// UserId The person whose connections the account may use.
+		UserId string `json:"userId"`
+	} `json:"onBehalfOf,omitempty"`
 	Role   string  `json:"role"`
 	TeamId *string `json:"teamId,omitempty"`
 }
@@ -61018,6 +61817,12 @@ type CreateServiceAccountJSONBody_InitialGrants_Subject struct {
 // CreateServiceAccount200JSONResponseBodyCreatedByType defines parameters for CreateServiceAccount.
 type CreateServiceAccount200JSONResponseBodyCreatedByType string
 
+// CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons defines parameters for CreateServiceAccount.
+type CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons string
+
+// CreateServiceAccount200JSONResponseBodyOnBehalfOfStatus defines parameters for CreateServiceAccount.
+type CreateServiceAccount200JSONResponseBodyOnBehalfOfStatus string
+
 // CreateServiceAccount400JSONResponseBodyErrorType defines parameters for CreateServiceAccount.
 type CreateServiceAccount400JSONResponseBodyErrorType string
 
@@ -61057,6 +61862,12 @@ type DeleteServiceAccount500JSONResponseBodyErrorType string
 // GetServiceAccount200JSONResponseBodyCreatedByType defines parameters for GetServiceAccount.
 type GetServiceAccount200JSONResponseBodyCreatedByType string
 
+// GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons defines parameters for GetServiceAccount.
+type GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons string
+
+// GetServiceAccount200JSONResponseBodyOnBehalfOfStatus defines parameters for GetServiceAccount.
+type GetServiceAccount200JSONResponseBodyOnBehalfOfStatus string
+
 // GetServiceAccount400JSONResponseBodyErrorType defines parameters for GetServiceAccount.
 type GetServiceAccount400JSONResponseBodyErrorType string
 
@@ -61086,13 +61897,26 @@ type UpdateServiceAccountJSONBody struct {
 		Value   string              `json:"value"`
 		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 	} `json:"labels,omitempty"`
-	Name   *string `json:"name,omitempty"`
+	Name       *string `json:"name,omitempty"`
+	OnBehalfOf *struct {
+		// AgentIds The only agents whose runs by this account may use them. Other agents the account runs use its own connections.
+		AgentIds []openapi_types.UUID `json:"agentIds"`
+
+		// UserId The person whose connections the account may use.
+		UserId string `json:"userId"`
+	} `json:"onBehalfOf,omitempty"`
 	Role   *string `json:"role,omitempty"`
 	TeamId *string `json:"teamId,omitempty"`
 }
 
 // UpdateServiceAccount200JSONResponseBodyCreatedByType defines parameters for UpdateServiceAccount.
 type UpdateServiceAccount200JSONResponseBodyCreatedByType string
+
+// UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons defines parameters for UpdateServiceAccount.
+type UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons string
+
+// UpdateServiceAccount200JSONResponseBodyOnBehalfOfStatus defines parameters for UpdateServiceAccount.
+type UpdateServiceAccount200JSONResponseBodyOnBehalfOfStatus string
 
 // UpdateServiceAccount400JSONResponseBodyErrorType defines parameters for UpdateServiceAccount.
 type UpdateServiceAccount400JSONResponseBodyErrorType string
@@ -61132,11 +61956,12 @@ type GetServiceAccountFederatedCredentials500JSONResponseBodyErrorType string
 
 // CreateServiceAccountFederatedCredentialJSONBody defines parameters for CreateServiceAccountFederatedCredential.
 type CreateServiceAccountFederatedCredentialJSONBody struct {
-	Audience        string             `json:"audience"`
-	ClaimConditions *map[string]string `json:"claimConditions,omitempty"`
-	Issuer          string             `json:"issuer"`
-	Name            string             `json:"name"`
-	Subject         string             `json:"subject"`
+	Audience        string              `json:"audience"`
+	ClaimConditions *map[string]string  `json:"claimConditions,omitempty"`
+	Issuer          *string             `json:"issuer,omitempty"`
+	Name            string              `json:"name"`
+	ProviderId      *openapi_types.UUID `json:"providerId,omitempty"`
+	Subject         string              `json:"subject"`
 }
 
 // CreateServiceAccountFederatedCredential400JSONResponseBodyErrorType defines parameters for CreateServiceAccountFederatedCredential.
@@ -61177,11 +62002,12 @@ type DeleteServiceAccountFederatedCredential500JSONResponseBodyErrorType string
 
 // UpdateServiceAccountFederatedCredentialJSONBody defines parameters for UpdateServiceAccountFederatedCredential.
 type UpdateServiceAccountFederatedCredentialJSONBody struct {
-	Audience        *string            `json:"audience,omitempty"`
-	ClaimConditions *map[string]string `json:"claimConditions,omitempty"`
-	Issuer          *string            `json:"issuer,omitempty"`
-	Name            *string            `json:"name,omitempty"`
-	Subject         *string            `json:"subject,omitempty"`
+	Audience        *string             `json:"audience,omitempty"`
+	ClaimConditions *map[string]string  `json:"claimConditions,omitempty"`
+	Issuer          *string             `json:"issuer,omitempty"`
+	Name            *string             `json:"name,omitempty"`
+	ProviderId      *openapi_types.UUID `json:"providerId,omitempty"`
+	Subject         *string             `json:"subject,omitempty"`
 }
 
 // UpdateServiceAccountFederatedCredential400JSONResponseBodyErrorType defines parameters for UpdateServiceAccountFederatedCredential.
@@ -62406,6 +63232,124 @@ type GetToolsWithAssignments409JSONResponseBodyErrorType string
 // GetToolsWithAssignments500JSONResponseBodyErrorType defines parameters for GetToolsWithAssignments.
 type GetToolsWithAssignments500JSONResponseBodyErrorType string
 
+// CreateWorkloadIdentityProviderJSONBody defines parameters for CreateWorkloadIdentityProvider.
+type CreateWorkloadIdentityProviderJSONBody struct {
+	Issuer string `json:"issuer"`
+	Jwks   *struct {
+		Keys []map[string]interface{} `json:"keys"`
+	} `json:"jwks,omitempty"`
+	JwksUrl   *string                                         `json:"jwksUrl,omitempty"`
+	KeySource CreateWorkloadIdentityProviderJSONBodyKeySource `json:"keySource"`
+	Name      string                                          `json:"name"`
+}
+
+// CreateWorkloadIdentityProviderJSONBodyKeySource defines parameters for CreateWorkloadIdentityProvider.
+type CreateWorkloadIdentityProviderJSONBodyKeySource string
+
+// CreateWorkloadIdentityProvider200JSONResponseBodyKeySource defines parameters for CreateWorkloadIdentityProvider.
+type CreateWorkloadIdentityProvider200JSONResponseBodyKeySource string
+
+// CreateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind defines parameters for CreateWorkloadIdentityProvider.
+type CreateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind string
+
+// CreateWorkloadIdentityProvider400JSONResponseBodyErrorType defines parameters for CreateWorkloadIdentityProvider.
+type CreateWorkloadIdentityProvider400JSONResponseBodyErrorType string
+
+// CreateWorkloadIdentityProvider401JSONResponseBodyErrorType defines parameters for CreateWorkloadIdentityProvider.
+type CreateWorkloadIdentityProvider401JSONResponseBodyErrorType string
+
+// CreateWorkloadIdentityProvider403JSONResponseBodyErrorType defines parameters for CreateWorkloadIdentityProvider.
+type CreateWorkloadIdentityProvider403JSONResponseBodyErrorType string
+
+// CreateWorkloadIdentityProvider404JSONResponseBodyErrorType defines parameters for CreateWorkloadIdentityProvider.
+type CreateWorkloadIdentityProvider404JSONResponseBodyErrorType string
+
+// CreateWorkloadIdentityProvider409JSONResponseBodyErrorType defines parameters for CreateWorkloadIdentityProvider.
+type CreateWorkloadIdentityProvider409JSONResponseBodyErrorType string
+
+// CreateWorkloadIdentityProvider500JSONResponseBodyErrorType defines parameters for CreateWorkloadIdentityProvider.
+type CreateWorkloadIdentityProvider500JSONResponseBodyErrorType string
+
+// DeleteWorkloadIdentityProvider400JSONResponseBodyErrorType defines parameters for DeleteWorkloadIdentityProvider.
+type DeleteWorkloadIdentityProvider400JSONResponseBodyErrorType string
+
+// DeleteWorkloadIdentityProvider401JSONResponseBodyErrorType defines parameters for DeleteWorkloadIdentityProvider.
+type DeleteWorkloadIdentityProvider401JSONResponseBodyErrorType string
+
+// DeleteWorkloadIdentityProvider403JSONResponseBodyErrorType defines parameters for DeleteWorkloadIdentityProvider.
+type DeleteWorkloadIdentityProvider403JSONResponseBodyErrorType string
+
+// DeleteWorkloadIdentityProvider404JSONResponseBodyErrorType defines parameters for DeleteWorkloadIdentityProvider.
+type DeleteWorkloadIdentityProvider404JSONResponseBodyErrorType string
+
+// DeleteWorkloadIdentityProvider409JSONResponseBodyErrorType defines parameters for DeleteWorkloadIdentityProvider.
+type DeleteWorkloadIdentityProvider409JSONResponseBodyErrorType string
+
+// DeleteWorkloadIdentityProvider500JSONResponseBodyErrorType defines parameters for DeleteWorkloadIdentityProvider.
+type DeleteWorkloadIdentityProvider500JSONResponseBodyErrorType string
+
+// GetWorkloadIdentityProvider200JSONResponseBodyKeySource defines parameters for GetWorkloadIdentityProvider.
+type GetWorkloadIdentityProvider200JSONResponseBodyKeySource string
+
+// GetWorkloadIdentityProvider200JSONResponseBodyTrustedByKind defines parameters for GetWorkloadIdentityProvider.
+type GetWorkloadIdentityProvider200JSONResponseBodyTrustedByKind string
+
+// GetWorkloadIdentityProvider400JSONResponseBodyErrorType defines parameters for GetWorkloadIdentityProvider.
+type GetWorkloadIdentityProvider400JSONResponseBodyErrorType string
+
+// GetWorkloadIdentityProvider401JSONResponseBodyErrorType defines parameters for GetWorkloadIdentityProvider.
+type GetWorkloadIdentityProvider401JSONResponseBodyErrorType string
+
+// GetWorkloadIdentityProvider403JSONResponseBodyErrorType defines parameters for GetWorkloadIdentityProvider.
+type GetWorkloadIdentityProvider403JSONResponseBodyErrorType string
+
+// GetWorkloadIdentityProvider404JSONResponseBodyErrorType defines parameters for GetWorkloadIdentityProvider.
+type GetWorkloadIdentityProvider404JSONResponseBodyErrorType string
+
+// GetWorkloadIdentityProvider409JSONResponseBodyErrorType defines parameters for GetWorkloadIdentityProvider.
+type GetWorkloadIdentityProvider409JSONResponseBodyErrorType string
+
+// GetWorkloadIdentityProvider500JSONResponseBodyErrorType defines parameters for GetWorkloadIdentityProvider.
+type GetWorkloadIdentityProvider500JSONResponseBodyErrorType string
+
+// UpdateWorkloadIdentityProviderJSONBody defines parameters for UpdateWorkloadIdentityProvider.
+type UpdateWorkloadIdentityProviderJSONBody struct {
+	Issuer *string `json:"issuer,omitempty"`
+	Jwks   *struct {
+		Keys []map[string]interface{} `json:"keys"`
+	} `json:"jwks,omitempty"`
+	JwksUrl   *string                                          `json:"jwksUrl,omitempty"`
+	KeySource *UpdateWorkloadIdentityProviderJSONBodyKeySource `json:"keySource,omitempty"`
+	Name      *string                                          `json:"name,omitempty"`
+}
+
+// UpdateWorkloadIdentityProviderJSONBodyKeySource defines parameters for UpdateWorkloadIdentityProvider.
+type UpdateWorkloadIdentityProviderJSONBodyKeySource string
+
+// UpdateWorkloadIdentityProvider200JSONResponseBodyKeySource defines parameters for UpdateWorkloadIdentityProvider.
+type UpdateWorkloadIdentityProvider200JSONResponseBodyKeySource string
+
+// UpdateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind defines parameters for UpdateWorkloadIdentityProvider.
+type UpdateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind string
+
+// UpdateWorkloadIdentityProvider400JSONResponseBodyErrorType defines parameters for UpdateWorkloadIdentityProvider.
+type UpdateWorkloadIdentityProvider400JSONResponseBodyErrorType string
+
+// UpdateWorkloadIdentityProvider401JSONResponseBodyErrorType defines parameters for UpdateWorkloadIdentityProvider.
+type UpdateWorkloadIdentityProvider401JSONResponseBodyErrorType string
+
+// UpdateWorkloadIdentityProvider403JSONResponseBodyErrorType defines parameters for UpdateWorkloadIdentityProvider.
+type UpdateWorkloadIdentityProvider403JSONResponseBodyErrorType string
+
+// UpdateWorkloadIdentityProvider404JSONResponseBodyErrorType defines parameters for UpdateWorkloadIdentityProvider.
+type UpdateWorkloadIdentityProvider404JSONResponseBodyErrorType string
+
+// UpdateWorkloadIdentityProvider409JSONResponseBodyErrorType defines parameters for UpdateWorkloadIdentityProvider.
+type UpdateWorkloadIdentityProvider409JSONResponseBodyErrorType string
+
+// UpdateWorkloadIdentityProvider500JSONResponseBodyErrorType defines parameters for UpdateWorkloadIdentityProvider.
+type UpdateWorkloadIdentityProvider500JSONResponseBodyErrorType string
+
 // CreateA2aRemoteAgentJSONRequestBody defines body for CreateA2aRemoteAgent for application/json ContentType.
 type CreateA2aRemoteAgentJSONRequestBody CreateA2aRemoteAgentJSONBody
 
@@ -62741,6 +63685,12 @@ type AddTeamExternalGroupJSONRequestBody AddTeamExternalGroupJSONBody
 
 // AddTeamMemberJSONRequestBody defines body for AddTeamMember for application/json ContentType.
 type AddTeamMemberJSONRequestBody AddTeamMemberJSONBody
+
+// CreateWorkloadIdentityProviderJSONRequestBody defines body for CreateWorkloadIdentityProvider for application/json ContentType.
+type CreateWorkloadIdentityProviderJSONRequestBody CreateWorkloadIdentityProviderJSONBody
+
+// UpdateWorkloadIdentityProviderJSONRequestBody defines body for UpdateWorkloadIdentityProvider for application/json ContentType.
+type UpdateWorkloadIdentityProviderJSONRequestBody UpdateWorkloadIdentityProviderJSONBody
 
 // AsCreateA2aRemoteAgentJSONBodyAuth0 returns the union data inside the CreateA2aRemoteAgentJSONBody_Auth as a CreateA2aRemoteAgentJSONBodyAuth0
 func (t CreateA2aRemoteAgentJSONBody_Auth) AsCreateA2aRemoteAgentJSONBodyAuth0() (CreateA2aRemoteAgentJSONBodyAuth0, error) {
@@ -70578,6 +71528,22 @@ type ClientInterface interface {
 
 	// GetToolsWithAssignments request
 	GetToolsWithAssignments(ctx context.Context, params *GetToolsWithAssignmentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateWorkloadIdentityProviderWithBody request with any body
+	CreateWorkloadIdentityProviderWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateWorkloadIdentityProvider(ctx context.Context, body CreateWorkloadIdentityProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteWorkloadIdentityProvider request
+	DeleteWorkloadIdentityProvider(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWorkloadIdentityProvider request
+	GetWorkloadIdentityProvider(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateWorkloadIdentityProviderWithBody request with any body
+	UpdateWorkloadIdentityProviderWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateWorkloadIdentityProvider(ctx context.Context, id openapi_types.UUID, body UpdateWorkloadIdentityProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 func (c *Client) CreateA2aRemoteAgentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -74914,6 +75880,78 @@ func (c *Client) RemoveTeamMember(ctx context.Context, id string, userId string,
 
 func (c *Client) GetToolsWithAssignments(ctx context.Context, params *GetToolsWithAssignmentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetToolsWithAssignmentsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateWorkloadIdentityProviderWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateWorkloadIdentityProviderRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateWorkloadIdentityProvider(ctx context.Context, body CreateWorkloadIdentityProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateWorkloadIdentityProviderRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) DeleteWorkloadIdentityProvider(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteWorkloadIdentityProviderRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetWorkloadIdentityProvider(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWorkloadIdentityProviderRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateWorkloadIdentityProviderWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWorkloadIdentityProviderRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateWorkloadIdentityProvider(ctx context.Context, id openapi_types.UUID, body UpdateWorkloadIdentityProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWorkloadIdentityProviderRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -86832,6 +87870,161 @@ func NewGetToolsWithAssignmentsRequest(server string, params *GetToolsWithAssign
 	return req, nil
 }
 
+// NewCreateWorkloadIdentityProviderRequest calls the generic CreateWorkloadIdentityProvider builder with application/json body
+func NewCreateWorkloadIdentityProviderRequest(server string, body CreateWorkloadIdentityProviderJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateWorkloadIdentityProviderRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateWorkloadIdentityProviderRequestWithBody generates requests for CreateWorkloadIdentityProvider with any type of body
+func NewCreateWorkloadIdentityProviderRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/workload-identity-providers")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteWorkloadIdentityProviderRequest generates requests for DeleteWorkloadIdentityProvider
+func NewDeleteWorkloadIdentityProviderRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/workload-identity-providers/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWorkloadIdentityProviderRequest generates requests for GetWorkloadIdentityProvider
+func NewGetWorkloadIdentityProviderRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/workload-identity-providers/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateWorkloadIdentityProviderRequest calls the generic UpdateWorkloadIdentityProvider builder with application/json body
+func NewUpdateWorkloadIdentityProviderRequest(server string, id openapi_types.UUID, body UpdateWorkloadIdentityProviderJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateWorkloadIdentityProviderRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewUpdateWorkloadIdentityProviderRequestWithBody generates requests for UpdateWorkloadIdentityProvider with any type of body
+func NewUpdateWorkloadIdentityProviderRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/workload-identity-providers/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 func (c *Client) applyEditors(ctx context.Context, req *http.Request, additionalEditors []RequestEditorFn) error {
 	for _, r := range c.RequestEditors {
 		if err := r(ctx, req); err != nil {
@@ -87848,6 +89041,22 @@ type ClientWithResponsesInterface interface {
 
 	// GetToolsWithAssignmentsWithResponse request
 	GetToolsWithAssignmentsWithResponse(ctx context.Context, params *GetToolsWithAssignmentsParams, reqEditors ...RequestEditorFn) (*GetToolsWithAssignmentsResponse, error)
+
+	// CreateWorkloadIdentityProviderWithBodyWithResponse request with any body
+	CreateWorkloadIdentityProviderWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateWorkloadIdentityProviderResponse, error)
+
+	CreateWorkloadIdentityProviderWithResponse(ctx context.Context, body CreateWorkloadIdentityProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateWorkloadIdentityProviderResponse, error)
+
+	// DeleteWorkloadIdentityProviderWithResponse request
+	DeleteWorkloadIdentityProviderWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteWorkloadIdentityProviderResponse, error)
+
+	// GetWorkloadIdentityProviderWithResponse request
+	GetWorkloadIdentityProviderWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetWorkloadIdentityProviderResponse, error)
+
+	// UpdateWorkloadIdentityProviderWithBodyWithResponse request with any body
+	UpdateWorkloadIdentityProviderWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWorkloadIdentityProviderResponse, error)
+
+	UpdateWorkloadIdentityProviderWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateWorkloadIdentityProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkloadIdentityProviderResponse, error)
 }
 
 type CreateA2aRemoteAgentResponse struct {
@@ -98140,11 +99349,21 @@ type GetInternalMcpCatalogResponse struct {
 			Level GetInternalMcpCatalog200JSONResponseBodyTeamsLevel `json:"level"`
 			Name  string                                             `json:"name"`
 		} `json:"teams"`
-		ToolCount  int                         `json:"toolCount"`
-		ToolPrefix *string                     `json:"toolPrefix"`
-		UpdatedAt  time.Time                   `json:"updatedAt"`
-		UserConfig *map[string]UserConfigField `json:"userConfig"`
-		Version    *string                     `json:"version"`
+		ToolCount           int                         `json:"toolCount"`
+		ToolPrefix          *string                     `json:"toolPrefix"`
+		UpdatedAt           time.Time                   `json:"updatedAt"`
+		UserConfig          *map[string]UserConfigField `json:"userConfig"`
+		Version             *string                     `json:"version"`
+		WorkloadGrantConfig *struct {
+			AccessTokenScopes        *[]string `json:"accessTokenScopes,omitempty"`
+			Audience                 *string   `json:"audience,omitempty"`
+			AuthorizationServer      *string   `json:"authorizationServer,omitempty"`
+			Scopes                   *[]string `json:"scopes,omitempty"`
+			WorkloadIdentityProvider *struct {
+				SubjectTokenAudience *string `json:"subjectTokenAudience,omitempty"`
+				TokenEndpoint        string  `json:"tokenEndpoint"`
+			} `json:"workloadIdentityProvider,omitempty"`
+		} `json:"workloadGrantConfig"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -98360,10 +99579,20 @@ type CreateInternalMcpCatalogItemResponse struct {
 			Level CreateInternalMcpCatalogItem200JSONResponseBodyTeamsLevel `json:"level"`
 			Name  string                                                    `json:"name"`
 		} `json:"teams"`
-		ToolPrefix *string                     `json:"toolPrefix"`
-		UpdatedAt  time.Time                   `json:"updatedAt"`
-		UserConfig *map[string]UserConfigField `json:"userConfig"`
-		Version    *string                     `json:"version"`
+		ToolPrefix          *string                     `json:"toolPrefix"`
+		UpdatedAt           time.Time                   `json:"updatedAt"`
+		UserConfig          *map[string]UserConfigField `json:"userConfig"`
+		Version             *string                     `json:"version"`
+		WorkloadGrantConfig *struct {
+			AccessTokenScopes        *[]string `json:"accessTokenScopes,omitempty"`
+			Audience                 *string   `json:"audience,omitempty"`
+			AuthorizationServer      *string   `json:"authorizationServer,omitempty"`
+			Scopes                   *[]string `json:"scopes,omitempty"`
+			WorkloadIdentityProvider *struct {
+				SubjectTokenAudience *string `json:"subjectTokenAudience,omitempty"`
+				TokenEndpoint        string  `json:"tokenEndpoint"`
+			} `json:"workloadIdentityProvider,omitempty"`
+		} `json:"workloadGrantConfig"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -98736,11 +99965,21 @@ type GetInternalMcpCatalogItemResponse struct {
 			Level GetInternalMcpCatalogItem200JSONResponseBodyTeamsLevel `json:"level"`
 			Name  string                                                 `json:"name"`
 		} `json:"teams"`
-		ToolCount  *int                        `json:"toolCount,omitempty"`
-		ToolPrefix *string                     `json:"toolPrefix"`
-		UpdatedAt  time.Time                   `json:"updatedAt"`
-		UserConfig *map[string]UserConfigField `json:"userConfig"`
-		Version    *string                     `json:"version"`
+		ToolCount           *int                        `json:"toolCount,omitempty"`
+		ToolPrefix          *string                     `json:"toolPrefix"`
+		UpdatedAt           time.Time                   `json:"updatedAt"`
+		UserConfig          *map[string]UserConfigField `json:"userConfig"`
+		Version             *string                     `json:"version"`
+		WorkloadGrantConfig *struct {
+			AccessTokenScopes        *[]string `json:"accessTokenScopes,omitempty"`
+			Audience                 *string   `json:"audience,omitempty"`
+			AuthorizationServer      *string   `json:"authorizationServer,omitempty"`
+			Scopes                   *[]string `json:"scopes,omitempty"`
+			WorkloadIdentityProvider *struct {
+				SubjectTokenAudience *string `json:"subjectTokenAudience,omitempty"`
+				TokenEndpoint        string  `json:"tokenEndpoint"`
+			} `json:"workloadIdentityProvider,omitempty"`
+		} `json:"workloadGrantConfig"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -98956,10 +100195,20 @@ type UpdateInternalMcpCatalogItemResponse struct {
 			Level UpdateInternalMcpCatalogItem200JSONResponseBodyTeamsLevel `json:"level"`
 			Name  string                                                    `json:"name"`
 		} `json:"teams"`
-		ToolPrefix *string                     `json:"toolPrefix"`
-		UpdatedAt  time.Time                   `json:"updatedAt"`
-		UserConfig *map[string]UserConfigField `json:"userConfig"`
-		Version    *string                     `json:"version"`
+		ToolPrefix          *string                     `json:"toolPrefix"`
+		UpdatedAt           time.Time                   `json:"updatedAt"`
+		UserConfig          *map[string]UserConfigField `json:"userConfig"`
+		Version             *string                     `json:"version"`
+		WorkloadGrantConfig *struct {
+			AccessTokenScopes        *[]string `json:"accessTokenScopes,omitempty"`
+			Audience                 *string   `json:"audience,omitempty"`
+			AuthorizationServer      *string   `json:"authorizationServer,omitempty"`
+			Scopes                   *[]string `json:"scopes,omitempty"`
+			WorkloadIdentityProvider *struct {
+				SubjectTokenAudience *string `json:"subjectTokenAudience,omitempty"`
+				TokenEndpoint        string  `json:"tokenEndpoint"`
+			} `json:"workloadIdentityProvider,omitempty"`
+		} `json:"workloadGrantConfig"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -103405,16 +104654,19 @@ type GetOauthClientFederatedCredentialsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *[]struct {
-		Audience        string             `json:"audience"`
-		ClaimConditions map[string]string  `json:"claimConditions"`
-		CreatedAt       time.Time          `json:"createdAt"`
-		Id              openapi_types.UUID `json:"id"`
-		Issuer          string             `json:"issuer"`
-		LastUsedAt      *time.Time         `json:"lastUsedAt"`
-		Name            string             `json:"name"`
-		OauthClientId   string             `json:"oauthClientId"`
-		Subject         string             `json:"subject"`
-		UpdatedAt       time.Time          `json:"updatedAt"`
+		Admits          GetOauthClientFederatedCredentials200JSONResponseBodyAdmits `json:"admits"`
+		AgentCount      int                                                         `json:"agentCount"`
+		Audience        *string                                                     `json:"audience"`
+		ClaimConditions map[string]string                                           `json:"claimConditions"`
+		CreatedAt       time.Time                                                   `json:"createdAt"`
+		Id              openapi_types.UUID                                          `json:"id"`
+		Issuer          string                                                      `json:"issuer"`
+		LastUsedAt      *time.Time                                                  `json:"lastUsedAt"`
+		Name            string                                                      `json:"name"`
+		OauthClientId   string                                                      `json:"oauthClientId"`
+		ProviderId      openapi_types.UUID                                          `json:"providerId"`
+		Subject         *string                                                     `json:"subject"`
+		UpdatedAt       time.Time                                                   `json:"updatedAt"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -103489,16 +104741,19 @@ type CreateOauthClientFederatedCredentialResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *struct {
-		Audience        string             `json:"audience"`
-		ClaimConditions map[string]string  `json:"claimConditions"`
-		CreatedAt       time.Time          `json:"createdAt"`
-		Id              openapi_types.UUID `json:"id"`
-		Issuer          string             `json:"issuer"`
-		LastUsedAt      *time.Time         `json:"lastUsedAt"`
-		Name            string             `json:"name"`
-		OauthClientId   string             `json:"oauthClientId"`
-		Subject         string             `json:"subject"`
-		UpdatedAt       time.Time          `json:"updatedAt"`
+		Admits          CreateOauthClientFederatedCredential200JSONResponseBodyAdmits `json:"admits"`
+		AgentCount      int                                                           `json:"agentCount"`
+		Audience        *string                                                       `json:"audience"`
+		ClaimConditions map[string]string                                             `json:"claimConditions"`
+		CreatedAt       time.Time                                                     `json:"createdAt"`
+		Id              openapi_types.UUID                                            `json:"id"`
+		Issuer          string                                                        `json:"issuer"`
+		LastUsedAt      *time.Time                                                    `json:"lastUsedAt"`
+		Name            string                                                        `json:"name"`
+		OauthClientId   string                                                        `json:"oauthClientId"`
+		ProviderId      openapi_types.UUID                                            `json:"providerId"`
+		Subject         *string                                                       `json:"subject"`
+		UpdatedAt       time.Time                                                     `json:"updatedAt"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -103648,16 +104903,19 @@ type UpdateOauthClientFederatedCredentialResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *struct {
-		Audience        string             `json:"audience"`
-		ClaimConditions map[string]string  `json:"claimConditions"`
-		CreatedAt       time.Time          `json:"createdAt"`
-		Id              openapi_types.UUID `json:"id"`
-		Issuer          string             `json:"issuer"`
-		LastUsedAt      *time.Time         `json:"lastUsedAt"`
-		Name            string             `json:"name"`
-		OauthClientId   string             `json:"oauthClientId"`
-		Subject         string             `json:"subject"`
-		UpdatedAt       time.Time          `json:"updatedAt"`
+		Admits          UpdateOauthClientFederatedCredential200JSONResponseBodyAdmits `json:"admits"`
+		AgentCount      int                                                           `json:"agentCount"`
+		Audience        *string                                                       `json:"audience"`
+		ClaimConditions map[string]string                                             `json:"claimConditions"`
+		CreatedAt       time.Time                                                     `json:"createdAt"`
+		Id              openapi_types.UUID                                            `json:"id"`
+		Issuer          string                                                        `json:"issuer"`
+		LastUsedAt      *time.Time                                                    `json:"lastUsedAt"`
+		Name            string                                                        `json:"name"`
+		OauthClientId   string                                                        `json:"oauthClientId"`
+		ProviderId      openapi_types.UUID                                            `json:"providerId"`
+		Subject         *string                                                       `json:"subject"`
+		UpdatedAt       time.Time                                                     `json:"updatedAt"`
 	}
 	JSON400 *struct {
 		Error struct {
@@ -110229,8 +111487,16 @@ type CreateServiceAccountResponse struct {
 			Value   string              `json:"value"`
 			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 		} `json:"labels"`
-		LastUsedAt      *time.Time `json:"lastUsedAt"`
-		Name            string     `json:"name"`
+		LastUsedAt *time.Time `json:"lastUsedAt"`
+		Name       string     `json:"name"`
+		OnBehalfOf *struct {
+			AgentIds      []string                                                         `json:"agentIds"`
+			ApprovedAt    *time.Time                                                       `json:"approvedAt"`
+			PausedReasons []CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons `json:"pausedReasons"`
+			Status        CreateServiceAccount200JSONResponseBodyOnBehalfOfStatus          `json:"status"`
+			UserId        string                                                           `json:"userId"`
+			UserName      *string                                                          `json:"userName"`
+		} `json:"onBehalfOf,omitempty"`
 		OrganizationId  string     `json:"organizationId"`
 		Role            string     `json:"role"`
 		SoonestExpiryAt *time.Time `json:"soonestExpiryAt"`
@@ -110414,8 +111680,16 @@ type GetServiceAccountResponse struct {
 			Value   string              `json:"value"`
 			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 		} `json:"labels"`
-		LastUsedAt      *time.Time `json:"lastUsedAt"`
-		Name            string     `json:"name"`
+		LastUsedAt *time.Time `json:"lastUsedAt"`
+		Name       string     `json:"name"`
+		OnBehalfOf *struct {
+			AgentIds      []string                                                      `json:"agentIds"`
+			ApprovedAt    *time.Time                                                    `json:"approvedAt"`
+			PausedReasons []GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons `json:"pausedReasons"`
+			Status        GetServiceAccount200JSONResponseBodyOnBehalfOfStatus          `json:"status"`
+			UserId        string                                                        `json:"userId"`
+			UserName      *string                                                       `json:"userName"`
+		} `json:"onBehalfOf,omitempty"`
 		OrganizationId  string     `json:"organizationId"`
 		Role            string     `json:"role"`
 		SoonestExpiryAt *time.Time `json:"soonestExpiryAt"`
@@ -110524,8 +111798,16 @@ type UpdateServiceAccountResponse struct {
 			Value   string              `json:"value"`
 			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 		} `json:"labels"`
-		LastUsedAt      *time.Time `json:"lastUsedAt"`
-		Name            string     `json:"name"`
+		LastUsedAt *time.Time `json:"lastUsedAt"`
+		Name       string     `json:"name"`
+		OnBehalfOf *struct {
+			AgentIds      []string                                                         `json:"agentIds"`
+			ApprovedAt    *time.Time                                                       `json:"approvedAt"`
+			PausedReasons []UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons `json:"pausedReasons"`
+			Status        UpdateServiceAccount200JSONResponseBodyOnBehalfOfStatus          `json:"status"`
+			UserId        string                                                           `json:"userId"`
+			UserName      *string                                                          `json:"userName"`
+		} `json:"onBehalfOf,omitempty"`
 		OrganizationId  string     `json:"organizationId"`
 		Role            string     `json:"role"`
 		SoonestExpiryAt *time.Time `json:"soonestExpiryAt"`
@@ -110622,6 +111904,7 @@ type GetServiceAccountFederatedCredentialsResponse struct {
 		Issuer           string             `json:"issuer"`
 		LastUsedAt       *time.Time         `json:"lastUsedAt"`
 		Name             string             `json:"name"`
+		ProviderId       openapi_types.UUID `json:"providerId"`
 		ServiceAccountId openapi_types.UUID `json:"serviceAccountId"`
 		Subject          string             `json:"subject"`
 		UpdatedAt        time.Time          `json:"updatedAt"`
@@ -110706,6 +111989,7 @@ type CreateServiceAccountFederatedCredentialResponse struct {
 		Issuer           string             `json:"issuer"`
 		LastUsedAt       *time.Time         `json:"lastUsedAt"`
 		Name             string             `json:"name"`
+		ProviderId       openapi_types.UUID `json:"providerId"`
 		ServiceAccountId openapi_types.UUID `json:"serviceAccountId"`
 		Subject          string             `json:"subject"`
 		UpdatedAt        time.Time          `json:"updatedAt"`
@@ -110865,6 +112149,7 @@ type UpdateServiceAccountFederatedCredentialResponse struct {
 		Issuer           string             `json:"issuer"`
 		LastUsedAt       *time.Time         `json:"lastUsedAt"`
 		Name             string             `json:"name"`
+		ProviderId       openapi_types.UUID `json:"providerId"`
 		ServiceAccountId openapi_types.UUID `json:"serviceAccountId"`
 		Subject          string             `json:"subject"`
 		UpdatedAt        time.Time          `json:"updatedAt"`
@@ -114035,6 +115320,348 @@ func (r GetToolsWithAssignmentsResponse) ContentType() string {
 	return ""
 }
 
+type CreateWorkloadIdentityProviderResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		CreatedAt time.Time          `json:"createdAt"`
+		Id        openapi_types.UUID `json:"id"`
+		Issuer    string             `json:"issuer"`
+		Jwks      *struct {
+			Keys []map[string]interface{} `json:"keys"`
+		} `json:"jwks"`
+		JwksUrl   *string                                                    `json:"jwksUrl"`
+		KeySource CreateWorkloadIdentityProvider200JSONResponseBodyKeySource `json:"keySource"`
+		Name      string                                                     `json:"name"`
+		TrustedBy []struct {
+			Id   string                                                         `json:"id"`
+			Kind CreateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind `json:"kind"`
+			Name string                                                         `json:"name"`
+		} `json:"trustedBy"`
+		UpdatedAt time.Time `json:"updatedAt"`
+	}
+	JSON400 *struct {
+		Error struct {
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         CreateWorkloadIdentityProvider400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         CreateWorkloadIdentityProvider401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]interface{}                                    `json:"details,omitempty"`
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         CreateWorkloadIdentityProvider403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         CreateWorkloadIdentityProvider404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         CreateWorkloadIdentityProvider409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         CreateWorkloadIdentityProvider500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateWorkloadIdentityProviderResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateWorkloadIdentityProviderResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateWorkloadIdentityProviderResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteWorkloadIdentityProviderResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		Success bool `json:"success"`
+	}
+	JSON400 *struct {
+		Error struct {
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         DeleteWorkloadIdentityProvider400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         DeleteWorkloadIdentityProvider401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]interface{}                                    `json:"details,omitempty"`
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         DeleteWorkloadIdentityProvider403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         DeleteWorkloadIdentityProvider404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         DeleteWorkloadIdentityProvider409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         DeleteWorkloadIdentityProvider500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteWorkloadIdentityProviderResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteWorkloadIdentityProviderResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteWorkloadIdentityProviderResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWorkloadIdentityProviderResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		CreatedAt time.Time          `json:"createdAt"`
+		Id        openapi_types.UUID `json:"id"`
+		Issuer    string             `json:"issuer"`
+		Jwks      *struct {
+			Keys []map[string]interface{} `json:"keys"`
+		} `json:"jwks"`
+		JwksUrl   *string                                                 `json:"jwksUrl"`
+		KeySource GetWorkloadIdentityProvider200JSONResponseBodyKeySource `json:"keySource"`
+		Name      string                                                  `json:"name"`
+		TrustedBy []struct {
+			Id   string                                                      `json:"id"`
+			Kind GetWorkloadIdentityProvider200JSONResponseBodyTrustedByKind `json:"kind"`
+			Name string                                                      `json:"name"`
+		} `json:"trustedBy"`
+		UpdatedAt time.Time `json:"updatedAt"`
+	}
+	JSON400 *struct {
+		Error struct {
+			InternalCode *string                                                 `json:"internal_code,omitempty"`
+			Message      string                                                  `json:"message"`
+			Type         GetWorkloadIdentityProvider400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                                                 `json:"internal_code,omitempty"`
+			Message      string                                                  `json:"message"`
+			Type         GetWorkloadIdentityProvider401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]interface{}                                 `json:"details,omitempty"`
+			InternalCode *string                                                 `json:"internal_code,omitempty"`
+			Message      string                                                  `json:"message"`
+			Type         GetWorkloadIdentityProvider403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                                                 `json:"internal_code,omitempty"`
+			Message      string                                                  `json:"message"`
+			Type         GetWorkloadIdentityProvider404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                                                 `json:"internal_code,omitempty"`
+			Message      string                                                  `json:"message"`
+			Type         GetWorkloadIdentityProvider409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                                                 `json:"internal_code,omitempty"`
+			Message      string                                                  `json:"message"`
+			Type         GetWorkloadIdentityProvider500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWorkloadIdentityProviderResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWorkloadIdentityProviderResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWorkloadIdentityProviderResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateWorkloadIdentityProviderResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		CreatedAt time.Time          `json:"createdAt"`
+		Id        openapi_types.UUID `json:"id"`
+		Issuer    string             `json:"issuer"`
+		Jwks      *struct {
+			Keys []map[string]interface{} `json:"keys"`
+		} `json:"jwks"`
+		JwksUrl   *string                                                    `json:"jwksUrl"`
+		KeySource UpdateWorkloadIdentityProvider200JSONResponseBodyKeySource `json:"keySource"`
+		Name      string                                                     `json:"name"`
+		TrustedBy []struct {
+			Id   string                                                         `json:"id"`
+			Kind UpdateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind `json:"kind"`
+			Name string                                                         `json:"name"`
+		} `json:"trustedBy"`
+		UpdatedAt time.Time `json:"updatedAt"`
+	}
+	JSON400 *struct {
+		Error struct {
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         UpdateWorkloadIdentityProvider400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         UpdateWorkloadIdentityProvider401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]interface{}                                    `json:"details,omitempty"`
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         UpdateWorkloadIdentityProvider403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         UpdateWorkloadIdentityProvider404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         UpdateWorkloadIdentityProvider409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                                                    `json:"internal_code,omitempty"`
+			Message      string                                                     `json:"message"`
+			Type         UpdateWorkloadIdentityProvider500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateWorkloadIdentityProviderResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateWorkloadIdentityProviderResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateWorkloadIdentityProviderResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // CreateA2aRemoteAgentWithBodyWithResponse request with arbitrary body returning *CreateA2aRemoteAgentResponse
 func (c *ClientWithResponses) CreateA2aRemoteAgentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateA2aRemoteAgentResponse, error) {
 	rsp, err := c.CreateA2aRemoteAgentWithBody(ctx, contentType, body, reqEditors...)
@@ -117179,6 +118806,58 @@ func (c *ClientWithResponses) GetToolsWithAssignmentsWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParseGetToolsWithAssignmentsResponse(rsp)
+}
+
+// CreateWorkloadIdentityProviderWithBodyWithResponse request with arbitrary body returning *CreateWorkloadIdentityProviderResponse
+func (c *ClientWithResponses) CreateWorkloadIdentityProviderWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateWorkloadIdentityProviderResponse, error) {
+	rsp, err := c.CreateWorkloadIdentityProviderWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateWorkloadIdentityProviderResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateWorkloadIdentityProviderWithResponse(ctx context.Context, body CreateWorkloadIdentityProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateWorkloadIdentityProviderResponse, error) {
+	rsp, err := c.CreateWorkloadIdentityProvider(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateWorkloadIdentityProviderResponse(rsp)
+}
+
+// DeleteWorkloadIdentityProviderWithResponse request returning *DeleteWorkloadIdentityProviderResponse
+func (c *ClientWithResponses) DeleteWorkloadIdentityProviderWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteWorkloadIdentityProviderResponse, error) {
+	rsp, err := c.DeleteWorkloadIdentityProvider(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteWorkloadIdentityProviderResponse(rsp)
+}
+
+// GetWorkloadIdentityProviderWithResponse request returning *GetWorkloadIdentityProviderResponse
+func (c *ClientWithResponses) GetWorkloadIdentityProviderWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetWorkloadIdentityProviderResponse, error) {
+	rsp, err := c.GetWorkloadIdentityProvider(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWorkloadIdentityProviderResponse(rsp)
+}
+
+// UpdateWorkloadIdentityProviderWithBodyWithResponse request with arbitrary body returning *UpdateWorkloadIdentityProviderResponse
+func (c *ClientWithResponses) UpdateWorkloadIdentityProviderWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWorkloadIdentityProviderResponse, error) {
+	rsp, err := c.UpdateWorkloadIdentityProviderWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWorkloadIdentityProviderResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateWorkloadIdentityProviderWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateWorkloadIdentityProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkloadIdentityProviderResponse, error) {
+	rsp, err := c.UpdateWorkloadIdentityProvider(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWorkloadIdentityProviderResponse(rsp)
 }
 
 // ParseCreateA2aRemoteAgentResponse parses an HTTP response from a CreateA2aRemoteAgentWithResponse call
@@ -130779,11 +132458,21 @@ func ParseGetInternalMcpCatalogResponse(rsp *http.Response) (*GetInternalMcpCata
 				Level GetInternalMcpCatalog200JSONResponseBodyTeamsLevel `json:"level"`
 				Name  string                                             `json:"name"`
 			} `json:"teams"`
-			ToolCount  int                         `json:"toolCount"`
-			ToolPrefix *string                     `json:"toolPrefix"`
-			UpdatedAt  time.Time                   `json:"updatedAt"`
-			UserConfig *map[string]UserConfigField `json:"userConfig"`
-			Version    *string                     `json:"version"`
+			ToolCount           int                         `json:"toolCount"`
+			ToolPrefix          *string                     `json:"toolPrefix"`
+			UpdatedAt           time.Time                   `json:"updatedAt"`
+			UserConfig          *map[string]UserConfigField `json:"userConfig"`
+			Version             *string                     `json:"version"`
+			WorkloadGrantConfig *struct {
+				AccessTokenScopes        *[]string `json:"accessTokenScopes,omitempty"`
+				Audience                 *string   `json:"audience,omitempty"`
+				AuthorizationServer      *string   `json:"authorizationServer,omitempty"`
+				Scopes                   *[]string `json:"scopes,omitempty"`
+				WorkloadIdentityProvider *struct {
+					SubjectTokenAudience *string `json:"subjectTokenAudience,omitempty"`
+					TokenEndpoint        string  `json:"tokenEndpoint"`
+				} `json:"workloadIdentityProvider,omitempty"`
+			} `json:"workloadGrantConfig"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -131031,10 +132720,20 @@ func ParseCreateInternalMcpCatalogItemResponse(rsp *http.Response) (*CreateInter
 				Level CreateInternalMcpCatalogItem200JSONResponseBodyTeamsLevel `json:"level"`
 				Name  string                                                    `json:"name"`
 			} `json:"teams"`
-			ToolPrefix *string                     `json:"toolPrefix"`
-			UpdatedAt  time.Time                   `json:"updatedAt"`
-			UserConfig *map[string]UserConfigField `json:"userConfig"`
-			Version    *string                     `json:"version"`
+			ToolPrefix          *string                     `json:"toolPrefix"`
+			UpdatedAt           time.Time                   `json:"updatedAt"`
+			UserConfig          *map[string]UserConfigField `json:"userConfig"`
+			Version             *string                     `json:"version"`
+			WorkloadGrantConfig *struct {
+				AccessTokenScopes        *[]string `json:"accessTokenScopes,omitempty"`
+				Audience                 *string   `json:"audience,omitempty"`
+				AuthorizationServer      *string   `json:"authorizationServer,omitempty"`
+				Scopes                   *[]string `json:"scopes,omitempty"`
+				WorkloadIdentityProvider *struct {
+					SubjectTokenAudience *string `json:"subjectTokenAudience,omitempty"`
+					TokenEndpoint        string  `json:"tokenEndpoint"`
+				} `json:"workloadIdentityProvider,omitempty"`
+			} `json:"workloadGrantConfig"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -131503,11 +133202,21 @@ func ParseGetInternalMcpCatalogItemResponse(rsp *http.Response) (*GetInternalMcp
 				Level GetInternalMcpCatalogItem200JSONResponseBodyTeamsLevel `json:"level"`
 				Name  string                                                 `json:"name"`
 			} `json:"teams"`
-			ToolCount  *int                        `json:"toolCount,omitempty"`
-			ToolPrefix *string                     `json:"toolPrefix"`
-			UpdatedAt  time.Time                   `json:"updatedAt"`
-			UserConfig *map[string]UserConfigField `json:"userConfig"`
-			Version    *string                     `json:"version"`
+			ToolCount           *int                        `json:"toolCount,omitempty"`
+			ToolPrefix          *string                     `json:"toolPrefix"`
+			UpdatedAt           time.Time                   `json:"updatedAt"`
+			UserConfig          *map[string]UserConfigField `json:"userConfig"`
+			Version             *string                     `json:"version"`
+			WorkloadGrantConfig *struct {
+				AccessTokenScopes        *[]string `json:"accessTokenScopes,omitempty"`
+				Audience                 *string   `json:"audience,omitempty"`
+				AuthorizationServer      *string   `json:"authorizationServer,omitempty"`
+				Scopes                   *[]string `json:"scopes,omitempty"`
+				WorkloadIdentityProvider *struct {
+					SubjectTokenAudience *string `json:"subjectTokenAudience,omitempty"`
+					TokenEndpoint        string  `json:"tokenEndpoint"`
+				} `json:"workloadIdentityProvider,omitempty"`
+			} `json:"workloadGrantConfig"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -131755,10 +133464,20 @@ func ParseUpdateInternalMcpCatalogItemResponse(rsp *http.Response) (*UpdateInter
 				Level UpdateInternalMcpCatalogItem200JSONResponseBodyTeamsLevel `json:"level"`
 				Name  string                                                    `json:"name"`
 			} `json:"teams"`
-			ToolPrefix *string                     `json:"toolPrefix"`
-			UpdatedAt  time.Time                   `json:"updatedAt"`
-			UserConfig *map[string]UserConfigField `json:"userConfig"`
-			Version    *string                     `json:"version"`
+			ToolPrefix          *string                     `json:"toolPrefix"`
+			UpdatedAt           time.Time                   `json:"updatedAt"`
+			UserConfig          *map[string]UserConfigField `json:"userConfig"`
+			Version             *string                     `json:"version"`
+			WorkloadGrantConfig *struct {
+				AccessTokenScopes        *[]string `json:"accessTokenScopes,omitempty"`
+				Audience                 *string   `json:"audience,omitempty"`
+				AuthorizationServer      *string   `json:"authorizationServer,omitempty"`
+				Scopes                   *[]string `json:"scopes,omitempty"`
+				WorkloadIdentityProvider *struct {
+					SubjectTokenAudience *string `json:"subjectTokenAudience,omitempty"`
+					TokenEndpoint        string  `json:"tokenEndpoint"`
+				} `json:"workloadIdentityProvider,omitempty"`
+			} `json:"workloadGrantConfig"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -137567,16 +139286,19 @@ func ParseGetOauthClientFederatedCredentialsResponse(rsp *http.Response) (*GetOa
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest []struct {
-			Audience        string             `json:"audience"`
-			ClaimConditions map[string]string  `json:"claimConditions"`
-			CreatedAt       time.Time          `json:"createdAt"`
-			Id              openapi_types.UUID `json:"id"`
-			Issuer          string             `json:"issuer"`
-			LastUsedAt      *time.Time         `json:"lastUsedAt"`
-			Name            string             `json:"name"`
-			OauthClientId   string             `json:"oauthClientId"`
-			Subject         string             `json:"subject"`
-			UpdatedAt       time.Time          `json:"updatedAt"`
+			Admits          GetOauthClientFederatedCredentials200JSONResponseBodyAdmits `json:"admits"`
+			AgentCount      int                                                         `json:"agentCount"`
+			Audience        *string                                                     `json:"audience"`
+			ClaimConditions map[string]string                                           `json:"claimConditions"`
+			CreatedAt       time.Time                                                   `json:"createdAt"`
+			Id              openapi_types.UUID                                          `json:"id"`
+			Issuer          string                                                      `json:"issuer"`
+			LastUsedAt      *time.Time                                                  `json:"lastUsedAt"`
+			Name            string                                                      `json:"name"`
+			OauthClientId   string                                                      `json:"oauthClientId"`
+			ProviderId      openapi_types.UUID                                          `json:"providerId"`
+			Subject         *string                                                     `json:"subject"`
+			UpdatedAt       time.Time                                                   `json:"updatedAt"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -137683,16 +139405,19 @@ func ParseCreateOauthClientFederatedCredentialResponse(rsp *http.Response) (*Cre
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			Audience        string             `json:"audience"`
-			ClaimConditions map[string]string  `json:"claimConditions"`
-			CreatedAt       time.Time          `json:"createdAt"`
-			Id              openapi_types.UUID `json:"id"`
-			Issuer          string             `json:"issuer"`
-			LastUsedAt      *time.Time         `json:"lastUsedAt"`
-			Name            string             `json:"name"`
-			OauthClientId   string             `json:"oauthClientId"`
-			Subject         string             `json:"subject"`
-			UpdatedAt       time.Time          `json:"updatedAt"`
+			Admits          CreateOauthClientFederatedCredential200JSONResponseBodyAdmits `json:"admits"`
+			AgentCount      int                                                           `json:"agentCount"`
+			Audience        *string                                                       `json:"audience"`
+			ClaimConditions map[string]string                                             `json:"claimConditions"`
+			CreatedAt       time.Time                                                     `json:"createdAt"`
+			Id              openapi_types.UUID                                            `json:"id"`
+			Issuer          string                                                        `json:"issuer"`
+			LastUsedAt      *time.Time                                                    `json:"lastUsedAt"`
+			Name            string                                                        `json:"name"`
+			OauthClientId   string                                                        `json:"oauthClientId"`
+			ProviderId      openapi_types.UUID                                            `json:"providerId"`
+			Subject         *string                                                       `json:"subject"`
+			UpdatedAt       time.Time                                                     `json:"updatedAt"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -137906,16 +139631,19 @@ func ParseUpdateOauthClientFederatedCredentialResponse(rsp *http.Response) (*Upd
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			Audience        string             `json:"audience"`
-			ClaimConditions map[string]string  `json:"claimConditions"`
-			CreatedAt       time.Time          `json:"createdAt"`
-			Id              openapi_types.UUID `json:"id"`
-			Issuer          string             `json:"issuer"`
-			LastUsedAt      *time.Time         `json:"lastUsedAt"`
-			Name            string             `json:"name"`
-			OauthClientId   string             `json:"oauthClientId"`
-			Subject         string             `json:"subject"`
-			UpdatedAt       time.Time          `json:"updatedAt"`
+			Admits          UpdateOauthClientFederatedCredential200JSONResponseBodyAdmits `json:"admits"`
+			AgentCount      int                                                           `json:"agentCount"`
+			Audience        *string                                                       `json:"audience"`
+			ClaimConditions map[string]string                                             `json:"claimConditions"`
+			CreatedAt       time.Time                                                     `json:"createdAt"`
+			Id              openapi_types.UUID                                            `json:"id"`
+			Issuer          string                                                        `json:"issuer"`
+			LastUsedAt      *time.Time                                                    `json:"lastUsedAt"`
+			Name            string                                                        `json:"name"`
+			OauthClientId   string                                                        `json:"oauthClientId"`
+			ProviderId      openapi_types.UUID                                            `json:"providerId"`
+			Subject         *string                                                       `json:"subject"`
+			UpdatedAt       time.Time                                                     `json:"updatedAt"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -146215,8 +147943,16 @@ func ParseCreateServiceAccountResponse(rsp *http.Response) (*CreateServiceAccoun
 				Value   string              `json:"value"`
 				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 			} `json:"labels"`
-			LastUsedAt      *time.Time `json:"lastUsedAt"`
-			Name            string     `json:"name"`
+			LastUsedAt *time.Time `json:"lastUsedAt"`
+			Name       string     `json:"name"`
+			OnBehalfOf *struct {
+				AgentIds      []string                                                         `json:"agentIds"`
+				ApprovedAt    *time.Time                                                       `json:"approvedAt"`
+				PausedReasons []CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons `json:"pausedReasons"`
+				Status        CreateServiceAccount200JSONResponseBodyOnBehalfOfStatus          `json:"status"`
+				UserId        string                                                           `json:"userId"`
+				UserName      *string                                                          `json:"userName"`
+			} `json:"onBehalfOf,omitempty"`
 			OrganizationId  string     `json:"organizationId"`
 			Role            string     `json:"role"`
 			SoonestExpiryAt *time.Time `json:"soonestExpiryAt"`
@@ -146464,8 +148200,16 @@ func ParseGetServiceAccountResponse(rsp *http.Response) (*GetServiceAccountRespo
 				Value   string              `json:"value"`
 				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 			} `json:"labels"`
-			LastUsedAt      *time.Time `json:"lastUsedAt"`
-			Name            string     `json:"name"`
+			LastUsedAt *time.Time `json:"lastUsedAt"`
+			Name       string     `json:"name"`
+			OnBehalfOf *struct {
+				AgentIds      []string                                                      `json:"agentIds"`
+				ApprovedAt    *time.Time                                                    `json:"approvedAt"`
+				PausedReasons []GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons `json:"pausedReasons"`
+				Status        GetServiceAccount200JSONResponseBodyOnBehalfOfStatus          `json:"status"`
+				UserId        string                                                        `json:"userId"`
+				UserName      *string                                                       `json:"userName"`
+			} `json:"onBehalfOf,omitempty"`
 			OrganizationId  string     `json:"organizationId"`
 			Role            string     `json:"role"`
 			SoonestExpiryAt *time.Time `json:"soonestExpiryAt"`
@@ -146606,8 +148350,16 @@ func ParseUpdateServiceAccountResponse(rsp *http.Response) (*UpdateServiceAccoun
 				Value   string              `json:"value"`
 				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
 			} `json:"labels"`
-			LastUsedAt      *time.Time `json:"lastUsedAt"`
-			Name            string     `json:"name"`
+			LastUsedAt *time.Time `json:"lastUsedAt"`
+			Name       string     `json:"name"`
+			OnBehalfOf *struct {
+				AgentIds      []string                                                         `json:"agentIds"`
+				ApprovedAt    *time.Time                                                       `json:"approvedAt"`
+				PausedReasons []UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons `json:"pausedReasons"`
+				Status        UpdateServiceAccount200JSONResponseBodyOnBehalfOfStatus          `json:"status"`
+				UserId        string                                                           `json:"userId"`
+				UserName      *string                                                          `json:"userName"`
+			} `json:"onBehalfOf,omitempty"`
 			OrganizationId  string     `json:"organizationId"`
 			Role            string     `json:"role"`
 			SoonestExpiryAt *time.Time `json:"soonestExpiryAt"`
@@ -146736,6 +148488,7 @@ func ParseGetServiceAccountFederatedCredentialsResponse(rsp *http.Response) (*Ge
 			Issuer           string             `json:"issuer"`
 			LastUsedAt       *time.Time         `json:"lastUsedAt"`
 			Name             string             `json:"name"`
+			ProviderId       openapi_types.UUID `json:"providerId"`
 			ServiceAccountId openapi_types.UUID `json:"serviceAccountId"`
 			Subject          string             `json:"subject"`
 			UpdatedAt        time.Time          `json:"updatedAt"`
@@ -146852,6 +148605,7 @@ func ParseCreateServiceAccountFederatedCredentialResponse(rsp *http.Response) (*
 			Issuer           string             `json:"issuer"`
 			LastUsedAt       *time.Time         `json:"lastUsedAt"`
 			Name             string             `json:"name"`
+			ProviderId       openapi_types.UUID `json:"providerId"`
 			ServiceAccountId openapi_types.UUID `json:"serviceAccountId"`
 			Subject          string             `json:"subject"`
 			UpdatedAt        time.Time          `json:"updatedAt"`
@@ -147075,6 +148829,7 @@ func ParseUpdateServiceAccountFederatedCredentialResponse(rsp *http.Response) (*
 			Issuer           string             `json:"issuer"`
 			LastUsedAt       *time.Time         `json:"lastUsedAt"`
 			Name             string             `json:"name"`
+			ProviderId       openapi_types.UUID `json:"providerId"`
 			ServiceAccountId openapi_types.UUID `json:"serviceAccountId"`
 			Subject          string             `json:"subject"`
 			UpdatedAt        time.Time          `json:"updatedAt"`
@@ -151264,6 +153019,476 @@ func ParseGetToolsWithAssignmentsResponse(rsp *http.Response) (*GetToolsWithAssi
 				InternalCode *string                                             `json:"internal_code,omitempty"`
 				Message      string                                              `json:"message"`
 				Type         GetToolsWithAssignments500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateWorkloadIdentityProviderResponse parses an HTTP response from a CreateWorkloadIdentityProviderWithResponse call
+func ParseCreateWorkloadIdentityProviderResponse(rsp *http.Response) (*CreateWorkloadIdentityProviderResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateWorkloadIdentityProviderResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			CreatedAt time.Time          `json:"createdAt"`
+			Id        openapi_types.UUID `json:"id"`
+			Issuer    string             `json:"issuer"`
+			Jwks      *struct {
+				Keys []map[string]interface{} `json:"keys"`
+			} `json:"jwks"`
+			JwksUrl   *string                                                    `json:"jwksUrl"`
+			KeySource CreateWorkloadIdentityProvider200JSONResponseBodyKeySource `json:"keySource"`
+			Name      string                                                     `json:"name"`
+			TrustedBy []struct {
+				Id   string                                                         `json:"id"`
+				Kind CreateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind `json:"kind"`
+				Name string                                                         `json:"name"`
+			} `json:"trustedBy"`
+			UpdatedAt time.Time `json:"updatedAt"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         CreateWorkloadIdentityProvider400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         CreateWorkloadIdentityProvider401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]interface{}                                    `json:"details,omitempty"`
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         CreateWorkloadIdentityProvider403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         CreateWorkloadIdentityProvider404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         CreateWorkloadIdentityProvider409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         CreateWorkloadIdentityProvider500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteWorkloadIdentityProviderResponse parses an HTTP response from a DeleteWorkloadIdentityProviderWithResponse call
+func ParseDeleteWorkloadIdentityProviderResponse(rsp *http.Response) (*DeleteWorkloadIdentityProviderResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteWorkloadIdentityProviderResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Success bool `json:"success"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         DeleteWorkloadIdentityProvider400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         DeleteWorkloadIdentityProvider401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]interface{}                                    `json:"details,omitempty"`
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         DeleteWorkloadIdentityProvider403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         DeleteWorkloadIdentityProvider404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         DeleteWorkloadIdentityProvider409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         DeleteWorkloadIdentityProvider500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWorkloadIdentityProviderResponse parses an HTTP response from a GetWorkloadIdentityProviderWithResponse call
+func ParseGetWorkloadIdentityProviderResponse(rsp *http.Response) (*GetWorkloadIdentityProviderResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWorkloadIdentityProviderResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			CreatedAt time.Time          `json:"createdAt"`
+			Id        openapi_types.UUID `json:"id"`
+			Issuer    string             `json:"issuer"`
+			Jwks      *struct {
+				Keys []map[string]interface{} `json:"keys"`
+			} `json:"jwks"`
+			JwksUrl   *string                                                 `json:"jwksUrl"`
+			KeySource GetWorkloadIdentityProvider200JSONResponseBodyKeySource `json:"keySource"`
+			Name      string                                                  `json:"name"`
+			TrustedBy []struct {
+				Id   string                                                      `json:"id"`
+				Kind GetWorkloadIdentityProvider200JSONResponseBodyTrustedByKind `json:"kind"`
+				Name string                                                      `json:"name"`
+			} `json:"trustedBy"`
+			UpdatedAt time.Time `json:"updatedAt"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                 `json:"internal_code,omitempty"`
+				Message      string                                                  `json:"message"`
+				Type         GetWorkloadIdentityProvider400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                 `json:"internal_code,omitempty"`
+				Message      string                                                  `json:"message"`
+				Type         GetWorkloadIdentityProvider401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]interface{}                                 `json:"details,omitempty"`
+				InternalCode *string                                                 `json:"internal_code,omitempty"`
+				Message      string                                                  `json:"message"`
+				Type         GetWorkloadIdentityProvider403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                 `json:"internal_code,omitempty"`
+				Message      string                                                  `json:"message"`
+				Type         GetWorkloadIdentityProvider404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                 `json:"internal_code,omitempty"`
+				Message      string                                                  `json:"message"`
+				Type         GetWorkloadIdentityProvider409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                 `json:"internal_code,omitempty"`
+				Message      string                                                  `json:"message"`
+				Type         GetWorkloadIdentityProvider500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateWorkloadIdentityProviderResponse parses an HTTP response from a UpdateWorkloadIdentityProviderWithResponse call
+func ParseUpdateWorkloadIdentityProviderResponse(rsp *http.Response) (*UpdateWorkloadIdentityProviderResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateWorkloadIdentityProviderResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			CreatedAt time.Time          `json:"createdAt"`
+			Id        openapi_types.UUID `json:"id"`
+			Issuer    string             `json:"issuer"`
+			Jwks      *struct {
+				Keys []map[string]interface{} `json:"keys"`
+			} `json:"jwks"`
+			JwksUrl   *string                                                    `json:"jwksUrl"`
+			KeySource UpdateWorkloadIdentityProvider200JSONResponseBodyKeySource `json:"keySource"`
+			Name      string                                                     `json:"name"`
+			TrustedBy []struct {
+				Id   string                                                         `json:"id"`
+				Kind UpdateWorkloadIdentityProvider200JSONResponseBodyTrustedByKind `json:"kind"`
+				Name string                                                         `json:"name"`
+			} `json:"trustedBy"`
+			UpdatedAt time.Time `json:"updatedAt"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         UpdateWorkloadIdentityProvider400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         UpdateWorkloadIdentityProvider401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]interface{}                                    `json:"details,omitempty"`
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         UpdateWorkloadIdentityProvider403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         UpdateWorkloadIdentityProvider404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         UpdateWorkloadIdentityProvider409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                                    `json:"internal_code,omitempty"`
+				Message      string                                                     `json:"message"`
+				Type         UpdateWorkloadIdentityProvider500JSONResponseBodyErrorType `json:"type"`
 			} `json:"error"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {

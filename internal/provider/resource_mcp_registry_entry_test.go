@@ -217,6 +217,63 @@ resource "archestra_mcp_registry_entry" "test_remote_aws_iam" {
 	})
 }
 
+func TestAccMcpRegistryCatalogItemResourceRemoteWithWorkloadGrant(t *testing.T) {
+	if os.Getenv("TF_ACC") != "" && !testAccAPIVersionAtLeast(t, "1.6.0-rc.5") {
+		t.Skip("Workload Authorization Grant sign-in requires API 1.6.0-rc.5")
+	}
+	const name = "archestra_mcp_registry_entry.test_remote_wag"
+	config := func(grant string) string {
+		return fmt.Sprintf(`
+resource "archestra_mcp_registry_entry" "test_remote_wag" {
+  name        = "test-remote-wag"
+  description = "Test remote MCP server behind a Workload Authorization Grant"
+
+  remote_config = {
+    url = "https://gateway.example.com/mcp"
+  }
+%s
+}
+`, grant)
+	}
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: config(`
+  workload_grant_config = {}`),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(name, tfjsonpath.New("workload_grant_config").AtMapKey("scopes"), knownvalue.Null()),
+					statecheck.ExpectKnownValue(name, tfjsonpath.New("workload_grant_config").AtMapKey("workload_identity_provider"), knownvalue.Null()),
+				},
+			},
+			{
+				Config: config(`
+  workload_grant_config = {
+    scopes               = ["tickets:read", "tickets:write"]
+    access_token_scopes  = ["tickets:read"]
+    authorization_server = "https://auth.example.com"
+    workload_identity_provider = {
+      token_endpoint = "https://idp.example.com/token"
+    }
+  }`),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(name, tfjsonpath.New("workload_grant_config").AtMapKey("scopes"), knownvalue.ListExact([]knownvalue.Check{knownvalue.StringExact("tickets:read"), knownvalue.StringExact("tickets:write")})),
+					statecheck.ExpectKnownValue(name, tfjsonpath.New("workload_grant_config").AtMapKey("workload_identity_provider").AtMapKey("token_endpoint"), knownvalue.StringExact("https://idp.example.com/token")),
+					statecheck.ExpectKnownValue(name, tfjsonpath.New("workload_grant_config").AtMapKey("audience"), knownvalue.Null()),
+				},
+			},
+			{
+				// Removing the attribute clears the sign-in.
+				Config: config(""),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(name, tfjsonpath.New("workload_grant_config"), knownvalue.Null()),
+				},
+			},
+		},
+	})
+}
+
 func TestAccMcpRegistryCatalogItemResourceRemoteWithOAuth(t *testing.T) {
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
