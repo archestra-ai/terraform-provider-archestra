@@ -3,12 +3,12 @@
 page_title: "archestra_blob_provider Resource - archestra"
 subcategory: ""
 description: |-
-  Object storage destination that features such as cost exports write files to. Set exactly one of s3, gcs or azure_blob. By default the API writes and deletes a small test object before saving; set skip_connection_test to save without it.
+  Storage destination that features such as cost exports and file storage write files to. Set exactly one of s3, gcs, azure_blob or filesystem. By default the API writes and deletes a small test object before saving; set skip_connection_test to save without it.
 ---
 
 # archestra_blob_provider (Resource)
 
-Object storage destination that features such as cost exports write files to. Set exactly one of `s3`, `gcs` or `azure_blob`. By default the API writes and deletes a small test object before saving; set `skip_connection_test` to save without it.
+Storage destination that features such as cost exports and file storage write files to. Set exactly one of `s3`, `gcs`, `azure_blob` or `filesystem`. By default the API writes and deletes a small test object before saving; set `skip_connection_test` to save without it.
 
 ## Example Usage
 
@@ -40,6 +40,16 @@ resource "archestra_blob_provider" "gcs" {
   }
 }
 
+# A folder on the volume mounted into the Archestra pods. Each organization
+# writes in its own directory there, so only the folder inside it is chosen.
+resource "archestra_blob_provider" "files" {
+  name = "Uploaded files"
+
+  filesystem = {
+    key_prefix = "uploads"
+  }
+}
+
 variable "gcs_service_account_key" {
   type      = string
   sensitive = true
@@ -57,6 +67,7 @@ variable "gcs_service_account_key" {
 
 - `azure_blob` (Attributes) Azure Blob Storage. (see [below for nested schema](#nestedatt--azure_blob))
 - `credentials` (Map of String, Sensitive) Write-only static credentials for the auth method: `accessKeyId`, `secretAccessKey` and optional `sessionToken` (S3 `access_key`); `serviceAccountKey` (GCS `service_account_key`); `clientSecret`, `accountKey` or `sasToken` (Azure). The API never returns them, so Terraform cannot detect out-of-band changes; removing the attribute clears the stored credentials.
+- `filesystem` (Attributes) A folder on the volume mounted into the Archestra pods at `/data/archestra_results`. Each organization writes in its own directory on the volume. Needs no credentials. (see [below for nested schema](#nestedatt--filesystem))
 - `gcs` (Attributes) Google Cloud Storage. (see [below for nested schema](#nestedatt--gcs))
 - `s3` (Attributes) Amazon S3 or an S3-compatible store. (see [below for nested schema](#nestedatt--s3))
 - `skip_connection_test` (Boolean) Save without first writing and deleting a test object. Applies to every create and update while set.
@@ -65,7 +76,7 @@ variable "gcs_service_account_key" {
 
 - `has_credentials` (Boolean) Whether static credentials are stored for this provider.
 - `id` (String) Blob provider UUID.
-- `type` (String) Provider type: `s3`, `gcs` or `azure_blob`, from the block you set.
+- `type` (String) Provider type: `s3`, `gcs`, `azure_blob` or `filesystem`, from the block you set.
 
 <a id="nestedatt--azure_blob"></a>
 ### Nested Schema for `azure_blob`
@@ -82,6 +93,18 @@ Optional:
 - `endpoint` (String) Blob service endpoint for sovereign clouds or Azurite; omit for `https://<account_name>.blob.core.windows.net`.
 - `key_prefix` (String) Key prefix inside the bucket that every object is written under, without leading or trailing `/`.
 - `tenant_id` (String) Entra tenant ID. Required for, and only allowed with, `service_principal`.
+
+
+<a id="nestedatt--filesystem"></a>
+### Nested Schema for `filesystem`
+
+Optional:
+
+- `key_prefix` (String) Folder files are written under, without leading or trailing `/`; empty writes at the top of the organization's directory.
+
+Read-Only:
+
+- `scope` (String) Where `key_prefix` is resolved: `organization` (inside the organization's directory) or `volume` (the top of the volume, used only by the provider Archestra creates from the deployment's file storage variables).
 
 
 <a id="nestedatt--gcs"></a>

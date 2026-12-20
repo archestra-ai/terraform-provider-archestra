@@ -53,6 +53,7 @@ type MCPServerRegistryResourceModel struct {
 	DeploymentName                types.String              `tfsdk:"deployment_name"`
 	DynamicConnectionMcpServerID  types.String              `tfsdk:"dynamic_connection_mcp_server_id"`
 	EnvironmentID                 types.String              `tfsdk:"environment_id"`
+	SharedEnvironmentIDs          types.Set                 `tfsdk:"shared_environment_ids"`
 	CatalogReinstallRequired      types.Bool                `tfsdk:"catalog_reinstall_required"`
 	Multitenant                   types.Bool                `tfsdk:"multitenant"`
 	ToolPrefix                    types.String              `tfsdk:"tool_prefix"`

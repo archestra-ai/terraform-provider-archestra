@@ -100,6 +100,7 @@ type OrganizationSettingsResourceModel struct {
 	NewAppsLockedByDefault                   types.Bool           `tfsdk:"new_apps_locked_by_default"`
 	AllowUnauthenticatedLlmProxyRequests     types.Bool           `tfsdk:"allow_unauthenticated_llm_proxy_requests"`
 	BlockUnpricedModels                      types.Bool           `tfsdk:"block_unpriced_models"`
+	FileStorageBlobProviderID                types.String         `tfsdk:"file_storage_blob_provider_id"`
 	IacManagedLabel                          types.Object         `tfsdk:"iac_managed_label"`
 	ID                                       types.String         `tfsdk:"id"`
 	Font                                     types.String         `tfsdk:"font"`

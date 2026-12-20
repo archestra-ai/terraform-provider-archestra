@@ -342,7 +342,15 @@ resource "archestra_agent" "test" {
   ]
 }
 
+# The replacement below needs a project of its own: one the platform creates
+# for a schedule outlives it, so re-creating the schedule would collide with it.
+resource "archestra_project" "test" {
+  name             = "schedule-as-service-account"
+  default_agent_id = archestra_agent.test.id
+}
+
 resource "archestra_schedule" "test" {
+  project_id         = archestra_project.test.id
   name               = "schedule-as-service-account"
   agent_id           = archestra_agent.test.id
   service_account_id = archestra_service_account.%s.id

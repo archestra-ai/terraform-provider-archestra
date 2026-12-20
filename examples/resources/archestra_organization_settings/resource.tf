@@ -5,6 +5,7 @@
 #   archestra_agent.support                 (used by default_agent_id)
 #   archestra_environment.production        (default environment)
 #   archestra_team.engineering              (default agent access)
+#   archestra_blob_provider.files           (file storage)
 #   data.archestra_model.annotator          (guardrails annotator model)
 #
 # See examples/resources/archestra_model_provider/ and
@@ -37,6 +38,11 @@ resource "archestra_organization_settings" "main" {
   chat_error_support_message = "Something went wrong. Email support@acme.com."
   slim_chat_error_ui         = false
   allow_chat_file_uploads    = true
+
+  # --- File storage ---
+  # Where new uploaded, agent-saved, knowledge base and room files are written.
+  # "" stores them in the database; files already stored stay where they are.
+  file_storage_blob_provider_id = archestra_blob_provider.files.id
 
   # --- Lock objects managed as code ---
   # Objects with this label are read-only in the app; only a service account,

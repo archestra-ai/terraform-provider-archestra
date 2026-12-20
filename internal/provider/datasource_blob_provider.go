@@ -35,7 +35,7 @@ func (d *BlobProviderDataSource) Schema(_ context.Context, _ datasource.SchemaRe
 		Attributes: map[string]schema.Attribute{
 			"name":            schema.StringAttribute{Required: true, MarkdownDescription: "Blob provider name."},
 			"id":              schema.StringAttribute{Computed: true, MarkdownDescription: "Blob provider UUID."},
-			"type":            schema.StringAttribute{Computed: true, MarkdownDescription: "Provider type: `s3`, `gcs` or `azure_blob`."},
+			"type":            schema.StringAttribute{Computed: true, MarkdownDescription: "Provider type: `s3`, `gcs`, `azure_blob` or `filesystem`."},
 			"has_credentials": schema.BoolAttribute{Computed: true, MarkdownDescription: "Whether static credentials are stored for this provider."},
 		},
 	}

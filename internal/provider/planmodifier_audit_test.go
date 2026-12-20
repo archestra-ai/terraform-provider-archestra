@@ -64,6 +64,7 @@ var useStateForUnknownAllowlist = map[string]map[string]string{
 	"archestra_mcp_registry_entry": { //nolint:gosec // G101 false-positive — nested keys are schema attribute names.
 		"multitenant":            "Immutable creation selector; omission preserves the observed mode so metadata updates do not replace an existing catalog item.",
 		"permissions":            "Omission leaves direct sharing unmanaged; explicit empty clears additional grants while preserving ownership.",
+		"shared_environment_ids": "Omission leaves environment sharing unmanaged; an explicit empty set stops sharing.",
 		"client_secret_id":       "computed when the backend stores inline credentials for an inline `oauth_config.client_secret`; sticky once issued so removing the inline secret doesn't accidentally drop the stored reference.",
 		"local_config_secret_id": "computed when the backend stores inline credentials for inline `local_config` env values; sticky once issued so removing the inline values doesn't accidentally drop the stored reference.",
 	},
@@ -138,6 +139,7 @@ var useStateForUnknownAllowlist = map[string]map[string]string{
 		"new_apps_locked_by_default",
 		"allow_unauthenticated_llm_proxy_requests",
 		"block_unpriced_models",
+		"file_storage_blob_provider_id",
 
 		"connection_base_urls",
 		// Documented contract: omitting one of these fields is sticky —

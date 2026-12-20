@@ -24,7 +24,7 @@ func ConfigureResources(p *ujconfig.Provider) {
 	})
 
 	p.AddResourceConfigurator("archestra_organization_settings", func(r *ujconfig.Resource) {
-		r.LateInitializer.IgnoredFields = append(r.LateInitializer.IgnoredFields, "environment_defaults", "default_user_limits", "default_permissions", "log_archive_blob_provider_id")
+		r.LateInitializer.IgnoredFields = append(r.LateInitializer.IgnoredFields, "environment_defaults", "default_user_limits", "default_permissions", "log_archive_blob_provider_id", "file_storage_blob_provider_id")
 		for _, name := range []string{"agents", "mcp_gateways", "mcp_registry", "apps", "knowledge_connectors"} {
 			r.References["environment_defaults."+name] = ujconfig.Reference{TerraformName: "archestra_environment"}
 		}
@@ -214,6 +214,7 @@ func ConfigureResources(p *ujconfig.Provider) {
 	p.AddResourceConfigurator("archestra_mcp_registry_entry", func(r *ujconfig.Resource) {
 		r.ShortGroup = mcpGroup
 		r.Kind = "RegistryEntry"
+		r.LateInitializer.IgnoredFields = append(r.LateInitializer.IgnoredFields, "shared_environment_ids")
 	})
 	p.AddResourceConfigurator("archestra_agent_runtime_tiers", func(r *ujconfig.Resource) {
 		r.ShortGroup = agentGroup
@@ -280,6 +281,7 @@ func configureAdditionalRelationships(p *ujconfig.Provider) {
 		"archestra_mcp_registry_entry": {
 			"environment_id": "archestra_environment", "dynamic_connection_mcp_server_id": "archestra_mcp_server",
 			"enterprise_managed_config.identity_provider_id": "archestra_identity_provider",
+			"shared_environment_ids":                         "archestra_environment",
 		},
 		"archestra_mcp_server":   {"team_id": "archestra_team"},
 		"archestra_oauth_client": {"model_pool_ids": "archestra_model_pool", "auto_router_ids": "archestra_auto_router"},
@@ -291,6 +293,7 @@ func configureAdditionalRelationships(p *ujconfig.Provider) {
 			"embedding_chat_api_key_id": "archestra_model_provider", "ocr_chat_api_key_id": "archestra_model_provider", "reranker_chat_api_key_id": "archestra_model_provider",
 			"connection_default_mcp_gateway_id": "archestra_mcp_gateway",
 			"log_archive_blob_provider_id":      "archestra_blob_provider",
+			"file_storage_blob_provider_id":     "archestra_blob_provider",
 		},
 	} {
 		p.AddResourceConfigurator(owner, func(r *ujconfig.Resource) {

@@ -36,6 +36,7 @@ var catalogItemAttrSpec = []AttrSpec{
 	initialGrantsAttrSpec,
 	catalogDesktopConfigAttrSpec,
 	{TFName: "environment_id", JSONName: "environmentId", Kind: Scalar},
+	{TFName: "shared_environment_ids", JSONName: "sharedEnvironmentIds", Kind: Set, OmitOnNull: true},
 	{TFName: "multitenant", JSONName: "multitenant", Kind: Scalar, OmitOnNull: true},
 	{TFName: "cloned_from", JSONName: "clonedFrom", Kind: Scalar, OmitOnNull: true, CreateOnly: true},
 	{TFName: "dynamic_connection_mcp_server_id", JSONName: "dynamicConnectionMcpServerId", Kind: Scalar},

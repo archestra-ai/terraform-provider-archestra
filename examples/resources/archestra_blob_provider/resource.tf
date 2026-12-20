@@ -25,6 +25,16 @@ resource "archestra_blob_provider" "gcs" {
   }
 }
 
+# A folder on the volume mounted into the Archestra pods. Each organization
+# writes in its own directory there, so only the folder inside it is chosen.
+resource "archestra_blob_provider" "files" {
+  name = "Uploaded files"
+
+  filesystem = {
+    key_prefix = "uploads"
+  }
+}
+
 variable "gcs_service_account_key" {
   type      = string
   sensitive = true

@@ -74,6 +74,7 @@ func currentOrganizationAttributes() map[string]schema.Attribute {
 		"new_apps_disabled_by_default":                 schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether new apps start disabled."},
 		"new_apps_locked_by_default":                   schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether new apps start locked."},
 		"allow_unauthenticated_llm_proxy_requests":     schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether the LLM proxy accepts requests without an Archestra credential."},
+		"file_storage_blob_provider_id":                schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, Validators: []validator.String{stringvalidator.RegexMatches(logArchiveBlobProviderRegexp, "Use a lowercase canonical UUID, or \"\" to store files in the database.")}, MarkdownDescription: "UUID of the `archestra_blob_provider` that new uploaded, agent-saved, knowledge base and room files are written to; `\"\"` stores them in the database. Files already stored stay where they are."},
 		"block_unpriced_models":                        schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether the LLM proxy refuses requests to models that have no price."},
 	}
 }
@@ -100,6 +101,7 @@ func currentOrganizationSpecs(domain string) []AttrSpec {
 			{TFName: "new_apps_locked_by_default", JSONName: "newAppsLockedByDefault", Kind: Scalar},
 			{TFName: "allow_unauthenticated_llm_proxy_requests", JSONName: "allowUnauthenticatedLlmProxyRequests", Kind: Scalar},
 			{TFName: "block_unpriced_models", JSONName: "blockUnpricedModels", Kind: Scalar, OmitOnNull: true},
+			{TFName: "file_storage_blob_provider_id", JSONName: "fileStorageBlobProviderId", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
 		}
 	case "knowledge-settings":
 		return []AttrSpec{
@@ -737,6 +739,29 @@ func flattenCurrentOrganizationSettings(data *OrganizationSettingsResourceModel,
 		}
 		data.BlockUnpricedModels = types.BoolPointerValue(value)
 	}
+	// The database, stored as null, reads as "" so it can be configured and
+	// compared; a release without the setting leaves it null.
+	if raw, ok := values["fileStorageBlobProviderId"]; ok {
+		var value *string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			diags.AddError("Invalid Organization Response", "Unexpected type for fileStorageBlobProviderId.")
+			return
+		}
+		if value == nil {
+			value = new(string)
+		}
+		data.FileStorageBlobProviderID = types.StringPointerValue(value)
+	} else {
+		data.FileStorageBlobProviderID = types.StringNull()
+	}
+}
+
+// emptyStringAsNull sends "" as null, for IDs where null selects the default.
+func emptyStringAsNull(value any) any {
+	if value == "" {
+		return nil
+	}
+	return value
 }
 
 func normalizedOrganizationJSON(raw json.RawMessage) (jsontypes.Normalized, error) {
