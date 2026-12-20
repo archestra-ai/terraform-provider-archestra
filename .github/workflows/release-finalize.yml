@@ -40,9 +40,13 @@ jobs:
       contents: write # Read draft releases.
       actions: write # Read the release run; the sweep dispatches this workflow.
       attestations: read # Verify the published package's attestation.
-    uses: archestra-ai/.github/.github/workflows/release-finalize.yml@4bdcab608c379908ba10ad970a9b4c4ad73be342 # v1.50.0
+      id-token: write # The shared workflow mints the release App token through workload federation.
+    uses: archestra-ai/.github/.github/workflows/release-finalize.yml@e4b8b7cb0f96d4bc4b66bf76f0ce2d770402ce9b # v2.0.0
     with:
-      # Holds the archestra-releaser App's key; main only.
+      client-id: ${{ vars.ARCHESTRA_TF_PROVIDER_RELEASER_GITHUB_APP_CLIENT_ID }}
+      # Archestra TF Provider Releaser has no private key: its workload
+      # federation policy trusts this file on main. The environment keeps
+      # every other branch out.
       environment: releaser
       project: terraform-provider-archestra
       release-workflow: .github/workflows/release-please.yml
@@ -51,9 +55,6 @@ jobs:
       image-tag: v{version}
       # upload-release-assets.py uploads and publishes, after checking the signature.
       upload: false
-    secrets:
-      APP_ID: ${{ secrets.APP_ID }}
-      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
 
   upload-release:
     name: Upload release assets
@@ -61,13 +62,14 @@ jobs:
     if: ${{ needs.finalize.outputs.publish == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Holds the archestra-releaser App's key; main only.
+    # main only: Archestra TF Provider Releaser's federation policy trusts no other branch.
     environment:
       name: releaser
-      deployment: false # A secrets and branch gate; nothing is deployed.
+      deployment: false # A branch gate; nothing is deployed.
     permissions:
       actions: read # Download the release run's files.
       contents: write # Upload the release assets and publish the release.
+      id-token: write # Mints the publisher token through workload federation.
     outputs:
       package_digest: ${{ steps.request.outputs.package_digest }}
     steps:
@@ -78,13 +80,12 @@ jobs:
 
       - name: Generate a publisher token
         id: publisher-token
-        uses: archestra-ai/.github/actions/github-app-token@v1.50.0
+        uses: archestra-ai/.github/actions/github-app-token@v1.54.0
         with:
+          client-id: ${{ vars.ARCHESTRA_TF_PROVIDER_RELEASER_GITHUB_APP_CLIENT_ID }}
           owner: archestra-ai
           repositories: release-publisher
           permission-actions: read # Download the publisher run's signed files.
-          app-id: ${{ secrets.APP_ID }}
-          private-key: ${{ secrets.APP_PRIVATE_KEY }}
 
       - name: Download the release files and the signed assets
         id: request
