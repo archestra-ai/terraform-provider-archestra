@@ -105,6 +105,58 @@ func TestAccRuntimeCredentialResource_OrganizationValue(t *testing.T) {
 	})
 }
 
+// organization_value_wo never reaches plan or state: Terraform sends it on
+// create and again only when organization_value_wo_version changes.
+func TestAccRuntimeCredentialResource_OrganizationValueWriteOnly(t *testing.T) {
+	key := acctest.RandomWithPrefix("tf-acc-org-cred-wo")
+	configured := func(want bool) []statecheck.StateCheck {
+		return []statecheck.StateCheck{
+			statecheck.ExpectKnownValue("archestra_credential.org", tfjsonpath.New("organization_configured"), knownvalue.Bool(want)),
+			statecheck.ExpectKnownValue("archestra_credential.org", tfjsonpath.New("organization_value_wo"), knownvalue.Null()),
+		}
+	}
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t); testAccRequireAgentRuntimeEnabled(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{Config: testAccRuntimeCredentialOrgWriteOnlyConfig(key, "secret-one", "1"), ConfigStateChecks: configured(true)},
+			// Rotate by changing the version.
+			{Config: testAccRuntimeCredentialOrgWriteOnlyConfig(key, "secret-two", "2"), ConfigStateChecks: configured(true)},
+			// Removing both attributes disconnects the stored value.
+			{Config: testAccRuntimeCredentialOrgConfigNoValue(key), ConfigStateChecks: configured(false)},
+		},
+	})
+}
+
+func TestRuntimeCredentialOrganizationValueWriteOnlySchema(t *testing.T) {
+	var resp fwresource.SchemaResponse
+	(&RuntimeCredentialResource{}).Schema(context.Background(), fwresource.SchemaRequest{}, &resp)
+	value, ok := resp.Schema.Attributes["organization_value_wo"].(schema.StringAttribute)
+	if !ok {
+		t.Fatalf("organization_value_wo is not a string attribute: %T", resp.Schema.Attributes["organization_value_wo"])
+	}
+	if !value.WriteOnly || !value.Sensitive {
+		t.Fatalf("organization_value_wo must be write-only and sensitive, got write_only=%t sensitive=%t", value.WriteOnly, value.Sensitive)
+	}
+	version, ok := resp.Schema.Attributes["organization_value_wo_version"].(schema.StringAttribute)
+	if !ok || version.WriteOnly {
+		t.Fatalf("organization_value_wo_version must be a stored string attribute")
+	}
+}
+
+func testAccRuntimeCredentialOrgWriteOnlyConfig(key, value, version string) string {
+	return fmt.Sprintf(`
+resource "archestra_credential" "org" {
+  key                           = %q
+  name                          = "Org credential"
+  allow_personal                = false
+  allow_organization            = true
+  organization_value_wo         = %q
+  organization_value_wo_version = %q
+}
+`, key, value, version)
+}
+
 func testAccRuntimeCredentialConfig(key, name, description string) string {
 	return fmt.Sprintf(`
 resource "archestra_credential" "test" {
