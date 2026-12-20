@@ -9828,17 +9828,53 @@ func (e ListBlobProviders200JSONResponseBodyConfig2Type) Valid() bool {
 	}
 }
 
+// Defines values for ListBlobProviders200JSONResponseBodyConfig3Scope.
+const (
+	ListBlobProviders200JSONResponseBodyConfig3ScopeOrganization ListBlobProviders200JSONResponseBodyConfig3Scope = "organization"
+	ListBlobProviders200JSONResponseBodyConfig3ScopeVolume       ListBlobProviders200JSONResponseBodyConfig3Scope = "volume"
+)
+
+// Valid indicates whether the value is a known member of the ListBlobProviders200JSONResponseBodyConfig3Scope enum.
+func (e ListBlobProviders200JSONResponseBodyConfig3Scope) Valid() bool {
+	switch e {
+	case ListBlobProviders200JSONResponseBodyConfig3ScopeOrganization:
+		return true
+	case ListBlobProviders200JSONResponseBodyConfig3ScopeVolume:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListBlobProviders200JSONResponseBodyConfig3Type.
+const (
+	ListBlobProviders200JSONResponseBodyConfig3TypeFilesystem ListBlobProviders200JSONResponseBodyConfig3Type = "filesystem"
+)
+
+// Valid indicates whether the value is a known member of the ListBlobProviders200JSONResponseBodyConfig3Type enum.
+func (e ListBlobProviders200JSONResponseBodyConfig3Type) Valid() bool {
+	switch e {
+	case ListBlobProviders200JSONResponseBodyConfig3TypeFilesystem:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListBlobProviders200JSONResponseBodyType.
 const (
-	ListBlobProviders200JSONResponseBodyTypeAzureBlob ListBlobProviders200JSONResponseBodyType = "azure_blob"
-	ListBlobProviders200JSONResponseBodyTypeGcs       ListBlobProviders200JSONResponseBodyType = "gcs"
-	ListBlobProviders200JSONResponseBodyTypeS3        ListBlobProviders200JSONResponseBodyType = "s3"
+	ListBlobProviders200JSONResponseBodyTypeAzureBlob  ListBlobProviders200JSONResponseBodyType = "azure_blob"
+	ListBlobProviders200JSONResponseBodyTypeFilesystem ListBlobProviders200JSONResponseBodyType = "filesystem"
+	ListBlobProviders200JSONResponseBodyTypeGcs        ListBlobProviders200JSONResponseBodyType = "gcs"
+	ListBlobProviders200JSONResponseBodyTypeS3         ListBlobProviders200JSONResponseBodyType = "s3"
 )
 
 // Valid indicates whether the value is a known member of the ListBlobProviders200JSONResponseBodyType enum.
 func (e ListBlobProviders200JSONResponseBodyType) Valid() bool {
 	switch e {
 	case ListBlobProviders200JSONResponseBodyTypeAzureBlob:
+		return true
+	case ListBlobProviders200JSONResponseBodyTypeFilesystem:
 		return true
 	case ListBlobProviders200JSONResponseBodyTypeGcs:
 		return true
@@ -10047,6 +10083,21 @@ func (e CreateBlobProviderJSONBodyConfig2Type) Valid() bool {
 	}
 }
 
+// Defines values for CreateBlobProviderJSONBodyConfig3Type.
+const (
+	CreateBlobProviderJSONBodyConfig3TypeFilesystem CreateBlobProviderJSONBodyConfig3Type = "filesystem"
+)
+
+// Valid indicates whether the value is a known member of the CreateBlobProviderJSONBodyConfig3Type enum.
+func (e CreateBlobProviderJSONBodyConfig3Type) Valid() bool {
+	switch e {
+	case CreateBlobProviderJSONBodyConfig3TypeFilesystem:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateBlobProvider200JSONResponseBodyConfig0AuthMethod.
 const (
 	CreateBlobProvider200JSONResponseBodyConfig0AuthMethodAccessKey    CreateBlobProvider200JSONResponseBodyConfig0AuthMethod = "access_key"
@@ -10155,17 +10206,53 @@ func (e CreateBlobProvider200JSONResponseBodyConfig2Type) Valid() bool {
 	}
 }
 
+// Defines values for CreateBlobProvider200JSONResponseBodyConfig3Scope.
+const (
+	CreateBlobProvider200JSONResponseBodyConfig3ScopeOrganization CreateBlobProvider200JSONResponseBodyConfig3Scope = "organization"
+	CreateBlobProvider200JSONResponseBodyConfig3ScopeVolume       CreateBlobProvider200JSONResponseBodyConfig3Scope = "volume"
+)
+
+// Valid indicates whether the value is a known member of the CreateBlobProvider200JSONResponseBodyConfig3Scope enum.
+func (e CreateBlobProvider200JSONResponseBodyConfig3Scope) Valid() bool {
+	switch e {
+	case CreateBlobProvider200JSONResponseBodyConfig3ScopeOrganization:
+		return true
+	case CreateBlobProvider200JSONResponseBodyConfig3ScopeVolume:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateBlobProvider200JSONResponseBodyConfig3Type.
+const (
+	CreateBlobProvider200JSONResponseBodyConfig3TypeFilesystem CreateBlobProvider200JSONResponseBodyConfig3Type = "filesystem"
+)
+
+// Valid indicates whether the value is a known member of the CreateBlobProvider200JSONResponseBodyConfig3Type enum.
+func (e CreateBlobProvider200JSONResponseBodyConfig3Type) Valid() bool {
+	switch e {
+	case CreateBlobProvider200JSONResponseBodyConfig3TypeFilesystem:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateBlobProvider200JSONResponseBodyType.
 const (
-	CreateBlobProvider200JSONResponseBodyTypeAzureBlob CreateBlobProvider200JSONResponseBodyType = "azure_blob"
-	CreateBlobProvider200JSONResponseBodyTypeGcs       CreateBlobProvider200JSONResponseBodyType = "gcs"
-	CreateBlobProvider200JSONResponseBodyTypeS3        CreateBlobProvider200JSONResponseBodyType = "s3"
+	CreateBlobProvider200JSONResponseBodyTypeAzureBlob  CreateBlobProvider200JSONResponseBodyType = "azure_blob"
+	CreateBlobProvider200JSONResponseBodyTypeFilesystem CreateBlobProvider200JSONResponseBodyType = "filesystem"
+	CreateBlobProvider200JSONResponseBodyTypeGcs        CreateBlobProvider200JSONResponseBodyType = "gcs"
+	CreateBlobProvider200JSONResponseBodyTypeS3         CreateBlobProvider200JSONResponseBodyType = "s3"
 )
 
 // Valid indicates whether the value is a known member of the CreateBlobProvider200JSONResponseBodyType enum.
 func (e CreateBlobProvider200JSONResponseBodyType) Valid() bool {
 	switch e {
 	case CreateBlobProvider200JSONResponseBodyTypeAzureBlob:
+		return true
+	case CreateBlobProvider200JSONResponseBodyTypeFilesystem:
 		return true
 	case CreateBlobProvider200JSONResponseBodyTypeGcs:
 		return true
@@ -10464,6 +10551,21 @@ func (e UpdateBlobProviderJSONBodyConfig2Type) Valid() bool {
 	}
 }
 
+// Defines values for UpdateBlobProviderJSONBodyConfig3Type.
+const (
+	UpdateBlobProviderJSONBodyConfig3TypeFilesystem UpdateBlobProviderJSONBodyConfig3Type = "filesystem"
+)
+
+// Valid indicates whether the value is a known member of the UpdateBlobProviderJSONBodyConfig3Type enum.
+func (e UpdateBlobProviderJSONBodyConfig3Type) Valid() bool {
+	switch e {
+	case UpdateBlobProviderJSONBodyConfig3TypeFilesystem:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UpdateBlobProvider200JSONResponseBodyConfig0AuthMethod.
 const (
 	AccessKey    UpdateBlobProvider200JSONResponseBodyConfig0AuthMethod = "access_key"
@@ -10572,17 +10674,53 @@ func (e UpdateBlobProvider200JSONResponseBodyConfig2Type) Valid() bool {
 	}
 }
 
+// Defines values for UpdateBlobProvider200JSONResponseBodyConfig3Scope.
+const (
+	UpdateBlobProvider200JSONResponseBodyConfig3ScopeOrganization UpdateBlobProvider200JSONResponseBodyConfig3Scope = "organization"
+	UpdateBlobProvider200JSONResponseBodyConfig3ScopeVolume       UpdateBlobProvider200JSONResponseBodyConfig3Scope = "volume"
+)
+
+// Valid indicates whether the value is a known member of the UpdateBlobProvider200JSONResponseBodyConfig3Scope enum.
+func (e UpdateBlobProvider200JSONResponseBodyConfig3Scope) Valid() bool {
+	switch e {
+	case UpdateBlobProvider200JSONResponseBodyConfig3ScopeOrganization:
+		return true
+	case UpdateBlobProvider200JSONResponseBodyConfig3ScopeVolume:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateBlobProvider200JSONResponseBodyConfig3Type.
+const (
+	Filesystem UpdateBlobProvider200JSONResponseBodyConfig3Type = "filesystem"
+)
+
+// Valid indicates whether the value is a known member of the UpdateBlobProvider200JSONResponseBodyConfig3Type enum.
+func (e UpdateBlobProvider200JSONResponseBodyConfig3Type) Valid() bool {
+	switch e {
+	case Filesystem:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UpdateBlobProvider200JSONResponseBodyType.
 const (
-	UpdateBlobProvider200JSONResponseBodyTypeAzureBlob UpdateBlobProvider200JSONResponseBodyType = "azure_blob"
-	UpdateBlobProvider200JSONResponseBodyTypeGcs       UpdateBlobProvider200JSONResponseBodyType = "gcs"
-	UpdateBlobProvider200JSONResponseBodyTypeS3        UpdateBlobProvider200JSONResponseBodyType = "s3"
+	UpdateBlobProvider200JSONResponseBodyTypeAzureBlob  UpdateBlobProvider200JSONResponseBodyType = "azure_blob"
+	UpdateBlobProvider200JSONResponseBodyTypeFilesystem UpdateBlobProvider200JSONResponseBodyType = "filesystem"
+	UpdateBlobProvider200JSONResponseBodyTypeGcs        UpdateBlobProvider200JSONResponseBodyType = "gcs"
+	UpdateBlobProvider200JSONResponseBodyTypeS3         UpdateBlobProvider200JSONResponseBodyType = "s3"
 )
 
 // Valid indicates whether the value is a known member of the UpdateBlobProvider200JSONResponseBodyType enum.
 func (e UpdateBlobProvider200JSONResponseBodyType) Valid() bool {
 	switch e {
 	case UpdateBlobProvider200JSONResponseBodyTypeAzureBlob:
+		return true
+	case UpdateBlobProvider200JSONResponseBodyTypeFilesystem:
 		return true
 	case UpdateBlobProvider200JSONResponseBodyTypeGcs:
 		return true
@@ -44731,6 +44869,7 @@ func (e CreateServiceAccount200JSONResponseBodyCreatedByType) Valid() bool {
 const (
 	CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsAgentChanged                CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "agent_changed"
 	CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsFederatedCredentialsChanged CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "federated_credentials_changed"
+	CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsSchedulesChanged            CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "schedules_changed"
 	CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsServiceAccountHasApiKeys    CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "service_account_has_api_keys"
 	CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserInactive                CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_inactive"
 	CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserLostAgentAccess         CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_lost_agent_access"
@@ -44742,6 +44881,8 @@ func (e CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons) Valid() 
 	case CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsAgentChanged:
 		return true
 	case CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsFederatedCredentialsChanged:
+		return true
+	case CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsSchedulesChanged:
 		return true
 	case CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsServiceAccountHasApiKeys:
 		return true
@@ -44977,6 +45118,7 @@ func (e GetServiceAccount200JSONResponseBodyCreatedByType) Valid() bool {
 const (
 	GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsAgentChanged                GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "agent_changed"
 	GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsFederatedCredentialsChanged GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "federated_credentials_changed"
+	GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsSchedulesChanged            GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "schedules_changed"
 	GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsServiceAccountHasApiKeys    GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "service_account_has_api_keys"
 	GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserInactive                GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_inactive"
 	GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserLostAgentAccess         GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_lost_agent_access"
@@ -44988,6 +45130,8 @@ func (e GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons) Valid() boo
 	case GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsAgentChanged:
 		return true
 	case GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsFederatedCredentialsChanged:
+		return true
+	case GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsSchedulesChanged:
 		return true
 	case GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsServiceAccountHasApiKeys:
 		return true
@@ -45133,6 +45277,7 @@ func (e UpdateServiceAccount200JSONResponseBodyCreatedByType) Valid() bool {
 const (
 	AgentChanged                UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "agent_changed"
 	FederatedCredentialsChanged UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "federated_credentials_changed"
+	SchedulesChanged            UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "schedules_changed"
 	ServiceAccountHasApiKeys    UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "service_account_has_api_keys"
 	UserInactive                UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_inactive"
 	UserLostAgentAccess         UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_lost_agent_access"
@@ -45144,6 +45289,8 @@ func (e UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons) Valid() 
 	case AgentChanged:
 		return true
 	case FederatedCredentialsChanged:
+		return true
+	case SchedulesChanged:
 		return true
 	case ServiceAccountHasApiKeys:
 		return true
@@ -47615,49 +47762,49 @@ func (e CreateSkill500JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for ImportGithubSkillsJSONBodyInitialGrantsActions.
 const (
-	Configure               ImportGithubSkillsJSONBodyInitialGrantsActions = "configure"
-	ConfigureDeploymentSpec ImportGithubSkillsJSONBodyInitialGrantsActions = "configure-deployment-spec"
-	Delete                  ImportGithubSkillsJSONBodyInitialGrantsActions = "delete"
-	DeployAgent             ImportGithubSkillsJSONBodyInitialGrantsActions = "deploy-agent"
-	DeployApp               ImportGithubSkillsJSONBodyInitialGrantsActions = "deploy-app"
-	DeployKnowledgeSource   ImportGithubSkillsJSONBodyInitialGrantsActions = "deploy-knowledge-source"
-	DeployMcpGateway        ImportGithubSkillsJSONBodyInitialGrantsActions = "deploy-mcp-gateway"
-	DeployMcpRegistry       ImportGithubSkillsJSONBodyInitialGrantsActions = "deploy-mcp-registry"
-	DeploySkill             ImportGithubSkillsJSONBodyInitialGrantsActions = "deploy-skill"
-	ManagePermissions       ImportGithubSkillsJSONBodyInitialGrantsActions = "manage-permissions"
-	Read                    ImportGithubSkillsJSONBodyInitialGrantsActions = "read"
-	Update                  ImportGithubSkillsJSONBodyInitialGrantsActions = "update"
-	Use                     ImportGithubSkillsJSONBodyInitialGrantsActions = "use"
+	ImportGithubSkillsJSONBodyInitialGrantsActionsConfigure               ImportGithubSkillsJSONBodyInitialGrantsActions = "configure"
+	ImportGithubSkillsJSONBodyInitialGrantsActionsConfigureDeploymentSpec ImportGithubSkillsJSONBodyInitialGrantsActions = "configure-deployment-spec"
+	ImportGithubSkillsJSONBodyInitialGrantsActionsDelete                  ImportGithubSkillsJSONBodyInitialGrantsActions = "delete"
+	ImportGithubSkillsJSONBodyInitialGrantsActionsDeployAgent             ImportGithubSkillsJSONBodyInitialGrantsActions = "deploy-agent"
+	ImportGithubSkillsJSONBodyInitialGrantsActionsDeployApp               ImportGithubSkillsJSONBodyInitialGrantsActions = "deploy-app"
+	ImportGithubSkillsJSONBodyInitialGrantsActionsDeployKnowledgeSource   ImportGithubSkillsJSONBodyInitialGrantsActions = "deploy-knowledge-source"
+	ImportGithubSkillsJSONBodyInitialGrantsActionsDeployMcpGateway        ImportGithubSkillsJSONBodyInitialGrantsActions = "deploy-mcp-gateway"
+	ImportGithubSkillsJSONBodyInitialGrantsActionsDeployMcpRegistry       ImportGithubSkillsJSONBodyInitialGrantsActions = "deploy-mcp-registry"
+	ImportGithubSkillsJSONBodyInitialGrantsActionsDeploySkill             ImportGithubSkillsJSONBodyInitialGrantsActions = "deploy-skill"
+	ImportGithubSkillsJSONBodyInitialGrantsActionsManagePermissions       ImportGithubSkillsJSONBodyInitialGrantsActions = "manage-permissions"
+	ImportGithubSkillsJSONBodyInitialGrantsActionsRead                    ImportGithubSkillsJSONBodyInitialGrantsActions = "read"
+	ImportGithubSkillsJSONBodyInitialGrantsActionsUpdate                  ImportGithubSkillsJSONBodyInitialGrantsActions = "update"
+	ImportGithubSkillsJSONBodyInitialGrantsActionsUse                     ImportGithubSkillsJSONBodyInitialGrantsActions = "use"
 )
 
 // Valid indicates whether the value is a known member of the ImportGithubSkillsJSONBodyInitialGrantsActions enum.
 func (e ImportGithubSkillsJSONBodyInitialGrantsActions) Valid() bool {
 	switch e {
-	case Configure:
+	case ImportGithubSkillsJSONBodyInitialGrantsActionsConfigure:
 		return true
-	case ConfigureDeploymentSpec:
+	case ImportGithubSkillsJSONBodyInitialGrantsActionsConfigureDeploymentSpec:
 		return true
-	case Delete:
+	case ImportGithubSkillsJSONBodyInitialGrantsActionsDelete:
 		return true
-	case DeployAgent:
+	case ImportGithubSkillsJSONBodyInitialGrantsActionsDeployAgent:
 		return true
-	case DeployApp:
+	case ImportGithubSkillsJSONBodyInitialGrantsActionsDeployApp:
 		return true
-	case DeployKnowledgeSource:
+	case ImportGithubSkillsJSONBodyInitialGrantsActionsDeployKnowledgeSource:
 		return true
-	case DeployMcpGateway:
+	case ImportGithubSkillsJSONBodyInitialGrantsActionsDeployMcpGateway:
 		return true
-	case DeployMcpRegistry:
+	case ImportGithubSkillsJSONBodyInitialGrantsActionsDeployMcpRegistry:
 		return true
-	case DeploySkill:
+	case ImportGithubSkillsJSONBodyInitialGrantsActionsDeploySkill:
 		return true
-	case ManagePermissions:
+	case ImportGithubSkillsJSONBodyInitialGrantsActionsManagePermissions:
 		return true
-	case Read:
+	case ImportGithubSkillsJSONBodyInitialGrantsActionsRead:
 		return true
-	case Update:
+	case ImportGithubSkillsJSONBodyInitialGrantsActionsUpdate:
 		return true
-	case Use:
+	case ImportGithubSkillsJSONBodyInitialGrantsActionsUse:
 		return true
 	default:
 		return false
@@ -53687,6 +53834,19 @@ type ListBlobProviders200JSONResponseBodyConfig2AuthMethod string
 // ListBlobProviders200JSONResponseBodyConfig2Type defines parameters for ListBlobProviders.
 type ListBlobProviders200JSONResponseBodyConfig2Type string
 
+// ListBlobProviders200JSONResponseBodyConfig3 defines parameters for ListBlobProviders.
+type ListBlobProviders200JSONResponseBodyConfig3 struct {
+	KeyPrefix string                                           `json:"keyPrefix"`
+	Scope     ListBlobProviders200JSONResponseBodyConfig3Scope `json:"scope"`
+	Type      ListBlobProviders200JSONResponseBodyConfig3Type  `json:"type"`
+}
+
+// ListBlobProviders200JSONResponseBodyConfig3Scope defines parameters for ListBlobProviders.
+type ListBlobProviders200JSONResponseBodyConfig3Scope string
+
+// ListBlobProviders200JSONResponseBodyConfig3Type defines parameters for ListBlobProviders.
+type ListBlobProviders200JSONResponseBodyConfig3Type string
+
 // ListBlobProviders200JSONResponseBody_Config defines parameters for ListBlobProviders.
 type ListBlobProviders200JSONResponseBody_Config struct {
 	union json.RawMessage
@@ -53776,6 +53936,15 @@ type CreateBlobProviderJSONBodyConfig2AuthMethod string
 // CreateBlobProviderJSONBodyConfig2Type defines parameters for CreateBlobProvider.
 type CreateBlobProviderJSONBodyConfig2Type string
 
+// CreateBlobProviderJSONBodyConfig3 defines parameters for CreateBlobProvider.
+type CreateBlobProviderJSONBodyConfig3 struct {
+	KeyPrefix *string                               `json:"keyPrefix,omitempty"`
+	Type      CreateBlobProviderJSONBodyConfig3Type `json:"type"`
+}
+
+// CreateBlobProviderJSONBodyConfig3Type defines parameters for CreateBlobProvider.
+type CreateBlobProviderJSONBodyConfig3Type string
+
 // CreateBlobProviderJSONBody_Config defines parameters for CreateBlobProvider.
 type CreateBlobProviderJSONBody_Config struct {
 	union json.RawMessage
@@ -53831,6 +54000,19 @@ type CreateBlobProvider200JSONResponseBodyConfig2AuthMethod string
 
 // CreateBlobProvider200JSONResponseBodyConfig2Type defines parameters for CreateBlobProvider.
 type CreateBlobProvider200JSONResponseBodyConfig2Type string
+
+// CreateBlobProvider200JSONResponseBodyConfig3 defines parameters for CreateBlobProvider.
+type CreateBlobProvider200JSONResponseBodyConfig3 struct {
+	KeyPrefix string                                            `json:"keyPrefix"`
+	Scope     CreateBlobProvider200JSONResponseBodyConfig3Scope `json:"scope"`
+	Type      CreateBlobProvider200JSONResponseBodyConfig3Type  `json:"type"`
+}
+
+// CreateBlobProvider200JSONResponseBodyConfig3Scope defines parameters for CreateBlobProvider.
+type CreateBlobProvider200JSONResponseBodyConfig3Scope string
+
+// CreateBlobProvider200JSONResponseBodyConfig3Type defines parameters for CreateBlobProvider.
+type CreateBlobProvider200JSONResponseBodyConfig3Type string
 
 // CreateBlobProvider200JSONResponseBody_Config defines parameters for CreateBlobProvider.
 type CreateBlobProvider200JSONResponseBody_Config struct {
@@ -53947,6 +54129,15 @@ type UpdateBlobProviderJSONBodyConfig2AuthMethod string
 // UpdateBlobProviderJSONBodyConfig2Type defines parameters for UpdateBlobProvider.
 type UpdateBlobProviderJSONBodyConfig2Type string
 
+// UpdateBlobProviderJSONBodyConfig3 defines parameters for UpdateBlobProvider.
+type UpdateBlobProviderJSONBodyConfig3 struct {
+	KeyPrefix *string                               `json:"keyPrefix,omitempty"`
+	Type      UpdateBlobProviderJSONBodyConfig3Type `json:"type"`
+}
+
+// UpdateBlobProviderJSONBodyConfig3Type defines parameters for UpdateBlobProvider.
+type UpdateBlobProviderJSONBodyConfig3Type string
+
 // UpdateBlobProviderJSONBody_Config defines parameters for UpdateBlobProvider.
 type UpdateBlobProviderJSONBody_Config struct {
 	union json.RawMessage
@@ -54002,6 +54193,19 @@ type UpdateBlobProvider200JSONResponseBodyConfig2AuthMethod string
 
 // UpdateBlobProvider200JSONResponseBodyConfig2Type defines parameters for UpdateBlobProvider.
 type UpdateBlobProvider200JSONResponseBodyConfig2Type string
+
+// UpdateBlobProvider200JSONResponseBodyConfig3 defines parameters for UpdateBlobProvider.
+type UpdateBlobProvider200JSONResponseBodyConfig3 struct {
+	KeyPrefix string                                            `json:"keyPrefix"`
+	Scope     UpdateBlobProvider200JSONResponseBodyConfig3Scope `json:"scope"`
+	Type      UpdateBlobProvider200JSONResponseBodyConfig3Type  `json:"type"`
+}
+
+// UpdateBlobProvider200JSONResponseBodyConfig3Scope defines parameters for UpdateBlobProvider.
+type UpdateBlobProvider200JSONResponseBodyConfig3Scope string
+
+// UpdateBlobProvider200JSONResponseBodyConfig3Type defines parameters for UpdateBlobProvider.
+type UpdateBlobProvider200JSONResponseBodyConfig3Type string
 
 // UpdateBlobProvider200JSONResponseBody_Config defines parameters for UpdateBlobProvider.
 type UpdateBlobProvider200JSONResponseBody_Config struct {
@@ -56086,15 +56290,18 @@ type CreateInternalMcpCatalogItemJSONBody struct {
 		TokenEndpoint             *string                                                   `json:"token_endpoint,omitempty"`
 		WellKnownUrl              *string                                                   `json:"well_known_url,omitempty"`
 	} `json:"oauthConfig,omitempty"`
-	Repository          *string                                        `json:"repository,omitempty"`
-	RequiresAuth        *bool                                          `json:"requiresAuth,omitempty"`
-	Scope               interface{}                                    `json:"scope,omitempty"`
-	ServerType          CreateInternalMcpCatalogItemJSONBodyServerType `json:"serverType"`
-	ServerUrl           *string                                        `json:"serverUrl,omitempty"`
-	Teams               interface{}                                    `json:"teams,omitempty"`
-	UserConfig          *map[string]UserConfigFieldInput               `json:"userConfig,omitempty"`
-	Version             *string                                        `json:"version,omitempty"`
-	WorkloadGrantConfig *struct {
+	Repository   *string                                        `json:"repository,omitempty"`
+	RequiresAuth *bool                                          `json:"requiresAuth,omitempty"`
+	Scope        interface{}                                    `json:"scope,omitempty"`
+	ServerType   CreateInternalMcpCatalogItemJSONBodyServerType `json:"serverType"`
+	ServerUrl    *string                                        `json:"serverUrl,omitempty"`
+
+	// SharedEnvironmentIds Additional environments whose agents, MCP gateways and apps may use this server's tools. The server keeps running under its own environment's rules. Omit to leave the current set unchanged; pass [] to stop sharing. The Default environment and the server's own environment cannot be listed.
+	SharedEnvironmentIds *[]openapi_types.UUID            `json:"sharedEnvironmentIds,omitempty"`
+	Teams                interface{}                      `json:"teams,omitempty"`
+	UserConfig           *map[string]UserConfigFieldInput `json:"userConfig,omitempty"`
+	Version              *string                          `json:"version,omitempty"`
+	WorkloadGrantConfig  *struct {
 		AccessTokenScopes        *[]string `json:"accessTokenScopes,omitempty"`
 		Audience                 *string   `json:"audience,omitempty"`
 		AuthorizationServer      *string   `json:"authorizationServer,omitempty"`
@@ -56573,15 +56780,18 @@ type UpdateInternalMcpCatalogItemJSONBody struct {
 		TokenEndpoint             *string                                                   `json:"token_endpoint,omitempty"`
 		WellKnownUrl              *string                                                   `json:"well_known_url,omitempty"`
 	} `json:"oauthConfig,omitempty"`
-	Repository          *string                                         `json:"repository,omitempty"`
-	RequiresAuth        *bool                                           `json:"requiresAuth,omitempty"`
-	Scope               interface{}                                     `json:"scope,omitempty"`
-	ServerType          *UpdateInternalMcpCatalogItemJSONBodyServerType `json:"serverType,omitempty"`
-	ServerUrl           *string                                         `json:"serverUrl,omitempty"`
-	Teams               interface{}                                     `json:"teams,omitempty"`
-	UserConfig          *map[string]UserConfigFieldInput                `json:"userConfig,omitempty"`
-	Version             *string                                         `json:"version,omitempty"`
-	WorkloadGrantConfig *struct {
+	Repository   *string                                         `json:"repository,omitempty"`
+	RequiresAuth *bool                                           `json:"requiresAuth,omitempty"`
+	Scope        interface{}                                     `json:"scope,omitempty"`
+	ServerType   *UpdateInternalMcpCatalogItemJSONBodyServerType `json:"serverType,omitempty"`
+	ServerUrl    *string                                         `json:"serverUrl,omitempty"`
+
+	// SharedEnvironmentIds Additional environments whose agents, MCP gateways and apps may use this server's tools. The server keeps running under its own environment's rules. Omit to leave the current set unchanged; pass [] to stop sharing. The Default environment and the server's own environment cannot be listed.
+	SharedEnvironmentIds *[]openapi_types.UUID            `json:"sharedEnvironmentIds,omitempty"`
+	Teams                interface{}                      `json:"teams,omitempty"`
+	UserConfig           *map[string]UserConfigFieldInput `json:"userConfig,omitempty"`
+	Version              *string                          `json:"version,omitempty"`
+	WorkloadGrantConfig  *struct {
 		AccessTokenScopes        *[]string `json:"accessTokenScopes,omitempty"`
 		Audience                 *string   `json:"audience,omitempty"`
 		AuthorizationServer      *string   `json:"authorizationServer,omitempty"`
@@ -58389,6 +58599,7 @@ type InstallMcpServerJSONBody struct {
 	Name                      string                                           `json:"name"`
 	OwnerId                   *string                                          `json:"ownerId,omitempty"`
 	ReinstallRequired         *bool                                            `json:"reinstallRequired,omitempty"`
+	ReplicaOfId               *openapi_types.UUID                              `json:"replicaOfId,omitempty"`
 	Scope                     *InstallMcpServerJSONBodyScope                   `json:"scope,omitempty"`
 	SecretId                  *openapi_types.UUID                              `json:"secretId,omitempty"`
 	TeamId                    *string                                          `json:"teamId,omitempty"`
@@ -59996,11 +60207,14 @@ type UpdateSecuritySettingsJSONBody struct {
 	AllowUnauthenticatedLlmProxyRequests *bool `json:"allowUnauthenticatedLlmProxyRequests,omitempty"`
 
 	// BlockUnpricedModels Refuse LLM proxy requests to models with no price (the ones charged at the default estimate) with a 403, until an administrator sets the model's price.
-	BlockUnpricedModels      *bool `json:"blockUnpricedModels,omitempty"`
-	KeepMediaInLogs          *bool `json:"keepMediaInLogs,omitempty"`
-	NewAppsDisabledByDefault *bool `json:"newAppsDisabledByDefault,omitempty"`
-	NewAppsLockedByDefault   *bool `json:"newAppsLockedByDefault,omitempty"`
-	PlaywrightMcpEnabled     *bool `json:"playwrightMcpEnabled,omitempty"`
+	BlockUnpricedModels *bool `json:"blockUnpricedModels,omitempty"`
+
+	// FileStorageBlobProviderId The blob provider new uploaded files are written to. `null` stores them in the database. Files already stored stay where they are.
+	FileStorageBlobProviderId *openapi_types.UUID `json:"fileStorageBlobProviderId,omitempty"`
+	KeepMediaInLogs           *bool               `json:"keepMediaInLogs,omitempty"`
+	NewAppsDisabledByDefault  *bool               `json:"newAppsDisabledByDefault,omitempty"`
+	NewAppsLockedByDefault    *bool               `json:"newAppsLockedByDefault,omitempty"`
+	PlaywrightMcpEnabled      *bool               `json:"playwrightMcpEnabled,omitempty"`
 }
 
 // UpdateSecuritySettings200JSONResponseBodyConnectionClientProviderKeysProvider defines parameters for UpdateSecuritySettings.
@@ -61610,7 +61824,10 @@ type CreateScheduleTriggerJSONBody struct {
 
 	// ProjectId Project that holds the schedule. Omit to create a private project named after the schedule; agentId and name are then required.
 	ProjectId *openapi_types.UUID `json:"projectId,omitempty"`
-	Timezone  string              `json:"timezone"`
+
+	// ServiceAccountId Run as this service account instead of the caller. Takes what issuing the account a credential takes.
+	ServiceAccountId *openapi_types.UUID `json:"serviceAccountId,omitempty"`
+	Timezone         string              `json:"timezone"`
 }
 
 // CreateScheduleTrigger400JSONResponseBodyErrorType defines parameters for CreateScheduleTrigger.
@@ -66428,6 +66645,32 @@ func (t *ListBlobProviders200JSONResponseBody_Config) MergeListBlobProviders200J
 	return err
 }
 
+// AsListBlobProviders200JSONResponseBodyConfig3 returns the union data inside the ListBlobProviders200JSONResponseBody_Config as a ListBlobProviders200JSONResponseBodyConfig3
+func (t ListBlobProviders200JSONResponseBody_Config) AsListBlobProviders200JSONResponseBodyConfig3() (ListBlobProviders200JSONResponseBodyConfig3, error) {
+	var body ListBlobProviders200JSONResponseBodyConfig3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromListBlobProviders200JSONResponseBodyConfig3 overwrites any union data inside the ListBlobProviders200JSONResponseBody_Config as the provided ListBlobProviders200JSONResponseBodyConfig3
+func (t *ListBlobProviders200JSONResponseBody_Config) FromListBlobProviders200JSONResponseBodyConfig3(v ListBlobProviders200JSONResponseBodyConfig3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeListBlobProviders200JSONResponseBodyConfig3 performs a merge with any union data inside the ListBlobProviders200JSONResponseBody_Config, using the provided ListBlobProviders200JSONResponseBodyConfig3
+func (t *ListBlobProviders200JSONResponseBody_Config) MergeListBlobProviders200JSONResponseBodyConfig3(v ListBlobProviders200JSONResponseBodyConfig3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t ListBlobProviders200JSONResponseBody_Config) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
@@ -66506,6 +66749,32 @@ func (t *CreateBlobProviderJSONBody_Config) FromCreateBlobProviderJSONBodyConfig
 
 // MergeCreateBlobProviderJSONBodyConfig2 performs a merge with any union data inside the CreateBlobProviderJSONBody_Config, using the provided CreateBlobProviderJSONBodyConfig2
 func (t *CreateBlobProviderJSONBody_Config) MergeCreateBlobProviderJSONBodyConfig2(v CreateBlobProviderJSONBodyConfig2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateBlobProviderJSONBodyConfig3 returns the union data inside the CreateBlobProviderJSONBody_Config as a CreateBlobProviderJSONBodyConfig3
+func (t CreateBlobProviderJSONBody_Config) AsCreateBlobProviderJSONBodyConfig3() (CreateBlobProviderJSONBodyConfig3, error) {
+	var body CreateBlobProviderJSONBodyConfig3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateBlobProviderJSONBodyConfig3 overwrites any union data inside the CreateBlobProviderJSONBody_Config as the provided CreateBlobProviderJSONBodyConfig3
+func (t *CreateBlobProviderJSONBody_Config) FromCreateBlobProviderJSONBodyConfig3(v CreateBlobProviderJSONBodyConfig3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateBlobProviderJSONBodyConfig3 performs a merge with any union data inside the CreateBlobProviderJSONBody_Config, using the provided CreateBlobProviderJSONBodyConfig3
+func (t *CreateBlobProviderJSONBody_Config) MergeCreateBlobProviderJSONBodyConfig3(v CreateBlobProviderJSONBodyConfig3) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -66604,6 +66873,32 @@ func (t *CreateBlobProvider200JSONResponseBody_Config) MergeCreateBlobProvider20
 	return err
 }
 
+// AsCreateBlobProvider200JSONResponseBodyConfig3 returns the union data inside the CreateBlobProvider200JSONResponseBody_Config as a CreateBlobProvider200JSONResponseBodyConfig3
+func (t CreateBlobProvider200JSONResponseBody_Config) AsCreateBlobProvider200JSONResponseBodyConfig3() (CreateBlobProvider200JSONResponseBodyConfig3, error) {
+	var body CreateBlobProvider200JSONResponseBodyConfig3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateBlobProvider200JSONResponseBodyConfig3 overwrites any union data inside the CreateBlobProvider200JSONResponseBody_Config as the provided CreateBlobProvider200JSONResponseBodyConfig3
+func (t *CreateBlobProvider200JSONResponseBody_Config) FromCreateBlobProvider200JSONResponseBodyConfig3(v CreateBlobProvider200JSONResponseBodyConfig3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateBlobProvider200JSONResponseBodyConfig3 performs a merge with any union data inside the CreateBlobProvider200JSONResponseBody_Config, using the provided CreateBlobProvider200JSONResponseBodyConfig3
+func (t *CreateBlobProvider200JSONResponseBody_Config) MergeCreateBlobProvider200JSONResponseBodyConfig3(v CreateBlobProvider200JSONResponseBodyConfig3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t CreateBlobProvider200JSONResponseBody_Config) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
@@ -66692,6 +66987,32 @@ func (t *UpdateBlobProviderJSONBody_Config) MergeUpdateBlobProviderJSONBodyConfi
 	return err
 }
 
+// AsUpdateBlobProviderJSONBodyConfig3 returns the union data inside the UpdateBlobProviderJSONBody_Config as a UpdateBlobProviderJSONBodyConfig3
+func (t UpdateBlobProviderJSONBody_Config) AsUpdateBlobProviderJSONBodyConfig3() (UpdateBlobProviderJSONBodyConfig3, error) {
+	var body UpdateBlobProviderJSONBodyConfig3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateBlobProviderJSONBodyConfig3 overwrites any union data inside the UpdateBlobProviderJSONBody_Config as the provided UpdateBlobProviderJSONBodyConfig3
+func (t *UpdateBlobProviderJSONBody_Config) FromUpdateBlobProviderJSONBodyConfig3(v UpdateBlobProviderJSONBodyConfig3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateBlobProviderJSONBodyConfig3 performs a merge with any union data inside the UpdateBlobProviderJSONBody_Config, using the provided UpdateBlobProviderJSONBodyConfig3
+func (t *UpdateBlobProviderJSONBody_Config) MergeUpdateBlobProviderJSONBodyConfig3(v UpdateBlobProviderJSONBodyConfig3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t UpdateBlobProviderJSONBody_Config) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
@@ -66770,6 +67091,32 @@ func (t *UpdateBlobProvider200JSONResponseBody_Config) FromUpdateBlobProvider200
 
 // MergeUpdateBlobProvider200JSONResponseBodyConfig2 performs a merge with any union data inside the UpdateBlobProvider200JSONResponseBody_Config, using the provided UpdateBlobProvider200JSONResponseBodyConfig2
 func (t *UpdateBlobProvider200JSONResponseBody_Config) MergeUpdateBlobProvider200JSONResponseBodyConfig2(v UpdateBlobProvider200JSONResponseBodyConfig2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateBlobProvider200JSONResponseBodyConfig3 returns the union data inside the UpdateBlobProvider200JSONResponseBody_Config as a UpdateBlobProvider200JSONResponseBodyConfig3
+func (t UpdateBlobProvider200JSONResponseBody_Config) AsUpdateBlobProvider200JSONResponseBodyConfig3() (UpdateBlobProvider200JSONResponseBodyConfig3, error) {
+	var body UpdateBlobProvider200JSONResponseBodyConfig3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateBlobProvider200JSONResponseBodyConfig3 overwrites any union data inside the UpdateBlobProvider200JSONResponseBody_Config as the provided UpdateBlobProvider200JSONResponseBodyConfig3
+func (t *UpdateBlobProvider200JSONResponseBody_Config) FromUpdateBlobProvider200JSONResponseBodyConfig3(v UpdateBlobProvider200JSONResponseBodyConfig3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateBlobProvider200JSONResponseBodyConfig3 performs a merge with any union data inside the UpdateBlobProvider200JSONResponseBody_Config, using the provided UpdateBlobProvider200JSONResponseBodyConfig3
+func (t *UpdateBlobProvider200JSONResponseBody_Config) MergeUpdateBlobProvider200JSONResponseBodyConfig3(v UpdateBlobProvider200JSONResponseBodyConfig3) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -94169,8 +94516,14 @@ type ListBlobProvidersResponse struct {
 			// CostExports Names of the cost exports that write to this provider.
 			CostExports []string `json:"costExports"`
 
+			// FileStorage Whether new uploaded files are written here.
+			FileStorage bool `json:"fileStorage"`
+
 			// LogArchive Whether the log archive writes old log content here.
 			LogArchive bool `json:"logArchive"`
+
+			// StoredFiles Uploaded files whose contents are stored here. A provider that holds files cannot be deleted or pointed at another destination.
+			StoredFiles int `json:"storedFiles"`
 		} `json:"usedBy"`
 	}
 	JSON400 *struct {
@@ -94268,8 +94621,14 @@ type CreateBlobProviderResponse struct {
 			// CostExports Names of the cost exports that write to this provider.
 			CostExports []string `json:"costExports"`
 
+			// FileStorage Whether new uploaded files are written here.
+			FileStorage bool `json:"fileStorage"`
+
 			// LogArchive Whether the log archive writes old log content here.
 			LogArchive bool `json:"logArchive"`
+
+			// StoredFiles Uploaded files whose contents are stored here. A provider that holds files cannot be deleted or pointed at another destination.
+			StoredFiles int `json:"storedFiles"`
 		} `json:"usedBy"`
 	}
 	JSON400 *struct {
@@ -94442,8 +94801,14 @@ type UpdateBlobProviderResponse struct {
 			// CostExports Names of the cost exports that write to this provider.
 			CostExports []string `json:"costExports"`
 
+			// FileStorage Whether new uploaded files are written here.
+			FileStorage bool `json:"fileStorage"`
+
 			// LogArchive Whether the log archive writes old log content here.
 			LogArchive bool `json:"logArchive"`
+
+			// StoredFiles Uploaded files whose contents are stored here. A provider that holds files cannot be deleted or pointed at another destination.
+			StoredFiles int `json:"storedFiles"`
 		} `json:"usedBy"`
 	}
 	JSON400 *struct {
@@ -99335,16 +99700,17 @@ type GetInternalMcpCatalogResponse struct {
 			TokenEndpoint             *string                                                       `json:"token_endpoint,omitempty"`
 			WellKnownUrl              *string                                                       `json:"well_known_url,omitempty"`
 		} `json:"oauthConfig"`
-		OrganizationId *string                                            `json:"organizationId"`
-		ProvidesSkills *bool                                              `json:"providesSkills,omitempty"`
-		ProvidesUi     *bool                                              `json:"providesUi,omitempty"`
-		Repository     *string                                            `json:"repository"`
-		RequiresAuth   bool                                               `json:"requiresAuth"`
-		Scope          GetInternalMcpCatalog200JSONResponseBodyScope      `json:"scope"`
-		ServerType     GetInternalMcpCatalog200JSONResponseBodyServerType `json:"serverType"`
-		ServerUrl      *string                                            `json:"serverUrl"`
-		SkillCount     int                                                `json:"skillCount"`
-		Teams          []struct {
+		OrganizationId       *string                                            `json:"organizationId"`
+		ProvidesSkills       *bool                                              `json:"providesSkills,omitempty"`
+		ProvidesUi           *bool                                              `json:"providesUi,omitempty"`
+		Repository           *string                                            `json:"repository"`
+		RequiresAuth         bool                                               `json:"requiresAuth"`
+		Scope                GetInternalMcpCatalog200JSONResponseBodyScope      `json:"scope"`
+		ServerType           GetInternalMcpCatalog200JSONResponseBodyServerType `json:"serverType"`
+		ServerUrl            *string                                            `json:"serverUrl"`
+		SharedEnvironmentIds []openapi_types.UUID                               `json:"sharedEnvironmentIds"`
+		SkillCount           int                                                `json:"skillCount"`
+		Teams                []struct {
 			Id    string                                             `json:"id"`
 			Level GetInternalMcpCatalog200JSONResponseBodyTeamsLevel `json:"level"`
 			Name  string                                             `json:"name"`
@@ -99568,13 +99934,14 @@ type CreateInternalMcpCatalogItemResponse struct {
 			TokenEndpoint             *string                                                              `json:"token_endpoint,omitempty"`
 			WellKnownUrl              *string                                                              `json:"well_known_url,omitempty"`
 		} `json:"oauthConfig"`
-		OrganizationId *string                                                   `json:"organizationId"`
-		Repository     *string                                                   `json:"repository"`
-		RequiresAuth   bool                                                      `json:"requiresAuth"`
-		Scope          CreateInternalMcpCatalogItem200JSONResponseBodyScope      `json:"scope"`
-		ServerType     CreateInternalMcpCatalogItem200JSONResponseBodyServerType `json:"serverType"`
-		ServerUrl      *string                                                   `json:"serverUrl"`
-		Teams          []struct {
+		OrganizationId       *string                                                   `json:"organizationId"`
+		Repository           *string                                                   `json:"repository"`
+		RequiresAuth         bool                                                      `json:"requiresAuth"`
+		Scope                CreateInternalMcpCatalogItem200JSONResponseBodyScope      `json:"scope"`
+		ServerType           CreateInternalMcpCatalogItem200JSONResponseBodyServerType `json:"serverType"`
+		ServerUrl            *string                                                   `json:"serverUrl"`
+		SharedEnvironmentIds []openapi_types.UUID                                      `json:"sharedEnvironmentIds"`
+		Teams                []struct {
 			Id    string                                                    `json:"id"`
 			Level CreateInternalMcpCatalogItem200JSONResponseBodyTeamsLevel `json:"level"`
 			Name  string                                                    `json:"name"`
@@ -99951,16 +100318,17 @@ type GetInternalMcpCatalogItemResponse struct {
 			TokenEndpoint             *string                                                           `json:"token_endpoint,omitempty"`
 			WellKnownUrl              *string                                                           `json:"well_known_url,omitempty"`
 		} `json:"oauthConfig"`
-		OrganizationId *string                                                `json:"organizationId"`
-		ProvidesSkills *bool                                                  `json:"providesSkills,omitempty"`
-		ProvidesUi     *bool                                                  `json:"providesUi,omitempty"`
-		Repository     *string                                                `json:"repository"`
-		RequiresAuth   bool                                                   `json:"requiresAuth"`
-		Scope          GetInternalMcpCatalogItem200JSONResponseBodyScope      `json:"scope"`
-		ServerType     GetInternalMcpCatalogItem200JSONResponseBodyServerType `json:"serverType"`
-		ServerUrl      *string                                                `json:"serverUrl"`
-		SkillCount     *int                                                   `json:"skillCount,omitempty"`
-		Teams          []struct {
+		OrganizationId       *string                                                `json:"organizationId"`
+		ProvidesSkills       *bool                                                  `json:"providesSkills,omitempty"`
+		ProvidesUi           *bool                                                  `json:"providesUi,omitempty"`
+		Repository           *string                                                `json:"repository"`
+		RequiresAuth         bool                                                   `json:"requiresAuth"`
+		Scope                GetInternalMcpCatalogItem200JSONResponseBodyScope      `json:"scope"`
+		ServerType           GetInternalMcpCatalogItem200JSONResponseBodyServerType `json:"serverType"`
+		ServerUrl            *string                                                `json:"serverUrl"`
+		SharedEnvironmentIds []openapi_types.UUID                                   `json:"sharedEnvironmentIds"`
+		SkillCount           *int                                                   `json:"skillCount,omitempty"`
+		Teams                []struct {
 			Id    string                                                 `json:"id"`
 			Level GetInternalMcpCatalogItem200JSONResponseBodyTeamsLevel `json:"level"`
 			Name  string                                                 `json:"name"`
@@ -100184,13 +100552,14 @@ type UpdateInternalMcpCatalogItemResponse struct {
 			TokenEndpoint             *string                                                              `json:"token_endpoint,omitempty"`
 			WellKnownUrl              *string                                                              `json:"well_known_url,omitempty"`
 		} `json:"oauthConfig"`
-		OrganizationId *string                                                   `json:"organizationId"`
-		Repository     *string                                                   `json:"repository"`
-		RequiresAuth   bool                                                      `json:"requiresAuth"`
-		Scope          UpdateInternalMcpCatalogItem200JSONResponseBodyScope      `json:"scope"`
-		ServerType     UpdateInternalMcpCatalogItem200JSONResponseBodyServerType `json:"serverType"`
-		ServerUrl      *string                                                   `json:"serverUrl"`
-		Teams          []struct {
+		OrganizationId       *string                                                   `json:"organizationId"`
+		Repository           *string                                                   `json:"repository"`
+		RequiresAuth         bool                                                      `json:"requiresAuth"`
+		Scope                UpdateInternalMcpCatalogItem200JSONResponseBodyScope      `json:"scope"`
+		ServerType           UpdateInternalMcpCatalogItem200JSONResponseBodyServerType `json:"serverType"`
+		ServerUrl            *string                                                   `json:"serverUrl"`
+		SharedEnvironmentIds []openapi_types.UUID                                      `json:"sharedEnvironmentIds"`
+		Teams                []struct {
 			Id    string                                                    `json:"id"`
 			Level UpdateInternalMcpCatalogItem200JSONResponseBodyTeamsLevel `json:"level"`
 			Name  string                                                    `json:"name"`
@@ -103506,6 +103875,7 @@ type GetMcpServersResponse struct {
 		OwnerId                      *string                                                 `json:"ownerId"`
 		ReinstallReason              *GetMcpServers200JSONResponseBodyReinstallReason        `json:"reinstallReason"`
 		ReinstallRequired            bool                                                    `json:"reinstallRequired"`
+		ReplicaOfId                  *openapi_types.UUID                                     `json:"replicaOfId"`
 		Scope                        GetMcpServers200JSONResponseBodyScope                   `json:"scope"`
 		SecretId                     *openapi_types.UUID                                     `json:"secretId"`
 		SecretStorageType            *GetMcpServers200JSONResponseBodySecretStorageType      `json:"secretStorageType,omitempty"`
@@ -103630,6 +104000,7 @@ type InstallMcpServerResponse struct {
 		OwnerId                      *string                                                    `json:"ownerId"`
 		ReinstallReason              *InstallMcpServer200JSONResponseBodyReinstallReason        `json:"reinstallReason"`
 		ReinstallRequired            bool                                                       `json:"reinstallRequired"`
+		ReplicaOfId                  *openapi_types.UUID                                        `json:"replicaOfId"`
 		Scope                        InstallMcpServer200JSONResponseBodyScope                   `json:"scope"`
 		SecretId                     *openapi_types.UUID                                        `json:"secretId"`
 		SecretStorageType            *InstallMcpServer200JSONResponseBodySecretStorageType      `json:"secretStorageType,omitempty"`
@@ -103829,6 +104200,7 @@ type GetMcpServerResponse struct {
 		OwnerId                      *string                                                `json:"ownerId"`
 		ReinstallReason              *GetMcpServer200JSONResponseBodyReinstallReason        `json:"reinstallReason"`
 		ReinstallRequired            bool                                                   `json:"reinstallRequired"`
+		ReplicaOfId                  *openapi_types.UUID                                    `json:"replicaOfId"`
 		Scope                        GetMcpServer200JSONResponseBodyScope                   `json:"scope"`
 		SecretId                     *openapi_types.UUID                                    `json:"secretId"`
 		SecretStorageType            *GetMcpServer200JSONResponseBodySecretStorageType      `json:"secretStorageType,omitempty"`
@@ -104029,6 +104401,7 @@ type ReinstallMcpServerResponse struct {
 		OwnerId                      *string                                                      `json:"ownerId"`
 		ReinstallReason              *ReinstallMcpServer200JSONResponseBodyReinstallReason        `json:"reinstallReason"`
 		ReinstallRequired            bool                                                         `json:"reinstallRequired"`
+		ReplicaOfId                  *openapi_types.UUID                                          `json:"replicaOfId"`
 		Scope                        ReinstallMcpServer200JSONResponseBodyScope                   `json:"scope"`
 		SecretId                     *openapi_types.UUID                                          `json:"secretId"`
 		SecretStorageType            *ReinstallMcpServer200JSONResponseBodySecretStorageType      `json:"secretStorageType,omitempty"`
@@ -105626,6 +105999,7 @@ type GetOrganizationResponse struct {
 		EmbeddingDimensions                *EmbeddingDimensions                                               `json:"embeddingDimensions"`
 		EmbeddingModel                     *string                                                            `json:"embeddingModel"`
 		Favicon                            *string                                                            `json:"favicon"`
+		FileStorageBlobProviderId          *openapi_types.UUID                                                `json:"fileStorageBlobProviderId"`
 		FirstRunSetupCompletedAt           *time.Time                                                         `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                            `json:"footerText"`
 		IacManagedLabel                    *struct {
@@ -105949,6 +106323,7 @@ type UpdateAgentSettingsResponse struct {
 		EmbeddingDimensions                *EmbeddingDimensions                                                   `json:"embeddingDimensions"`
 		EmbeddingModel                     *string                                                                `json:"embeddingModel"`
 		Favicon                            *string                                                                `json:"favicon"`
+		FileStorageBlobProviderId          *openapi_types.UUID                                                    `json:"fileStorageBlobProviderId"`
 		FirstRunSetupCompletedAt           *time.Time                                                             `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                                `json:"footerText"`
 		IacManagedLabel                    *struct {
@@ -106174,6 +106549,7 @@ type UpdateAppearanceSettingsResponse struct {
 		EmbeddingDimensions                *EmbeddingDimensions                                                        `json:"embeddingDimensions"`
 		EmbeddingModel                     *string                                                                     `json:"embeddingModel"`
 		Favicon                            *string                                                                     `json:"favicon"`
+		FileStorageBlobProviderId          *openapi_types.UUID                                                         `json:"fileStorageBlobProviderId"`
 		FirstRunSetupCompletedAt           *time.Time                                                                  `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                                     `json:"footerText"`
 		IacManagedLabel                    *struct {
@@ -106399,6 +106775,7 @@ type UpdateAuthSettingsResponse struct {
 		EmbeddingDimensions                *EmbeddingDimensions                                                  `json:"embeddingDimensions"`
 		EmbeddingModel                     *string                                                               `json:"embeddingModel"`
 		Favicon                            *string                                                               `json:"favicon"`
+		FileStorageBlobProviderId          *openapi_types.UUID                                                   `json:"fileStorageBlobProviderId"`
 		FirstRunSetupCompletedAt           *time.Time                                                            `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                               `json:"footerText"`
 		IacManagedLabel                    *struct {
@@ -106624,6 +107001,7 @@ type CompleteOnboardingResponse struct {
 		EmbeddingDimensions                *EmbeddingDimensions                                                  `json:"embeddingDimensions"`
 		EmbeddingModel                     *string                                                               `json:"embeddingModel"`
 		Favicon                            *string                                                               `json:"favicon"`
+		FileStorageBlobProviderId          *openapi_types.UUID                                                   `json:"fileStorageBlobProviderId"`
 		FirstRunSetupCompletedAt           *time.Time                                                            `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                               `json:"footerText"`
 		IacManagedLabel                    *struct {
@@ -106849,6 +107227,7 @@ type UpdateConnectionSettingsResponse struct {
 		EmbeddingDimensions                *EmbeddingDimensions                                                        `json:"embeddingDimensions"`
 		EmbeddingModel                     *string                                                                     `json:"embeddingModel"`
 		Favicon                            *string                                                                     `json:"favicon"`
+		FileStorageBlobProviderId          *openapi_types.UUID                                                         `json:"fileStorageBlobProviderId"`
 		FirstRunSetupCompletedAt           *time.Time                                                                  `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                                     `json:"footerText"`
 		IacManagedLabel                    *struct {
@@ -107074,6 +107453,7 @@ type UpdateDefaultEnvironmentResponse struct {
 		EmbeddingDimensions                *EmbeddingDimensions                                                        `json:"embeddingDimensions"`
 		EmbeddingModel                     *string                                                                     `json:"embeddingModel"`
 		Favicon                            *string                                                                     `json:"favicon"`
+		FileStorageBlobProviderId          *openapi_types.UUID                                                         `json:"fileStorageBlobProviderId"`
 		FirstRunSetupCompletedAt           *time.Time                                                                  `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                                     `json:"footerText"`
 		IacManagedLabel                    *struct {
@@ -107299,6 +107679,7 @@ type UpdateIntegrationSettingsResponse struct {
 		EmbeddingDimensions                *EmbeddingDimensions                                                         `json:"embeddingDimensions"`
 		EmbeddingModel                     *string                                                                      `json:"embeddingModel"`
 		Favicon                            *string                                                                      `json:"favicon"`
+		FileStorageBlobProviderId          *openapi_types.UUID                                                          `json:"fileStorageBlobProviderId"`
 		FirstRunSetupCompletedAt           *time.Time                                                                   `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                                      `json:"footerText"`
 		IacManagedLabel                    *struct {
@@ -107524,6 +107905,7 @@ type UpdateKnowledgeSettingsResponse struct {
 		EmbeddingDimensions                *EmbeddingDimensions                                                       `json:"embeddingDimensions"`
 		EmbeddingModel                     *string                                                                    `json:"embeddingModel"`
 		Favicon                            *string                                                                    `json:"favicon"`
+		FileStorageBlobProviderId          *openapi_types.UUID                                                        `json:"fileStorageBlobProviderId"`
 		FirstRunSetupCompletedAt           *time.Time                                                                 `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                                    `json:"footerText"`
 		IacManagedLabel                    *struct {
@@ -108061,6 +108443,7 @@ type UpdateMcpSettingsResponse struct {
 		EmbeddingDimensions                *EmbeddingDimensions                                                 `json:"embeddingDimensions"`
 		EmbeddingModel                     *string                                                              `json:"embeddingModel"`
 		Favicon                            *string                                                              `json:"favicon"`
+		FileStorageBlobProviderId          *openapi_types.UUID                                                  `json:"fileStorageBlobProviderId"`
 		FirstRunSetupCompletedAt           *time.Time                                                           `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                              `json:"footerText"`
 		IacManagedLabel                    *struct {
@@ -108364,6 +108747,7 @@ type UpdateSecuritySettingsResponse struct {
 		EmbeddingDimensions                *EmbeddingDimensions                                                      `json:"embeddingDimensions"`
 		EmbeddingModel                     *string                                                                   `json:"embeddingModel"`
 		Favicon                            *string                                                                   `json:"favicon"`
+		FileStorageBlobProviderId          *openapi_types.UUID                                                       `json:"fileStorageBlobProviderId"`
 		FirstRunSetupCompletedAt           *time.Time                                                                `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                                   `json:"footerText"`
 		IacManagedLabel                    *struct {
@@ -108589,6 +108973,7 @@ type UpdateSkillsSettingsResponse struct {
 		EmbeddingDimensions                *EmbeddingDimensions                                                    `json:"embeddingDimensions"`
 		EmbeddingModel                     *string                                                                 `json:"embeddingModel"`
 		Favicon                            *string                                                                 `json:"favicon"`
+		FileStorageBlobProviderId          *openapi_types.UUID                                                     `json:"fileStorageBlobProviderId"`
 		FirstRunSetupCompletedAt           *time.Time                                                              `json:"firstRunSetupCompletedAt"`
 		FooterText                         *string                                                                 `json:"footerText"`
 		IacManagedLabel                    *struct {
@@ -125550,8 +125935,14 @@ func ParseListBlobProvidersResponse(rsp *http.Response) (*ListBlobProvidersRespo
 				// CostExports Names of the cost exports that write to this provider.
 				CostExports []string `json:"costExports"`
 
+				// FileStorage Whether new uploaded files are written here.
+				FileStorage bool `json:"fileStorage"`
+
 				// LogArchive Whether the log archive writes old log content here.
 				LogArchive bool `json:"logArchive"`
+
+				// StoredFiles Uploaded files whose contents are stored here. A provider that holds files cannot be deleted or pointed at another destination.
+				StoredFiles int `json:"storedFiles"`
 			} `json:"usedBy"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -125681,8 +126072,14 @@ func ParseCreateBlobProviderResponse(rsp *http.Response) (*CreateBlobProviderRes
 				// CostExports Names of the cost exports that write to this provider.
 				CostExports []string `json:"costExports"`
 
+				// FileStorage Whether new uploaded files are written here.
+				FileStorage bool `json:"fileStorage"`
+
 				// LogArchive Whether the log archive writes old log content here.
 				LogArchive bool `json:"logArchive"`
+
+				// StoredFiles Uploaded files whose contents are stored here. A provider that holds files cannot be deleted or pointed at another destination.
+				StoredFiles int `json:"storedFiles"`
 			} `json:"usedBy"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -125919,8 +126316,14 @@ func ParseUpdateBlobProviderResponse(rsp *http.Response) (*UpdateBlobProviderRes
 				// CostExports Names of the cost exports that write to this provider.
 				CostExports []string `json:"costExports"`
 
+				// FileStorage Whether new uploaded files are written here.
+				FileStorage bool `json:"fileStorage"`
+
 				// LogArchive Whether the log archive writes old log content here.
 				LogArchive bool `json:"logArchive"`
+
+				// StoredFiles Uploaded files whose contents are stored here. A provider that holds files cannot be deleted or pointed at another destination.
+				StoredFiles int `json:"storedFiles"`
 			} `json:"usedBy"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -132444,16 +132847,17 @@ func ParseGetInternalMcpCatalogResponse(rsp *http.Response) (*GetInternalMcpCata
 				TokenEndpoint             *string                                                       `json:"token_endpoint,omitempty"`
 				WellKnownUrl              *string                                                       `json:"well_known_url,omitempty"`
 			} `json:"oauthConfig"`
-			OrganizationId *string                                            `json:"organizationId"`
-			ProvidesSkills *bool                                              `json:"providesSkills,omitempty"`
-			ProvidesUi     *bool                                              `json:"providesUi,omitempty"`
-			Repository     *string                                            `json:"repository"`
-			RequiresAuth   bool                                               `json:"requiresAuth"`
-			Scope          GetInternalMcpCatalog200JSONResponseBodyScope      `json:"scope"`
-			ServerType     GetInternalMcpCatalog200JSONResponseBodyServerType `json:"serverType"`
-			ServerUrl      *string                                            `json:"serverUrl"`
-			SkillCount     int                                                `json:"skillCount"`
-			Teams          []struct {
+			OrganizationId       *string                                            `json:"organizationId"`
+			ProvidesSkills       *bool                                              `json:"providesSkills,omitempty"`
+			ProvidesUi           *bool                                              `json:"providesUi,omitempty"`
+			Repository           *string                                            `json:"repository"`
+			RequiresAuth         bool                                               `json:"requiresAuth"`
+			Scope                GetInternalMcpCatalog200JSONResponseBodyScope      `json:"scope"`
+			ServerType           GetInternalMcpCatalog200JSONResponseBodyServerType `json:"serverType"`
+			ServerUrl            *string                                            `json:"serverUrl"`
+			SharedEnvironmentIds []openapi_types.UUID                               `json:"sharedEnvironmentIds"`
+			SkillCount           int                                                `json:"skillCount"`
+			Teams                []struct {
 				Id    string                                             `json:"id"`
 				Level GetInternalMcpCatalog200JSONResponseBodyTeamsLevel `json:"level"`
 				Name  string                                             `json:"name"`
@@ -132709,13 +133113,14 @@ func ParseCreateInternalMcpCatalogItemResponse(rsp *http.Response) (*CreateInter
 				TokenEndpoint             *string                                                              `json:"token_endpoint,omitempty"`
 				WellKnownUrl              *string                                                              `json:"well_known_url,omitempty"`
 			} `json:"oauthConfig"`
-			OrganizationId *string                                                   `json:"organizationId"`
-			Repository     *string                                                   `json:"repository"`
-			RequiresAuth   bool                                                      `json:"requiresAuth"`
-			Scope          CreateInternalMcpCatalogItem200JSONResponseBodyScope      `json:"scope"`
-			ServerType     CreateInternalMcpCatalogItem200JSONResponseBodyServerType `json:"serverType"`
-			ServerUrl      *string                                                   `json:"serverUrl"`
-			Teams          []struct {
+			OrganizationId       *string                                                   `json:"organizationId"`
+			Repository           *string                                                   `json:"repository"`
+			RequiresAuth         bool                                                      `json:"requiresAuth"`
+			Scope                CreateInternalMcpCatalogItem200JSONResponseBodyScope      `json:"scope"`
+			ServerType           CreateInternalMcpCatalogItem200JSONResponseBodyServerType `json:"serverType"`
+			ServerUrl            *string                                                   `json:"serverUrl"`
+			SharedEnvironmentIds []openapi_types.UUID                                      `json:"sharedEnvironmentIds"`
+			Teams                []struct {
 				Id    string                                                    `json:"id"`
 				Level CreateInternalMcpCatalogItem200JSONResponseBodyTeamsLevel `json:"level"`
 				Name  string                                                    `json:"name"`
@@ -133188,16 +133593,17 @@ func ParseGetInternalMcpCatalogItemResponse(rsp *http.Response) (*GetInternalMcp
 				TokenEndpoint             *string                                                           `json:"token_endpoint,omitempty"`
 				WellKnownUrl              *string                                                           `json:"well_known_url,omitempty"`
 			} `json:"oauthConfig"`
-			OrganizationId *string                                                `json:"organizationId"`
-			ProvidesSkills *bool                                                  `json:"providesSkills,omitempty"`
-			ProvidesUi     *bool                                                  `json:"providesUi,omitempty"`
-			Repository     *string                                                `json:"repository"`
-			RequiresAuth   bool                                                   `json:"requiresAuth"`
-			Scope          GetInternalMcpCatalogItem200JSONResponseBodyScope      `json:"scope"`
-			ServerType     GetInternalMcpCatalogItem200JSONResponseBodyServerType `json:"serverType"`
-			ServerUrl      *string                                                `json:"serverUrl"`
-			SkillCount     *int                                                   `json:"skillCount,omitempty"`
-			Teams          []struct {
+			OrganizationId       *string                                                `json:"organizationId"`
+			ProvidesSkills       *bool                                                  `json:"providesSkills,omitempty"`
+			ProvidesUi           *bool                                                  `json:"providesUi,omitempty"`
+			Repository           *string                                                `json:"repository"`
+			RequiresAuth         bool                                                   `json:"requiresAuth"`
+			Scope                GetInternalMcpCatalogItem200JSONResponseBodyScope      `json:"scope"`
+			ServerType           GetInternalMcpCatalogItem200JSONResponseBodyServerType `json:"serverType"`
+			ServerUrl            *string                                                `json:"serverUrl"`
+			SharedEnvironmentIds []openapi_types.UUID                                   `json:"sharedEnvironmentIds"`
+			SkillCount           *int                                                   `json:"skillCount,omitempty"`
+			Teams                []struct {
 				Id    string                                                 `json:"id"`
 				Level GetInternalMcpCatalogItem200JSONResponseBodyTeamsLevel `json:"level"`
 				Name  string                                                 `json:"name"`
@@ -133453,13 +133859,14 @@ func ParseUpdateInternalMcpCatalogItemResponse(rsp *http.Response) (*UpdateInter
 				TokenEndpoint             *string                                                              `json:"token_endpoint,omitempty"`
 				WellKnownUrl              *string                                                              `json:"well_known_url,omitempty"`
 			} `json:"oauthConfig"`
-			OrganizationId *string                                                   `json:"organizationId"`
-			Repository     *string                                                   `json:"repository"`
-			RequiresAuth   bool                                                      `json:"requiresAuth"`
-			Scope          UpdateInternalMcpCatalogItem200JSONResponseBodyScope      `json:"scope"`
-			ServerType     UpdateInternalMcpCatalogItem200JSONResponseBodyServerType `json:"serverType"`
-			ServerUrl      *string                                                   `json:"serverUrl"`
-			Teams          []struct {
+			OrganizationId       *string                                                   `json:"organizationId"`
+			Repository           *string                                                   `json:"repository"`
+			RequiresAuth         bool                                                      `json:"requiresAuth"`
+			Scope                UpdateInternalMcpCatalogItem200JSONResponseBodyScope      `json:"scope"`
+			ServerType           UpdateInternalMcpCatalogItem200JSONResponseBodyServerType `json:"serverType"`
+			ServerUrl            *string                                                   `json:"serverUrl"`
+			SharedEnvironmentIds []openapi_types.UUID                                      `json:"sharedEnvironmentIds"`
+			Teams                []struct {
 				Id    string                                                    `json:"id"`
 				Level UpdateInternalMcpCatalogItem200JSONResponseBodyTeamsLevel `json:"level"`
 				Name  string                                                    `json:"name"`
@@ -137786,6 +138193,7 @@ func ParseGetMcpServersResponse(rsp *http.Response) (*GetMcpServersResponse, err
 			OwnerId                      *string                                                 `json:"ownerId"`
 			ReinstallReason              *GetMcpServers200JSONResponseBodyReinstallReason        `json:"reinstallReason"`
 			ReinstallRequired            bool                                                    `json:"reinstallRequired"`
+			ReplicaOfId                  *openapi_types.UUID                                     `json:"replicaOfId"`
 			Scope                        GetMcpServers200JSONResponseBodyScope                   `json:"scope"`
 			SecretId                     *openapi_types.UUID                                     `json:"secretId"`
 			SecretStorageType            *GetMcpServers200JSONResponseBodySecretStorageType      `json:"secretStorageType,omitempty"`
@@ -137942,6 +138350,7 @@ func ParseInstallMcpServerResponse(rsp *http.Response) (*InstallMcpServerRespons
 			OwnerId                      *string                                                    `json:"ownerId"`
 			ReinstallReason              *InstallMcpServer200JSONResponseBodyReinstallReason        `json:"reinstallReason"`
 			ReinstallRequired            bool                                                       `json:"reinstallRequired"`
+			ReplicaOfId                  *openapi_types.UUID                                        `json:"replicaOfId"`
 			Scope                        InstallMcpServer200JSONResponseBodyScope                   `json:"scope"`
 			SecretId                     *openapi_types.UUID                                        `json:"secretId"`
 			SecretStorageType            *InstallMcpServer200JSONResponseBodySecretStorageType      `json:"secretStorageType,omitempty"`
@@ -138205,6 +138614,7 @@ func ParseGetMcpServerResponse(rsp *http.Response) (*GetMcpServerResponse, error
 			OwnerId                      *string                                                `json:"ownerId"`
 			ReinstallReason              *GetMcpServer200JSONResponseBodyReinstallReason        `json:"reinstallReason"`
 			ReinstallRequired            bool                                                   `json:"reinstallRequired"`
+			ReplicaOfId                  *openapi_types.UUID                                    `json:"replicaOfId"`
 			Scope                        GetMcpServer200JSONResponseBodyScope                   `json:"scope"`
 			SecretId                     *openapi_types.UUID                                    `json:"secretId"`
 			SecretStorageType            *GetMcpServer200JSONResponseBodySecretStorageType      `json:"secretStorageType,omitempty"`
@@ -138469,6 +138879,7 @@ func ParseReinstallMcpServerResponse(rsp *http.Response) (*ReinstallMcpServerRes
 			OwnerId                      *string                                                      `json:"ownerId"`
 			ReinstallReason              *ReinstallMcpServer200JSONResponseBodyReinstallReason        `json:"reinstallReason"`
 			ReinstallRequired            bool                                                         `json:"reinstallRequired"`
+			ReplicaOfId                  *openapi_types.UUID                                          `json:"replicaOfId"`
 			Scope                        ReinstallMcpServer200JSONResponseBodyScope                   `json:"scope"`
 			SecretId                     *openapi_types.UUID                                          `json:"secretId"`
 			SecretStorageType            *ReinstallMcpServer200JSONResponseBodySecretStorageType      `json:"secretStorageType,omitempty"`
@@ -140578,6 +140989,7 @@ func ParseGetOrganizationResponse(rsp *http.Response) (*GetOrganizationResponse,
 			EmbeddingDimensions                *EmbeddingDimensions                                               `json:"embeddingDimensions"`
 			EmbeddingModel                     *string                                                            `json:"embeddingModel"`
 			Favicon                            *string                                                            `json:"favicon"`
+			FileStorageBlobProviderId          *openapi_types.UUID                                                `json:"fileStorageBlobProviderId"`
 			FirstRunSetupCompletedAt           *time.Time                                                         `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                            `json:"footerText"`
 			IacManagedLabel                    *struct {
@@ -140965,6 +141377,7 @@ func ParseUpdateAgentSettingsResponse(rsp *http.Response) (*UpdateAgentSettingsR
 			EmbeddingDimensions                *EmbeddingDimensions                                                   `json:"embeddingDimensions"`
 			EmbeddingModel                     *string                                                                `json:"embeddingModel"`
 			Favicon                            *string                                                                `json:"favicon"`
+			FileStorageBlobProviderId          *openapi_types.UUID                                                    `json:"fileStorageBlobProviderId"`
 			FirstRunSetupCompletedAt           *time.Time                                                             `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                                `json:"footerText"`
 			IacManagedLabel                    *struct {
@@ -141222,6 +141635,7 @@ func ParseUpdateAppearanceSettingsResponse(rsp *http.Response) (*UpdateAppearanc
 			EmbeddingDimensions                *EmbeddingDimensions                                                        `json:"embeddingDimensions"`
 			EmbeddingModel                     *string                                                                     `json:"embeddingModel"`
 			Favicon                            *string                                                                     `json:"favicon"`
+			FileStorageBlobProviderId          *openapi_types.UUID                                                         `json:"fileStorageBlobProviderId"`
 			FirstRunSetupCompletedAt           *time.Time                                                                  `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                                     `json:"footerText"`
 			IacManagedLabel                    *struct {
@@ -141479,6 +141893,7 @@ func ParseUpdateAuthSettingsResponse(rsp *http.Response) (*UpdateAuthSettingsRes
 			EmbeddingDimensions                *EmbeddingDimensions                                                  `json:"embeddingDimensions"`
 			EmbeddingModel                     *string                                                               `json:"embeddingModel"`
 			Favicon                            *string                                                               `json:"favicon"`
+			FileStorageBlobProviderId          *openapi_types.UUID                                                   `json:"fileStorageBlobProviderId"`
 			FirstRunSetupCompletedAt           *time.Time                                                            `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                               `json:"footerText"`
 			IacManagedLabel                    *struct {
@@ -141736,6 +142151,7 @@ func ParseCompleteOnboardingResponse(rsp *http.Response) (*CompleteOnboardingRes
 			EmbeddingDimensions                *EmbeddingDimensions                                                  `json:"embeddingDimensions"`
 			EmbeddingModel                     *string                                                               `json:"embeddingModel"`
 			Favicon                            *string                                                               `json:"favicon"`
+			FileStorageBlobProviderId          *openapi_types.UUID                                                   `json:"fileStorageBlobProviderId"`
 			FirstRunSetupCompletedAt           *time.Time                                                            `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                               `json:"footerText"`
 			IacManagedLabel                    *struct {
@@ -141993,6 +142409,7 @@ func ParseUpdateConnectionSettingsResponse(rsp *http.Response) (*UpdateConnectio
 			EmbeddingDimensions                *EmbeddingDimensions                                                        `json:"embeddingDimensions"`
 			EmbeddingModel                     *string                                                                     `json:"embeddingModel"`
 			Favicon                            *string                                                                     `json:"favicon"`
+			FileStorageBlobProviderId          *openapi_types.UUID                                                         `json:"fileStorageBlobProviderId"`
 			FirstRunSetupCompletedAt           *time.Time                                                                  `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                                     `json:"footerText"`
 			IacManagedLabel                    *struct {
@@ -142250,6 +142667,7 @@ func ParseUpdateDefaultEnvironmentResponse(rsp *http.Response) (*UpdateDefaultEn
 			EmbeddingDimensions                *EmbeddingDimensions                                                        `json:"embeddingDimensions"`
 			EmbeddingModel                     *string                                                                     `json:"embeddingModel"`
 			Favicon                            *string                                                                     `json:"favicon"`
+			FileStorageBlobProviderId          *openapi_types.UUID                                                         `json:"fileStorageBlobProviderId"`
 			FirstRunSetupCompletedAt           *time.Time                                                                  `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                                     `json:"footerText"`
 			IacManagedLabel                    *struct {
@@ -142507,6 +142925,7 @@ func ParseUpdateIntegrationSettingsResponse(rsp *http.Response) (*UpdateIntegrat
 			EmbeddingDimensions                *EmbeddingDimensions                                                         `json:"embeddingDimensions"`
 			EmbeddingModel                     *string                                                                      `json:"embeddingModel"`
 			Favicon                            *string                                                                      `json:"favicon"`
+			FileStorageBlobProviderId          *openapi_types.UUID                                                          `json:"fileStorageBlobProviderId"`
 			FirstRunSetupCompletedAt           *time.Time                                                                   `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                                      `json:"footerText"`
 			IacManagedLabel                    *struct {
@@ -142764,6 +143183,7 @@ func ParseUpdateKnowledgeSettingsResponse(rsp *http.Response) (*UpdateKnowledgeS
 			EmbeddingDimensions                *EmbeddingDimensions                                                       `json:"embeddingDimensions"`
 			EmbeddingModel                     *string                                                                    `json:"embeddingModel"`
 			Favicon                            *string                                                                    `json:"favicon"`
+			FileStorageBlobProviderId          *openapi_types.UUID                                                        `json:"fileStorageBlobProviderId"`
 			FirstRunSetupCompletedAt           *time.Time                                                                 `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                                    `json:"footerText"`
 			IacManagedLabel                    *struct {
@@ -143461,6 +143881,7 @@ func ParseUpdateMcpSettingsResponse(rsp *http.Response) (*UpdateMcpSettingsRespo
 			EmbeddingDimensions                *EmbeddingDimensions                                                 `json:"embeddingDimensions"`
 			EmbeddingModel                     *string                                                              `json:"embeddingModel"`
 			Favicon                            *string                                                              `json:"favicon"`
+			FileStorageBlobProviderId          *openapi_types.UUID                                                  `json:"fileStorageBlobProviderId"`
 			FirstRunSetupCompletedAt           *time.Time                                                           `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                              `json:"footerText"`
 			IacManagedLabel                    *struct {
@@ -143828,6 +144249,7 @@ func ParseUpdateSecuritySettingsResponse(rsp *http.Response) (*UpdateSecuritySet
 			EmbeddingDimensions                *EmbeddingDimensions                                                      `json:"embeddingDimensions"`
 			EmbeddingModel                     *string                                                                   `json:"embeddingModel"`
 			Favicon                            *string                                                                   `json:"favicon"`
+			FileStorageBlobProviderId          *openapi_types.UUID                                                       `json:"fileStorageBlobProviderId"`
 			FirstRunSetupCompletedAt           *time.Time                                                                `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                                   `json:"footerText"`
 			IacManagedLabel                    *struct {
@@ -144085,6 +144507,7 @@ func ParseUpdateSkillsSettingsResponse(rsp *http.Response) (*UpdateSkillsSetting
 			EmbeddingDimensions                *EmbeddingDimensions                                                    `json:"embeddingDimensions"`
 			EmbeddingModel                     *string                                                                 `json:"embeddingModel"`
 			Favicon                            *string                                                                 `json:"favicon"`
+			FileStorageBlobProviderId          *openapi_types.UUID                                                     `json:"fileStorageBlobProviderId"`
 			FirstRunSetupCompletedAt           *time.Time                                                              `json:"firstRunSetupCompletedAt"`
 			FooterText                         *string                                                                 `json:"footerText"`
 			IacManagedLabel                    *struct {
