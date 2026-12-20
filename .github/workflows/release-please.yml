@@ -35,15 +35,15 @@ jobs:
     if: ${{ !inputs.publisher_smoke && !inputs.release_tag }}
     name: Release Please
     # Single-package manifest mode -> release outputs are flat (no `<path>--` prefix).
-    permissions: {} # The shared workflow writes with the archestra-releaser App token only.
-    uses: archestra-ai/.github/.github/workflows/release-please.yml@4bdcab608c379908ba10ad970a9b4c4ad73be342 # v1.50.0
+    permissions:
+      id-token: write # The shared workflow mints the release App token through workload federation.
+    uses: archestra-ai/.github/.github/workflows/release-please.yml@e4b8b7cb0f96d4bc4b66bf76f0ce2d770402ce9b # v2.0.0
     with:
-      # The archestra-releaser App's key lives only in this environment, which
-      # only main can deploy to.
+      client-id: ${{ vars.ARCHESTRA_TF_PROVIDER_RELEASER_GITHUB_APP_CLIENT_ID }}
+      # Archestra TF Provider Releaser has no private key: its workload
+      # federation policy trusts this file on main. The environment keeps
+      # every other branch out.
       environment: releaser
-    secrets:
-      APP_ID: ${{ secrets.APP_ID }}
-      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
 
   # Builds the unsigned release artifacts and stages the Crossplane package
   # in ghcr.io/archestra-ai/ci. This job only needs registry credentials;
@@ -296,9 +296,10 @@ jobs:
       id-token: write # sign the image contents attestations (release-publish.yml)
       attestations: write # store them
       packages: read # pull the staged images to scan them
-    uses: archestra-ai/.github/.github/workflows/release-publish.yml@4bdcab608c379908ba10ad970a9b4c4ad73be342 # v1.50.0
+    uses: archestra-ai/.github/.github/workflows/release-publish.yml@e4b8b7cb0f96d4bc4b66bf76f0ce2d770402ce9b # v2.0.0
     with:
-      # Holds the archestra-releaser App's key; main only.
+      client-id: ${{ vars.ARCHESTRA_TF_PROVIDER_RELEASER_GITHUB_APP_CLIENT_ID }}
+      # main only: Archestra TF Provider Releaser's federation policy trusts no other branch.
       environment: releaser
       project: terraform-provider-archestra
       version: ${{ needs.build-release.outputs.version }}
@@ -320,8 +321,6 @@ jobs:
       base-images-from: |
         crossplane/cluster/images/provider-archestra/Dockerfile
     secrets:
-      APP_ID: ${{ secrets.APP_ID }}
-      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
       DHI_TOKEN: ${{ secrets.DOCKERHUB_DHI_TOKEN }}
 
   upload-release:
