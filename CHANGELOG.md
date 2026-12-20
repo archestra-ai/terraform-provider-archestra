@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.5.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.4.0...v4.5.0) (2026-12-20)
+
+
+### Features
+
+* **credential:** set an organization value without storing it in state ([#368](https://github.com/archestra-ai/terraform-provider-archestra/issues/368)) ([2ba5db9](https://github.com/archestra-ai/terraform-provider-archestra/commit/2ba5db9e882fe13d8319cdd0c786456062669fa9))
+* sync platform API to 1.6.0-rc.6: filesystem blob providers, organization file storage and MCP sharing across environments ([#365](https://github.com/archestra-ai/terraform-provider-archestra/issues/365)) ([c03f353](https://github.com/archestra-ai/terraform-provider-archestra/commit/c03f353c73932df45070f679f3dee0950f7bb65a))
+
+
+### Dependencies
+
+* bump the github-actions-dependencies group across 1 directory with 6 updates ([#364](https://github.com/archestra-ai/terraform-provider-archestra/issues/364)) ([0685ea3](https://github.com/archestra-ai/terraform-provider-archestra/commit/0685ea30010984aee27525e9c12aae588666073e))
+
 ## [4.4.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.3.0...v4.4.0) (2026-12-19)
 
 
