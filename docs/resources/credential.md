@@ -35,6 +35,28 @@ resource "archestra_credential" "openrouter" {
   organization_value = var.openrouter_api_key
 }
 
+# Or keep the value out of plan and state: read it with an ephemeral resource
+# and pass it as `organization_value_wo`. Terraform sends it on create and
+# again whenever `organization_value_wo_version` changes, so pin the secret
+# version and bump it to rotate.
+locals {
+  openrouter_key_version = "3"
+}
+
+ephemeral "google_secret_manager_secret_version" "openrouter" {
+  secret  = "openrouter-api-key"
+  version = local.openrouter_key_version
+}
+
+resource "archestra_credential" "openrouter_from_secret_manager" {
+  key                           = "openrouter-secret-manager"
+  name                          = "OpenRouter API key"
+  allow_personal                = false
+  allow_organization            = true
+  organization_value_wo         = ephemeral.google_secret_manager_secret_version.openrouter.secret_data
+  organization_value_wo_version = local.openrouter_key_version
+}
+
 # Reference the definition from an Agent's dedicated runtime by key:
 #
 #   runtime = {
@@ -51,7 +73,8 @@ resource "archestra_credential" "openrouter" {
 #   }
 
 # One organization App provides repository access. Deposit its private key and
-# OAuth client secret through Credentials so secret material stays out of state.
+# OAuth client secret through Credentials, or from Terraform with
+# `organization_value_wo = jsonencode({ privateKey = <PEM>, clientSecret = <secret> })`.
 resource "archestra_credential" "github_app" {
   key                = "example-github-app"
   name               = "Example GitHub App"
@@ -83,6 +106,8 @@ resource "archestra_credential" "github_user" {
 
 ### Optional
 
+> **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
+
 - `allow_organization` (Boolean) One organization-level value serves every user (default `false`). Exactly one of `allow_personal` / `allow_organization` must be `true`.
 - `allow_personal` (Boolean) Each user deposits their own value (default `true`). Exactly one of `allow_personal` / `allow_organization` must be `true`.
 - `app_id` (String) GitHub App ID.
@@ -95,6 +120,8 @@ resource "archestra_credential" "github_user" {
 - `installation_id` (String) GitHub App installation ID.
 - `kind` (String) Credential type: secret, github_app, github_app_user, or gitlab_token.
 - `organization_value` (String, Sensitive) The organization-scoped secret value. Only valid with `allow_organization = true`. Write-only: the backend never echoes it, so out-of-band rotation is invisible to Terraform (out-of-band *deletion* is detected via `organization_configured`). Removing the attribute disconnects the stored value.
+- `organization_value_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) The organization-scoped secret value, never stored in plan or state. Use it in place of `organization_value`, for example with a value from an ephemeral resource. Terraform sends it when the credential is created and whenever `organization_value_wo_version` changes. Only valid with `allow_organization = true`. For a `github_app` credential, the value is `jsonencode({ privateKey = <PEM>, clientSecret = <OAuth client secret> })`.
+- `organization_value_wo_version` (String) Any value that identifies the current `organization_value_wo`, such as the secret version it came from. Change it to send `organization_value_wo` again. Becomes null when the backend no longer holds a value, so the next apply sends the value again.
 - `permissions` (Attributes Set) Additional direct sharing grants on this object. Applied atomically on creation and reconciled in place thereafter. Omit to preserve current grants; set [] to clear additional grants. The owner's existing grant is preserved automatically; inherited access and ownership remain managed by Archestra. (see [below for nested schema](#nestedatt--permissions))
 
 ### Read-Only

@@ -20,6 +20,28 @@ resource "archestra_credential" "openrouter" {
   organization_value = var.openrouter_api_key
 }
 
+# Or keep the value out of plan and state: read it with an ephemeral resource
+# and pass it as `organization_value_wo`. Terraform sends it on create and
+# again whenever `organization_value_wo_version` changes, so pin the secret
+# version and bump it to rotate.
+locals {
+  openrouter_key_version = "3"
+}
+
+ephemeral "google_secret_manager_secret_version" "openrouter" {
+  secret  = "openrouter-api-key"
+  version = local.openrouter_key_version
+}
+
+resource "archestra_credential" "openrouter_from_secret_manager" {
+  key                           = "openrouter-secret-manager"
+  name                          = "OpenRouter API key"
+  allow_personal                = false
+  allow_organization            = true
+  organization_value_wo         = ephemeral.google_secret_manager_secret_version.openrouter.secret_data
+  organization_value_wo_version = local.openrouter_key_version
+}
+
 # Reference the definition from an Agent's dedicated runtime by key:
 #
 #   runtime = {
@@ -36,7 +58,8 @@ resource "archestra_credential" "openrouter" {
 #   }
 
 # One organization App provides repository access. Deposit its private key and
-# OAuth client secret through Credentials so secret material stays out of state.
+# OAuth client secret through Credentials, or from Terraform with
+# `organization_value_wo = jsonencode({ privateKey = <PEM>, clientSecret = <secret> })`.
 resource "archestra_credential" "github_app" {
   key                = "example-github-app"
   name               = "Example GitHub App"

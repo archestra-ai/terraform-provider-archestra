@@ -58,6 +58,8 @@ type RuntimeCredentialResourceModel struct {
 	AllowPersonal          types.Bool   `tfsdk:"allow_personal"`
 	AllowOrganization      types.Bool   `tfsdk:"allow_organization"`
 	OrganizationValue      types.String `tfsdk:"organization_value"`
+	OrganizationValueWO    types.String `tfsdk:"organization_value_wo"`
+	OrganizationValueWOVer types.String `tfsdk:"organization_value_wo_version"`
 	OrganizationConfigured types.Bool   `tfsdk:"organization_configured"`
 }
 
@@ -128,6 +130,23 @@ func (r *RuntimeCredentialResource) Schema(_ context.Context, _ resource.SchemaR
 				Sensitive:           true,
 				MarkdownDescription: "The organization-scoped secret value. Only valid with `allow_organization = true`. Write-only: the backend never echoes it, so out-of-band rotation is invisible to Terraform (out-of-band *deletion* is detected via `organization_configured`). Removing the attribute disconnects the stored value.",
 			},
+			"organization_value_wo": schema.StringAttribute{
+				Optional:            true,
+				Sensitive:           true,
+				WriteOnly:           true,
+				MarkdownDescription: "The organization-scoped secret value, never stored in plan or state. Use it in place of `organization_value`, for example with a value from an ephemeral resource. Terraform sends it when the credential is created and whenever `organization_value_wo_version` changes. Only valid with `allow_organization = true`. For a `github_app` credential, the value is `jsonencode({ privateKey = <PEM>, clientSecret = <OAuth client secret> })`.",
+				Validators: []validator.String{
+					stringvalidator.ConflictsWith(path.MatchRoot("organization_value")),
+					stringvalidator.AlsoRequires(path.MatchRoot("organization_value_wo_version")),
+				},
+			},
+			"organization_value_wo_version": schema.StringAttribute{
+				Optional:            true,
+				MarkdownDescription: "Any value that identifies the current `organization_value_wo`, such as the secret version it came from. Change it to send `organization_value_wo` again. Becomes null when the backend no longer holds a value, so the next apply sends the value again.",
+				Validators: []validator.String{
+					stringvalidator.AlsoRequires(path.MatchRoot("organization_value_wo")),
+				},
+			},
 			"organization_configured": schema.BoolAttribute{
 				Computed:            true,
 				MarkdownDescription: "Whether an organization-scoped value is currently deposited",
@@ -183,6 +202,13 @@ func (r *RuntimeCredentialResource) ValidateConfig(ctx context.Context, req reso
 			`organization_value requires allow_organization = true`,
 		)
 	}
+	if !data.OrganizationValueWO.IsNull() && !allowOrganization {
+		resp.Diagnostics.AddAttributeError(
+			path.Root("organization_value_wo"),
+			"Invalid Attribute Combination",
+			`organization_value_wo requires allow_organization = true`,
+		)
+	}
 }
 
 func (r *RuntimeCredentialResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
@@ -230,11 +256,19 @@ func (r *RuntimeCredentialResource) Create(ctx context.Context, req resource.Cre
 	plan.DefinitionID = types.StringValue(apiResp.JSON200.Id.String())
 	plan.Description = types.StringValue(apiResp.JSON200.Description)
 
-	if !plan.OrganizationValue.IsNull() {
-		if !r.putOrganizationValue(ctx, plan.Key.ValueString(), plan.OrganizationValue.ValueString(), &resp.Diagnostics) {
+	// A write-only value is only in the configuration, never in the plan.
+	var writeOnly types.String
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("organization_value_wo"), &writeOnly)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	value, hasValue := organizationValueToSend(plan.OrganizationValue, writeOnly)
+	if hasValue {
+		if !r.putOrganizationValue(ctx, plan.Key.ValueString(), value, &resp.Diagnostics) {
 			// Keep the definition in state so a retry converges instead of
 			// orphaning the created row.
 			plan.OrganizationConfigured = types.BoolValue(false)
+			plan.OrganizationValueWOVer = types.StringNull()
 			resolveInitialGrants(&plan.InitialGrants)
 			resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 			return
@@ -291,6 +325,7 @@ func (r *RuntimeCredentialResource) Read(ctx context.Context, req resource.ReadR
 	// surface as drift.
 	if !view.OrganizationConfigured {
 		data.OrganizationValue = types.StringNull()
+		data.OrganizationValueWOVer = types.StringNull()
 	}
 
 	resolveInitialGrants(&data.InitialGrants)
@@ -349,13 +384,24 @@ func (r *RuntimeCredentialResource) Update(ctx context.Context, req resource.Upd
 		plan.Description = state.Description
 	}
 
+	var writeOnly types.String
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("organization_value_wo"), &writeOnly)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	hadValue := !state.OrganizationValue.IsNull() || !state.OrganizationValueWOVer.IsNull()
 	switch {
 	case !plan.OrganizationValue.IsNull() && !plan.OrganizationValue.Equal(state.OrganizationValue):
 		if !r.putOrganizationValue(ctx, key, plan.OrganizationValue.ValueString(), &resp.Diagnostics) {
 			return
 		}
 		plan.OrganizationConfigured = types.BoolValue(true)
-	case plan.OrganizationValue.IsNull() && !state.OrganizationValue.IsNull():
+	case !writeOnly.IsNull() && !plan.OrganizationValueWOVer.Equal(state.OrganizationValueWOVer):
+		if !r.putOrganizationValue(ctx, key, writeOnly.ValueString(), &resp.Diagnostics) {
+			return
+		}
+		plan.OrganizationConfigured = types.BoolValue(true)
+	case plan.OrganizationValue.IsNull() && writeOnly.IsNull() && hadValue:
 		apiResp, err := r.client.DeleteOrganizationRuntimeCredentialConnectionWithResponse(ctx, key)
 		if err != nil {
 			resp.Diagnostics.AddError("API Error", fmt.Sprintf("Unable to disconnect organization credential value: %s", err))
@@ -394,7 +440,7 @@ func (r *RuntimeCredentialResource) Delete(ctx context.Context, req resource.Del
 	if apiResp.StatusCode() == 409 {
 		resp.Diagnostics.AddError(
 			"Runtime Credential In Use",
-			"An agent's runtime.credentials still references this credential. Remove those bindings first, then destroy.",
+			"Something still uses this credential: an agent's runtime.credentials, a GitHub user credential (github_app_credential_key) that names this GitHub App, or another resource. Remove those first, then destroy.",
 		)
 		return
 	}
@@ -408,6 +454,8 @@ func (r *RuntimeCredentialResource) Delete(ctx context.Context, req resource.Del
 
 // ImportState imports by credential key. `organization_value` cannot be
 // recovered (write-only) — a configured value shows one apply that re-sends it.
+// `organization_value_wo_version` imports as null, so a configured
+// `organization_value_wo` is sent on the first apply too.
 func (r *RuntimeCredentialResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	resource.ImportStatePassthroughID(ctx, path.Root("id"), req, resp)
 }
@@ -451,6 +499,21 @@ var runtimeCredentialAttrSpec = []AttrSpec{
 	// Deposited via PUT /api/runtime-credentials/:key/organization, never
 	// part of the definition body.
 	{TFName: "organization_value", Kind: Synthetic, Sensitive: true},
+	{TFName: "organization_value_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "organization_value_wo_version", Kind: Synthetic},
+}
+
+// organizationValueToSend picks the configured organization value: the
+// stored `organization_value` or the write-only `organization_value_wo`
+// (ValidateConfig allows at most one).
+func organizationValueToSend(stored, writeOnly types.String) (string, bool) {
+	if !stored.IsNull() && !stored.IsUnknown() {
+		return stored.ValueString(), true
+	}
+	if !writeOnly.IsNull() && !writeOnly.IsUnknown() {
+		return writeOnly.ValueString(), true
+	}
+	return "", false
 }
 
 var runtimeCredentialKeyRegexp = regexp.MustCompile(`^[a-z][a-z0-9._-]*$`)
