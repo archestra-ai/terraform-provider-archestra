@@ -4,12 +4,14 @@ import (
 	"encoding/json"
 	"github.com/archestra-ai/archestra/terraform-provider-archestra/internal/client"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/setplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -32,6 +34,12 @@ func currentCatalogAttributes() map[string]schema.Attribute {
 		"deployment_name":                   schema.StringAttribute{Computed: true, MarkdownDescription: "Deployment name."},
 		"catalog_reinstall_required":        schema.BoolAttribute{Computed: true, MarkdownDescription: "Whether existing shared installations need reinstallation."},
 		"tool_prefix":                       schema.StringAttribute{Computed: true, MarkdownDescription: "Prefix of this item's tool names when it is not the slugified name; null otherwise."},
+		"shared_environment_ids": schema.SetAttribute{
+			Optional: true, Computed: true, ElementType: types.StringType,
+			PlanModifiers:       []planmodifier.Set{setplanmodifier.UseStateForUnknown()},
+			Validators:          []validator.Set{setvalidator.ValueStringsAre(stringvalidator.RegexMatches(uuidRegexp, "must be a UUID"))},
+			MarkdownDescription: "IDs of further environments whose agents, MCP gateways and apps may use this server's tools, besides `environment_id`; a self-hosted server runs a copy in each. Only self-hosted and remote servers can be shared, and neither the Default environment nor `environment_id` can be listed. `[]` stops sharing; omit to leave it unmanaged.",
+		},
 		"aws_iam_config": schema.SingleNestedAttribute{
 			Optional:            true,
 			MarkdownDescription: "AWS IAM (SigV4) sign-in for a remote MCP server: each agent assumes the role as its own session.",
@@ -163,4 +171,9 @@ func flattenCurrentCatalogFields(data *MCPServerRegistryResourceModel, response 
 	if j.EnvironmentId != nil {
 		data.EnvironmentID = types.StringValue(j.EnvironmentId.String())
 	}
+	shared := make([]attr.Value, 0, len(j.SharedEnvironmentIds))
+	for _, id := range j.SharedEnvironmentIds {
+		shared = append(shared, types.StringValue(id.String()))
+	}
+	data.SharedEnvironmentIDs = types.SetValueMust(types.StringType, shared)
 }

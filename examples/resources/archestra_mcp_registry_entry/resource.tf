@@ -121,6 +121,22 @@ resource "archestra_mcp_registry_entry" "github_remote" {
   ]
 }
 
+# Remote MCP server in one environment that agents in two more may use. A
+# self-hosted server would run a copy in each environment.
+resource "archestra_mcp_registry_entry" "shared_search" {
+  name           = "shared-search"
+  environment_id = archestra_environment.engineering.id
+
+  remote_config = {
+    url = "https://search.example.com/mcp"
+  }
+
+  shared_environment_ids = [
+    archestra_environment.support.id,
+    archestra_environment.finance.id,
+  ]
+}
+
 # Local MCP server exposing installer-configurable user_config fields
 resource "archestra_mcp_registry_entry" "with_user_config" {
   name        = "user-config-mcp-server"

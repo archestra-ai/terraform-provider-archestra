@@ -30,6 +30,7 @@ Manages organization settings in Archestra. This is a singleton resource — onl
 #   archestra_agent.support                 (used by default_agent_id)
 #   archestra_environment.production        (default environment)
 #   archestra_team.engineering              (default agent access)
+#   archestra_blob_provider.files           (file storage)
 #   data.archestra_model.annotator          (guardrails annotator model)
 #
 # See examples/resources/archestra_model_provider/ and
@@ -62,6 +63,11 @@ resource "archestra_organization_settings" "main" {
   chat_error_support_message = "Something went wrong. Email support@acme.com."
   slim_chat_error_ui         = false
   allow_chat_file_uploads    = true
+
+  # --- File storage ---
+  # Where new uploaded, agent-saved, knowledge base and room files are written.
+  # "" stores them in the database; files already stored stay where they are.
+  file_storage_blob_provider_id = archestra_blob_provider.files.id
 
   # --- Lock objects managed as code ---
   # Objects with this label are read-only in the app; only a service account,
@@ -179,6 +185,7 @@ resource "archestra_organization_settings" "main" {
 - `embedding_model` (String) Embedding model for knowledge base. **Warning: locked after first configuration.** Changing requires dropping embedding config via the API first.
 - `environment_defaults` (Attributes) Default deployment environments by product object. Each entry is an environment UUID, not the ID of an agent or app. Omit entries to preserve them; use an empty string to reset an entry. (see [below for nested schema](#nestedatt--environment_defaults))
 - `favicon` (String) Base64 encoded favicon image for the organization
+- `file_storage_blob_provider_id` (String) UUID of the `archestra_blob_provider` that new uploaded, agent-saved, knowledge base and room files are written to; `""` stores them in the database. Files already stored stay where they are.
 - `font` (String) Custom font for the organization UI
 - `footer_text` (String) Custom footer text displayed in the UI
 - `guardrails` (Attributes) Guardrails settings. Omit to leave them unmanaged; `{}` returns the annotator to the organization's default model. (see [below for nested schema](#nestedatt--guardrails))

@@ -136,6 +136,22 @@ resource "archestra_mcp_registry_entry" "github_remote" {
   ]
 }
 
+# Remote MCP server in one environment that agents in two more may use. A
+# self-hosted server would run a copy in each environment.
+resource "archestra_mcp_registry_entry" "shared_search" {
+  name           = "shared-search"
+  environment_id = archestra_environment.engineering.id
+
+  remote_config = {
+    url = "https://search.example.com/mcp"
+  }
+
+  shared_environment_ids = [
+    archestra_environment.support.id,
+    archestra_environment.finance.id,
+  ]
+}
+
 # Local MCP server exposing installer-configurable user_config fields
 resource "archestra_mcp_registry_entry" "with_user_config" {
   name        = "user-config-mcp-server"
@@ -287,6 +303,7 @@ resource "archestra_mcp_registry_entry" "private_registry" {
 - `remote_config` (Attributes) Configuration for remote/hosted MCP servers accessed via HTTP (see [below for nested schema](#nestedatt--remote_config))
 - `repository` (String) Repository URL for the MCP server
 - `requires_auth` (Boolean) Whether the MCP server requires authentication
+- `shared_environment_ids` (Set of String) IDs of further environments whose agents, MCP gateways and apps may use this server's tools, besides `environment_id`; a self-hosted server runs a copy in each. Only self-hosted and remote servers can be shared, and neither the Default environment nor `environment_id` can be listed. `[]` stops sharing; omit to leave it unmanaged.
 - `user_config` (Attributes Map) User-configurable fields collected from the installer at install time. The map key is the field name the installer will see. (see [below for nested schema](#nestedatt--user_config))
 - `version` (String) Version string for the MCP server
 - `workload_grant_config` (Attributes) Workload Authorization Grant sign-in for a remote MCP server: each agent signs in with a grant naming it. Set `{}` to use the defaults. Replaces OAuth, enterprise-managed credentials and AWS IAM sign-in. (see [below for nested schema](#nestedatt--workload_grant_config))

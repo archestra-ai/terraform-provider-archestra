@@ -36,4 +36,4 @@ resource "archestra_cost_export" "hourly" {
 
 - `has_credentials` (Boolean) Whether static credentials are stored for this provider.
 - `id` (String) Blob provider UUID.
-- `type` (String) Provider type: `s3`, `gcs` or `azure_blob`.
+- `type` (String) Provider type: `s3`, `gcs`, `azure_blob` or `filesystem`.

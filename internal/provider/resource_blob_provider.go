@@ -48,6 +48,7 @@ type BlobProviderResourceModel struct {
 	S3                 types.Object `tfsdk:"s3"`
 	GCS                types.Object `tfsdk:"gcs"`
 	AzureBlob          types.Object `tfsdk:"azure_blob"`
+	Filesystem         types.Object `tfsdk:"filesystem"`
 }
 
 // The storage settings live in one wire field, `config`, discriminated by
@@ -58,6 +59,7 @@ var blobProviderAttrSpec = []AttrSpec{
 	{TFName: "s3", JSONName: "config", Kind: Synthetic},
 	{TFName: "gcs", JSONName: "config", Kind: Synthetic},
 	{TFName: "azure_blob", JSONName: "config", Kind: Synthetic},
+	{TFName: "filesystem", JSONName: "config", Kind: Synthetic},
 	{TFName: "credentials", JSONName: "credentials", Kind: Synthetic, Sensitive: true},
 	{TFName: "skip_connection_test", JSONName: "skipConnectionTest", Kind: Synthetic},
 }
@@ -66,11 +68,12 @@ func (r *BlobProviderResource) AttrSpecs() []AttrSpec { return blobProviderAttrS
 func (r *BlobProviderResource) APIShape() any         { return client.ListBlobProvidersResponse{} }
 
 // KnownIntentionallySkipped: audit timestamps and organization ownership are
-// server bookkeeping; usedBy lists the cost exports and log archive that write
-// here, which Terraform already tracks through
+// server bookkeeping; usedBy lists the cost exports, log archive and file
+// storage that write here, which Terraform already tracks through
 // archestra_cost_export.blob_provider_id and
-// archestra_organization_settings.log_archive_blob_provider_id, plus runtime
-// counts of archived log rows.
+// archestra_organization_settings.log_archive_blob_provider_id and
+// file_storage_blob_provider_id, plus runtime counts of archived log rows and
+// stored files.
 func (r *BlobProviderResource) KnownIntentionallySkipped() []string {
 	return []string{"organizationId", "createdAt", "updatedAt", "usedBy"}
 }
@@ -80,14 +83,14 @@ func (r *BlobProviderResource) Metadata(_ context.Context, req resource.Metadata
 }
 
 func (r *BlobProviderResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
-	exactlyOne := []validator.Object{objectvalidator.ExactlyOneOf(path.MatchRoot("s3"), path.MatchRoot("gcs"), path.MatchRoot("azure_blob"))}
+	exactlyOne := []validator.Object{objectvalidator.ExactlyOneOf(path.MatchRoot("s3"), path.MatchRoot("gcs"), path.MatchRoot("azure_blob"), path.MatchRoot("filesystem"))}
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Object storage destination that features such as cost exports write files to. " +
-			"Set exactly one of `s3`, `gcs` or `azure_blob`. By default the API writes and deletes a small test object before saving; set `skip_connection_test` to save without it.",
+		MarkdownDescription: "Storage destination that features such as cost exports and file storage write files to. " +
+			"Set exactly one of `s3`, `gcs`, `azure_blob` or `filesystem`. By default the API writes and deletes a small test object before saving; set `skip_connection_test` to save without it.",
 		Attributes: map[string]schema.Attribute{
 			"id":              schema.StringAttribute{Computed: true, MarkdownDescription: "Blob provider UUID.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"name":            schema.StringAttribute{Required: true, MarkdownDescription: "Display name.", Validators: []validator.String{stringvalidator.LengthBetween(1, 256), noSurroundingSpace()}},
-			"type":            schema.StringAttribute{Computed: true, MarkdownDescription: "Provider type: `s3`, `gcs` or `azure_blob`, from the block you set."},
+			"type":            schema.StringAttribute{Computed: true, MarkdownDescription: "Provider type: `s3`, `gcs`, `azure_blob` or `filesystem`, from the block you set."},
 			"has_credentials": schema.BoolAttribute{Computed: true, MarkdownDescription: "Whether static credentials are stored for this provider."},
 			"skip_connection_test": schema.BoolAttribute{
 				Optional:            true,
@@ -138,6 +141,18 @@ func (r *BlobProviderResource) Schema(_ context.Context, _ resource.SchemaReques
 					"auth_method":  schema.StringAttribute{Required: true, MarkdownDescription: "`default_credential`, `service_principal`, `account_key` or `sas_token`.", Validators: []validator.String{stringvalidator.OneOf(azureBlobAuthMethods...)}},
 					"tenant_id":    schema.StringAttribute{Optional: true, MarkdownDescription: "Entra tenant ID. Required for, and only allowed with, `service_principal`.", Validators: []validator.String{stringvalidator.LengthBetween(1, 64), noSurroundingSpace()}},
 					"client_id":    schema.StringAttribute{Optional: true, MarkdownDescription: "App registration client ID. Required for, and only allowed with, `service_principal`.", Validators: []validator.String{stringvalidator.LengthBetween(1, 64), noSurroundingSpace()}},
+				},
+			},
+			"filesystem": schema.SingleNestedAttribute{
+				Optional:            true,
+				MarkdownDescription: "A folder on the volume mounted into the Archestra pods at `/data/archestra_results`. Each organization writes in its own directory on the volume. Needs no credentials.",
+				Validators:          exactlyOne,
+				Attributes: map[string]schema.Attribute{
+					"key_prefix": filesystemFolderAttribute(),
+					"scope": schema.StringAttribute{
+						Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
+						MarkdownDescription: "Where `key_prefix` is resolved: `organization` (inside the organization's directory) or `volume` (the top of the volume, used only by the provider Archestra creates from the deployment's file storage variables).",
+					},
 				},
 			},
 		},
@@ -240,7 +255,7 @@ func (r *BlobProviderResource) Update(ctx context.Context, req resource.UpdateRe
 	if !plan.Name.Equal(prior.Name) {
 		body["name"] = plan.Name.ValueString()
 	}
-	if !plan.S3.Equal(prior.S3) || !plan.GCS.Equal(prior.GCS) || !plan.AzureBlob.Equal(prior.AzureBlob) {
+	if !plan.S3.Equal(prior.S3) || !plan.GCS.Equal(prior.GCS) || !plan.AzureBlob.Equal(prior.AzureBlob) || !plan.Filesystem.Equal(prior.Filesystem) {
 		body["config"] = blobProviderConfig(plan, &resp.Diagnostics)
 	}
 	if !plan.Credentials.Equal(prior.Credentials) {
@@ -379,6 +394,9 @@ var (
 		"account_name": types.StringType, "container": types.StringType, "key_prefix": types.StringType, "endpoint": types.StringType,
 		"auth_method": types.StringType, "tenant_id": types.StringType, "client_id": types.StringType,
 	}}
+	filesystemBlockType = types.ObjectType{AttrTypes: map[string]attr.Type{
+		"key_prefix": types.StringType, "scope": types.StringType,
+	}}
 	azureBlobAuthMethods = []string{"default_credential", "service_principal", "account_key", "sas_token"}
 )
 
@@ -389,20 +407,27 @@ var blobBlockFields = map[string][][2]string{
 	"gcs": {{"bucket", "bucket"}, {"key_prefix", "keyPrefix"}, {"auth_method", "authMethod"}},
 	"azure_blob": {{"account_name", "accountName"}, {"container", "container"}, {"key_prefix", "keyPrefix"}, {"endpoint", "endpoint"},
 		{"auth_method", "authMethod"}, {"tenant_id", "tenantId"}, {"client_id", "clientId"}},
+	"filesystem": {{"key_prefix", "keyPrefix"}, {"scope", "scope"}},
 }
+
+// blobReadOnlyFields are returned by the API but never sent.
+var blobReadOnlyFields = map[string]bool{"scope": true}
 
 // blobProviderConfig encodes the set block as the API's `config` union.
 func blobProviderConfig(m BlobProviderResourceModel, diags *diag.Diagnostics) map[string]any {
 	for _, block := range []struct {
 		kind string
 		obj  types.Object
-	}{{"s3", m.S3}, {"gcs", m.GCS}, {"azure_blob", m.AzureBlob}} {
+	}{{"s3", m.S3}, {"gcs", m.GCS}, {"azure_blob", m.AzureBlob}, {"filesystem", m.Filesystem}} {
 		values := blobBlockValues(block.obj)
 		if values == nil {
 			continue
 		}
 		config := map[string]any{"type": block.kind}
 		for _, field := range blobBlockFields[block.kind] {
+			if blobReadOnlyFields[field[0]] {
+				continue
+			}
 			switch v := values[field[0]].(type) {
 			case basetypes.StringValue:
 				if !v.IsNull() && !v.IsUnknown() {
@@ -416,7 +441,7 @@ func blobProviderConfig(m BlobProviderResourceModel, diags *diag.Diagnostics) ma
 		}
 		return config
 	}
-	diags.AddError("Missing Storage Settings", "Set exactly one of s3, gcs or azure_blob.")
+	diags.AddError("Missing Storage Settings", "Set exactly one of s3, gcs, azure_blob or filesystem.")
 	return nil
 }
 
@@ -439,7 +464,8 @@ func flattenBlobProvider(m *BlobProviderResourceModel, raw []byte, diags *diag.D
 	m.Type = types.StringValue(wire.Type)
 	m.HasCredentials = types.BoolValue(wire.HasCredentials)
 	m.S3, m.GCS, m.AzureBlob = types.ObjectNull(s3BlockType.AttrTypes), types.ObjectNull(gcsBlockType.AttrTypes), types.ObjectNull(azureBlobBlockType.AttrTypes)
-	blockType := map[string]types.ObjectType{"s3": s3BlockType, "gcs": gcsBlockType, "azure_blob": azureBlobBlockType}[wire.Type]
+	m.Filesystem = types.ObjectNull(filesystemBlockType.AttrTypes)
+	blockType := map[string]types.ObjectType{"s3": s3BlockType, "gcs": gcsBlockType, "azure_blob": azureBlobBlockType, "filesystem": filesystemBlockType}[wire.Type]
 	if blockType.AttrTypes == nil {
 		diags.AddError("Unsupported Blob Provider Type", fmt.Sprintf("This provider version does not support blob provider type %q; upgrade the provider.", wire.Type))
 		return
@@ -466,6 +492,8 @@ func flattenBlobProvider(m *BlobProviderResourceModel, raw []byte, diags *diag.D
 		m.GCS = obj
 	case "azure_blob":
 		m.AzureBlob = obj
+	case "filesystem":
+		m.Filesystem = obj
 	}
 }
 
@@ -525,6 +553,21 @@ func blobKeyPrefixAttribute() schema.StringAttribute {
 		Validators: []validator.String{
 			stringvalidator.LengthAtMost(512), noSurroundingSpace(),
 			stringvalidator.RegexMatches(regexp.MustCompile(`^(?:[^/].*[^/]|[^/])?$`), "Must not start or end with /."),
+		},
+	}
+}
+
+// filesystemFolderAttribute mirrors the API's folder rules, so a folder is
+// rejected at plan time and two spellings never name one directory.
+func filesystemFolderAttribute() schema.StringAttribute {
+	return schema.StringAttribute{
+		Optional: true, Computed: true, Default: stringdefault.StaticString(""),
+		MarkdownDescription: "Folder files are written under, without leading or trailing `/`; empty writes at the top of the organization's directory.",
+		Validators: []validator.String{
+			stringvalidator.LengthAtMost(512), noSurroundingSpace(),
+			stringvalidator.RegexMatches(regexp.MustCompile(`^(?:[^/].*[^/]|[^/])?$`), "Must not start or end with /."),
+			stringvalidator.RegexMatches(regexp.MustCompile(`^(?:[^/\\\x00-\x1f\x7f]+(?:/[^/\\\x00-\x1f\x7f]+)*)?$`), "Must not contain empty segments (//), backslashes or control characters."),
+			stringvalidator.RegexMatches(regexp.MustCompile(`^(?:(?:[^/]{3,}|[^/.][^/]?|\.[^/.])(?:/(?:[^/]{3,}|[^/.][^/]?|\.[^/.]))*)?$`), "Must not contain . or .. segments."),
 		},
 	}
 }
