@@ -499,12 +499,20 @@ func TestIdentityProviderWriteOnlySecrets(t *testing.T) {
 	})
 }
 
-// Configurations that use none of the write-only attributes stay valid.
+// Configurations that use none of the write-only attributes stay valid, on
+// every resource that has them.
 func TestWriteOnlyVersionOptional(t *testing.T) {
 	api := &fakeAPI{handle: func(w http.ResponseWriter, _ *http.Request, _ map[string]any) { w.WriteHeader(http.StatusNotFound) }}
 	server := httptest.NewServer(api)
 	defer server.Close()
-	for name, body := range map[string]string{
+	configs := map[string]string{
+		"credential": `resource "archestra_credential" "test" {
+  key                = "openrouter"
+  name               = "OpenRouter API key"
+  allow_personal     = false
+  allow_organization = true
+  organization_value = "stored"
+}`,
 		"slack agent bot": `resource "archestra_chatops_slack_agent_bot" "test" {
   agent_id  = "22222222-2222-4222-8222-222222222222"
   bot_token = "xoxb-stored"
@@ -521,7 +529,99 @@ func TestWriteOnlyVersionOptional(t *testing.T) {
     api_token = "stored"
   }
 }`,
-	} {
+		"slack": `resource "archestra_chatops_slack" "test" {
+  connection_mode = "socket"
+  app_id          = "A0123456789"
+  bot_token       = "xoxb-stored"
+  app_level_token = "xapp-stored"
+}`,
+		"ms teams": `resource "archestra_chatops_ms_teams" "test" {
+  app_id     = "00000000-0000-0000-0000-000000000000"
+  tenant_id  = "11111111-1111-1111-1111-111111111111"
+  app_secret = "stored"
+}`,
+		"blob provider": `resource "archestra_blob_provider" "test" {
+  name = "bucket"
+  gcs = {
+    bucket      = "acme"
+    auth_method = "service_account_key"
+  }
+  credentials = { serviceAccountKey = "stored" }
+}`,
+		"github app": `resource "archestra_github_app" "test" {
+  name            = "app"
+  app_id          = "12345"
+  installation_id = "67890"
+  private_key     = "stored"
+}`,
+		"github pat": `resource "archestra_github_pat" "test" {
+  name  = "pat"
+  token = "stored"
+}`,
+		"identity provider": `resource "archestra_identity_provider" "test" {
+  provider_id = "okta"
+  domain      = "example.com"
+  issuer      = "https://idp.example.com"
+  oidc_config {
+    issuer             = "https://idp.example.com"
+    discovery_endpoint = "https://idp.example.com/.well-known/openid-configuration"
+    client_id          = "archestra"
+    client_secret      = "stored"
+  }
+}`,
+		"registry entry": `resource "archestra_mcp_registry_entry" "test" {
+  name = "remote"
+  remote_config = {
+    url = "https://mcp.example.com/mcp"
+    oauth_config = {
+      client_id     = "client"
+      client_secret = "stored"
+      redirect_uris = ["https://app.example.com/cb"]
+    }
+  }
+}`,
+		"mcp server": `resource "archestra_mcp_server" "test" {
+  name         = "github"
+  catalog_id   = "33333333-3333-4333-8333-333333333333"
+  access_token = "stored"
+}`,
+		"model provider": `resource "archestra_model_provider" "test" {
+  name          = "openai"
+  llm_provider  = "openai"
+  api_key       = "stored"
+  extra_headers = { "X-Team" = "eng" }
+}`,
+		"remote agent": `resource "archestra_remote_agent" "test" {
+  name    = "external"
+  enabled = false
+  source = jsonencode({
+    type = "inline_card"
+    agentCard = {
+      name                 = "External agent"
+      description          = "External A2A service."
+      version              = "1.0.0"
+      supportedInterfaces  = [{ url = "https://a2a.example.invalid/agent", protocolBinding = "JSONRPC", protocolVersion = "1.0" }]
+      capabilities         = { streaming = false }
+      defaultInputModes    = ["text/plain"]
+      defaultOutputModes   = ["text/plain"]
+      skills               = []
+      securitySchemes      = {}
+      securityRequirements = []
+    }
+  })
+  auth = jsonencode({ type = "bearer", credential = "stored" })
+}`,
+	}
+	for typeName := range writeOnlyAttributes {
+		covered := false
+		for _, body := range configs {
+			covered = covered || strings.Contains(body, `resource "`+typeName+`"`)
+		}
+		if !covered {
+			t.Errorf("no configuration without write-only attributes for %s", typeName)
+		}
+	}
+	for name, body := range configs {
 		t.Run(name, func(t *testing.T) {
 			resource.UnitTest(t, resource.TestCase{
 				ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
