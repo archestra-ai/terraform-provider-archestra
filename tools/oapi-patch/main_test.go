@@ -347,3 +347,27 @@ func TestPatch_EnumWithoutClashOrAlreadyNamedIsLeftAlone(t *testing.T) {
 		t.Errorf("enumsNamed = %d, want 0", stats.enumsNamed)
 	}
 }
+
+func TestPatch_OptionalNullablePropertyIsOmittedWhenEmpty(t *testing.T) {
+	out, stats := runPatch(t, `{
+		"type": "object",
+		"required": ["name", "hash"],
+		"properties": {
+			"name": {"type": "string"},
+			"hash": {"type": "string", "nullable": true},
+			"note": {"type": "string", "nullable": true, "default": null},
+			"kept": {"type": "string", "nullable": true, "x-omitempty": false},
+			"plain": {"type": "string"}
+		}
+	}`)
+	props := out["properties"].(map[string]any)
+	want := map[string]any{"name": nil, "hash": nil, "note": true, "kept": false, "plain": nil}
+	for name, w := range want {
+		if got := props[name].(map[string]any)["x-omitempty"]; got != w {
+			t.Errorf("%s x-omitempty = %v, want %v", name, got, w)
+		}
+	}
+	if stats.omitEmpty != 1 {
+		t.Errorf("omitEmpty = %d, want 1", stats.omitEmpty)
+	}
+}
