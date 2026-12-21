@@ -68,7 +68,7 @@ func validateAzureIdentity(data *LLMProviderApiKeyResourceModel, diags *diag.Dia
 	if !data.LLMProvider.IsUnknown() && data.LLMProvider.ValueString() != "azure" {
 		diags.AddAttributeError(attribute, "Invalid Credential Provider", "azure_identity requires llm_provider = azure.")
 	}
-	if !data.ApiKey.IsNull() {
+	if !data.ApiKey.IsNull() || !data.ApiKeyWO.IsNull() {
 		diags.AddAttributeError(attribute, "Conflicting Credentials", "azure_identity signs in with Microsoft Entra ID and cannot be combined with api_key.")
 	}
 }

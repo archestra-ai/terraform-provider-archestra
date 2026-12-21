@@ -1,13 +1,18 @@
 package provider
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"reflect"
 	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework/attr"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/path"
+	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-framework/types"
+	"github.com/hashicorp/terraform-plugin-go/tftypes"
 )
 
 // Default values for fields the schema declares as Computed + Default.
@@ -427,4 +432,80 @@ func identitySecretField(model *IdentityProviderResourceModel, path []string) *t
 	}
 	field, _ := value.Addr().Interface().(*types.String)
 	return field
+}
+
+// identityProviderWriteOnly maps each secret path the API reports in
+// configuredSecretPaths to its write-only attribute.
+var identityProviderWriteOnly = func() []struct {
+	secretPath string
+	attribute  path.Path
+} {
+	oidc, emc := path.Root("oidc_config"), path.Root("oidc_config").AtName("enterprise_managed_credentials")
+	saml := path.Root("saml_config")
+	idp, sp := saml.AtName("idp_metadata"), saml.AtName("sp_metadata")
+	return []struct {
+		secretPath string
+		attribute  path.Path
+	}{
+		{"oidcConfig.clientSecret", oidc.AtName("client_secret_wo")},
+		{"oidcConfig.enterpriseManagedCredentials.clientSecret", emc.AtName("client_secret_wo")},
+		{"oidcConfig.enterpriseManagedCredentials.privateKeyPem", emc.AtName("private_key_pem_wo")},
+		{"samlConfig.privateKey", saml.AtName("private_key_wo")},
+		{"samlConfig.decryptionPvk", saml.AtName("decryption_pvk_wo")},
+		{"samlConfig.spMetadata.privateKey", sp.AtName("private_key_wo")},
+		{"samlConfig.spMetadata.privateKeyPass", sp.AtName("private_key_pass_wo")},
+		{"samlConfig.spMetadata.encPrivateKey", sp.AtName("enc_private_key_wo")},
+		{"samlConfig.spMetadata.encPrivateKeyPass", sp.AtName("enc_private_key_pass_wo")},
+		{"samlConfig.idpMetadata.privateKey", idp.AtName("private_key_wo")},
+		{"samlConfig.idpMetadata.privateKeyPass", idp.AtName("private_key_pass_wo")},
+		{"samlConfig.idpMetadata.encPrivateKey", idp.AtName("enc_private_key_wo")},
+		{"samlConfig.idpMetadata.encPrivateKeyPass", idp.AtName("enc_private_key_pass_wo")},
+	}
+}()
+
+func identityProviderWriteOnlyPaths() []path.Expression {
+	paths := make([]path.Expression, 0, len(identityProviderWriteOnly))
+	for _, secret := range identityProviderWriteOnly {
+		paths = append(paths, secret.attribute.Expression())
+	}
+	return paths
+}
+
+// addIdentityProviderWriteOnly adds the configured write-only secrets to the
+// patch and returns their secret paths. The API stores each config as a whole,
+// so a config that gets a secret is sent in full; the API keeps the stored
+// secrets a config leaves out.
+func addIdentityProviderWriteOnly(ctx context.Context, patch map[string]any, plan tftypes.Value, config tfsdk.Config, diags *diag.Diagnostics) []string {
+	var sent []string
+	for _, secret := range identityProviderWriteOnly {
+		value, ok := configString(ctx, config, secret.attribute, diags)
+		if !ok {
+			continue
+		}
+		segments := strings.Split(secret.secretPath, ".")
+		root := segments[0]
+		if _, has := patch[root].(map[string]any); !has {
+			for _, spec := range identityProviderAttrSpec {
+				if spec.JSONName == root {
+					full := MergePatch(ctx, plan, tftypes.NewValue(plan.Type(), nil), []AttrSpec{spec}, diags)
+					patch[root] = full[root]
+				}
+			}
+		}
+		node, _ := patch[root].(map[string]any)
+		if node == nil {
+			continue
+		}
+		for _, segment := range segments[1 : len(segments)-1] {
+			child, _ := node[segment].(map[string]any)
+			if child == nil {
+				child = map[string]any{}
+				node[segment] = child
+			}
+			node = child
+		}
+		node[segments[len(segments)-1]] = value
+		sent = append(sent, secret.secretPath)
+	}
+	return sent
 }

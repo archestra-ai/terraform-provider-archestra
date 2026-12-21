@@ -82,7 +82,7 @@ func validateVertexAiSettings(data *LLMProviderApiKeyResourceModel, diags *diag.
 	if !data.LLMProvider.IsUnknown() && data.LLMProvider.ValueString() != "gemini" {
 		diags.AddAttributeError(attribute, "Invalid Credential Provider", "vertex_ai_settings requires llm_provider = gemini.")
 	}
-	if !data.ApiKey.IsNull() {
+	if !data.ApiKey.IsNull() || !data.ApiKeyWO.IsNull() {
 		diags.AddAttributeError(attribute, "Conflicting Credentials", "vertex_ai_settings signs in with Google Cloud credentials and cannot be combined with api_key.")
 	}
 }

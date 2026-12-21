@@ -95,3 +95,25 @@ resource "archestra_identity_provider" "saml" {
     default_role = "member"
   }
 }
+
+# OIDC with the client secret read from Google Secret Manager at apply and
+# kept out of plan and state. Every secret in oidc_config and saml_config has
+# a `_wo` twin; bump secrets_wo_version to send new values.
+ephemeral "google_secret_manager_secret_version" "okta_client_secret" {
+  secret = "okta-oidc-client-secret"
+}
+
+resource "archestra_identity_provider" "okta_oidc" {
+  provider_id        = "OktaOIDC"
+  domain             = "example.org"
+  issuer             = "https://okta.example.org"
+  secrets_wo_version = "1"
+
+  oidc_config {
+    issuer             = "https://okta.example.org"
+    discovery_endpoint = "https://okta.example.org/.well-known/openid-configuration"
+    client_id          = "archestra"
+    client_secret_wo   = ephemeral.google_secret_manager_secret_version.okta_client_secret.secret_data
+    scopes             = ["openid", "email", "profile"]
+  }
+}

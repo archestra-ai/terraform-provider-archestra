@@ -39,3 +39,23 @@ variable "gcs_service_account_key" {
   type      = string
   sensitive = true
 }
+
+# The same key read from Google Secret Manager at apply and kept out of plan
+# and state. Bump credentials_wo_version to send a new key.
+ephemeral "google_secret_manager_secret_version" "gcs_key" {
+  secret = "archestra-gcs-service-account-key"
+}
+
+resource "archestra_blob_provider" "gcs_write_only" {
+  name = "Reports bucket"
+
+  gcs = {
+    bucket      = "acme-reports"
+    auth_method = "service_account_key"
+  }
+
+  credentials_wo = {
+    serviceAccountKey = ephemeral.google_secret_manager_secret_version.gcs_key.secret_data
+  }
+  credentials_wo_version = "1"
+}

@@ -80,6 +80,7 @@ type MCPServerRegistryResourceModel struct {
 
 	ClientSecretId      types.String `tfsdk:"client_secret_id"`
 	LocalConfigSecretId types.String `tfsdk:"local_config_secret_id"`
+	SecretsWOVer        types.String `tfsdk:"secrets_wo_version"`
 
 	EnterpriseManagedConfig *EnterpriseManagedConfigModel `tfsdk:"enterprise_managed_config"`
 
@@ -141,17 +142,19 @@ var envVariableAttrTypes = map[string]attr.Type{
 }
 
 var ipSecretAttrTypes = map[string]attr.Type{
-	"source":   types.StringType,
-	"name":     types.StringType,
-	"server":   types.StringType,
-	"username": types.StringType,
-	"password": types.StringType,
-	"email":    types.StringType,
+	"source":      types.StringType,
+	"name":        types.StringType,
+	"server":      types.StringType,
+	"username":    types.StringType,
+	"password":    types.StringType,
+	"password_wo": types.StringType,
+	"email":       types.StringType,
 }
 
 var oauthConfigAttrTypes = map[string]attr.Type{
 	"client_id":                   types.StringType,
 	"client_secret":               types.StringType,
+	"client_secret_wo":            types.StringType,
 	"redirect_uris":               types.ListType{ElemType: types.StringType},
 	"scopes":                      types.ListType{ElemType: types.StringType},
 	"default_scopes":              types.ListType{ElemType: types.StringType},
@@ -255,12 +258,13 @@ type EnvironmentVariableModel struct {
 }
 
 type ImagePullSecretModel struct {
-	Source   types.String `tfsdk:"source"`
-	Name     types.String `tfsdk:"name"`
-	Server   types.String `tfsdk:"server"`
-	Username types.String `tfsdk:"username"`
-	Password types.String `tfsdk:"password"`
-	Email    types.String `tfsdk:"email"`
+	Source     types.String `tfsdk:"source"`
+	Name       types.String `tfsdk:"name"`
+	Server     types.String `tfsdk:"server"`
+	Username   types.String `tfsdk:"username"`
+	Password   types.String `tfsdk:"password"`
+	PasswordWO types.String `tfsdk:"password_wo"`
+	Email      types.String `tfsdk:"email"`
 }
 
 type EnvFromModel struct {
@@ -277,6 +281,7 @@ type RemoteConfigModel struct {
 type OAuthConfigModel struct {
 	ClientID                  types.String `tfsdk:"client_id"`
 	ClientSecret              types.String `tfsdk:"client_secret"`
+	ClientSecretWO            types.String `tfsdk:"client_secret_wo"`
 	RedirectURIs              types.List   `tfsdk:"redirect_uris"`
 	Scopes                    types.List   `tfsdk:"scopes"`
 	DefaultScopes             types.List   `tfsdk:"default_scopes"`
@@ -496,6 +501,7 @@ func (r *MCPServerRegistryResource) Schema(ctx context.Context, req resource.Sch
 									Optional:            true,
 									Sensitive:           true,
 								},
+								"password_wo": writeOnlyString("password", "secrets_wo_version", "entry", "Registry password (for `source = credentials`)"),
 								"email": schema.StringAttribute{
 									MarkdownDescription: "Registry email (optional for `source = credentials`).",
 									Optional:            true,
@@ -526,6 +532,7 @@ func (r *MCPServerRegistryResource) Schema(ctx context.Context, req resource.Sch
 								Optional:            true,
 								Sensitive:           true,
 							},
+							"client_secret_wo": writeOnlyString("client_secret", "secrets_wo_version", "entry", "OAuth client secret"),
 							"redirect_uris": schema.ListAttribute{
 								MarkdownDescription: "Comma-separated list of redirect URIs",
 								Required:            true,
@@ -686,6 +693,10 @@ func (r *MCPServerRegistryResource) Schema(ctx context.Context, req resource.Sch
 					},
 				},
 			},
+			"secrets_wo_version": writeOnlyVersion([]path.Expression{
+				path.MatchRoot("local_config").AtName("image_pull_secrets").AtAnyListIndex().AtName("password_wo"),
+				path.MatchRoot("remote_config").AtName("oauth_config").AtName("client_secret_wo"),
+			}, "entry", "Becomes null when the entry no longer holds a stored secret it was sent, so the next apply sends them again.", false),
 			"client_secret_id": schema.StringAttribute{
 				MarkdownDescription: "UUID of a stored secret holding the OAuth client secret. Mutually exclusive with inline `oauth_config.client_secret`. Computed when the backend stores inline credentials.",
 				Optional:            true,
@@ -867,6 +878,10 @@ func (r *MCPServerRegistryResource) Create(ctx context.Context, req resource.Cre
 
 	serverName := data.Name.ValueString()
 	finalizeCatalogItemPatch(patch, plan, prior, serverName, &resp.Diagnostics)
+	if writeOnlyDue(data.SecretsWOVer, types.StringNull(), true) {
+		sent := addCatalogItemWriteOnly(ctx, patch, plan, serverName, req.Config, &resp.Diagnostics)
+		setWriteOnlySent(ctx, resp.Private, sent, &resp.Diagnostics)
+	}
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -1232,12 +1247,13 @@ func mapCatalogImagePullSecrets(ctx context.Context, body []byte, prior types.Ob
 			password = prev
 		}
 		fields := map[string]attr.Value{
-			"source":   types.StringValue(ips.Source),
-			"name":     strOrNull(ips.Name),
-			"server":   strOrNull(ips.Server),
-			"username": strOrNull(ips.Username),
-			"password": password,
-			"email":    strOrNull(ips.Email),
+			"source":      types.StringValue(ips.Source),
+			"name":        strOrNull(ips.Name),
+			"server":      strOrNull(ips.Server),
+			"username":    strOrNull(ips.Username),
+			"password":    password,
+			"password_wo": types.StringNull(),
+			"email":       strOrNull(ips.Email),
 		}
 		elem, _ := types.ObjectValue(ipSecretAttrTypes, fields)
 		values = append(values, elem)
@@ -1314,6 +1330,7 @@ func mapCatalogOauthConfig(apiResp *client.GetInternalMcpCatalogItemResponse, pr
 	obj := map[string]attr.Value{
 		"client_id":                   types.StringValue(oc.ClientId),
 		"client_secret":               clientSecret,
+		"client_secret_wo":            types.StringNull(),
 		"redirect_uris":               types.ListNull(types.StringType),
 		"scopes":                      types.ListNull(types.StringType),
 		"default_scopes":              types.ListNull(types.StringType),
@@ -1412,6 +1429,13 @@ func (r *MCPServerRegistryResource) Read(ctx context.Context, req resource.ReadR
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	// An entry that lost a stored secret it was sent gets the write-only
+	// secrets again on the next apply.
+	for _, sent := range writeOnlySent(ctx, req.Private, &resp.Diagnostics) {
+		if (sent == "client_secret_wo" && data.ClientSecretId.IsNull()) || (sent == "password_wo" && data.LocalConfigSecretId.IsNull()) {
+			data.SecretsWOVer = types.StringNull()
+		}
+	}
 
 	resolveInitialGrants(&data.InitialGrants)
 
@@ -1450,6 +1474,12 @@ func (r *MCPServerRegistryResource) Update(ctx context.Context, req resource.Upd
 
 	serverName := data.Name.ValueString()
 	finalizeCatalogItemPatch(patch, plan, prior, serverName, &resp.Diagnostics)
+	var priorVersion types.String
+	resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("secrets_wo_version"), &priorVersion)...)
+	if writeOnlyDue(data.SecretsWOVer, priorVersion, false) {
+		sent := addCatalogItemWriteOnly(ctx, patch, plan, serverName, req.Config, &resp.Diagnostics)
+		setWriteOnlySent(ctx, resp.Private, sent, &resp.Diagnostics)
+	}
 	if resp.Diagnostics.HasError() {
 		return
 	}

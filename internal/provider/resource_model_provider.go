@@ -8,7 +8,9 @@ import (
 
 	"github.com/archestra-ai/archestra/terraform-provider-archestra/internal/client"
 	"github.com/google/uuid"
+	"github.com/hashicorp/terraform-plugin-framework-validators/mapvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
@@ -17,6 +19,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 )
@@ -33,12 +36,19 @@ type LLMProviderApiKeyResource struct {
 }
 
 type LLMProviderApiKeyResourceModel struct {
-	IsGithubAppKey            types.Bool        `tfsdk:"is_github_app_key"`
-	GithubOrganization        types.String      `tfsdk:"github_organization"`
-	InitialGrants             types.Set         `tfsdk:"permissions"`
-	AWSAccessKeyID            types.String      `tfsdk:"aws_access_key_id"`
-	AWSSecretAccessKey        types.String      `tfsdk:"aws_secret_access_key"`
-	AWSSessionToken           types.String      `tfsdk:"aws_session_token"`
+	IsGithubAppKey     types.Bool   `tfsdk:"is_github_app_key"`
+	GithubOrganization types.String `tfsdk:"github_organization"`
+	InitialGrants      types.Set    `tfsdk:"permissions"`
+	AWSAccessKeyID     types.String `tfsdk:"aws_access_key_id"`
+	AWSSecretAccessKey types.String `tfsdk:"aws_secret_access_key"`
+	AWSSessionToken    types.String `tfsdk:"aws_session_token"`
+	// Write-only: only in the configuration, never in plan or state.
+	ApiKeyWO                  types.String      `tfsdk:"api_key_wo"`
+	AWSAccessKeyIDWO          types.String      `tfsdk:"aws_access_key_id_wo"`
+	AWSSecretAccessKeyWO      types.String      `tfsdk:"aws_secret_access_key_wo"`
+	AWSSessionTokenWO         types.String      `tfsdk:"aws_session_token_wo"`
+	ExtraHeadersWO            types.Map         `tfsdk:"extra_headers_wo"`
+	SecretsWOVer              types.String      `tfsdk:"secrets_wo_version"`
 	Shared                    types.Bool        `tfsdk:"shared"`
 	ExtraHeaders              types.Map         `tfsdk:"extra_headers"`
 	InferenceBaseURL          types.String      `tfsdk:"inference_base_url"`
@@ -68,17 +78,32 @@ func (r *LLMProviderApiKeyResource) Metadata(ctx context.Context, req resource.M
 func (r *LLMProviderApiKeyResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Version:             2,
-		MarkdownDescription: "API key for an LLM provider (OpenAI, Anthropic, etc.). Models are auto-discovered after creation.",
+		MarkdownDescription: "API key for an LLM provider (OpenAI, Anthropic, etc.). Models are auto-discovered after creation. To keep the API key, AWS credentials and extra headers out of plan and state, set them with the `_wo` attributes and `secrets_wo_version`, for example from an ephemeral resource.",
 
 		Attributes: map[string]schema.Attribute{
-			"is_github_app_key":             schema.BoolAttribute{Computed: true, MarkdownDescription: "Whether this credential is backed by a GitHub App."},
-			"github_organization":           schema.StringAttribute{Computed: true, MarkdownDescription: "GitHub organization associated with this provider credential."},
-			"permissions":                   initialGrantsAttribute(),
-			"aws_access_key_id":             sigV4Attribute("AWS access key identifier for Bedrock SigV4 authentication.", "aws_secret_access_key"),
-			"aws_secret_access_key":         sigV4Attribute("AWS secret access key for Bedrock SigV4 authentication.", "aws_access_key_id"),
-			"aws_session_token":             sigV4Attribute("Optional AWS session token for temporary Bedrock credentials.", "aws_access_key_id", "aws_secret_access_key"),
-			"shared":                        schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown(), boolplanmodifier.RequiresReplace()}, MarkdownDescription: "Create an organization-owned provider key; ownership changes require replacement and omission preserves existing ownership."},
-			"extra_headers":                 schema.MapAttribute{Optional: true, Sensitive: true, ElementType: types.StringType, MarkdownDescription: "Additional HTTP headers sent to the provider endpoint."},
+			"is_github_app_key":        schema.BoolAttribute{Computed: true, MarkdownDescription: "Whether this credential is backed by a GitHub App."},
+			"github_organization":      schema.StringAttribute{Computed: true, MarkdownDescription: "GitHub organization associated with this provider credential."},
+			"permissions":              initialGrantsAttribute(),
+			"aws_access_key_id":        sigV4Attribute("AWS access key identifier for Bedrock SigV4 authentication.", "aws_secret_access_key"),
+			"aws_secret_access_key":    sigV4Attribute("AWS secret access key for Bedrock SigV4 authentication.", "aws_access_key_id"),
+			"aws_session_token":        sigV4Attribute("Optional AWS session token for temporary Bedrock credentials.", "aws_access_key_id", "aws_secret_access_key"),
+			"shared":                   schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown(), boolplanmodifier.RequiresReplace()}, MarkdownDescription: "Create an organization-owned provider key; ownership changes require replacement and omission preserves existing ownership."},
+			"extra_headers":            schema.MapAttribute{Optional: true, Sensitive: true, ElementType: types.StringType, MarkdownDescription: "Additional HTTP headers sent to the provider endpoint."},
+			"api_key_wo":               writeOnlyString("api_key", "secrets_wo_version", "key", "The API key value"),
+			"aws_access_key_id_wo":     sigV4WriteOnlyAttribute("AWS access key identifier for Bedrock SigV4 authentication", "aws_access_key_id", "aws_secret_access_key_wo"),
+			"aws_secret_access_key_wo": sigV4WriteOnlyAttribute("AWS secret access key for Bedrock SigV4 authentication", "aws_secret_access_key", "aws_access_key_id_wo"),
+			"aws_session_token_wo":     sigV4WriteOnlyAttribute("Optional AWS session token for temporary Bedrock credentials", "aws_session_token", "aws_access_key_id_wo", "aws_secret_access_key_wo"),
+			"extra_headers_wo": schema.MapAttribute{
+				Optional: true, Sensitive: true, WriteOnly: true, ElementType: types.StringType,
+				MarkdownDescription: "Additional HTTP headers sent to the provider endpoint, never stored in plan or state. Use it in place of `extra_headers`. Terraform sends them when the key is created and whenever `secrets_wo_version` changes.",
+				Validators: []validator.Map{
+					mapvalidator.ConflictsWith(path.MatchRoot("extra_headers")),
+					mapvalidator.AlsoRequires(path.MatchRoot("secrets_wo_version")),
+				},
+			},
+			"secrets_wo_version": writeOnlyVersion([]path.Expression{
+				path.MatchRoot("api_key_wo"), path.MatchRoot("aws_access_key_id_wo"), path.MatchRoot("extra_headers_wo"),
+			}, "key", "Becomes null when the key no longer holds its stored API key or AWS credentials, so the next apply sends them again.", false),
 			"inference_base_url":            schema.StringAttribute{Optional: true, MarkdownDescription: "Runtime endpoint override, separate from the discovery base URL."},
 			"azure_identity":                azureIdentitySchemaAttribute(),
 			"vertex_ai_settings":            vertexAiSettingsSchemaAttribute(),
@@ -167,9 +192,11 @@ func (r *LLMProviderApiKeyResource) Create(ctx context.Context, req resource.Cre
 
 	prior := tftypes.NewValue(req.Plan.Raw.Type(), nil)
 	patch := MergePatch(ctx, req.Plan.Raw, prior, llmProviderApiKeyAttrSpec, &resp.Diagnostics)
+	sent := addModelProviderWriteOnly(ctx, patch, writeOnlyDue(data.SecretsWOVer, types.StringNull(), true), req.Config, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	setWriteOnlySent(ctx, resp.Private, sent, &resp.Diagnostics)
 	LogPatch(ctx, "archestra_model_provider Create", patch, llmProviderApiKeyAttrSpec)
 
 	bodyBytes, err := json.Marshal(patch)
@@ -198,6 +225,7 @@ func (r *LLMProviderApiKeyResource) Create(ctx context.Context, req resource.Cre
 		return
 	}
 	r.refreshKey(ctx, &data, &resp.Diagnostics)
+	keepWriteOnlyHeadersOutOfState(&data, sent)
 	resolveInitialGrants(&data.InitialGrants)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 
@@ -242,6 +270,15 @@ func (r *LLMProviderApiKeyResource) Read(ctx context.Context, req resource.ReadR
 	}
 
 	r.flattenKey(ctx, &data, apiResp, &resp.Diagnostics)
+	sent := writeOnlySent(ctx, req.Private, &resp.Diagnostics)
+	keepWriteOnlyHeadersOutOfState(&data, sent)
+	// A key that lost the secret it was sent gets the write-only secrets
+	// again on the next apply.
+	for _, name := range sent {
+		if name != "extra_headers_wo" && apiResp.JSON200.SecretId == nil {
+			data.SecretsWOVer = types.StringNull()
+		}
+	}
 
 	resolveInitialGrants(&data.InitialGrants)
 
@@ -280,6 +317,11 @@ func (r *LLMProviderApiKeyResource) Update(ctx context.Context, req resource.Upd
 		return
 	}
 	prepareSigV4Patch(&data, &prior, patch)
+	sent := writeOnlySent(ctx, req.Private, &resp.Diagnostics)
+	if due := writeOnlyDue(data.SecretsWOVer, prior.SecretsWOVer, false); due {
+		sent = addModelProviderWriteOnly(ctx, patch, due, req.Config, &resp.Diagnostics)
+		setWriteOnlySent(ctx, resp.Private, sent, &resp.Diagnostics)
+	}
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -288,6 +330,7 @@ func (r *LLMProviderApiKeyResource) Update(ctx context.Context, req resource.Upd
 		if resp.Diagnostics.HasError() {
 			return
 		}
+		keepWriteOnlyHeadersOutOfState(&data, sent)
 		resolveInitialGrants(&data.InitialGrants)
 		resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 		return
@@ -322,9 +365,52 @@ func (r *LLMProviderApiKeyResource) Update(ctx context.Context, req resource.Upd
 	}
 
 	r.refreshKey(ctx, &data, &resp.Diagnostics)
+	keepWriteOnlyHeadersOutOfState(&data, sent)
 	resolveInitialGrants(&data.InitialGrants)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 
+}
+
+// modelProviderWriteOnly maps each write-only secret to the API field it sets.
+var modelProviderWriteOnly = []struct{ tfName, jsonName string }{
+	{"api_key_wo", "apiKey"},
+	{"aws_access_key_id_wo", "awsAccessKeyId"},
+	{"aws_secret_access_key_wo", "awsSecretAccessKey"},
+	{"aws_session_token_wo", "awsSessionToken"},
+}
+
+// addModelProviderWriteOnly adds the configured write-only secrets to the
+// patch when due and returns the names of those it added.
+func addModelProviderWriteOnly(ctx context.Context, patch map[string]any, due bool, config tfsdk.Config, diags *diag.Diagnostics) []string {
+	if !due {
+		return nil
+	}
+	var sent []string
+	for _, secret := range modelProviderWriteOnly {
+		if value, ok := configString(ctx, config, path.Root(secret.tfName), diags); ok {
+			patch[secret.jsonName] = value
+			sent = append(sent, secret.tfName)
+		}
+	}
+	var headers types.Map
+	diags.Append(config.GetAttribute(ctx, path.Root("extra_headers_wo"), &headers)...)
+	if !headers.IsNull() && !headers.IsUnknown() {
+		values := map[string]string{}
+		diags.Append(headers.ElementsAs(ctx, &values, false)...)
+		patch["extraHeaders"] = values
+		sent = append(sent, "extra_headers_wo")
+	}
+	return sent
+}
+
+// keepWriteOnlyHeadersOutOfState drops the headers the API returns when they
+// were set through extra_headers_wo.
+func keepWriteOnlyHeadersOutOfState(data *LLMProviderApiKeyResourceModel, sent []string) {
+	for _, name := range sent {
+		if name == "extra_headers_wo" && !data.SecretsWOVer.IsNull() {
+			data.ExtraHeaders = types.MapNull(types.StringType)
+		}
+	}
 }
 
 func (r *LLMProviderApiKeyResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {

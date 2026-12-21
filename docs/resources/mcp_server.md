@@ -71,6 +71,20 @@ resource "archestra_mcp_server" "github" {
   access_token = var.github_pat # Secret — pass via TF_VAR_github_pat or a vault data source.
 }
 
+# The same install with the token read from Google Secret Manager at apply and
+# kept out of plan and state. Bump access_token_wo_version to reinstall with a
+# new token.
+ephemeral "google_secret_manager_secret_version" "github_pat" {
+  secret = "github-pat"
+}
+
+resource "archestra_mcp_server" "github_write_only" {
+  name                    = "github-wo"
+  catalog_id              = archestra_mcp_registry_entry.github.id
+  access_token_wo         = ephemeral.google_secret_manager_secret_version.github_pat.secret_data
+  access_token_wo_version = "1"
+}
+
 # Catalog item that exposes `user_config` so installs can pass per-team
 # values. The map keys here are the field names the installer must
 # supply via `user_config_values` on the install below.
@@ -155,6 +169,8 @@ resource "archestra_mcp_server" "slack" {
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
 - `access_token` (String, Sensitive) Personal access token for the MCP server
+- `access_token_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Personal access token for the MCP server, never stored in plan or state. Use it in place of `access_token`. Terraform sends it when the server is created and whenever `access_token_wo_version` changes.
+- `access_token_wo_version` (String) Any value that identifies the current `access_token_wo`, such as the secret version it came from. Changing it replaces the server and sends `access_token_wo` again.
 - `agent_ids` (List of String) Agent IDs to auto-assign tools to on install
 - `environment_values` (Map of String) Environment variable values for the MCP server installation
 - `environment_values_wo` (Map of String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Environment variable values for the MCP server installation, never stored in plan or state, for example secrets from an ephemeral resource. Sent with `environment_values` when the server is installed; a key may not be in both. Change `environment_values_wo_version` to reinstall the server with new values.

@@ -27,9 +27,12 @@ func NewGithubAppConfigResource() resource.Resource { return &GithubAppConfigRes
 
 type GithubAppConfigResource struct{ client *client.ClientWithResponses }
 type GithubAppConfigResourceModel struct {
-	ID             types.String `tfsdk:"id"`
-	Name           types.String `tfsdk:"name"`
-	Secret         types.String `tfsdk:"private_key"`
+	ID     types.String `tfsdk:"id"`
+	Name   types.String `tfsdk:"name"`
+	Secret types.String `tfsdk:"private_key"`
+	// Write-only: only in the configuration, never in plan or state.
+	SecretWO       types.String `tfsdk:"private_key_wo"`
+	SecretWOVer    types.String `tfsdk:"private_key_wo_version"`
 	OrganizationID types.String `tfsdk:"organization_id"`
 	CreatedAt      types.String `tfsdk:"created_at"`
 	UpdatedAt      types.String `tfsdk:"updated_at"`
@@ -41,6 +44,8 @@ type GithubAppConfigResourceModel struct {
 var github_app_configAttrSpec = []AttrSpec{
 	{TFName: "name", JSONName: "name", Kind: Scalar},
 	{TFName: "private_key", JSONName: "privateKey", Kind: Scalar, Sensitive: true, OmitOnNull: true},
+	{TFName: "private_key_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "private_key_wo_version", Kind: Synthetic},
 	{TFName: "github_url", JSONName: "githubUrl", Kind: Scalar, OmitOnNull: true},
 	{TFName: "app_id", JSONName: "appId", Kind: Scalar, OmitOnNull: true},
 	{TFName: "installation_id", JSONName: "installationId", Kind: Scalar, OmitOnNull: true},
@@ -53,16 +58,18 @@ func (r *GithubAppConfigResource) Metadata(_ context.Context, req resource.Metad
 	resp.TypeName = req.ProviderTypeName + "_github_app"
 }
 func (r *GithubAppConfigResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
-	resp.Schema = schema.Schema{MarkdownDescription: "Stored existing GitHub credential configuration. Applying it registers configuration inside Archestra without provisioning or contacting GitHub. Credential input is required for creation, preserved when omitted, and write-only on the API; imports adopt metadata without recovering it. Deletion revokes the Archestra registration and is rejected while synchronized resources still reference it.", Attributes: map[string]schema.Attribute{
-		"id":              schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Stored configuration UUID."},
-		"name":            schema.StringAttribute{Required: true, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, MarkdownDescription: "Credential display name."},
-		"private_key":     schema.StringAttribute{Optional: true, Computed: true, Sensitive: true, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Write-only credential; changing it rotates the stored value."},
-		"organization_id": schema.StringAttribute{Computed: true, MarkdownDescription: "Organization identifier."},
-		"created_at":      schema.StringAttribute{Computed: true, MarkdownDescription: "Creation timestamp."},
-		"updated_at":      schema.StringAttribute{Computed: true, MarkdownDescription: "Last update timestamp."},
-		"github_url":      schema.StringAttribute{Optional: true, Computed: true, MarkdownDescription: "API base URL of the existing GitHub server."},
-		"app_id":          schema.StringAttribute{Required: true, MarkdownDescription: "ID of the existing GitHub App."},
-		"installation_id": schema.StringAttribute{Required: true, MarkdownDescription: "ID of the existing authorized installation."},
+	resp.Schema = schema.Schema{MarkdownDescription: "Stored existing GitHub credential configuration. Applying it registers configuration inside Archestra without provisioning or contacting GitHub. Credential input is required for creation, preserved when omitted, and write-only on the API; imports adopt metadata without recovering it. To keep the credential out of plan and state, set it with `private_key_wo` and `private_key_wo_version`, for example from an ephemeral resource. Deletion revokes the Archestra registration and is rejected while synchronized resources still reference it.", Attributes: map[string]schema.Attribute{
+		"id":                     schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Stored configuration UUID."},
+		"name":                   schema.StringAttribute{Required: true, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, MarkdownDescription: "Credential display name."},
+		"private_key":            schema.StringAttribute{Optional: true, Computed: true, Sensitive: true, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Write-only credential; changing it rotates the stored value."},
+		"private_key_wo":         writeOnlyString("private_key", "private_key_wo_version", "registration", "GitHub App private key (PEM)"),
+		"private_key_wo_version": writeOnlyVersion([]path.Expression{path.MatchRoot("private_key_wo")}, "registration", "", false),
+		"organization_id":        schema.StringAttribute{Computed: true, MarkdownDescription: "Organization identifier."},
+		"created_at":             schema.StringAttribute{Computed: true, MarkdownDescription: "Creation timestamp."},
+		"updated_at":             schema.StringAttribute{Computed: true, MarkdownDescription: "Last update timestamp."},
+		"github_url":             schema.StringAttribute{Optional: true, Computed: true, MarkdownDescription: "API base URL of the existing GitHub server."},
+		"app_id":                 schema.StringAttribute{Required: true, MarkdownDescription: "ID of the existing GitHub App."},
+		"installation_id":        schema.StringAttribute{Required: true, MarkdownDescription: "ID of the existing authorized installation."},
 	}}
 }
 func (r *GithubAppConfigResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
@@ -77,13 +84,19 @@ func (r *GithubAppConfigResource) Configure(_ context.Context, req resource.Conf
 	r.client = c
 }
 func (r *GithubAppConfigResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
-	if !req.State.Raw.IsNull() || req.Plan.Raw.IsNull() {
+	if req.Plan.Raw.IsNull() {
 		return
 	}
-	var secret types.String
+	var secret, writeOnly types.String
 	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("private_key"), &secret)...)
-	if secret.IsNull() {
-		resp.Diagnostics.AddAttributeError(path.Root("private_key"), "Missing credential input", "Set an existing credential when creating this registration; importing existing metadata does not require recovering a write-only value.")
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("private_key_wo"), &writeOnly)...)
+	if secret.IsNull() && !writeOnly.IsNull() {
+		// The credential is write-only, so state keeps no copy of it.
+		resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, path.Root("private_key"), types.StringNull())...)
+		return
+	}
+	if secret.IsNull() && req.State.Raw.IsNull() {
+		resp.Diagnostics.AddAttributeError(path.Root("private_key"), "Missing credential input", "Set an existing credential (`private_key` or `private_key_wo`) when creating this registration; importing existing metadata does not require recovering a write-only value.")
 	}
 }
 func (r *GithubAppConfigResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
@@ -92,13 +105,19 @@ func (r *GithubAppConfigResource) Create(ctx context.Context, req resource.Creat
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	if data.Secret.IsNull() || data.Secret.IsUnknown() {
-		resp.Diagnostics.AddAttributeError(path.Root("private_key"), "Missing credential input", "A known existing credential is required when creating this registration.")
-		return
-	}
 	patch := MergePatch(ctx, req.Plan.Raw, tftypes.NewValue(req.Plan.Raw.Type(), nil), github_app_configAttrSpec, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
+	}
+	if data.Secret.IsNull() || data.Secret.IsUnknown() {
+		// A write-only credential is only in the configuration.
+		value, ok := configString(ctx, req.Config, path.Root("private_key_wo"), &resp.Diagnostics)
+		if !ok || !writeOnlyDue(data.SecretWOVer, types.StringNull(), true) {
+			resp.Diagnostics.AddAttributeError(path.Root("private_key"), "Missing credential input", "A known existing credential is required when creating this registration.")
+			return
+		}
+		patch["privateKey"] = value
+		data.Secret = types.StringNull()
 	}
 	LogPatch(ctx, "archestra_github_app Create", patch, github_app_configAttrSpec)
 	body, err := json.Marshal(patch)
@@ -159,11 +178,17 @@ func (r *GithubAppConfigResource) Update(ctx context.Context, req resource.Updat
 		return
 	}
 	patch := MergePatch(ctx, req.Plan.Raw, req.State.Raw, github_app_configAttrSpec, &resp.Diagnostics)
+	if writeOnlyDue(data.SecretWOVer, prior.SecretWOVer, false) {
+		if value, ok := configString(ctx, req.Config, path.Root("private_key_wo"), &resp.Diagnostics); ok {
+			patch["privateKey"] = value
+		}
+	}
 	if resp.Diagnostics.HasError() {
 		return
 	}
 	if len(patch) == 0 {
 		resp.State = req.State
+		resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("private_key_wo_version"), data.SecretWOVer)...)
 		return
 	}
 	LogPatch(ctx, "archestra_github_app Update", patch, github_app_configAttrSpec)
@@ -186,7 +211,7 @@ func (r *GithubAppConfigResource) Update(ctx context.Context, req resource.Updat
 		resp.Diagnostics.AddError("Update Failed", fmt.Sprintf("API returned status %d", result.StatusCode()))
 		return
 	}
-	if data.Secret.IsUnknown() || data.Secret.IsNull() {
+	if data.Secret.IsUnknown() {
 		data.Secret = prior.Secret
 	}
 	r.flatten(&data, result.Body, &resp.Diagnostics)

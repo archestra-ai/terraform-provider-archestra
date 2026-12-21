@@ -112,7 +112,7 @@ func TestVertexAiSettingsMergePatch(t *testing.T) {
 		s := tfsdk.State{Schema: schemaResp.Schema, Raw: tftypes.NewValue(schemaResp.Schema.Type().TerraformType(ctx), nil)}
 		if diags := s.Set(ctx, &LLMProviderApiKeyResourceModel{
 			Name: types.StringValue("k"), LLMProvider: types.StringValue("gemini"), VertexAiSettings: settings,
-			AzureIdentity: types.ObjectNull(azureIdentityAttrTypes), InitialGrants: types.SetNull(permissionGrantObjectType), ExtraHeaders: types.MapNull(types.StringType),
+			AzureIdentity: types.ObjectNull(azureIdentityAttrTypes), InitialGrants: types.SetNull(permissionGrantObjectType), ExtraHeaders: types.MapNull(types.StringType), ExtraHeadersWO: types.MapNull(types.StringType),
 		}); diags.HasError() {
 			t.Fatal(diags)
 		}

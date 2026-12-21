@@ -53,3 +53,25 @@ resource "archestra_knowledge_connector" "drive" {
     authMode = "oauth"
   })
 }
+
+# The Jira token read from Google Secret Manager at apply and kept out of plan
+# and state. Bump secrets_wo_version to send a new token.
+ephemeral "google_secret_manager_secret_version" "jira_api_token" {
+  secret = "jira-api-token"
+}
+
+resource "archestra_knowledge_connector" "jira_support" {
+  name           = "Support Jira"
+  connector_type = "jira"
+  config = jsonencode({
+    jiraBaseUrl = "https://example.atlassian.net"
+    isCloud     = true
+    projectKey  = "SUP"
+  })
+  credentials = {
+    email        = "bot@example.com"
+    api_token_wo = ephemeral.google_secret_manager_secret_version.jira_api_token.secret_data
+  }
+  secrets_wo_version = "1"
+  knowledge_base_ids = [archestra_knowledge_base.docs.id]
+}

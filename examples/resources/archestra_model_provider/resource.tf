@@ -43,6 +43,20 @@ resource "archestra_model_provider" "azure_openai" {
   base_url     = "https://acme-openai-eastus.openai.azure.com/"
 }
 
+# A key read from Google Secret Manager at apply and kept out of plan and
+# state. api_key, the AWS keys and extra_headers each have a `_wo` twin; bump
+# secrets_wo_version to send new values.
+ephemeral "google_secret_manager_secret_version" "openai_key" {
+  secret = "openai-api-key"
+}
+
+resource "archestra_model_provider" "openai_write_only" {
+  name               = "Batch OpenAI Key"
+  api_key_wo         = ephemeral.google_secret_manager_secret_version.openai_key.secret_data
+  secrets_wo_version = "1"
+  llm_provider       = "openai"
+}
+
 # Keyless Azure AI Foundry connection that signs in with Microsoft Entra ID
 # as its own managed identity. Leave api_key unset; Entra ID sign-in must be
 # enabled on the deployment.
