@@ -67,7 +67,7 @@ func (f *fakeSlackBotAPI) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 		fmt.Fprint(w, `{}`)
 	default:
 		w.WriteHeader(http.StatusNotFound)
-		fmt.Fprintf(w, `{"error":{"message":"unexpected %s %s"}}`, req.Method, req.URL.Path)
+		fmt.Fprint(w, `{"error":{"message":"unexpected request"}}`)
 	}
 }
 
@@ -79,6 +79,33 @@ func (f *fakeSlackBotAPI) lastSend() map[string]any {
 		return nil
 	}
 	return f.sends[len(f.sends)-1]
+}
+
+// A bot configured without the write-only attributes still plans and applies.
+func TestChatOpsSlackAgentBotWithoutWriteOnlySecrets(t *testing.T) {
+	api := &fakeSlackBotAPI{}
+	server := httptest.NewServer(api)
+	defer server.Close()
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{{
+			Config: fmt.Sprintf(`provider "archestra" {
+  base_url = %q
+  api_key  = "fixture-key"
+}
+resource "archestra_chatops_slack_agent_bot" "test" {
+  agent_id        = %q
+  enabled         = false
+  app_id          = "ATFPLAIN"
+  connection_mode = "socket"
+  bot_token       = "xoxb-plain"
+  app_level_token = "xapp-plain"
+}`, server.URL, slackBotTestAgentID),
+			ConfigStateChecks: []statecheck.StateCheck{
+				statecheck.ExpectKnownValue("archestra_chatops_slack_agent_bot.test", tfjsonpath.New("secrets_wo_version"), knownvalue.Null()),
+			},
+		}},
+	})
 }
 
 func slackBotWriteOnlyConfig(url, botToken, appToken, version string) string {

@@ -74,9 +74,6 @@ func (r *ChatOpsSlackAgentBotResource) Schema(_ context.Context, _ resource.Sche
 			"secrets_wo_version": schema.StringAttribute{
 				Optional:            true,
 				MarkdownDescription: "Any value that identifies the current `_wo` secrets, such as the secret versions they came from. Terraform sends the `_wo` secrets when the bot is created and whenever this changes. Becomes null when the bot no longer holds its bot token, or its app-level token in socket mode, so the next apply sends them again.",
-				Validators: []validator.String{
-					stringvalidator.AtLeastOneOf(path.MatchRoot("bot_token_wo"), path.MatchRoot("signing_secret_wo"), path.MatchRoot("app_level_token_wo")),
-				},
 			},
 			"connected":   schema.BoolAttribute{Computed: true, MarkdownDescription: "Whether the bot is connected to Slack."},
 			"bot_user_id": schema.StringAttribute{Computed: true, MarkdownDescription: "Slack user ID of the bot."},
