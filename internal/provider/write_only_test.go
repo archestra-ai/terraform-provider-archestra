@@ -483,7 +483,9 @@ func TestIdentityProviderWriteOnlySecrets(t *testing.T) {
 			{
 				PreConfig: func() {
 					api.mu.Lock()
-					delete(stored["oidcConfig"].(map[string]any), "clientSecret")
+					if oidc, ok := stored["oidcConfig"].(map[string]any); ok {
+						delete(oidc, "clientSecret")
+					}
 					api.mu.Unlock()
 				},
 				Config: config("client-b", "secret-two", "2"),
