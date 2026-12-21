@@ -67,8 +67,8 @@ type permissionPolicyWire struct {
 var permissionGrantObjectType = types.ObjectType{AttrTypes: map[string]attr.Type{
 	"subject_type": types.StringType, "subject_id": types.StringType, "team_id": types.StringType, "service_account_id": types.StringType, "actions": types.SetType{ElemType: types.StringType},
 }}
-var permissionResourceTypes = []string{"agent", "mcpGateway", "mcpRegistry", "skill", "app", "llmModel", "project", "conversation", "agentRun", "plugin", "knowledgeBase", "knowledgeConnector", "knowledgeFile", "llmVirtualKey", "llmProviderApiKey", "externalAgent", "oauthClient", "environment", "serviceAccount", "credential", "team"}
-var permissionActions = []string{"read", "use", "update", "delete", "manage-permissions", "configure-deployment-spec"}
+var permissionResourceTypes = []string{"agent", "mcpGateway", "mcpRegistry", "skill", "app", "llmModel", "project", "conversation", "agentRun", "plugin", "knowledgeBase", "knowledgeConnector", "knowledgeFile", "llmVirtualKey", "llmProviderApiKey", "externalAgent", "oauthClient", "environment", "agentRuntime", "serviceAccount", "credential", "team"}
+var permissionActions = []string{"read", "use", "update", "delete", "manage-permissions", "configure-deployment-spec", "configure"}
 
 func (r *ResourcePermissionPolicyResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
 	resp.TypeName = req.ProviderTypeName + "_resource_permission_policy"

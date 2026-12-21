@@ -262,6 +262,7 @@ Optional:
 Optional:
 
 - `agent_runs` (Attributes Set) Organization-wide grants for every object of this type. Omit to preserve the current policy; [] clears its direct grants. Per-object sharing remains on the object. (see [below for nested schema](#nestedatt--default_permissions--agent_runs))
+- `agent_runtimes` (Attributes Set) Organization-wide grants for every object of this type. Omit to preserve the current policy; [] clears its direct grants. Per-object sharing remains on the object. (see [below for nested schema](#nestedatt--default_permissions--agent_runtimes))
 - `agents` (Attributes Set) Organization-wide grants for every object of this type. Omit to preserve the current policy; [] clears its direct grants. Per-object sharing remains on the object. (see [below for nested schema](#nestedatt--default_permissions--agents))
 - `apps` (Attributes Set) Organization-wide grants for every object of this type. Omit to preserve the current policy; [] clears its direct grants. Per-object sharing remains on the object. (see [below for nested schema](#nestedatt--default_permissions--apps))
 - `conversations` (Attributes Set) Organization-wide grants for every object of this type. Omit to preserve the current policy; [] clears its direct grants. Per-object sharing remains on the object. (see [below for nested schema](#nestedatt--default_permissions--conversations))
@@ -284,6 +285,21 @@ Optional:
 
 <a id="nestedatt--default_permissions--agent_runs"></a>
 ### Nested Schema for `default_permissions.agent_runs`
+
+Required:
+
+- `actions` (Set of String) Actions granted to the principal; keep manage-permissions on at least one grant in each policy.
+
+Optional:
+
+- `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
+- `subject_id` (String) Principal ID; use * for the organization principal.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
+
+
+<a id="nestedatt--default_permissions--agent_runtimes"></a>
+### Nested Schema for `default_permissions.agent_runtimes`
 
 Required:
 
