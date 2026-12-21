@@ -20,3 +20,26 @@ resource "archestra_chatops_slack_agent_bot" "support" {
   bot_token       = var.support_bot_token
   app_level_token = var.support_app_level_token
 }
+
+# The same bot with its tokens read from Google Secret Manager at apply and
+# kept out of plan and state. Bump secrets_wo_version to send new tokens.
+ephemeral "google_secret_manager_secret_version" "release_bot_token" {
+  secret = "release-bot-slack-bot-token"
+}
+
+ephemeral "google_secret_manager_secret_version" "release_app_token" {
+  secret = "release-bot-slack-app-token"
+}
+
+data "archestra_agent" "release" {
+  name = "Release"
+}
+
+resource "archestra_chatops_slack_agent_bot" "release" {
+  agent_id           = data.archestra_agent.release.id
+  connection_mode    = "socket"
+  app_id             = "A0123456789"
+  bot_token_wo       = ephemeral.google_secret_manager_secret_version.release_bot_token.secret_data
+  app_level_token_wo = ephemeral.google_secret_manager_secret_version.release_app_token.secret_data
+  secrets_wo_version = "1"
+}

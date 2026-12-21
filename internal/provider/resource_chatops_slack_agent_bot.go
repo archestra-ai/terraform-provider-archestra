@@ -53,21 +53,54 @@ func (r *ChatOpsSlackAgentBotResource) Schema(_ context.Context, _ resource.Sche
 	resp.Schema = schema.Schema{
 		MarkdownDescription: "A Slack app of its own for one agent. Its bot always answers as that agent, whatever channel it is in, and people @mention it by name, for example `@archestra_marketing`. Several agents' bots can work in the same channel and thread; mentioning one does not wake another. Each agent has at most one bot, and each bot needs its own Slack app.\n\n" +
 			"This is separate from the organization's shared Slack app (`archestra_chatops_slack`), one bot that answers as whichever agent a channel or direct message is bound to. Use either or both.\n\n" +
-			"Secrets are write-only: the API never returns them, so a change made outside Terraform is not detected. Destroying the resource disconnects the bot. Enabling it checks the bot token with Slack.",
+			"Secrets are write-only: the API never returns them, so a change made outside Terraform is not detected. To keep them out of plan and state too, set them with the `_wo` attributes and `secrets_wo_version`, for example from an ephemeral resource. Destroying the resource disconnects the bot. Enabling it checks the bot token with Slack.",
 		Attributes: map[string]schema.Attribute{
-			"id":              schema.StringAttribute{Computed: true, PlanModifiers: sticky, MarkdownDescription: "Agent ID."},
-			"agent_id":        schema.StringAttribute{Required: true, PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()}, MarkdownDescription: "ID of the agent the bot answers as."},
-			"enabled":         schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), MarkdownDescription: "Whether the bot is on."},
-			"bot_token":       schema.StringAttribute{Optional: true, Sensitive: true, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, MarkdownDescription: "Slack bot token (`xoxb-…`)."},
-			"signing_secret":  schema.StringAttribute{Optional: true, Sensitive: true, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, MarkdownDescription: "Slack signing secret, used in webhook mode."},
-			"app_level_token": schema.StringAttribute{Optional: true, Sensitive: true, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, MarkdownDescription: "Slack app-level token (`xapp-…`), used in socket mode."},
-			"app_id":          schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: sticky, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, MarkdownDescription: "Slack app ID. It must differ from the organization's app and from every other agent's bot."},
-			"connection_mode": schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: sticky, Validators: []validator.String{stringvalidator.OneOf("socket", "webhook")}, MarkdownDescription: "How Slack reaches Archestra: `socket` or `webhook`."},
-			"connected":       schema.BoolAttribute{Computed: true, MarkdownDescription: "Whether the bot is connected to Slack."},
-			"bot_user_id":     schema.StringAttribute{Computed: true, MarkdownDescription: "Slack user ID of the bot."},
-			"team_id":         schema.StringAttribute{Computed: true, MarkdownDescription: "Slack workspace ID."},
+			"id":                 schema.StringAttribute{Computed: true, PlanModifiers: sticky, MarkdownDescription: "Agent ID."},
+			"agent_id":           schema.StringAttribute{Required: true, PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()}, MarkdownDescription: "ID of the agent the bot answers as."},
+			"enabled":            schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), MarkdownDescription: "Whether the bot is on."},
+			"bot_token":          schema.StringAttribute{Optional: true, Sensitive: true, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, MarkdownDescription: "Slack bot token (`xoxb-…`)."},
+			"signing_secret":     schema.StringAttribute{Optional: true, Sensitive: true, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, MarkdownDescription: "Slack signing secret, used in webhook mode."},
+			"app_level_token":    schema.StringAttribute{Optional: true, Sensitive: true, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, MarkdownDescription: "Slack app-level token (`xapp-…`), used in socket mode."},
+			"app_id":             schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: sticky, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, MarkdownDescription: "Slack app ID. It must differ from the organization's app and from every other agent's bot."},
+			"connection_mode":    schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: sticky, Validators: []validator.String{stringvalidator.OneOf("socket", "webhook")}, MarkdownDescription: "How Slack reaches Archestra: `socket` or `webhook`."},
+			"bot_token_wo":       writeOnlySecret("bot_token", "Slack bot token (`xoxb-…`)"),
+			"signing_secret_wo":  writeOnlySecret("signing_secret", "Slack signing secret, used in webhook mode"),
+			"app_level_token_wo": writeOnlySecret("app_level_token", "Slack app-level token (`xapp-…`), used in socket mode"),
+			"secrets_wo_version": schema.StringAttribute{
+				Optional:            true,
+				MarkdownDescription: "Any value that identifies the current `_wo` secrets, such as the secret versions they came from. Terraform sends the `_wo` secrets when the bot is created and whenever this changes. Becomes null when the bot no longer holds its bot token, or its app-level token in socket mode, so the next apply sends them again.",
+				Validators: []validator.String{
+					stringvalidator.AtLeastOneOf(path.MatchRoot("bot_token_wo"), path.MatchRoot("signing_secret_wo"), path.MatchRoot("app_level_token_wo")),
+				},
+			},
+			"connected":   schema.BoolAttribute{Computed: true, MarkdownDescription: "Whether the bot is connected to Slack."},
+			"bot_user_id": schema.StringAttribute{Computed: true, MarkdownDescription: "Slack user ID of the bot."},
+			"team_id":     schema.StringAttribute{Computed: true, MarkdownDescription: "Slack workspace ID."},
 		},
 	}
+}
+
+// writeOnlySecret is the write-only twin of a secret attribute: never stored in
+// plan or state, and sent only with secrets_wo_version.
+func writeOnlySecret(stored, description string) schema.StringAttribute {
+	return schema.StringAttribute{
+		Optional:            true,
+		Sensitive:           true,
+		WriteOnly:           true,
+		MarkdownDescription: description + ", never stored in plan or state. Use it in place of `" + stored + "`. Terraform sends it when the bot is created and whenever `secrets_wo_version` changes.",
+		Validators: []validator.String{
+			stringvalidator.LengthAtLeast(1),
+			stringvalidator.ConflictsWith(path.MatchRoot(stored)),
+			stringvalidator.AlsoRequires(path.MatchRoot("secrets_wo_version")),
+		},
+	}
+}
+
+// chatOpsSlackAgentBotWriteOnly maps each write-only attribute to the API field it sets.
+var chatOpsSlackAgentBotWriteOnly = []struct{ tfName, jsonName string }{
+	{"bot_token_wo", "botToken"},
+	{"signing_secret_wo", "signingSecret"},
+	{"app_level_token_wo", "appLevelToken"},
 }
 
 func (r *ChatOpsSlackAgentBotResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
@@ -76,7 +109,7 @@ func (r *ChatOpsSlackAgentBotResource) Configure(_ context.Context, req resource
 
 func (r *ChatOpsSlackAgentBotResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	resp.State.Raw = req.Plan.Raw
-	r.save(ctx, req.Plan.Raw, tftypes.NewValue(req.Plan.Raw.Type(), nil), &resp.State, &resp.Diagnostics)
+	r.save(ctx, req.Plan.Raw, tftypes.NewValue(req.Plan.Raw.Type(), nil), req.Config, &resp.State, &resp.Diagnostics)
 }
 
 func (r *ChatOpsSlackAgentBotResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
@@ -95,7 +128,7 @@ func (r *ChatOpsSlackAgentBotResource) Read(ctx context.Context, req resource.Re
 
 func (r *ChatOpsSlackAgentBotResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
 	resp.State.Raw = req.Plan.Raw
-	r.save(ctx, req.Plan.Raw, req.State.Raw, &resp.State, &resp.Diagnostics)
+	r.save(ctx, req.Plan.Raw, req.State.Raw, req.Config, &resp.State, &resp.Diagnostics)
 }
 
 func (r *ChatOpsSlackAgentBotResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
@@ -120,7 +153,7 @@ func (r *ChatOpsSlackAgentBotResource) ImportState(ctx context.Context, req reso
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("agent_id"), req.ID)...)
 }
 
-func (r *ChatOpsSlackAgentBotResource) save(ctx context.Context, plan, prior tftypes.Value, state *tfsdk.State, diags *diag.Diagnostics) {
+func (r *ChatOpsSlackAgentBotResource) save(ctx context.Context, plan, prior tftypes.Value, config tfsdk.Config, state *tfsdk.State, diags *diag.Diagnostics) {
 	patch := MergePatch(ctx, plan, prior, r.AttrSpecs(), diags)
 	agentID := chatOpsAgentID(ctx, tfsdk.State{Schema: state.Schema, Raw: plan}, diags)
 	if diags.HasError() {
@@ -141,6 +174,28 @@ func (r *ChatOpsSlackAgentBotResource) save(ctx context.Context, plan, prior tft
 		patch = map[string]any{}
 	}
 	patch["enabled"] = enabled.ValueBool()
+	// Write-only secrets are only in the configuration. Send them when the bot
+	// is created and when secrets_wo_version changes.
+	var version, priorVersion types.String
+	diags.Append(tfsdk.State{Schema: state.Schema, Raw: plan}.GetAttribute(ctx, path.Root("secrets_wo_version"), &version)...)
+	if !prior.IsNull() {
+		diags.Append(tfsdk.State{Schema: state.Schema, Raw: prior}.GetAttribute(ctx, path.Root("secrets_wo_version"), &priorVersion)...)
+	}
+	if diags.HasError() {
+		return
+	}
+	if !version.IsNull() && (prior.IsNull() || !version.Equal(priorVersion)) {
+		for _, secret := range chatOpsSlackAgentBotWriteOnly {
+			var value types.String
+			diags.Append(config.GetAttribute(ctx, path.Root(secret.tfName), &value)...)
+			if !value.IsNull() && !value.IsUnknown() {
+				patch[secret.jsonName] = value.ValueString()
+			}
+		}
+		if diags.HasError() {
+			return
+		}
+	}
 	body, err := json.Marshal(patch)
 	if err != nil {
 		diags.AddError("Request Encoding Failed", err.Error())
@@ -194,6 +249,11 @@ func (r *ChatOpsSlackAgentBotResource) refresh(ctx context.Context, agentID stri
 		set("connection_mode", chatOpsString(bot["connectionMode"]))
 		set("bot_user_id", chatOpsString(bot["botUserId"]))
 		set("team_id", chatOpsString(bot["teamId"]))
+		// A bot that lost a token it needs gets the write-only secrets again
+		// on the next apply.
+		if installed, _ := bot["installed"].(bool); !installed || bot["needsAppLevelToken"] == true {
+			set("secrets_wo_version", types.StringNull())
+		}
 		return true
 	}
 	return false
