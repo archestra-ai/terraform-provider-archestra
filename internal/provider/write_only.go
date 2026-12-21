@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
@@ -13,6 +14,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-framework/types"
+	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 )
 
@@ -98,12 +100,17 @@ func writeOnlyDueRaw(ctx context.Context, s tfsdk.State, plan, prior tftypes.Val
 // configString reads a write-only string from the configuration. It reports
 // false when the value is null or unknown.
 func configString(ctx context.Context, config tfsdk.Config, at path.Path, diags *diag.Diagnostics) (string, bool) {
-	var value types.String
-	diags.Append(config.GetAttribute(ctx, at, &value)...)
-	if value.IsNull() || value.IsUnknown() {
+	// Read it as a raw value so custom string types, such as normalized JSON,
+	// convert too.
+	var raw attr.Value
+	diags.Append(config.GetAttribute(ctx, at, &raw)...)
+	str, ok := raw.(basetypes.StringValuable)
+	if !ok || raw.IsNull() || raw.IsUnknown() {
 		return "", false
 	}
-	return value.ValueString(), true
+	value, d := str.ToStringValue(ctx)
+	diags.Append(d...)
+	return value.ValueString(), !d.HasError()
 }
 
 // writeOnlySentKey is the private state key listing the write-only secrets

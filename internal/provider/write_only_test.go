@@ -13,6 +13,7 @@ import (
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/path"
 	fwresource "github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
@@ -658,4 +659,31 @@ func TestModelProviderWriteOnlySecrets(t *testing.T) {
 			},
 		},
 	})
+}
+
+// Write-only values of a custom string type, such as the remote agent's
+// normalized JSON `auth_wo`, read from config like plain strings.
+func TestConfigStringReadsCustomStringTypes(t *testing.T) {
+	ctx := t.Context()
+	r := &RemoteAgentResource{}
+	var s fwresource.SchemaResponse
+	r.Schema(ctx, fwresource.SchemaRequest{}, &s)
+	typ := schemaObjectType(t, r)
+	for name, tc := range map[string]struct {
+		set  map[string]tftypes.Value
+		want string
+		ok   bool
+	}{
+		"set":   {map[string]tftypes.Value{"auth_wo": str(`{"type":"none"}`)}, `{"type":"none"}`, true},
+		"unset": {map[string]tftypes.Value{}, "", false},
+	} {
+		t.Run(name, func(t *testing.T) {
+			var diags diag.Diagnostics
+			config := tfsdk.Config{Schema: s.Schema, Raw: nullFilled(typ, tc.set)}
+			got, ok := configString(ctx, config, path.Root("auth_wo"), &diags)
+			if got != tc.want || ok != tc.ok || diags.HasError() {
+				t.Fatalf("configString = %q, %v (%v)", got, ok, diags)
+			}
+		})
+	}
 }
