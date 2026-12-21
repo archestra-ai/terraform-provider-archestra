@@ -1,5 +1,23 @@
 # Changelog
 
+## [4.6.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.5.0...v4.6.0) (2026-12-21)
+
+
+### Features
+
+* manage Agent Runtime access policies ([#372](https://github.com/archestra-ai/terraform-provider-archestra/issues/372)) ([838d0de](https://github.com/archestra-ai/terraform-provider-archestra/commit/838d0de4797ea612f4d900cacae84945952ad00d))
+* set Slack agent bot secrets and MCP server environment values without storing them in state ([#373](https://github.com/archestra-ai/terraform-provider-archestra/issues/373)) ([22691ba](https://github.com/archestra-ai/terraform-provider-archestra/commit/22691ba7b8d6b70d9e6685b8f7f08e55253143be))
+
+
+### Bug Fixes
+
+* **chatops:** accept a Slack agent bot without write-only secrets ([#374](https://github.com/archestra-ai/terraform-provider-archestra/issues/374)) ([56042fe](https://github.com/archestra-ai/terraform-provider-archestra/commit/56042fe54c856f89877ef519979744e45e907b78))
+
+
+### Dependencies
+
+* **terraform:** bump the terraform-go-dependencies group across 1 directory with 2 updates ([#363](https://github.com/archestra-ai/terraform-provider-archestra/issues/363)) ([bcf2cb3](https://github.com/archestra-ai/terraform-provider-archestra/commit/bcf2cb3813b000a8421c8dcac9b590dfb640e5fe))
+
 ## [4.5.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.4.0...v4.5.0) (2026-12-20)
 
 
