@@ -575,12 +575,13 @@ func mustPriorLocalConfigWithIPS(t *testing.T, server, username, password string
 	ipsObjType := types.ObjectType{AttrTypes: ipSecretAttrTypes}
 
 	ipsElem, _ := types.ObjectValue(ipSecretAttrTypes, map[string]attr.Value{
-		"source":   types.StringValue("inline"),
-		"name":     types.StringNull(),
-		"server":   types.StringValue(server),
-		"username": types.StringValue(username),
-		"password": types.StringValue(password),
-		"email":    types.StringNull(),
+		"source":      types.StringValue("inline"),
+		"name":        types.StringNull(),
+		"server":      types.StringValue(server),
+		"username":    types.StringValue(username),
+		"password":    types.StringValue(password),
+		"password_wo": types.StringNull(),
+		"email":       types.StringNull(),
 	})
 	ipsList, d := types.ListValue(ipsObjType, []attr.Value{ipsElem})
 	if d.HasError() {

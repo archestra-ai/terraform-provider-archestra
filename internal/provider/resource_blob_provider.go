@@ -9,6 +9,7 @@ import (
 
 	"github.com/archestra-ai/archestra/terraform-provider-archestra/internal/client"
 	"github.com/google/uuid"
+	"github.com/hashicorp/terraform-plugin-framework-validators/mapvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/objectvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
@@ -21,6 +22,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 )
@@ -45,10 +47,13 @@ type BlobProviderResourceModel struct {
 	HasCredentials     types.Bool   `tfsdk:"has_credentials"`
 	SkipConnectionTest types.Bool   `tfsdk:"skip_connection_test"`
 	Credentials        types.Map    `tfsdk:"credentials"`
-	S3                 types.Object `tfsdk:"s3"`
-	GCS                types.Object `tfsdk:"gcs"`
-	AzureBlob          types.Object `tfsdk:"azure_blob"`
-	Filesystem         types.Object `tfsdk:"filesystem"`
+	// Write-only: only in the configuration, never in plan or state.
+	CredentialsWO    types.Map    `tfsdk:"credentials_wo"`
+	CredentialsWOVer types.String `tfsdk:"credentials_wo_version"`
+	S3               types.Object `tfsdk:"s3"`
+	GCS              types.Object `tfsdk:"gcs"`
+	AzureBlob        types.Object `tfsdk:"azure_blob"`
+	Filesystem       types.Object `tfsdk:"filesystem"`
 }
 
 // The storage settings live in one wire field, `config`, discriminated by
@@ -61,6 +66,8 @@ var blobProviderAttrSpec = []AttrSpec{
 	{TFName: "azure_blob", JSONName: "config", Kind: Synthetic},
 	{TFName: "filesystem", JSONName: "config", Kind: Synthetic},
 	{TFName: "credentials", JSONName: "credentials", Kind: Synthetic, Sensitive: true},
+	{TFName: "credentials_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "credentials_wo_version", Kind: Synthetic},
 	{TFName: "skip_connection_test", JSONName: "skipConnectionTest", Kind: Synthetic},
 }
 
@@ -104,6 +111,18 @@ func (r *BlobProviderResource) Schema(_ context.Context, _ resource.SchemaReques
 					"`serviceAccountKey` (GCS `service_account_key`); `clientSecret`, `accountKey` or `sasToken` (Azure). " +
 					"The API never returns them, so Terraform cannot detect out-of-band changes; removing the attribute clears the stored credentials.",
 			},
+			"credentials_wo": schema.MapAttribute{
+				Optional:            true,
+				Sensitive:           true,
+				WriteOnly:           true,
+				ElementType:         types.StringType,
+				MarkdownDescription: "The same static credentials as `credentials`, never stored in plan or state, for example from an ephemeral resource. Use it in place of `credentials`. Terraform sends them when the provider is created and whenever `credentials_wo_version` changes; removing both clears the stored credentials.",
+				Validators: []validator.Map{
+					mapvalidator.ConflictsWith(path.MatchRoot("credentials")),
+					mapvalidator.AlsoRequires(path.MatchRoot("credentials_wo_version")),
+				},
+			},
+			"credentials_wo_version": writeOnlyVersion([]path.Expression{path.MatchRoot("credentials_wo")}, "provider", "Becomes null when the provider has no stored credentials, so the next apply sends them again.", false),
 			"s3": schema.SingleNestedAttribute{
 				Optional:            true,
 				MarkdownDescription: "Amazon S3 or an S3-compatible store.",
@@ -197,6 +216,11 @@ func (r *BlobProviderResource) Create(ctx context.Context, req resource.CreateRe
 	if creds := blobCredentials(ctx, plan.Credentials, &resp.Diagnostics); creds != nil {
 		body["credentials"] = creds
 	}
+	if writeOnlyDue(plan.CredentialsWOVer, types.StringNull(), true) {
+		if creds := blobWriteOnlyCredentials(ctx, req.Config, &resp.Diagnostics); creds != nil {
+			body["credentials"] = creds
+		}
+	}
 	if plan.SkipConnectionTest.ValueBool() {
 		body["skipConnectionTest"] = true
 	}
@@ -241,6 +265,11 @@ func (r *BlobProviderResource) Read(ctx context.Context, req resource.ReadReques
 		return
 	}
 	flattenBlobProvider(&state, raw, &resp.Diagnostics)
+	// A provider that lost its credentials gets the write-only ones again on
+	// the next apply.
+	if !state.HasCredentials.ValueBool() {
+		state.CredentialsWOVer = types.StringNull()
+	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 
@@ -258,10 +287,15 @@ func (r *BlobProviderResource) Update(ctx context.Context, req resource.UpdateRe
 	if !plan.S3.Equal(prior.S3) || !plan.GCS.Equal(prior.GCS) || !plan.AzureBlob.Equal(prior.AzureBlob) || !plan.Filesystem.Equal(prior.Filesystem) {
 		body["config"] = blobProviderConfig(plan, &resp.Diagnostics)
 	}
-	if !plan.Credentials.Equal(prior.Credentials) {
+	switch {
+	case writeOnlyDue(plan.CredentialsWOVer, prior.CredentialsWOVer, false):
+		if creds := blobWriteOnlyCredentials(ctx, req.Config, &resp.Diagnostics); creds != nil {
+			body["credentials"] = creds
+		}
+	case !plan.Credentials.Equal(prior.Credentials) || (plan.CredentialsWOVer.IsNull() && !prior.CredentialsWOVer.IsNull()):
 		if creds := blobCredentials(ctx, plan.Credentials, &resp.Diagnostics); creds != nil {
 			body["credentials"] = creds
-		} else {
+		} else if plan.CredentialsWOVer.IsNull() {
 			body["clearCredentials"] = true
 		}
 	}
@@ -502,6 +536,13 @@ func blobBlockValues(obj types.Object) map[string]attr.Value {
 		return nil
 	}
 	return obj.Attributes()
+}
+
+// blobWriteOnlyCredentials reads credentials_wo from the configuration.
+func blobWriteOnlyCredentials(ctx context.Context, config tfsdk.Config, diags *diag.Diagnostics) map[string]string {
+	var m types.Map
+	diags.Append(config.GetAttribute(ctx, path.Root("credentials_wo"), &m)...)
+	return blobCredentials(ctx, m, diags)
 }
 
 func blobCredentials(ctx context.Context, m types.Map, diags *diag.Diagnostics) map[string]string {

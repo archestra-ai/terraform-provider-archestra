@@ -18,6 +18,13 @@ var llmProviderApiKeyAttrSpec = []AttrSpec{
 	{TFName: "aws_access_key_id", JSONName: "awsAccessKeyId", Kind: Scalar, Sensitive: true, OmitOnNull: true},
 	{TFName: "aws_secret_access_key", JSONName: "awsSecretAccessKey", Kind: Scalar, Sensitive: true, OmitOnNull: true},
 	{TFName: "aws_session_token", JSONName: "awsSessionToken", Kind: Scalar, Sensitive: true, OmitOnNull: true},
+	// Write-only secrets and their version: Create and Update send them.
+	{TFName: "api_key_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "aws_access_key_id_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "aws_secret_access_key_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "aws_session_token_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "extra_headers_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "secrets_wo_version", Kind: Synthetic},
 	{TFName: "shared", JSONName: "shared", Kind: Scalar, OmitOnNull: true},
 	{TFName: "extra_headers", JSONName: "extraHeaders", Kind: Map, Sensitive: true},
 	{TFName: "inference_base_url", JSONName: "inferenceBaseUrl", Kind: Scalar},

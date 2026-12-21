@@ -51,6 +51,7 @@ type IdentityProviderResourceModel struct {
 	TeamSyncConfig        *TeamSyncConfigModel `tfsdk:"team_sync_config"`
 	UserID                types.String         `tfsdk:"user_id"`
 	OrganizationID        types.String         `tfsdk:"organization_id"`
+	SecretsWOVer          types.String         `tfsdk:"secrets_wo_version"`
 }
 
 type OidcConfigModel struct {
@@ -58,6 +59,7 @@ type OidcConfigModel struct {
 	DiscoveryEndpoint            types.String                       `tfsdk:"discovery_endpoint"`
 	ClientID                     types.String                       `tfsdk:"client_id"`
 	ClientSecret                 types.String                       `tfsdk:"client_secret"`
+	ClientSecretWO               types.String                       `tfsdk:"client_secret_wo"`
 	AuthorizationEndpoint        types.String                       `tfsdk:"authorization_endpoint"`
 	TokenEndpoint                types.String                       `tfsdk:"token_endpoint"`
 	UserInfoEndpoint             types.String                       `tfsdk:"user_info_endpoint"`
@@ -77,9 +79,11 @@ type EnterpriseManagedCredentialsModel struct {
 	ExchangeStrategy            types.String `tfsdk:"exchange_strategy"`
 	ClientID                    types.String `tfsdk:"client_id"`
 	ClientSecret                types.String `tfsdk:"client_secret"`
+	ClientSecretWO              types.String `tfsdk:"client_secret_wo"`
 	TokenEndpoint               types.String `tfsdk:"token_endpoint"`
 	TokenEndpointAuthentication types.String `tfsdk:"token_endpoint_authentication"`
 	PrivateKeyPem               types.String `tfsdk:"private_key_pem"`
+	PrivateKeyPemWO             types.String `tfsdk:"private_key_pem_wo"`
 	PrivateKeyID                types.String `tfsdk:"private_key_id"`
 	ClientAssertionAudience     types.String `tfsdk:"client_assertion_audience"`
 	SubjectTokenType            types.String `tfsdk:"subject_token_type"`
@@ -103,7 +107,9 @@ type SamlConfigModel struct {
 	DigestAlgorithm      types.String         `tfsdk:"digest_algorithm"`
 	IdentifierFormat     types.String         `tfsdk:"identifier_format"`
 	DecryptionPvk        types.String         `tfsdk:"decryption_pvk"`
+	DecryptionPvkWO      types.String         `tfsdk:"decryption_pvk_wo"`
 	PrivateKey           types.String         `tfsdk:"private_key"`
+	PrivateKeyWO         types.String         `tfsdk:"private_key_wo"`
 	SignatureAlgorithm   types.String         `tfsdk:"signature_algorithm"`
 	WantAssertionsSigned types.Bool           `tfsdk:"want_assertions_signed"`
 	IdpMetadata          *SamlIdpMetadata     `tfsdk:"idp_metadata"`
@@ -123,6 +129,10 @@ type SamlIdpMetadata struct {
 	PrivateKey           types.String `tfsdk:"private_key"`
 	PrivateKeyPass       types.String `tfsdk:"private_key_pass"`
 	RedirectURL          types.String `tfsdk:"redirect_url"`
+	EncPrivateKeyWO      types.String `tfsdk:"enc_private_key_wo"`
+	EncPrivateKeyPassWO  types.String `tfsdk:"enc_private_key_pass_wo"`
+	PrivateKeyWO         types.String `tfsdk:"private_key_wo"`
+	PrivateKeyPassWO     types.String `tfsdk:"private_key_pass_wo"`
 	SingleSignOnService  []SsoService `tfsdk:"single_sign_on_service"`
 }
 
@@ -140,6 +150,10 @@ type SamlSpMetadata struct {
 	Metadata             types.String `tfsdk:"metadata"`
 	PrivateKey           types.String `tfsdk:"private_key"`
 	PrivateKeyPass       types.String `tfsdk:"private_key_pass"`
+	EncPrivateKeyWO      types.String `tfsdk:"enc_private_key_wo"`
+	EncPrivateKeyPassWO  types.String `tfsdk:"enc_private_key_pass_wo"`
+	PrivateKeyWO         types.String `tfsdk:"private_key_wo"`
+	PrivateKeyPassWO     types.String `tfsdk:"private_key_pass_wo"`
 }
 
 type SamlMappingModel struct {
@@ -175,8 +189,9 @@ func (r *IdentityProviderResource) Metadata(ctx context.Context, req resource.Me
 
 func (r *IdentityProviderResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Version:             1,
-		MarkdownDescription: "Manages Archestra identity providers (OIDC or SAML). Exactly one of oidc_config or saml_config must be set.",
+		Version: 1,
+		MarkdownDescription: "Manages Archestra identity providers (OIDC or SAML). Exactly one of oidc_config or saml_config must be set. " +
+			"Client secrets, private keys and their passphrases each have a `_wo` twin next to them that is never stored in plan or state, for example for a value from an ephemeral resource; `secrets_wo_version` says when to send them.",
 		Attributes: map[string]schema.Attribute{
 			"configured_secret_paths": schema.SetAttribute{Computed: true, ElementType: types.StringType, MarkdownDescription: "Secret paths present on the server. Their values are never returned; imported secrets must be supplied to manage rotation."},
 			"sso_login_enabled":       schema.BoolAttribute{Optional: true, Computed: true, MarkdownDescription: "Enable this provider for interactive SSO login."},
@@ -212,6 +227,7 @@ func (r *IdentityProviderResource) Schema(ctx context.Context, req resource.Sche
 				MarkdownDescription: "User who created the provider.",
 				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
+			"secrets_wo_version": writeOnlyVersion(identityProviderWriteOnlyPaths(), "provider", "Becomes null when the provider no longer holds a write-only secret it was sent, so the next apply sends them again.", false),
 		},
 		Blocks: map[string]schema.Block{
 			"oidc_config": schema.SingleNestedBlock{
@@ -221,6 +237,7 @@ func (r *IdentityProviderResource) Schema(ctx context.Context, req resource.Sche
 					"discovery_endpoint": schema.StringAttribute{Optional: true, MarkdownDescription: "Discovery endpoint (.well-known)."},
 					"client_id":          schema.StringAttribute{Optional: true, MarkdownDescription: "OIDC client ID."},
 					"client_secret":      schema.StringAttribute{Optional: true, Sensitive: true, MarkdownDescription: "OIDC client secret."},
+					"client_secret_wo":   writeOnlyString("client_secret", "secrets_wo_version", "provider", "OIDC client secret"),
 					// Backend auto-derives the four endpoints + skip_discovery /
 					// token_endpoint_authentication from the discovery URL when the
 					// user doesn't override. Optional+Computed+UseStateForUnknown so
@@ -261,9 +278,11 @@ func (r *IdentityProviderResource) Schema(ctx context.Context, req resource.Sche
 							"exchange_strategy":             schema.StringAttribute{Optional: true, MarkdownDescription: "Downstream token exchange strategy. One of `rfc8693` (generic OIDC), `okta_managed` (Okta-managed credentials), `entra_obo` (Microsoft Entra OBO)."},
 							"client_id":                     schema.StringAttribute{Optional: true, MarkdownDescription: "Client ID for enterprise-managed credentials."},
 							"client_secret":                 schema.StringAttribute{Optional: true, Sensitive: true, MarkdownDescription: "Client secret for enterprise-managed credentials."},
+							"client_secret_wo":              writeOnlyString("client_secret", "secrets_wo_version", "provider", "Client secret for enterprise-managed credentials"),
 							"token_endpoint":                schema.StringAttribute{Optional: true, MarkdownDescription: "Token endpoint URL."},
 							"token_endpoint_authentication": schema.StringAttribute{Optional: true, MarkdownDescription: "Token endpoint auth method: client_secret_post, client_secret_basic, or private_key_jwt."},
 							"private_key_pem":               schema.StringAttribute{Optional: true, Sensitive: true, MarkdownDescription: "PEM-encoded private key for private_key_jwt authentication."},
+							"private_key_pem_wo":            writeOnlyString("private_key_pem", "secrets_wo_version", "provider", "PEM-encoded private key for private_key_jwt authentication"),
 							"private_key_id":                schema.StringAttribute{Optional: true, MarkdownDescription: "Key ID for the private key."},
 							"client_assertion_audience":     schema.StringAttribute{Optional: true, MarkdownDescription: "Audience for client assertion JWT."},
 							"subject_token_type":            schema.StringAttribute{Optional: true, MarkdownDescription: "Subject token type for token exchange."},
@@ -283,6 +302,8 @@ func (r *IdentityProviderResource) Schema(ctx context.Context, req resource.Sche
 					"identifier_format":      schema.StringAttribute{Optional: true},
 					"decryption_pvk":         schema.StringAttribute{Optional: true, Sensitive: true},
 					"private_key":            schema.StringAttribute{Optional: true, Sensitive: true},
+					"decryption_pvk_wo":      writeOnlyString("decryption_pvk", "secrets_wo_version", "provider", "Private key that decrypts SAML assertions"),
+					"private_key_wo":         writeOnlyString("private_key", "secrets_wo_version", "provider", "Private key that signs SAML requests"),
 					"signature_algorithm":    schema.StringAttribute{Optional: true},
 					"want_assertions_signed": schema.BoolAttribute{Optional: true},
 					"additional_params": schema.StringAttribute{
@@ -298,16 +319,20 @@ func (r *IdentityProviderResource) Schema(ctx context.Context, req resource.Sche
 					"idp_metadata": schema.SingleNestedBlock{
 						MarkdownDescription: "IdP metadata details.",
 						Attributes: map[string]schema.Attribute{
-							"cert":                   schema.StringAttribute{Optional: true, Sensitive: true},
-							"enc_private_key":        schema.StringAttribute{Optional: true, Sensitive: true},
-							"enc_private_key_pass":   schema.StringAttribute{Optional: true, Sensitive: true},
-							"entity_id":              schema.StringAttribute{Optional: true},
-							"entity_url":             schema.StringAttribute{Optional: true},
-							"is_assertion_encrypted": schema.BoolAttribute{Optional: true},
-							"metadata":               schema.StringAttribute{Optional: true},
-							"private_key":            schema.StringAttribute{Optional: true, Sensitive: true},
-							"private_key_pass":       schema.StringAttribute{Optional: true, Sensitive: true},
-							"redirect_url":           schema.StringAttribute{Optional: true},
+							"cert":                    schema.StringAttribute{Optional: true, Sensitive: true},
+							"enc_private_key":         schema.StringAttribute{Optional: true, Sensitive: true},
+							"enc_private_key_pass":    schema.StringAttribute{Optional: true, Sensitive: true},
+							"entity_id":               schema.StringAttribute{Optional: true},
+							"entity_url":              schema.StringAttribute{Optional: true},
+							"is_assertion_encrypted":  schema.BoolAttribute{Optional: true},
+							"metadata":                schema.StringAttribute{Optional: true},
+							"private_key":             schema.StringAttribute{Optional: true, Sensitive: true},
+							"private_key_pass":        schema.StringAttribute{Optional: true, Sensitive: true},
+							"redirect_url":            schema.StringAttribute{Optional: true},
+							"enc_private_key_wo":      writeOnlyString("enc_private_key", "secrets_wo_version", "provider", "Private key for encrypted assertions"),
+							"enc_private_key_pass_wo": writeOnlyString("enc_private_key_pass", "secrets_wo_version", "provider", "Passphrase of the encryption private key"),
+							"private_key_wo":          writeOnlyString("private_key", "secrets_wo_version", "provider", "Signing private key"),
+							"private_key_pass_wo":     writeOnlyString("private_key_pass", "secrets_wo_version", "provider", "Passphrase of the signing private key"),
 						},
 						Blocks: map[string]schema.Block{
 							"single_sign_on_service": schema.ListNestedBlock{
@@ -323,14 +348,18 @@ func (r *IdentityProviderResource) Schema(ctx context.Context, req resource.Sche
 					"sp_metadata": schema.SingleNestedBlock{
 						MarkdownDescription: "SP metadata details.",
 						Attributes: map[string]schema.Attribute{
-							"binding":                schema.StringAttribute{Optional: true},
-							"enc_private_key":        schema.StringAttribute{Optional: true, Sensitive: true},
-							"enc_private_key_pass":   schema.StringAttribute{Optional: true, Sensitive: true},
-							"entity_id":              schema.StringAttribute{Optional: true},
-							"is_assertion_encrypted": schema.BoolAttribute{Optional: true},
-							"metadata":               schema.StringAttribute{Optional: true},
-							"private_key":            schema.StringAttribute{Optional: true, Sensitive: true},
-							"private_key_pass":       schema.StringAttribute{Optional: true, Sensitive: true},
+							"binding":                 schema.StringAttribute{Optional: true},
+							"enc_private_key":         schema.StringAttribute{Optional: true, Sensitive: true},
+							"enc_private_key_pass":    schema.StringAttribute{Optional: true, Sensitive: true},
+							"entity_id":               schema.StringAttribute{Optional: true},
+							"is_assertion_encrypted":  schema.BoolAttribute{Optional: true},
+							"metadata":                schema.StringAttribute{Optional: true},
+							"private_key":             schema.StringAttribute{Optional: true, Sensitive: true},
+							"private_key_pass":        schema.StringAttribute{Optional: true, Sensitive: true},
+							"enc_private_key_wo":      writeOnlyString("enc_private_key", "secrets_wo_version", "provider", "Private key for encrypted assertions"),
+							"enc_private_key_pass_wo": writeOnlyString("enc_private_key_pass", "secrets_wo_version", "provider", "Passphrase of the encryption private key"),
+							"private_key_wo":          writeOnlyString("private_key", "secrets_wo_version", "provider", "Signing private key"),
+							"private_key_pass_wo":     writeOnlyString("private_key_pass", "secrets_wo_version", "provider", "Passphrase of the signing private key"),
 						},
 					},
 					"mapping": schema.SingleNestedBlock{
@@ -404,6 +433,10 @@ func (r *IdentityProviderResource) Create(ctx context.Context, req resource.Crea
 
 	priorNull := tftypes.NewValue(req.Plan.Schema.Type().TerraformType(ctx), nil)
 	patch := MergePatch(ctx, req.Plan.Raw, priorNull, identityProviderAttrSpec, &resp.Diagnostics)
+	if writeOnlyDue(data.SecretsWOVer, types.StringNull(), true) {
+		sent := addIdentityProviderWriteOnly(ctx, patch, req.Plan.Raw, req.Config, &resp.Diagnostics)
+		setWriteOnlySent(ctx, resp.Private, sent, &resp.Diagnostics)
+	}
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -482,6 +515,19 @@ func (r *IdentityProviderResource) Read(ctx context.Context, req resource.ReadRe
 		resp.Diagnostics.AddError("Failed to map identity provider response", err.Error())
 		return
 	}
+	// A provider that lost a write-only secret it was sent gets them again on
+	// the next apply.
+	configured := map[string]bool{}
+	for _, value := range newState.ConfiguredSecretPaths.Elements() {
+		if s, ok := value.(types.String); ok {
+			configured[s.ValueString()] = true
+		}
+	}
+	for _, sent := range writeOnlySent(ctx, req.Private, &resp.Diagnostics) {
+		if !configured[sent] {
+			newState.SecretsWOVer = types.StringNull()
+		}
+	}
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &newState)...)
 }
@@ -496,6 +542,10 @@ func (r *IdentityProviderResource) Update(ctx context.Context, req resource.Upda
 	}
 
 	patch := MergePatch(ctx, req.Plan.Raw, req.State.Raw, identityProviderAttrSpec, &resp.Diagnostics)
+	if writeOnlyDue(plan.SecretsWOVer, state.SecretsWOVer, false) {
+		sent := addIdentityProviderWriteOnly(ctx, patch, req.Plan.Raw, req.Config, &resp.Diagnostics)
+		setWriteOnlySent(ctx, resp.Private, sent, &resp.Diagnostics)
+	}
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -720,6 +770,7 @@ var identityProviderAttrSpec = []AttrSpec{
 	{TFName: "issuer", JSONName: "issuer", Kind: Scalar},
 	{TFName: "user_id", JSONName: "userId", Kind: Scalar},
 	{TFName: "organization_id", JSONName: "organizationId", Kind: Scalar},
+	{TFName: "secrets_wo_version", Kind: Synthetic},
 	{
 		TFName: "oidc_config", JSONName: "oidcConfig", Kind: AtomicObject, OmitOnNull: true,
 		Children: []AttrSpec{
@@ -727,6 +778,7 @@ var identityProviderAttrSpec = []AttrSpec{
 			{TFName: "discovery_endpoint", JSONName: "discoveryEndpoint", Kind: Scalar},
 			{TFName: "client_id", JSONName: "clientId", Kind: Scalar},
 			{TFName: "client_secret", JSONName: "clientSecret", Kind: Scalar, Sensitive: true},
+			{TFName: "client_secret_wo", Kind: Synthetic, Sensitive: true},
 			{TFName: "authorization_endpoint", JSONName: "authorizationEndpoint", Kind: Scalar},
 			{TFName: "token_endpoint", JSONName: "tokenEndpoint", Kind: Scalar},
 			{TFName: "user_info_endpoint", JSONName: "userInfoEndpoint", Kind: Scalar},
@@ -759,6 +811,8 @@ var identityProviderAttrSpec = []AttrSpec{
 			{TFName: "identifier_format", JSONName: "identifierFormat", Kind: Scalar},
 			{TFName: "decryption_pvk", JSONName: "decryptionPvk", Kind: Scalar, Sensitive: true},
 			{TFName: "private_key", JSONName: "privateKey", Kind: Scalar, Sensitive: true},
+			{TFName: "decryption_pvk_wo", Kind: Synthetic, Sensitive: true},
+			{TFName: "private_key_wo", Kind: Synthetic, Sensitive: true},
 			{TFName: "signature_algorithm", JSONName: "signatureAlgorithm", Kind: Scalar},
 			{TFName: "want_assertions_signed", JSONName: "wantAssertionsSigned", Kind: Scalar},
 			{TFName: "idp_metadata", JSONName: "idpMetadata", Kind: AtomicObject, Children: samlIdpMetadataChildren},
@@ -790,9 +844,11 @@ var emcChildren = []AttrSpec{
 	{TFName: "exchange_strategy", JSONName: "exchangeStrategy", Kind: Scalar},
 	{TFName: "client_id", JSONName: "clientId", Kind: Scalar},
 	{TFName: "client_secret", JSONName: "clientSecret", Kind: Scalar, Sensitive: true},
+	{TFName: "client_secret_wo", Kind: Synthetic, Sensitive: true},
 	{TFName: "token_endpoint", JSONName: "tokenEndpoint", Kind: Scalar},
 	{TFName: "token_endpoint_authentication", JSONName: "tokenEndpointAuthentication", Kind: Scalar},
 	{TFName: "private_key_pem", JSONName: "privateKeyPem", Kind: Scalar, Sensitive: true},
+	{TFName: "private_key_pem_wo", Kind: Synthetic, Sensitive: true},
 	{TFName: "private_key_id", JSONName: "privateKeyId", Kind: Scalar},
 	{TFName: "client_assertion_audience", JSONName: "clientAssertionAudience", Kind: Scalar},
 	{TFName: "subject_token_type", JSONName: "subjectTokenType", Kind: Scalar},
@@ -809,6 +865,10 @@ var samlIdpMetadataChildren = []AttrSpec{
 	{TFName: "private_key", JSONName: "privateKey", Kind: Scalar, Sensitive: true},
 	{TFName: "private_key_pass", JSONName: "privateKeyPass", Kind: Scalar, Sensitive: true},
 	{TFName: "redirect_url", JSONName: "redirectURL", Kind: Scalar},
+	{TFName: "enc_private_key_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "enc_private_key_pass_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "private_key_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "private_key_pass_wo", Kind: Synthetic, Sensitive: true},
 	{
 		TFName: "single_sign_on_service", JSONName: "singleSignOnService", Kind: List,
 		Children: []AttrSpec{
@@ -827,6 +887,10 @@ var samlSpMetadataChildren = []AttrSpec{
 	{TFName: "metadata", JSONName: "metadata", Kind: Scalar},
 	{TFName: "private_key", JSONName: "privateKey", Kind: Scalar, Sensitive: true},
 	{TFName: "private_key_pass", JSONName: "privateKeyPass", Kind: Scalar, Sensitive: true},
+	{TFName: "enc_private_key_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "enc_private_key_pass_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "private_key_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "private_key_pass_wo", Kind: Synthetic, Sensitive: true},
 }
 
 var samlMappingChildren = []AttrSpec{

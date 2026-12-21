@@ -21,6 +21,24 @@ func sigV4Attribute(description string, required ...string) schema.StringAttribu
 	}}
 }
 
+// sigV4WriteOnlyAttribute is the write-only twin of a SigV4 attribute. Stored
+// and write-only SigV4 credentials do not mix.
+func sigV4WriteOnlyAttribute(description, stored string, required ...string) schema.StringAttribute {
+	attr := writeOnlyString(stored, "secrets_wo_version", "key", description)
+	paths := make([]path.Expression, 0, len(required))
+	for _, name := range required {
+		paths = append(paths, path.MatchRoot(name))
+	}
+	attr.Validators = append(attr.Validators,
+		stringvalidator.AlsoRequires(paths...),
+		stringvalidator.ConflictsWith(
+			path.MatchRoot("api_key"), path.MatchRoot("api_key_wo"),
+			path.MatchRoot("aws_access_key_id"), path.MatchRoot("aws_secret_access_key"), path.MatchRoot("aws_session_token"),
+		),
+	)
+	return attr
+}
+
 var _ resource.ResourceWithValidateConfig = &LLMProviderApiKeyResource{}
 
 func (r *LLMProviderApiKeyResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
@@ -31,6 +49,9 @@ func (r *LLMProviderApiKeyResource) ValidateConfig(ctx context.Context, req reso
 	}
 	if !data.AWSAccessKeyID.IsNull() && !data.LLMProvider.IsUnknown() && data.LLMProvider.ValueString() != "bedrock" {
 		resp.Diagnostics.AddAttributeError(path.Root("aws_access_key_id"), "Invalid Credential Provider", "AWS SigV4 credentials require llm_provider = bedrock.")
+	}
+	if !data.AWSAccessKeyIDWO.IsNull() && !data.LLMProvider.IsUnknown() && data.LLMProvider.ValueString() != "bedrock" {
+		resp.Diagnostics.AddAttributeError(path.Root("aws_access_key_id_wo"), "Invalid Credential Provider", "AWS SigV4 credentials require llm_provider = bedrock.")
 	}
 	validateAzureIdentity(&data, &resp.Diagnostics)
 	validateVertexAiSettings(&data, &resp.Diagnostics)

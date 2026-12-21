@@ -22,6 +22,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 )
@@ -48,6 +49,7 @@ type KnowledgeConnectorResourceModel struct {
 	ConnectorType                 types.String         `tfsdk:"connector_type"`
 	Config                        jsontypes.Normalized `tfsdk:"config"`
 	Credentials                   types.Object         `tfsdk:"credentials"`
+	SecretsWOVer                  types.String         `tfsdk:"secrets_wo_version"`
 	Schedule                      types.String         `tfsdk:"schedule"`
 	FtsLanguage                   types.String         `tfsdk:"fts_language"`
 	PermissionSyncIntervalSeconds types.Int64          `tfsdk:"permission_sync_interval_seconds"`
@@ -76,6 +78,9 @@ var knowledgeConnectorCredentialAttrTypes = map[string]attr.Type{
 	"email":         types.StringType,
 	"api_token":     types.StringType,
 	"admin_api_key": types.StringType,
+	// Write-only: always null in plan and state.
+	"api_token_wo":     types.StringType,
+	"admin_api_key_wo": types.StringType,
 }
 
 // knowledgeConnectorAttrSpec declares the create/update wire fields. `config`
@@ -94,7 +99,11 @@ var knowledgeConnectorAttrSpec = []AttrSpec{
 		{TFName: "email", JSONName: "email", Kind: Scalar, OmitOnNull: true},
 		{TFName: "api_token", JSONName: "apiToken", Kind: Scalar, Sensitive: true},
 		{TFName: "admin_api_key", JSONName: "adminApiKey", Kind: Scalar, OmitOnNull: true, Sensitive: true},
+		// Write-only secrets: Create and Update send them with secrets_wo_version.
+		{TFName: "api_token_wo", Kind: Synthetic, Sensitive: true},
+		{TFName: "admin_api_key_wo", Kind: Synthetic, Sensitive: true},
 	}},
+	{TFName: "secrets_wo_version", Kind: Synthetic},
 	{TFName: "schedule", JSONName: "schedule", Kind: Scalar, OmitOnNull: true},
 	{TFName: "fts_language", JSONName: "ftsLanguage", Kind: Scalar, OmitOnNull: true},
 	{TFName: "permission_sync_interval_seconds", JSONName: "permissionSyncIntervalSeconds", Kind: Scalar, OmitOnNull: true},
@@ -173,13 +182,23 @@ func (r *KnowledgeConnectorResource) Schema(_ context.Context, _ resource.Schema
 				Optional: true,
 				MarkdownDescription: "Inline credentials for the source. Write-only: the API never returns them, so Terraform cannot detect out-of-band changes. " +
 					"Required by most types; optional for `web_crawler`, where they are the HTTP Basic username (`email`) and password (`api_token`) sent to the start URL's origin; not allowed for GitHub App connectors or Google Drive in `oauth` mode. " +
-					"Removing the block removes a web crawler's basic authentication and leaves other types' stored credentials in place.",
+					"Removing the block removes a web crawler's basic authentication and leaves other types' stored credentials in place. " +
+					"To keep the secrets out of plan and state, set them with `api_token_wo` and `admin_api_key_wo` and set `secrets_wo_version`, for example from an ephemeral resource.",
 				Attributes: map[string]schema.Attribute{
-					"email":         schema.StringAttribute{Optional: true, MarkdownDescription: "Account email or username, for sources that authenticate with a user plus token or password (Jira, Confluence, web crawler basic authentication)."},
-					"api_token":     schema.StringAttribute{Required: true, Sensitive: true, MarkdownDescription: "API token, password, client secret or private key, depending on the source."},
-					"admin_api_key": schema.StringAttribute{Optional: true, Sensitive: true, MarkdownDescription: "Atlassian organization admin API key, used to resolve managed-account emails during permission sync."},
+					"email": schema.StringAttribute{Optional: true, MarkdownDescription: "Account email or username, for sources that authenticate with a user plus token or password (Jira, Confluence, web crawler basic authentication)."},
+					"api_token": schema.StringAttribute{
+						Optional: true, Sensitive: true,
+						MarkdownDescription: "API token, password, client secret or private key, depending on the source. Set this or `api_token_wo`.",
+						Validators:          []validator.String{stringvalidator.ExactlyOneOf(path.MatchRelative().AtParent().AtName("api_token_wo"))},
+					},
+					"admin_api_key":    schema.StringAttribute{Optional: true, Sensitive: true, MarkdownDescription: "Atlassian organization admin API key, used to resolve managed-account emails during permission sync."},
+					"api_token_wo":     writeOnlyString("api_token", "secrets_wo_version", "connector", "API token, password, client secret or private key, depending on the source"),
+					"admin_api_key_wo": writeOnlyString("admin_api_key", "secrets_wo_version", "connector", "Atlassian organization admin API key, used to resolve managed-account emails during permission sync"),
 				},
 			},
+			"secrets_wo_version": writeOnlyVersion([]path.Expression{
+				path.MatchRoot("credentials").AtName("api_token_wo"), path.MatchRoot("credentials").AtName("admin_api_key_wo"),
+			}, "connector", "Becomes null when the connector no longer holds stored credentials, so the next apply sends them again.", false),
 			"schedule": schema.StringAttribute{
 				Optional:            true,
 				Computed:            true,
@@ -287,6 +306,7 @@ func (r *KnowledgeConnectorResource) Create(ctx context.Context, req resource.Cr
 	}
 	priorNull := tftypes.NewValue(req.Plan.Schema.Type().TerraformType(ctx), nil)
 	patch := MergePatch(ctx, req.Plan.Raw, priorNull, knowledgeConnectorAttrSpec, &resp.Diagnostics)
+	addKnowledgeConnectorWriteOnly(ctx, patch, writeOnlyDue(data.SecretsWOVer, types.StringNull(), true), req.Config, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -327,6 +347,11 @@ func (r *KnowledgeConnectorResource) Read(ctx context.Context, req resource.Read
 		return
 	}
 	mapKnowledgeConnector(&data, connector, &resp.Diagnostics)
+	// A connector that lost its credentials gets the write-only secrets
+	// again on the next apply.
+	if connector.SecretID == nil {
+		data.SecretsWOVer = types.StringNull()
+	}
 	r.readKnowledgeBaseIDs(ctx, &data, &resp.Diagnostics)
 	resolveInitialGrants(&data.InitialGrants)
 	readParentPermissions(ctx, r.api, "knowledgeConnector", data.ID.ValueString(), &data.InitialGrants, &resp.Diagnostics)
@@ -359,6 +384,11 @@ func (r *KnowledgeConnectorResource) Update(ctx context.Context, req resource.Up
 	// authentication; other types keep stored credentials when the block goes.
 	if prior.ConnectorType.ValueString() == "web_crawler" && data.Credentials.IsNull() && !prior.Credentials.IsNull() {
 		patch["credentials"] = nil
+	}
+	// The API merges the credentials it is sent over the stored ones.
+	addKnowledgeConnectorWriteOnly(ctx, patch, writeOnlyDue(data.SecretsWOVer, prior.SecretsWOVer, false), req.Config, &resp.Diagnostics)
+	if resp.Diagnostics.HasError() {
+		return
 	}
 	// The update API switches permission sync through the legacy visibility
 	// input; access itself is owned by `permissions`.
@@ -612,6 +642,26 @@ func knowledgeConnectorLabels(prior []AgentLabelModel, connector *client.Knowled
 		out[i] = AgentLabelModel{Key: types.StringValue(l.Key), Value: types.StringValue(l.Value)}
 	}
 	return out
+}
+
+// addKnowledgeConnectorWriteOnly adds the write-only credentials from the
+// configuration to the patch when due.
+func addKnowledgeConnectorWriteOnly(ctx context.Context, patch map[string]any, due bool, config tfsdk.Config, diags *diag.Diagnostics) {
+	if !due {
+		return
+	}
+	credentials, _ := patch["credentials"].(map[string]any)
+	if credentials == nil {
+		credentials = map[string]any{}
+	}
+	for _, secret := range []struct{ tfName, jsonName string }{{"api_token_wo", "apiToken"}, {"admin_api_key_wo", "adminApiKey"}} {
+		if value, ok := configString(ctx, config, path.Root("credentials").AtName(secret.tfName), diags); ok {
+			credentials[secret.jsonName] = value
+		}
+	}
+	if len(credentials) > 0 {
+		patch["credentials"] = credentials
+	}
 }
 
 func planOrPrior(plan, prior types.Object) types.Object {

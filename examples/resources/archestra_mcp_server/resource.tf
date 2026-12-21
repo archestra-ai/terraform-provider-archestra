@@ -56,6 +56,20 @@ resource "archestra_mcp_server" "github" {
   access_token = var.github_pat # Secret — pass via TF_VAR_github_pat or a vault data source.
 }
 
+# The same install with the token read from Google Secret Manager at apply and
+# kept out of plan and state. Bump access_token_wo_version to reinstall with a
+# new token.
+ephemeral "google_secret_manager_secret_version" "github_pat" {
+  secret = "github-pat"
+}
+
+resource "archestra_mcp_server" "github_write_only" {
+  name                    = "github-wo"
+  catalog_id              = archestra_mcp_registry_entry.github.id
+  access_token_wo         = ephemeral.google_secret_manager_secret_version.github_pat.secret_data
+  access_token_wo_version = "1"
+}
+
 # Catalog item that exposes `user_config` so installs can pass per-team
 # values. The map keys here are the field names the installer must
 # supply via `user_config_values` on the install below.

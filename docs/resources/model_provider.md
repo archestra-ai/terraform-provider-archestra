@@ -3,12 +3,12 @@
 page_title: "archestra_model_provider Resource - archestra"
 subcategory: ""
 description: |-
-  API key for an LLM provider (OpenAI, Anthropic, etc.). Models are auto-discovered after creation.
+  API key for an LLM provider (OpenAI, Anthropic, etc.). Models are auto-discovered after creation. To keep the API key, AWS credentials and extra headers out of plan and state, set them with the _wo attributes and secrets_wo_version, for example from an ephemeral resource.
 ---
 
 # archestra_model_provider (Resource)
 
-API key for an LLM provider (OpenAI, Anthropic, etc.). Models are auto-discovered after creation.
+API key for an LLM provider (OpenAI, Anthropic, etc.). Models are auto-discovered after creation. To keep the API key, AWS credentials and extra headers out of plan and state, set them with the `_wo` attributes and `secrets_wo_version`, for example from an ephemeral resource.
 
 ## Example Usage
 
@@ -58,6 +58,20 @@ resource "archestra_model_provider" "azure_openai" {
   base_url     = "https://acme-openai-eastus.openai.azure.com/"
 }
 
+# A key read from Google Secret Manager at apply and kept out of plan and
+# state. api_key, the AWS keys and extra_headers each have a `_wo` twin; bump
+# secrets_wo_version to send new values.
+ephemeral "google_secret_manager_secret_version" "openai_key" {
+  secret = "openai-api-key"
+}
+
+resource "archestra_model_provider" "openai_write_only" {
+  name               = "Batch OpenAI Key"
+  api_key_wo         = ephemeral.google_secret_manager_secret_version.openai_key.secret_data
+  secrets_wo_version = "1"
+  llm_provider       = "openai"
+}
+
 # Keyless Azure AI Foundry connection that signs in with Microsoft Entra ID
 # as its own managed identity. Leave api_key unset; Entra ID sign-in must be
 # enabled on the deployment.
@@ -99,17 +113,25 @@ resource "archestra_model_provider" "gemini_vertex_partner" {
 
 ### Optional
 
+> **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
+
 - `api_key` (String, Sensitive) The API key value.
+- `api_key_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) The API key value, never stored in plan or state. Use it in place of `api_key`. Terraform sends it when the key is created and whenever `secrets_wo_version` changes.
 - `aws_access_key_id` (String, Sensitive) AWS access key identifier for Bedrock SigV4 authentication.
+- `aws_access_key_id_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) AWS access key identifier for Bedrock SigV4 authentication, never stored in plan or state. Use it in place of `aws_access_key_id`. Terraform sends it when the key is created and whenever `secrets_wo_version` changes.
 - `aws_secret_access_key` (String, Sensitive) AWS secret access key for Bedrock SigV4 authentication.
+- `aws_secret_access_key_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) AWS secret access key for Bedrock SigV4 authentication, never stored in plan or state. Use it in place of `aws_secret_access_key`. Terraform sends it when the key is created and whenever `secrets_wo_version` changes.
 - `aws_session_token` (String, Sensitive) Optional AWS session token for temporary Bedrock credentials.
+- `aws_session_token_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Optional AWS session token for temporary Bedrock credentials, never stored in plan or state. Use it in place of `aws_session_token`. Terraform sends it when the key is created and whenever `secrets_wo_version` changes.
 - `azure_identity` (Attributes) Microsoft Entra identity a keyless Azure AI Foundry connection signs in as. Requires `llm_provider = "azure"` and no `api_key`; a value left out comes from the deployment's own identity. (see [below for nested schema](#nestedatt--azure_identity))
 - `base_url` (String) Custom base URL for the LLM provider endpoint
 - `extra_headers` (Map of String, Sensitive) Additional HTTP headers sent to the provider endpoint.
+- `extra_headers_wo` (Map of String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Additional HTTP headers sent to the provider endpoint, never stored in plan or state. Use it in place of `extra_headers`. Terraform sends them when the key is created and whenever `secrets_wo_version` changes.
 - `inference_base_url` (String) Runtime endpoint override, separate from the discovery base URL.
 - `is_primary` (Boolean) Whether this API key is the primary key for the provider
 - `labels` (Attributes Set) Labels assigned to the provider key. (see [below for nested schema](#nestedatt--labels))
 - `permissions` (Attributes Set) Additional direct sharing grants on this object. Applied atomically on creation and reconciled in place thereafter. Omit to preserve current grants; set [] to clear additional grants. The owner's existing grant is preserved automatically; inherited access and ownership remain managed by Archestra. (see [below for nested schema](#nestedatt--permissions))
+- `secrets_wo_version` (String) Any value that identifies the current write-only secrets, such as the secret versions they came from. Terraform sends them when the key is created and whenever this changes. Becomes null when the key no longer holds its stored API key or AWS credentials, so the next apply sends them again.
 - `shared` (Boolean) Create an organization-owned provider key; ownership changes require replacement and omission preserves existing ownership.
 - `vertex_ai_settings` (Attributes) Google Cloud project, location and Workload Identity Federation settings of a keyless Gemini connection on Vertex AI. Requires `llm_provider = "gemini"`, no `api_key` and a deployment that runs Gemini on Vertex AI; a value left out comes from the deployment's own settings. (see [below for nested schema](#nestedatt--vertex_ai_settings))
 

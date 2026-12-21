@@ -110,6 +110,8 @@ type MCPServerResourceModel struct {
 	UserConfigValues       types.Map    `tfsdk:"user_config_values"`
 	SecretID               types.String `tfsdk:"secret_id"`
 	AccessToken            types.String `tfsdk:"access_token"`
+	AccessTokenWO          types.String `tfsdk:"access_token_wo"`
+	AccessTokenWOVer       types.String `tfsdk:"access_token_wo_version"`
 	AgentIDs               types.List   `tfsdk:"agent_ids"`
 	// Tools is a Computed list — the slice form ([]struct) can't represent
 	// the plan-time "unknown" marker the framework needs before Create
@@ -267,6 +269,10 @@ func (r *MCPServerResource) Schema(ctx context.Context, req resource.SchemaReque
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
+			"access_token_wo": writeOnlyString("access_token", "access_token_wo_version", "server", "Personal access token for the MCP server"),
+			"access_token_wo_version": writeOnlyVersion(
+				[]path.Expression{path.MatchRoot("access_token_wo")}, "server", "", true,
+			),
 			"agent_ids": schema.ListAttribute{
 				MarkdownDescription: "Agent IDs to auto-assign tools to on install",
 				Optional:            true,
@@ -462,6 +468,11 @@ func (r *MCPServerResource) Create(ctx context.Context, req resource.CreateReque
 	if !data.AccessToken.IsNull() && !data.AccessToken.IsUnknown() {
 		token := data.AccessToken.ValueString()
 		requestBody.AccessToken = &token
+	}
+	if writeOnlyDue(data.AccessTokenWOVer, types.StringNull(), true) {
+		if token, ok := configString(ctx, req.Config, path.Root("access_token_wo"), &resp.Diagnostics); ok {
+			requestBody.AccessToken = &token
+		}
 	}
 
 	if !data.AgentIDs.IsNull() && !data.AgentIDs.IsUnknown() {

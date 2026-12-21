@@ -254,3 +254,47 @@ resource "archestra_mcp_registry_entry" "private_registry" {
     ]
   }
 }
+
+# The registry password and OAuth client secret read from Google Secret
+# Manager at apply and kept out of plan and state. Bump secrets_wo_version to
+# send new values.
+ephemeral "google_secret_manager_secret_version" "registry_password" {
+  secret = "registry-password"
+}
+
+resource "archestra_mcp_registry_entry" "private_registry_write_only" {
+  name               = "private-registry-mcp-server-wo"
+  secrets_wo_version = "1"
+
+  local_config = {
+    command      = "/usr/local/bin/mcp-server"
+    docker_image = "registry.example.com/team/mcp-server:1.0.0"
+    image_pull_secrets = [
+      {
+        source      = "credentials"
+        server      = "registry.example.com"
+        username    = var.registry_username
+        password_wo = ephemeral.google_secret_manager_secret_version.registry_password.secret_data
+      }
+    ]
+  }
+}
+
+ephemeral "google_secret_manager_secret_version" "oauth_client_secret" {
+  secret = "example-oauth-client-secret"
+}
+
+resource "archestra_mcp_registry_entry" "remote_oauth_write_only" {
+  name               = "remote-oauth-wo"
+  secrets_wo_version = "1"
+
+  remote_config = {
+    url = "https://api.example.com/mcp/"
+    oauth_config = {
+      client_id        = "your-client-id"
+      client_secret_wo = ephemeral.google_secret_manager_secret_version.oauth_client_secret.secret_data
+      redirect_uris    = ["https://frontend.archestra.dev/oauth-callback"]
+      scopes           = ["read", "write"]
+    }
+  }
+}

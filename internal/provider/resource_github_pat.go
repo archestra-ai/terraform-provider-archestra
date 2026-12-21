@@ -27,9 +27,12 @@ func NewGithubPatResource() resource.Resource { return &GithubPatResource{} }
 
 type GithubPatResource struct{ client *client.ClientWithResponses }
 type GithubPatResourceModel struct {
-	ID             types.String `tfsdk:"id"`
-	Name           types.String `tfsdk:"name"`
-	Secret         types.String `tfsdk:"token"`
+	ID     types.String `tfsdk:"id"`
+	Name   types.String `tfsdk:"name"`
+	Secret types.String `tfsdk:"token"`
+	// Write-only: only in the configuration, never in plan or state.
+	SecretWO       types.String `tfsdk:"token_wo"`
+	SecretWOVer    types.String `tfsdk:"token_wo_version"`
 	OrganizationID types.String `tfsdk:"organization_id"`
 	CreatedAt      types.String `tfsdk:"created_at"`
 	UpdatedAt      types.String `tfsdk:"updated_at"`
@@ -38,6 +41,8 @@ type GithubPatResourceModel struct {
 var github_patAttrSpec = []AttrSpec{
 	{TFName: "name", JSONName: "name", Kind: Scalar},
 	{TFName: "token", JSONName: "token", Kind: Scalar, Sensitive: true, OmitOnNull: true},
+	{TFName: "token_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "token_wo_version", Kind: Synthetic},
 }
 
 func (r *GithubPatResource) AttrSpecs() []AttrSpec               { return github_patAttrSpec }
@@ -47,13 +52,15 @@ func (r *GithubPatResource) Metadata(_ context.Context, req resource.MetadataReq
 	resp.TypeName = req.ProviderTypeName + "_github_pat"
 }
 func (r *GithubPatResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
-	resp.Schema = schema.Schema{MarkdownDescription: "Stored existing GitHub credential configuration. Applying it registers configuration inside Archestra without provisioning or contacting GitHub. Credential input is required for creation, preserved when omitted, and write-only on the API; imports adopt metadata without recovering it. Deletion revokes the Archestra registration and is rejected while synchronized resources still reference it.", Attributes: map[string]schema.Attribute{
-		"id":              schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Stored configuration UUID."},
-		"name":            schema.StringAttribute{Required: true, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, MarkdownDescription: "Credential display name."},
-		"token":           schema.StringAttribute{Optional: true, Computed: true, Sensitive: true, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Write-only credential; changing it rotates the stored value."},
-		"organization_id": schema.StringAttribute{Computed: true, MarkdownDescription: "Organization identifier."},
-		"created_at":      schema.StringAttribute{Computed: true, MarkdownDescription: "Creation timestamp."},
-		"updated_at":      schema.StringAttribute{Computed: true, MarkdownDescription: "Last update timestamp."},
+	resp.Schema = schema.Schema{MarkdownDescription: "Stored existing GitHub credential configuration. Applying it registers configuration inside Archestra without provisioning or contacting GitHub. Credential input is required for creation, preserved when omitted, and write-only on the API; imports adopt metadata without recovering it. To keep the credential out of plan and state, set it with `token_wo` and `token_wo_version`, for example from an ephemeral resource. Deletion revokes the Archestra registration and is rejected while synchronized resources still reference it.", Attributes: map[string]schema.Attribute{
+		"id":               schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Stored configuration UUID."},
+		"name":             schema.StringAttribute{Required: true, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, MarkdownDescription: "Credential display name."},
+		"token":            schema.StringAttribute{Optional: true, Computed: true, Sensitive: true, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Write-only credential; changing it rotates the stored value."},
+		"token_wo":         writeOnlyString("token", "token_wo_version", "registration", "GitHub personal access token"),
+		"token_wo_version": writeOnlyVersion([]path.Expression{path.MatchRoot("token_wo")}, "registration", "", false),
+		"organization_id":  schema.StringAttribute{Computed: true, MarkdownDescription: "Organization identifier."},
+		"created_at":       schema.StringAttribute{Computed: true, MarkdownDescription: "Creation timestamp."},
+		"updated_at":       schema.StringAttribute{Computed: true, MarkdownDescription: "Last update timestamp."},
 	}}
 }
 func (r *GithubPatResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
@@ -68,13 +75,19 @@ func (r *GithubPatResource) Configure(_ context.Context, req resource.ConfigureR
 	r.client = c
 }
 func (r *GithubPatResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
-	if !req.State.Raw.IsNull() || req.Plan.Raw.IsNull() {
+	if req.Plan.Raw.IsNull() {
 		return
 	}
-	var secret types.String
+	var secret, writeOnly types.String
 	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("token"), &secret)...)
-	if secret.IsNull() {
-		resp.Diagnostics.AddAttributeError(path.Root("token"), "Missing credential input", "Set an existing credential when creating this registration; importing existing metadata does not require recovering a write-only value.")
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("token_wo"), &writeOnly)...)
+	if secret.IsNull() && !writeOnly.IsNull() {
+		// The credential is write-only, so state keeps no copy of it.
+		resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, path.Root("token"), types.StringNull())...)
+		return
+	}
+	if secret.IsNull() && req.State.Raw.IsNull() {
+		resp.Diagnostics.AddAttributeError(path.Root("token"), "Missing credential input", "Set an existing credential (`token` or `token_wo`) when creating this registration; importing existing metadata does not require recovering a write-only value.")
 	}
 }
 func (r *GithubPatResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
@@ -83,13 +96,19 @@ func (r *GithubPatResource) Create(ctx context.Context, req resource.CreateReque
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	if data.Secret.IsNull() || data.Secret.IsUnknown() {
-		resp.Diagnostics.AddAttributeError(path.Root("token"), "Missing credential input", "A known existing credential is required when creating this registration.")
-		return
-	}
 	patch := MergePatch(ctx, req.Plan.Raw, tftypes.NewValue(req.Plan.Raw.Type(), nil), github_patAttrSpec, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
+	}
+	if data.Secret.IsNull() || data.Secret.IsUnknown() {
+		// A write-only credential is only in the configuration.
+		value, ok := configString(ctx, req.Config, path.Root("token_wo"), &resp.Diagnostics)
+		if !ok || !writeOnlyDue(data.SecretWOVer, types.StringNull(), true) {
+			resp.Diagnostics.AddAttributeError(path.Root("token"), "Missing credential input", "A known existing credential is required when creating this registration.")
+			return
+		}
+		patch["token"] = value
+		data.Secret = types.StringNull()
 	}
 	LogPatch(ctx, "archestra_github_pat Create", patch, github_patAttrSpec)
 	body, err := json.Marshal(patch)
@@ -152,11 +171,17 @@ func (r *GithubPatResource) Update(ctx context.Context, req resource.UpdateReque
 		return
 	}
 	patch := MergePatch(ctx, req.Plan.Raw, req.State.Raw, github_patAttrSpec, &resp.Diagnostics)
+	if writeOnlyDue(data.SecretWOVer, prior.SecretWOVer, false) {
+		if value, ok := configString(ctx, req.Config, path.Root("token_wo"), &resp.Diagnostics); ok {
+			patch["token"] = value
+		}
+	}
 	if resp.Diagnostics.HasError() {
 		return
 	}
 	if len(patch) == 0 {
 		resp.State = req.State
+		resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("token_wo_version"), data.SecretWOVer)...)
 		return
 	}
 	LogPatch(ctx, "archestra_github_pat Update", patch, github_patAttrSpec)
@@ -179,7 +204,7 @@ func (r *GithubPatResource) Update(ctx context.Context, req resource.UpdateReque
 		resp.Diagnostics.AddError("Update Failed", fmt.Sprintf("API returned status %d", result.StatusCode()))
 		return
 	}
-	if data.Secret.IsUnknown() || data.Secret.IsNull() {
+	if data.Secret.IsUnknown() {
 		data.Secret = prior.Secret
 	}
 	r.flatten(&data, result.Body, &resp.Diagnostics)

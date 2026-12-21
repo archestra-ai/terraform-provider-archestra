@@ -268,6 +268,9 @@ func encodeValue(v tftypes.Value, attrs []AttrSpec) (any, error) {
 			// Spec-driven encoding: re-key tfsdk → JSON, skip null sub-fields,
 			// recurse with each child's own children spec.
 			for _, spec := range attrs {
+				if spec.Kind == Synthetic {
+					continue
+				}
 				sub, ok := fields[spec.TFName]
 				if !ok || sub.IsNull() || !sub.IsKnown() {
 					continue

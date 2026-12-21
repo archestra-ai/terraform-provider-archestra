@@ -1,11 +1,14 @@
 package provider
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
+	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
+	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 )
 
@@ -135,6 +138,7 @@ var catalogItemAttrSpec = []AttrSpec{
 			{TFName: "server", JSONName: "server", Kind: Scalar},
 			{TFName: "username", JSONName: "username", Kind: Scalar},
 			{TFName: "password", JSONName: "password", Kind: Scalar, Sensitive: true},
+			{TFName: "password_wo", Kind: Synthetic, Sensitive: true},
 			{TFName: "email", JSONName: "email", Kind: Scalar},
 		}},
 	}},
@@ -154,6 +158,7 @@ var catalogItemAttrSpec = []AttrSpec{
 	}},
 
 	{TFName: "remote_config", Kind: Synthetic},
+	{TFName: "secrets_wo_version", Kind: Synthetic},
 }
 
 // stringFromJSONScalar reports whether the JSON bytes are a quoted string and
@@ -506,4 +511,66 @@ func extractObjectField(v tftypes.Value, name string) (tftypes.Value, bool) {
 	}
 	sub, ok := fields[name]
 	return sub, ok
+}
+
+// addCatalogItemWriteOnly adds the configured write-only secrets to the patch
+// and returns the names of the kinds it added. The API stores localConfig and
+// oauthConfig whole, so one that gets a secret is sent in full; the API keeps
+// the stored secrets a config leaves out.
+func addCatalogItemWriteOnly(ctx context.Context, patch map[string]any, plan tftypes.Value, serverName string, config tfsdk.Config, diags *diag.Diagnostics) []string {
+	var sent []string
+	secret := path.Root("remote_config").AtName("oauth_config").AtName("client_secret_wo")
+	if value, ok := configString(ctx, config, secret, diags); ok {
+		oauth, _ := patch["oauthConfig"].(map[string]any)
+		if oauth == nil {
+			planRC, _ := extractObjectField(plan, "remote_config")
+			encoded, err := encodeOAuthConfig(lookupOrNull(planRC, "oauth_config"), lookupOrNull(planRC, "url"), serverName)
+			if err != nil {
+				diags.AddError("Failed to encode oauth_config", err.Error())
+				return nil
+			}
+			oauth = encoded
+		}
+		if oauth != nil {
+			oauth["client_secret"] = value
+			patch["oauthConfig"] = oauth
+			sent = append(sent, "client_secret_wo")
+		}
+	}
+
+	var pullSecrets types.List
+	list := path.Root("local_config").AtName("image_pull_secrets")
+	diags.Append(config.GetAttribute(ctx, list, &pullSecrets)...)
+	if pullSecrets.IsNull() || pullSecrets.IsUnknown() {
+		return sent
+	}
+	passwords := map[int]string{}
+	for i := range pullSecrets.Elements() {
+		if value, ok := configString(ctx, config, list.AtListIndex(i).AtName("password_wo"), diags); ok {
+			passwords[i] = value
+		}
+	}
+	if len(passwords) == 0 {
+		return sent
+	}
+	if _, has := patch["localConfig"].(map[string]any); !has {
+		for _, spec := range catalogItemAttrSpec {
+			if spec.JSONName == "localConfig" {
+				full := MergePatch(ctx, plan, tftypes.NewValue(plan.Type(), nil), []AttrSpec{spec}, diags)
+				finalizeLocalConfigInPatch(full, diags)
+				patch["localConfig"] = full["localConfig"]
+			}
+		}
+	}
+	local, _ := patch["localConfig"].(map[string]any)
+	if local == nil {
+		return sent
+	}
+	entries, _ := local["imagePullSecrets"].([]map[string]string)
+	for i, value := range passwords {
+		if i < len(entries) && entries[i]["source"] == "credentials" {
+			entries[i]["password"] = value
+		}
+	}
+	return append(sent, "password_wo")
 }

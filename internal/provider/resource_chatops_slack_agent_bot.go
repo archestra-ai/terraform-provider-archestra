@@ -82,20 +82,9 @@ func (r *ChatOpsSlackAgentBotResource) Schema(_ context.Context, _ resource.Sche
 	}
 }
 
-// writeOnlySecret is the write-only twin of a secret attribute: never stored in
-// plan or state, and sent only with secrets_wo_version.
+// writeOnlySecret is the write-only twin of a bot secret attribute.
 func writeOnlySecret(stored, description string) schema.StringAttribute {
-	return schema.StringAttribute{
-		Optional:            true,
-		Sensitive:           true,
-		WriteOnly:           true,
-		MarkdownDescription: description + ", never stored in plan or state. Use it in place of `" + stored + "`. Terraform sends it when the bot is created and whenever `secrets_wo_version` changes.",
-		Validators: []validator.String{
-			stringvalidator.LengthAtLeast(1),
-			stringvalidator.ConflictsWith(path.MatchRoot(stored)),
-			stringvalidator.AlsoRequires(path.MatchRoot("secrets_wo_version")),
-		},
-	}
+	return writeOnlyString(stored, "secrets_wo_version", "bot", description)
 }
 
 // chatOpsSlackAgentBotWriteOnly maps each write-only attribute to the API field it sets.

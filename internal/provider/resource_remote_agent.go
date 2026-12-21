@@ -8,6 +8,7 @@ import (
 	"github.com/archestra-ai/archestra/terraform-provider-archestra/internal/client"
 	"github.com/google/uuid"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -29,6 +30,8 @@ type RemoteAgentResourceModel struct {
 	ID                        types.String         `tfsdk:"id"`
 	Source                    jsontypes.Normalized `tfsdk:"source"`
 	Auth                      jsontypes.Normalized `tfsdk:"auth"`
+	AuthWO                    jsontypes.Normalized `tfsdk:"auth_wo"`
+	AuthWOVer                 types.String         `tfsdk:"auth_wo_version"`
 	Name                      types.String         `tfsdk:"name"`
 	Description               types.String         `tfsdk:"description"`
 	Enabled                   types.Bool           `tfsdk:"enabled"`
@@ -55,6 +58,8 @@ type RemoteAgentResourceModel struct {
 var remoteAgentAttrSpec = []AttrSpec{
 	{TFName: "source", JSONName: "source", Kind: Scalar, Encoder: organizationJSONSetting},
 	{TFName: "auth", JSONName: "auth", Kind: Scalar, Encoder: organizationJSONSetting, Sensitive: true, OmitOnNull: true},
+	{TFName: "auth_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "auth_wo_version", Kind: Synthetic},
 	{TFName: "name", JSONName: "name", Kind: Scalar, OmitOnNull: true},
 	{TFName: "description", JSONName: "description", Kind: Scalar},
 	{TFName: "enabled", JSONName: "enabled", Kind: Scalar, OmitOnNull: true},
@@ -71,9 +76,18 @@ func (r *RemoteAgentResource) Metadata(_ context.Context, req resource.MetadataR
 }
 func (r *RemoteAgentResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	attributes := map[string]schema.Attribute{
-		"id":                  schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Remote registration UUID."},
-		"source":              schema.StringAttribute{Required: true, CustomType: jsontypes.NormalizedType{}, Validators: []validator.String{remoteAgentSourceValidator{}}, MarkdownDescription: "JSON source object using well_known or card_url with url, or inline_card with a canonical JSON Schema agentCard."},
-		"auth":                schema.StringAttribute{Optional: true, CustomType: jsontypes.NormalizedType{}, Sensitive: true, MarkdownDescription: "Sensitive JSON authentication object: none, bearer with credential, or api_key with headerName and credential; omit to preserve authentication and set type none to clear it."},
+		"id":     schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Remote registration UUID."},
+		"source": schema.StringAttribute{Required: true, CustomType: jsontypes.NormalizedType{}, Validators: []validator.String{remoteAgentSourceValidator{}}, MarkdownDescription: "JSON source object using well_known or card_url with url, or inline_card with a canonical JSON Schema agentCard."},
+		"auth":   schema.StringAttribute{Optional: true, CustomType: jsontypes.NormalizedType{}, Sensitive: true, MarkdownDescription: "Sensitive JSON authentication object: none, bearer with credential, or api_key with headerName and credential; omit to preserve authentication and set type none to clear it."},
+		"auth_wo": schema.StringAttribute{
+			Optional: true, Sensitive: true, WriteOnly: true, CustomType: jsontypes.NormalizedType{},
+			MarkdownDescription: "The same JSON authentication object as `auth`, never stored in plan or state, for example with a credential from an ephemeral resource. Use it in place of `auth`. Terraform sends it when the registration is created, whenever `auth_wo_version` changes, and with every change to `source`.",
+			Validators: []validator.String{
+				stringvalidator.ConflictsWith(path.MatchRoot("auth")),
+				stringvalidator.AlsoRequires(path.MatchRoot("auth_wo_version")),
+			},
+		},
+		"auth_wo_version":     writeOnlyVersion([]path.Expression{path.MatchRoot("auth_wo")}, "registration", "Becomes null when the saved connection uses a credential but no longer holds one, so the next apply sends `auth_wo` again.", false),
 		"name":                schema.StringAttribute{Optional: true, Computed: true, MarkdownDescription: "Registration name, defaulting to the Agent Card name on creation."},
 		"description":         schema.StringAttribute{Optional: true, Computed: true, MarkdownDescription: "Description, defaulting to the Agent Card description; an empty string clears it."},
 		"enabled":             schema.BoolAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Whether the saved remote connection can be used; omission preserves its current setting."},
@@ -96,7 +110,7 @@ func (r *RemoteAgentResource) Schema(_ context.Context, _ resource.SchemaRequest
 	attributes["tool_id"] = schema.StringAttribute{Computed: true, MarkdownDescription: "Tool id."}
 	attributes["last_used_at"] = schema.StringAttribute{Computed: true, MarkdownDescription: "Last used at."}
 	attributes["author_name"] = schema.StringAttribute{Computed: true, MarkdownDescription: "Author name."}
-	resp.Schema = schema.Schema{MarkdownDescription: "External A2A agent registration and its saved connection. Registration does not execute an outbound agent run. Source uses the current JSON Schema Agent Card format; protobuf JSON cards must be converted before declaration. Credential values are write-only and preserved on metadata changes; imports require explicit replacement authentication before changing an authenticated discovery source. Destroy removes the registration and assignments, preserving external agent servers.", Attributes: attributes}
+	resp.Schema = schema.Schema{MarkdownDescription: "External A2A agent registration and its saved connection. Registration does not execute an outbound agent run. Source uses the current JSON Schema Agent Card format; protobuf JSON cards must be converted before declaration. Credential values are write-only and preserved on metadata changes; imports require explicit replacement authentication before changing an authenticated discovery source. To keep the credential out of plan and state, set it with `auth_wo` and `auth_wo_version`, for example from an ephemeral resource. Destroy removes the registration and assignments, preserving external agent servers.", Attributes: attributes}
 }
 func (r *RemoteAgentResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
 	if req.ProviderData == nil {
@@ -122,6 +136,14 @@ func (r *RemoteAgentResource) Create(ctx context.Context, req resource.CreateReq
 		return
 	}
 	delete(patch, "enabled")
+	if writeOnlyDue(data.AuthWOVer, types.StringNull(), true) {
+		if auth, ok := configString(ctx, req.Config, path.Root("auth_wo"), &resp.Diagnostics); ok {
+			patch["auth"] = json.RawMessage(auth)
+		}
+	}
+	if resp.Diagnostics.HasError() {
+		return
+	}
 	LogPatch(ctx, "archestra_remote_agent Create", patch, remoteAgentAttrSpec)
 	body, err := json.Marshal(patch)
 	if err != nil {
@@ -180,6 +202,11 @@ func (r *RemoteAgentResource) Read(ctx context.Context, req resource.ReadRequest
 		return
 	}
 	r.flatten(&data, result.Body, &resp.Diagnostics)
+	// A connection that lost its credential gets auth_wo again on the next
+	// apply.
+	if remoteAgentLostCredential(data.Connection) {
+		data.AuthWOVer = types.StringNull()
+	}
 	readParentPermissions(ctx, r.client, "externalAgent", data.ID.ValueString(), &data.InitialGrants, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
@@ -224,13 +251,23 @@ func (r *RemoteAgentResource) Update(ctx context.Context, req resource.UpdateReq
 		return
 	}
 	// The backend requires a replacement credential when an authenticated source changes.
-	if _, changed := patch["source"]; changed {
+	_, sourceChanged := patch["source"]
+	if sourceChanged {
 		if !data.Auth.IsNull() && !data.Auth.IsUnknown() {
 			patch["auth"] = json.RawMessage(data.Auth.ValueString())
 		}
 	}
+	if sourceChanged || writeOnlyDue(data.AuthWOVer, prior.AuthWOVer, false) {
+		if auth, ok := configString(ctx, req.Config, path.Root("auth_wo"), &resp.Diagnostics); ok {
+			patch["auth"] = json.RawMessage(auth)
+		}
+	}
+	if resp.Diagnostics.HasError() {
+		return
+	}
 	if len(patch) == 0 {
 		resp.State = req.State
+		resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("auth_wo_version"), data.AuthWOVer)...)
 		return
 	}
 	if !r.update(ctx, &data, patch, &resp.Diagnostics) {
@@ -390,6 +427,22 @@ func (r *RemoteAgentResource) flatten(data *RemoteAgentResourceModel, body []byt
 	data.ToolID = types.StringPointerValue(value.ToolID)
 	data.LastUsedAt = types.StringPointerValue(value.LastUsedAt)
 	data.AuthorName = types.StringPointerValue(value.AuthorName)
+}
+
+// remoteAgentLostCredential reports a saved connection whose authentication
+// type needs a credential it no longer holds.
+func remoteAgentLostCredential(connection jsontypes.Normalized) bool {
+	if connection.IsNull() || connection.IsUnknown() {
+		return false
+	}
+	var saved struct {
+		AuthType      string `json:"authType"`
+		HasCredential bool   `json:"hasCredential"`
+	}
+	if err := json.Unmarshal([]byte(connection.ValueString()), &saved); err != nil {
+		return false
+	}
+	return saved.AuthType != "" && saved.AuthType != "none" && !saved.HasCredential
 }
 
 type remoteAgentSourceValidator struct{}
