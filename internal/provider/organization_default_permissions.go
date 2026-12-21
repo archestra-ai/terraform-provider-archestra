@@ -52,7 +52,10 @@ func (r *OrganizationSettingsResource) readDefaultPermissions(ctx context.Contex
 		state := parentPermissionState(kind, "*")
 		var readDiags diag.Diagnostics
 		policy, status := helper.readPolicy(ctx, &state, &readDiags)
-		if status == 403 && (prior.IsNull() || prior.IsUnknown()) {
+		// 403: the caller cannot read this policy. 400: an older platform does
+		// not know this resource type (agent_runtimes before 1.5). Either way
+		// leave an unmanaged slot null instead of failing the whole read.
+		if (status == 403 || status == 400) && (prior.IsNull() || prior.IsUnknown()) {
 			values[name] = types.SetNull(permissionGrantObjectType)
 			continue
 		}
@@ -104,7 +107,13 @@ func (r *OrganizationSettingsResource) applyDefaultPermissions(ctx context.Conte
 			return
 		}
 		state := parentPermissionState(kind, "*")
-		current, status := helper.readPolicy(ctx, &state, diags)
+		var readDiags diag.Diagnostics
+		current, status := helper.readPolicy(ctx, &state, &readDiags)
+		if status == 400 {
+			diags.AddError("Default permission policy unsupported", fmt.Sprintf("This Archestra version has no %s organization-wide policy; remove default_permissions.%s for this platform.", name, name))
+			return
+		}
+		diags.Append(readDiags...)
 		if current == nil {
 			if status == 404 {
 				diags.AddError("Default permission policy unavailable", "Refresh the organization-wide policy before applying.")
