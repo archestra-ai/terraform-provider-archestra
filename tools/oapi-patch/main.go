@@ -37,6 +37,11 @@
 // `x-enum-varnames` prefixed with its property or parameter name
 // (`source: [client, spiffe]` → `SourceClient`, `SourceSpiffe`).
 //
+// It also marks every optional nullable property `x-omitempty: true`.
+// oapi-codegen v2.9 leaves omitempty off nullable fields, so a nil pointer
+// would go on the wire as `null`; on an update body that clears a value the
+// provider never set. The extension keeps the key out of the request.
+//
 // TODO: This is a workaround. The real fix lives in the platform repo:
 // replace inline `z.union([z.literal(N),...])` (e.g.
 // EmbeddingDimensionsSchema) and inline polymorphic
@@ -86,8 +91,8 @@ func main() {
 	}
 
 	fmt.Fprintf(os.Stderr,
-		"oapi-patch: collapsed=%d freeFormed=%d unwrapped=%d preserved=%d enumsNamed=%d\n",
-		stats.collapsed, stats.freeFormed, stats.unwrapped, stats.preserved, stats.enumsNamed)
+		"oapi-patch: collapsed=%d freeFormed=%d unwrapped=%d preserved=%d enumsNamed=%d omitEmpty=%d\n",
+		stats.collapsed, stats.freeFormed, stats.unwrapped, stats.preserved, stats.enumsNamed, stats.omitEmpty)
 }
 
 type patchStats struct {
@@ -96,6 +101,7 @@ type patchStats struct {
 	unwrapped  int // single-arm union → arm
 	preserved  int // all-$ref union or discriminator-tagged, kept as-is
 	enumsNamed int // enum whose constants would redeclare a client identifier
+	omitEmpty  int // optional nullable property marked x-omitempty
 }
 
 func patch(node any, stats *patchStats) any {
@@ -122,6 +128,7 @@ func patch(node any, stats *patchStats) any {
 				nameClashingEnum(child, hint, stats)
 			}
 		}
+		omitOptionalNullables(n, stats)
 		return n
 	case []any:
 		for i, v := range n {
@@ -260,6 +267,38 @@ func replaceUnion(parent map[string]any, kw string, arms []any, stats *patchStat
 		delete(parent, k)
 	}
 	stats.freeFormed++
+}
+
+// omitOptionalNullables marks each nullable property an object schema does
+// not require `x-omitempty: true`, so a field the provider leaves nil is
+// left out of the request instead of being sent as `null`.
+func omitOptionalNullables(schema map[string]any, stats *patchStats) {
+	if t, _ := schema["type"].(string); t != "object" {
+		return
+	}
+	props, ok := schema["properties"].(map[string]any)
+	if !ok {
+		return
+	}
+	required := map[string]bool{}
+	if req, ok := schema["required"].([]any); ok {
+		for _, r := range req {
+			if name, ok := r.(string); ok {
+				required[name] = true
+			}
+		}
+	}
+	for name, v := range props {
+		prop, ok := v.(map[string]any)
+		if !ok || required[name] || prop["nullable"] != true {
+			continue
+		}
+		if _, set := prop["x-omitempty"]; set {
+			continue
+		}
+		prop["x-omitempty"] = true
+		stats.omitEmpty++
+	}
 }
 
 // nameClashingEnum gives a string enum `x-enum-varnames` of hint + value

@@ -117,7 +117,7 @@ func (d *ToolsDataSource) catalogTools(ctx context.Context, catalogID string, di
 		diags.AddError("Invalid Catalog ID", err.Error())
 		return nil
 	}
-	view := client.Picker
+	view := client.GetInternalMcpCatalogToolsParamsViewPicker
 	listing, err := d.client.GetInternalMcpCatalogToolsWithResponse(ctx, id, &client.GetInternalMcpCatalogToolsParams{View: &view})
 	if err != nil {
 		diags.AddError("API Error", fmt.Sprintf("Unable to list the registry entry's tools: %s", err))
