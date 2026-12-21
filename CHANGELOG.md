@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.7.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.6.0...v4.7.0) (2026-12-21)
+
+
+### Features
+
+* set secrets of 12 more resources without storing them in state ([#375](https://github.com/archestra-ai/terraform-provider-archestra/issues/375)) ([c73e7f5](https://github.com/archestra-ai/terraform-provider-archestra/commit/c73e7f5f8204c4f34a4ebea247d307b82f816c1b))
+
 ## [4.6.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.5.0...v4.6.0) (2026-12-21)
 
 
