@@ -40,6 +40,11 @@ var chatOpsSlackAgentBotAttrSpec = []AttrSpec{
 	{TFName: "app_level_token", JSONName: "appLevelToken", Kind: Scalar, Sensitive: true, OmitOnNull: true},
 	{TFName: "app_id", JSONName: "appId", Kind: Scalar, OmitOnNull: true},
 	{TFName: "connection_mode", JSONName: "connectionMode", Kind: Scalar, OmitOnNull: true},
+	// Write-only secrets and their version: save sends them itself.
+	{TFName: "bot_token_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "signing_secret_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "app_level_token_wo", Kind: Synthetic, Sensitive: true},
+	{TFName: "secrets_wo_version", Kind: Synthetic},
 }
 
 func (r *ChatOpsSlackAgentBotResource) AttrSpecs() []AttrSpec { return chatOpsSlackAgentBotAttrSpec }

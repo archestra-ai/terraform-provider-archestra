@@ -108,3 +108,20 @@ resource "archestra_mcp_server" "filesystem_team" {
   # Pre-bind the install to a list of agents so they can see its tools.
   agent_ids = [archestra_agent.support.id]
 }
+
+# A secret read from Google Secret Manager at apply and kept out of plan and
+# state. Bump environment_values_wo_version to reinstall with a new value.
+ephemeral "google_secret_manager_secret_version" "slack_bot_token" {
+  secret = "slack-bot-token"
+}
+
+resource "archestra_mcp_server" "slack" {
+  name       = "slack"
+  catalog_id = archestra_mcp_registry_entry.with_user_config.id
+  scope      = "org"
+
+  environment_values_wo = {
+    SLACK_BOT_TOKEN = ephemeral.google_secret_manager_secret_version.slack_bot_token.secret_data
+  }
+  environment_values_wo_version = "1"
+}
