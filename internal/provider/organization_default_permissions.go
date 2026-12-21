@@ -14,7 +14,7 @@ import (
 )
 
 var defaultPermissionSlots = map[string]string{
-	"agents": "agent", "mcp_gateways": "mcpGateway", "mcp_registry": "mcpRegistry", "skills": "skill", "apps": "app", "models": "llmModel", "projects": "project", "conversations": "conversation", "agent_runs": "agentRun", "plugins": "plugin", "knowledge_bases": "knowledgeBase", "knowledge_connectors": "knowledgeConnector", "knowledge_files": "knowledgeFile", "virtual_keys": "llmVirtualKey", "model_providers": "llmProviderApiKey", "remote_agents": "externalAgent", "oauth_clients": "oauthClient", "environments": "environment", "service_accounts": "serviceAccount", "credentials": "credential",
+	"agents": "agent", "mcp_gateways": "mcpGateway", "mcp_registry": "mcpRegistry", "skills": "skill", "apps": "app", "models": "llmModel", "projects": "project", "conversations": "conversation", "agent_runs": "agentRun", "plugins": "plugin", "knowledge_bases": "knowledgeBase", "knowledge_connectors": "knowledgeConnector", "knowledge_files": "knowledgeFile", "virtual_keys": "llmVirtualKey", "model_providers": "llmProviderApiKey", "remote_agents": "externalAgent", "oauth_clients": "oauthClient", "environments": "environment", "agent_runtimes": "agentRuntime", "service_accounts": "serviceAccount", "credentials": "credential",
 }
 var defaultPermissionsType = func() types.ObjectType {
 	attributes := map[string]attr.Type{}
