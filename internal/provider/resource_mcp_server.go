@@ -12,6 +12,7 @@ import (
 
 	"github.com/archestra-ai/archestra/terraform-provider-archestra/internal/client"
 	"github.com/google/uuid"
+	"github.com/hashicorp/terraform-plugin-framework-validators/mapvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -103,10 +104,13 @@ type MCPServerResourceModel struct {
 	UserID            types.String `tfsdk:"user_id"`
 	HibernationMode   types.String `tfsdk:"hibernation_mode"`
 	EnvironmentValues types.Map    `tfsdk:"environment_values"`
-	UserConfigValues  types.Map    `tfsdk:"user_config_values"`
-	SecretID          types.String `tfsdk:"secret_id"`
-	AccessToken       types.String `tfsdk:"access_token"`
-	AgentIDs          types.List   `tfsdk:"agent_ids"`
+	// Write-only: only in the configuration, never in plan or state.
+	EnvironmentValuesWO    types.Map    `tfsdk:"environment_values_wo"`
+	EnvironmentValuesWOVer types.String `tfsdk:"environment_values_wo_version"`
+	UserConfigValues       types.Map    `tfsdk:"user_config_values"`
+	SecretID               types.String `tfsdk:"secret_id"`
+	AccessToken            types.String `tfsdk:"access_token"`
+	AgentIDs               types.List   `tfsdk:"agent_ids"`
 	// Tools is a Computed list — the slice form ([]struct) can't represent
 	// the plan-time "unknown" marker the framework needs before Create
 	// runs, so this stays a types.List wrapping mcpServerToolObjectType.
@@ -218,6 +222,26 @@ func (r *MCPServerResource) Schema(ctx context.Context, req resource.SchemaReque
 					mapplanmodifier.RequiresReplace(),
 				},
 			},
+			"environment_values_wo": schema.MapAttribute{
+				MarkdownDescription: "Environment variable values for the MCP server installation, never stored in plan or state, for example secrets from an ephemeral resource. Sent with `environment_values` when the server is installed; a key may not be in both. Change `environment_values_wo_version` to reinstall the server with new values.",
+				Optional:            true,
+				Sensitive:           true,
+				WriteOnly:           true,
+				ElementType:         types.StringType,
+				Validators: []validator.Map{
+					mapvalidator.AlsoRequires(path.MatchRoot("environment_values_wo_version")),
+				},
+			},
+			"environment_values_wo_version": schema.StringAttribute{
+				MarkdownDescription: "Any value that identifies the current `environment_values_wo`, such as the secret versions they came from. Changing it reinstalls the server, like a change to `environment_values`.",
+				Optional:            true,
+				Validators: []validator.String{
+					stringvalidator.AlsoRequires(path.MatchRoot("environment_values_wo")),
+				},
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplace(),
+				},
+			},
 			"user_config_values": schema.MapAttribute{
 				MarkdownDescription: "User configuration field values for the MCP server installation",
 				Optional:            true,
@@ -327,6 +351,17 @@ func (r *MCPServerResource) ValidateConfig(ctx context.Context, req resource.Val
 	if !data.UserID.IsNull() && !data.UserID.IsUnknown() && !data.Scope.IsUnknown() && !data.Scope.IsNull() && data.Scope.ValueString() != "personal" {
 		resp.Diagnostics.AddAttributeError(path.Root("user_id"), "Invalid scope for user_id", "user_id is only valid for personal installations.")
 	}
+	if !data.EnvironmentValues.IsUnknown() && !data.EnvironmentValuesWO.IsUnknown() {
+		for key := range data.EnvironmentValuesWO.Elements() {
+			if _, both := data.EnvironmentValues.Elements()[key]; both {
+				resp.Diagnostics.AddAttributeError(
+					path.Root("environment_values_wo"),
+					"Duplicate environment value",
+					fmt.Sprintf("%s is in both environment_values and environment_values_wo.", key),
+				)
+			}
+		}
+	}
 	hasTeam := !data.TeamID.IsNull() && data.TeamID.ValueString() != ""
 	scope := data.Scope.ValueString()
 
@@ -395,12 +430,14 @@ func (r *MCPServerResource) Create(ctx context.Context, req resource.CreateReque
 		requestBody.TeamId = &teamId
 	}
 
-	if !data.EnvironmentValues.IsNull() && !data.EnvironmentValues.IsUnknown() {
-		var envVals map[string]string
-		resp.Diagnostics.Append(data.EnvironmentValues.ElementsAs(ctx, &envVals, false)...)
-		if resp.Diagnostics.HasError() {
-			return
-		}
+	// Write-only values are only in the configuration, never in the plan.
+	var envWO types.Map
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("environment_values_wo"), &envWO)...)
+	envVals := mcpServerEnvironment(ctx, data.EnvironmentValues, envWO, &resp.Diagnostics)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	if len(envVals) > 0 {
 		requestBody.EnvironmentValues = &envVals
 	}
 
@@ -886,4 +923,21 @@ func (r *MCPServerResource) setHibernation(ctx context.Context, data *MCPServerR
 	}
 	data.HibernationMode = types.StringValue(string(result.JSON200.HibernationMode))
 	return true
+}
+
+// mcpServerEnvironment is the environment an install sends: environment_values
+// and the write-only environment_values_wo together.
+func mcpServerEnvironment(ctx context.Context, stored, writeOnly types.Map, diags *diag.Diagnostics) map[string]string {
+	env := map[string]string{}
+	for _, values := range []types.Map{stored, writeOnly} {
+		if values.IsNull() || values.IsUnknown() {
+			continue
+		}
+		var decoded map[string]string
+		diags.Append(values.ElementsAs(ctx, &decoded, false)...)
+		for key, value := range decoded {
+			env[key] = value
+		}
+	}
+	return env
 }
