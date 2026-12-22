@@ -57,6 +57,7 @@ var writeOnlyAttributes = map[string][]string{
 	"archestra_mcp_server":          {"access_token_wo", "environment_values_wo"},
 	"archestra_model_provider":      {"api_key_wo", "aws_access_key_id_wo", "aws_secret_access_key_wo", "aws_session_token_wo", "extra_headers_wo"},
 	"archestra_remote_agent":        {"auth_wo"},
+	"archestra_webhook_trigger":     {"secret_wo"},
 }
 
 // writeOnlyFields walks a schema and returns the dotted paths of attributes
@@ -590,6 +591,12 @@ func TestWriteOnlyVersionOptional(t *testing.T) {
   llm_provider  = "openai"
   api_key       = "stored"
   extra_headers = { "X-Team" = "eng" }
+}`,
+		"webhook trigger": `resource "archestra_webhook_trigger" "test" {
+  name             = "github"
+  agent_id         = "33333333-3333-4333-8333-333333333333"
+  signature_scheme = "github"
+  instructions     = "Triage."
 }`,
 		"remote agent": `resource "archestra_remote_agent" "test" {
   name    = "external"

@@ -113,6 +113,12 @@ func ConfigureResources(p *ujconfig.Provider) {
 		r.References["agent_id"] = ujconfig.Reference{TerraformName: "archestra_agent"}
 		r.References["project_id"] = ujconfig.Reference{TerraformName: "archestra_project"}
 	})
+	p.AddResourceConfigurator("archestra_webhook_trigger", func(r *ujconfig.Resource) {
+		r.ShortGroup = "schedule"
+		r.Kind = "WebhookTrigger"
+		r.References["agent_id"] = ujconfig.Reference{TerraformName: "archestra_agent"}
+		r.References["service_account_id"] = ujconfig.Reference{TerraformName: "archestra_service_account"}
+	})
 
 	p.AddResourceConfigurator("archestra_knowledge_directory", func(r *ujconfig.Resource) { r.ShortGroup = "knowledge"; r.Kind = "Directory" })
 	p.AddResourceConfigurator("archestra_service_account", func(r *ujconfig.Resource) {

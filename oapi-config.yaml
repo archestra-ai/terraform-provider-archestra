@@ -151,6 +151,10 @@ output-options:
     - updateKnowledgeBase
     - updateRole
     - updateScheduleTrigger
+    - createWebhookTrigger
+    - getWebhookTrigger
+    - updateWebhookTrigger
+    - deleteWebhookTrigger
     - createProject
     - getProject
     - getProjectInstructions
