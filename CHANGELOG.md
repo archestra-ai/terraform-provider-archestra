@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.9.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.8.0...v4.9.0) (2026-12-23)
+
+
+### Features
+
+* add archestra_webhook_trigger resource ([#378](https://github.com/archestra-ai/terraform-provider-archestra/issues/378)) ([48bc1f3](https://github.com/archestra-ai/terraform-provider-archestra/commit/48bc1f346fef8641d7a2de706fe3f55fe89afae5))
+
 ## [4.8.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.7.0...v4.8.0) (2026-12-23)
 
 
