@@ -101,7 +101,7 @@ func (f *fakeLabelledAPI) lastLabels() string {
 
 // iacLabelledResources are the resources under test, each with the
 // configuration it needs besides labels.
-var iacLabelledResources = map[string]string{
+var iacLabelledResources = map[string]string{ //nolint:gosec // G101 false positive: resource configurations with a made-up bot token.
 	"archestra_role": `
   name       = "Labelled"
   permission = { agent = ["read"] }`,
