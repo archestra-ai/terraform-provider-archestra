@@ -27,6 +27,10 @@ resource "archestra_schedule" "daily_summary" {
   message_template = "Summarise the last 24 hours of GitHub issues into a Slack-ready digest."
   cron_expression  = "0 9 * * 1-5"
   timezone         = "America/New_York"
+
+  # With the organization's iac_managed_label (archestra_organization_settings),
+  # this makes the schedule read-only in the app. Anyone can still run it now.
+  labels = [{ key = "managed-by", value = "terraform" }]
 }
 
 # Paused trigger — set `enabled = false` instead of deleting so you
@@ -89,6 +93,7 @@ resource "archestra_schedule" "nightly_triage" {
 ### Optional
 
 - `enabled` (Boolean) Whether the trigger fires. Disable to pause without deleting.
+- `labels` (Attributes Set) Key/value labels on the schedule. The organization's `iac_managed_label` among them makes the schedule read-only in the app. (see [below for nested schema](#nestedatt--labels))
 - `name` (String) Human-readable name of the trigger. Omit to have the platform name it after the agent, numbered when the project already holds that name. Required when `project_id` is omitted.
 - `project_id` (String) Project that holds this trigger. Omit to have the platform create a private project named after the trigger, owned by the identity that applies; its ID is then read back here. Destroying the trigger leaves that project in place.
 - `service_account_id` (String) ID of the service account the trigger runs as. Omit to run as the identity that applies; when that is a service account, its ID is read back here. The applying identity must be able to update the account and use the agent, and the account must be able to use the agent. A trigger never changes who it runs as, so changing this replaces the trigger.
@@ -99,6 +104,14 @@ resource "archestra_schedule" "nightly_triage" {
 - `created_at` (String) Creation timestamp (RFC 3339).
 - `id` (String) Schedule trigger identifier.
 - `last_executed_at` (String) Last execution timestamp (RFC 3339), or null if never run.
+
+<a id="nestedatt--labels"></a>
+### Nested Schema for `labels`
+
+Required:
+
+- `key` (String) Label key.
+- `value` (String) Label value.
 
 ## Import
 

@@ -55,13 +55,7 @@ var builtInAgentAttrSpec = []AttrSpec{
 	{TFName: "system_prompt", JSONName: "systemPrompt", Kind: Scalar},
 	{TFName: "llm_api_key_id", JSONName: "llmApiKeyId", Kind: Scalar},
 	{TFName: "model_id", JSONName: "modelId", Kind: Scalar},
-	{
-		TFName: "labels", JSONName: "labels", Kind: Set,
-		Children: []AttrSpec{
-			{TFName: "key", JSONName: "key", Kind: Scalar},
-			{TFName: "value", JSONName: "value", Kind: Scalar},
-		},
-	},
+	iacLabelsAttrSpec,
 }
 
 func (r *BuiltInAgentResource) AttrSpecs() []AttrSpec { return builtInAgentAttrSpec }
@@ -99,16 +93,7 @@ func (r *BuiltInAgentResource) Schema(_ context.Context, _ resource.SchemaReques
 				MarkdownDescription: "Database UUID of the model the agent uses, the `id` of an `archestra_model`; unset follows the organization's default. Set together with `llm_api_key_id`.",
 			},
 			"permissions": nonAtomicPermissionsAttribute(),
-			"labels": schema.SetNestedAttribute{
-				Optional:            true,
-				MarkdownDescription: "Key/value labels on the agent. The organization's `iac_managed_label` among them makes the agent read-only in the app.",
-				NestedObject: schema.NestedAttributeObject{
-					Attributes: map[string]schema.Attribute{
-						"key":   schema.StringAttribute{Required: true, MarkdownDescription: "Label key."},
-						"value": schema.StringAttribute{Required: true, MarkdownDescription: "Label value."},
-					},
-				},
-			},
+			"labels":      iacLabelsAttribute("agent"),
 		},
 	}
 }
@@ -241,11 +226,7 @@ func (r *BuiltInAgentResource) ImportState(ctx context.Context, req resource.Imp
 }
 
 func (r *BuiltInAgentResource) save(ctx context.Context, id uuid.UUID, patch map[string]any, data *BuiltInAgentResourceModel, diags *diag.Diagnostics) {
-	// The API takes a label list, never null: no labels is an empty list.
-	if labels, sent := patch["labels"]; sent && labels == nil {
-		patch["labels"] = []any{}
-	}
-	_, labelsSent := patch["labels"]
+	encodeRemovedLabels(patch)
 	planned := data.Labels
 	LogPatch(ctx, "archestra_built_in_agent", patch, builtInAgentAttrSpec)
 	body, err := json.Marshal(patch)
@@ -263,32 +244,7 @@ func (r *BuiltInAgentResource) save(ctx context.Context, id uuid.UUID, patch map
 		return
 	}
 	r.flatten(data, result.Body, diags)
-	// A release that does not take labels on a built-in agent drops them
-	// without an error; say so instead of reporting an inconsistent result.
-	if labelsSent && !diags.HasError() && !sameAgentLabels(planned, data.Labels) {
-		diags.AddAttributeError(
-			path.Root("labels"),
-			"Labels not supported on built-in agents",
-			"This Archestra release did not save the labels of the built-in agent. Upgrade Archestra, or remove labels.",
-		)
-	}
-}
-
-// sameAgentLabels compares two label sets by key and value, in any order.
-func sameAgentLabels(a, b []AgentLabelModel) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	values := make(map[string]string, len(a))
-	for _, label := range a {
-		values[label.Key.ValueString()] = label.Value.ValueString()
-	}
-	for _, label := range b {
-		if value, ok := values[label.Key.ValueString()]; !ok || value != label.Value.ValueString() {
-			return false
-		}
-	}
-	return true
+	requireLabelsSaved(patch, planned, data.Labels, "built-in agent", diags)
 }
 
 func (r *BuiltInAgentResource) flatten(data *BuiltInAgentResourceModel, body []byte, diags *diag.Diagnostics) {

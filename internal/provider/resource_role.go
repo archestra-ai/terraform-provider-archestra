@@ -36,14 +36,15 @@ type RoleResource struct {
 }
 
 type RoleResourceModel struct {
-	ID          types.String `tfsdk:"id"`
-	Role        types.String `tfsdk:"role"`
-	Name        types.String `tfsdk:"name"`
-	Description types.String `tfsdk:"description"`
-	Permission  types.Map    `tfsdk:"permission"`
-	Predefined  types.Bool   `tfsdk:"predefined"`
-	CreatedAt   types.String `tfsdk:"created_at"`
-	UpdatedAt   types.String `tfsdk:"updated_at"`
+	ID          types.String      `tfsdk:"id"`
+	Role        types.String      `tfsdk:"role"`
+	Name        types.String      `tfsdk:"name"`
+	Description types.String      `tfsdk:"description"`
+	Permission  types.Map         `tfsdk:"permission"`
+	Labels      []AgentLabelModel `tfsdk:"labels"`
+	Predefined  types.Bool        `tfsdk:"predefined"`
+	CreatedAt   types.String      `tfsdk:"created_at"`
+	UpdatedAt   types.String      `tfsdk:"updated_at"`
 }
 
 func (r *RoleResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -83,6 +84,7 @@ func (r *RoleResource) Schema(_ context.Context, _ resource.SchemaRequest, resp 
 				ElementType:         types.ListType{ElemType: types.StringType},
 				MarkdownDescription: "Permission grants keyed by resource name; each value is a list of action verbs. Allowed actions: `admin`, `cancel`, `create`, `delete`, `enable`, `query`, `read`, `team-admin`, `update`.",
 			},
+			"labels": iacLabelsAttribute("role"),
 			"predefined": schema.BoolAttribute{
 				Computed:            true,
 				MarkdownDescription: "True for backend-managed roles that can't be modified through this resource.",
@@ -183,6 +185,8 @@ func (r *RoleResource) Create(ctx context.Context, req resource.CreateRequest, r
 	}
 	LogPatch(ctx, "archestra_role Create", patch, roleAttrSpec)
 
+	encodeRemovedLabels(patch)
+	planned := data.Labels
 	bodyBytes, err := json.Marshal(patch)
 	if err != nil {
 		resp.Diagnostics.AddError("Marshal Error", fmt.Sprintf("Unable to marshal request body: %s", err))
@@ -205,6 +209,7 @@ func (r *RoleResource) Create(ctx context.Context, req resource.CreateRequest, r
 		return
 	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+	requireLabelsSaved(patch, planned, data.Labels, "role", &resp.Diagnostics)
 }
 
 func (r *RoleResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
@@ -293,6 +298,8 @@ func (r *RoleResource) Update(ctx context.Context, req resource.UpdateRequest, r
 	}
 	LogPatch(ctx, "archestra_role Update", patch, roleAttrSpec)
 
+	encodeRemovedLabels(patch)
+	planned := data.Labels
 	bodyBytes, err := json.Marshal(patch)
 	if err != nil {
 		resp.Diagnostics.AddError("Marshal Error", err.Error())
@@ -322,6 +329,7 @@ func (r *RoleResource) Update(ctx context.Context, req resource.UpdateRequest, r
 		return
 	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+	requireLabelsSaved(patch, planned, data.Labels, "role", &resp.Diagnostics)
 }
 
 func (r *RoleResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
@@ -358,6 +366,7 @@ func (r *RoleResource) ImportState(ctx context.Context, req resource.ImportState
 type roleAPIResponse struct {
 	CreatedAt      time.Time           `json:"createdAt"`
 	Description    *string             `json:"description"`
+	Labels         []apiLabel          `json:"labels"`
 	Id             string              `json:"id"`
 	Name           string              `json:"name"`
 	OrganizationId string              `json:"organizationId"`
@@ -381,6 +390,7 @@ func (r *RoleResource) flattenRoleBody(ctx context.Context, data *RoleResourceMo
 	data.Role = types.StringValue(src.Role)
 	data.Name = types.StringValue(src.Name)
 	optionalStringFromAPI(&data.Description, src.Description)
+	data.Labels = flattenAgentLabels(data.Labels, src.Labels)
 	data.Predefined = types.BoolValue(src.Predefined)
 	data.CreatedAt = types.StringValue(src.CreatedAt.Format(time.RFC3339))
 	if src.UpdatedAt != nil {

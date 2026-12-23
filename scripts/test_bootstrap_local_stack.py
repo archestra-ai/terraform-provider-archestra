@@ -79,9 +79,16 @@ esac
             env['NO_HOST_IMAGE'] = '1'
             subprocess.run(['bash', str(scripts / 'bootstrap-local-stack.sh')], env=env, check=True, capture_output=True)
             uncached = (root / 'commands').read_text()
-            self.assertIn('images pull docker.io/archestra/platform:test', uncached)
+            self.assertIn('crictl pull docker.io/archestra/platform:test', uncached)
             self.assertNotIn('load docker-image', uncached)
             self.assertNotIn('docker pull ', uncached)
+            (root / 'commands').write_text('')
+            subprocess.run(['bash', str(scripts / 'bootstrap-local-stack.sh'), '--create-cluster'],
+                           env=env, check=True, capture_output=True)
+            created = (root / 'commands').read_text()
+            self.assertIn(' create cluster --config ', created)
+            self.assertNotIn('pull', created)
+            self.assertNotIn('helm ', created)
             (root / 'commands').write_text('')
             env['EXISTING_BACKEND'] = '1'
             subprocess.run(['bash', str(scripts / 'bootstrap-local-stack.sh')], env=env, check=True, capture_output=True)

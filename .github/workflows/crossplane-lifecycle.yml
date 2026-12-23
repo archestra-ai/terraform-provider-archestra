@@ -113,7 +113,9 @@ jobs:
         run: ./scripts/platform-version.sh >> "$GITHUB_ENV"
 
       - name: Start the local stack
-        run: scripts/bootstrap-local-stack.sh
+        uses: $/.github/actions/start-local-stack
+        with:
+          archestra-version: ${{ env.ARCHESTRA_VERSION }}
 
       - name: Restore the exact lifecycle runtime
         id: runtime
@@ -156,11 +158,7 @@ jobs:
           read -ra images <<< "$image $fixture_images"
           for node in $(kind get nodes --name archestra-ci-cluster); do
             for image in "${images[@]}"; do
-              for attempt in 1 2 3; do
-                if docker exec "$node" crictl pull "$image"; then break; fi
-                if [ "$attempt" = 3 ]; then exit 1; fi
-                sleep 3
-              done
+              retry docker exec "$node" crictl pull "$image"
             done
           done
 

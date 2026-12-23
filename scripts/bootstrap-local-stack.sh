@@ -21,6 +21,10 @@
 # Print the env-var snippet without touching the cluster:
 #   scripts/bootstrap-local-stack.sh --print-env
 #
+# Create the kind cluster and stop, so its nodes can be configured before
+# anything is pulled into them. A later run without the flag reuses it:
+#   scripts/bootstrap-local-stack.sh --create-cluster
+#
 # Tear it all down (deletes the kind cluster):
 #   scripts/bootstrap-local-stack.sh --down
 
@@ -107,9 +111,6 @@ require_tool helm
 require_tool curl
 require_tool jq
 
-resolve_version
-log "Bringing up Archestra ${ARCHESTRA_VERSION} local stack on kind..."
-
 # Keep every Kubernetes command, including child bootstrappers, on a private
 # kubeconfig. Never rewrite the user's current context.
 stack_tmp=$(mktemp -d)
@@ -127,6 +128,12 @@ if ! kind get clusters 2>/dev/null | grep -qx "$KIND_CLUSTER"; then
 else
   log "Kind cluster ${KIND_CLUSTER} already exists, reusing."
 fi
+if [ "${1:-}" = --create-cluster ]; then
+  exit 0
+fi
+
+resolve_version
+log "Bringing up Archestra ${ARCHESTRA_VERSION} local stack on kind..."
 
 kind get kubeconfig --name "$KIND_CLUSTER" > "$KUBECONFIG"
 
@@ -138,7 +145,9 @@ if docker image inspect "$PLATFORM_IMAGE" >/dev/null 2>&1 && \
 else
   log "Pulling ${PLATFORM_IMAGE} directly inside the test nodes..."
   for node in $(kind get nodes --name "$KIND_CLUSTER"); do
-    docker exec "$node" ctr --namespace=k8s.io images pull "docker.io/${PLATFORM_IMAGE}" >/dev/null
+    # crictl, not ctr: it follows the registry cache CI configures in the node.
+    # CI also puts `retry` on PATH.
+    $(command -v retry || true) docker exec "$node" crictl pull "docker.io/${PLATFORM_IMAGE}" >/dev/null
   done
 fi
 

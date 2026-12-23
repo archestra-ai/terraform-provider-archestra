@@ -36,18 +36,19 @@ type ScheduleTriggerResource struct {
 }
 
 type ScheduleTriggerResourceModel struct {
-	ProjectID       types.String `tfsdk:"project_id"`
-	ID              types.String `tfsdk:"id"`
-	Name            types.String `tfsdk:"name"`
-	AgentID         types.String `tfsdk:"agent_id"`
-	MessageTemplate types.String `tfsdk:"message_template"`
-	CronExpression  types.String `tfsdk:"cron_expression"`
-	Timezone        types.String `tfsdk:"timezone"`
-	Enabled         types.Bool   `tfsdk:"enabled"`
-	ActorUserID     types.String `tfsdk:"actor_user_id"`
-	ServiceAccount  types.String `tfsdk:"service_account_id"`
-	LastExecutedAt  types.String `tfsdk:"last_executed_at"`
-	CreatedAt       types.String `tfsdk:"created_at"`
+	ProjectID       types.String      `tfsdk:"project_id"`
+	ID              types.String      `tfsdk:"id"`
+	Name            types.String      `tfsdk:"name"`
+	AgentID         types.String      `tfsdk:"agent_id"`
+	MessageTemplate types.String      `tfsdk:"message_template"`
+	CronExpression  types.String      `tfsdk:"cron_expression"`
+	Timezone        types.String      `tfsdk:"timezone"`
+	Enabled         types.Bool        `tfsdk:"enabled"`
+	ActorUserID     types.String      `tfsdk:"actor_user_id"`
+	ServiceAccount  types.String      `tfsdk:"service_account_id"`
+	LastExecutedAt  types.String      `tfsdk:"last_executed_at"`
+	CreatedAt       types.String      `tfsdk:"created_at"`
+	Labels          []AgentLabelModel `tfsdk:"labels"`
 }
 
 // scheduleTriggerAPIResponse mirrors the JSON shape of a schedule
@@ -62,6 +63,7 @@ type scheduleTriggerAPIResponse struct {
 	CronExpression  string     `json:"cronExpression"`
 	Enabled         bool       `json:"enabled"`
 	ID              string     `json:"id"`
+	Labels          []apiLabel `json:"labels"`
 	LastExecutedAt  *time.Time `json:"lastExecutedAt"`
 	MessageTemplate string     `json:"messageTemplate"`
 	Name            string     `json:"name"`
@@ -129,6 +131,7 @@ func (r *ScheduleTriggerResource) Schema(_ context.Context, _ resource.SchemaReq
 					stringplanmodifier.RequiresReplaceIfConfigured(),
 				},
 			},
+			"labels": iacLabelsAttribute("schedule"),
 			"last_executed_at": schema.StringAttribute{
 				Computed:            true,
 				MarkdownDescription: "Last execution timestamp (RFC 3339), or null if never run.",
@@ -189,6 +192,8 @@ func (r *ScheduleTriggerResource) Create(ctx context.Context, req resource.Creat
 	}
 	LogPatch(ctx, "archestra_schedule Create", patch, scheduleTriggerAttrSpec)
 
+	encodeRemovedLabels(patch)
+	planned := data.Labels
 	bodyBytes, err := json.Marshal(patch)
 	if err != nil {
 		resp.Diagnostics.AddError("Marshal Error", fmt.Sprintf("Unable to marshal request body: %s", err))
@@ -211,6 +216,7 @@ func (r *ScheduleTriggerResource) Create(ctx context.Context, req resource.Creat
 		return
 	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+	requireLabelsSaved(patch, planned, data.Labels, "schedule", &resp.Diagnostics)
 }
 
 func (r *ScheduleTriggerResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
@@ -301,6 +307,8 @@ func (r *ScheduleTriggerResource) Update(ctx context.Context, req resource.Updat
 	}
 	LogPatch(ctx, "archestra_schedule Update", patch, scheduleTriggerAttrSpec)
 
+	encodeRemovedLabels(patch)
+	planned := data.Labels
 	bodyBytes, err := json.Marshal(patch)
 	if err != nil {
 		resp.Diagnostics.AddError("Marshal Error", err.Error())
@@ -330,6 +338,7 @@ func (r *ScheduleTriggerResource) Update(ctx context.Context, req resource.Updat
 		return
 	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+	requireLabelsSaved(patch, planned, data.Labels, "schedule", &resp.Diagnostics)
 }
 
 func (r *ScheduleTriggerResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
@@ -385,6 +394,7 @@ func flattenScheduleTriggerBody(data *ScheduleTriggerResourceModel, body []byte,
 	data.Timezone = types.StringValue(src.Timezone)
 	data.Enabled = types.BoolValue(src.Enabled)
 	data.ActorUserID = types.StringValue(src.ActorUserID)
+	data.Labels = flattenAgentLabels(data.Labels, src.Labels)
 	if accountID, ok := strings.CutPrefix(src.ActorUserID, serviceAccountActorPrefix); ok {
 		data.ServiceAccount = types.StringValue(accountID)
 	} else {

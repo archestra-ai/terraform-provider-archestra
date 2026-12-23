@@ -5,15 +5,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	openapi_types "github.com/oapi-codegen/runtime/types"
 )
-
-type apiLabel = struct {
-	Key     string              `json:"key"`
-	KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
-	Value   string              `json:"value"`
-	ValueId *openapi_types.UUID `json:"valueId,omitempty"`
-}
 
 func TestFlattenAgentLabels(t *testing.T) {
 	t.Parallel()

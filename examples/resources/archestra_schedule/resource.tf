@@ -12,6 +12,10 @@ resource "archestra_schedule" "daily_summary" {
   message_template = "Summarise the last 24 hours of GitHub issues into a Slack-ready digest."
   cron_expression  = "0 9 * * 1-5"
   timezone         = "America/New_York"
+
+  # With the organization's iac_managed_label (archestra_organization_settings),
+  # this makes the schedule read-only in the app. Anyone can still run it now.
+  labels = [{ key = "managed-by", value = "terraform" }]
 }
 
 # Paused trigger — set `enabled = false` instead of deleting so you
