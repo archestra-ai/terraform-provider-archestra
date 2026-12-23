@@ -24,12 +24,14 @@ runs:
         fi
     - uses: $/.github/actions/setup-go
     - uses: $/.github/actions/setup-terraform
+    - name: Set up retry
+      uses: archestra-ai/.github/actions/retry@2f31a9a701f4216a87bd0bced579bb9fe22622db # v2.2.0
     - name: Start platform with credential support
       shell: bash
       env:
         ARCHESTRA_VERSION: ${{ inputs.archestra-version }}
       run: |
-        docker pull "archestra/platform:${ARCHESTRA_VERSION}"
+        retry docker pull "archestra/platform:${ARCHESTRA_VERSION}"
         digest="$(docker image inspect --format '{{join .RepoDigests ", "}}' "archestra/platform:${ARCHESTRA_VERSION}")"
         echo "Archestra ${ARCHESTRA_VERSION}: ${digest}" | tee -a "$GITHUB_STEP_SUMMARY"
         docker run -d --name credential-platform -p 9000:9000 -p 3000:3000 \

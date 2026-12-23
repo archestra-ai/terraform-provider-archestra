@@ -35,10 +35,9 @@ runs:
       uses: $/.github/actions/setup-terraform
 
     - name: Setup Archestra Platform
-      shell: bash
-      env:
-        ARCHESTRA_VERSION: ${{ inputs.archestra-version }}
-      run: scripts/bootstrap-local-stack.sh
+      uses: $/.github/actions/start-local-stack
+      with:
+        archestra-version: ${{ inputs.archestra-version }}
 
     - name: Restore the exact acceptance test runtime
       id: native-tests
@@ -81,7 +80,7 @@ runs:
       run: |
         image=$(python3 scripts/mcp-server-base-image.py "$ARCHESTRA_VERSION")
         for node in $(kind get nodes --name archestra-ci-cluster); do
-          docker exec "$node" crictl pull "$image"
+          retry docker exec "$node" crictl pull "$image"
         done
 
     - name: Check for codegen'd API client changes
