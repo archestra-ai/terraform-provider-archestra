@@ -1,10 +1,10 @@
 package provider
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
+	"net/http"
 	"regexp"
 	"time"
 
@@ -36,7 +36,7 @@ func NewWebhookTriggerResource() resource.Resource {
 }
 
 type WebhookTriggerResource struct {
-	client *client.ClientWithResponses
+	api *webhookTriggerAPI
 }
 
 type WebhookTriggerResourceModel struct {
@@ -100,13 +100,9 @@ var webhookTriggerAttrSpec = []AttrSpec{
 }
 
 func (r *WebhookTriggerResource) AttrSpecs() []AttrSpec { return webhookTriggerAttrSpec }
-func (r *WebhookTriggerResource) APIShape() any         { return client.GetWebhookTriggerResponse{} }
 
-// KnownIntentionallySkipped lists response fields with no attribute: the
-// organization is the caller's, the timestamps and previous-secret state
-// change on every delivery or rotation, and would only make plans noisy.
-func (r *WebhookTriggerResource) KnownIntentionallySkipped() []string {
-	return []string{"organizationId", "updatedAt", "lastDeliveryAt", "hasPreviousSecret", "previousSecretExpiresAt"}
+func (r *WebhookTriggerResource) APIShape() any {
+	return struct{ JSON200 *webhookTriggerAPIResponse }{}
 }
 
 // webhookTriggerAPIResponse mirrors one trigger as the Get, Create and
@@ -306,7 +302,12 @@ func (r *WebhookTriggerResource) Configure(_ context.Context, req resource.Confi
 		)
 		return
 	}
-	r.client = c
+	api, err := newWebhookTriggerAPI(c)
+	if err != nil {
+		resp.Diagnostics.AddError("Unexpected API Client", err.Error()+". Please report this issue to the provider developers.")
+		return
+	}
+	r.api = api
 }
 
 func (r *WebhookTriggerResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
@@ -338,12 +339,12 @@ func (r *WebhookTriggerResource) Create(ctx context.Context, req resource.Create
 		resp.Diagnostics.AddError("Marshal Error", fmt.Sprintf("Unable to marshal request body: %s", err))
 		return
 	}
-	apiResp, err := r.client.CreateWebhookTriggerWithBodyWithResponse(ctx, "application/json", bytes.NewReader(bodyBytes))
+	apiResp, err := r.api.create(ctx, bodyBytes)
 	if err != nil {
 		resp.Diagnostics.AddError("API Error", fmt.Sprintf("Unable to create webhook trigger: %s", err))
 		return
 	}
-	if apiResp.JSON200 == nil {
+	if apiResp.StatusCode() != http.StatusOK {
 		resp.Diagnostics.AddError(
 			"Unexpected API Response",
 			fmt.Sprintf("Expected 200 OK, got status %d: %s", apiResp.StatusCode(), string(apiResp.Body)),
@@ -371,7 +372,7 @@ func (r *WebhookTriggerResource) Read(ctx context.Context, req resource.ReadRequ
 		resp.Diagnostics.AddError("Invalid ID", err.Error())
 		return
 	}
-	apiResp, err := r.client.GetWebhookTriggerWithResponse(ctx, id)
+	apiResp, err := r.api.get(ctx, id)
 	if err != nil {
 		resp.Diagnostics.AddError("API Error", fmt.Sprintf("Unable to read webhook trigger: %s", err))
 		return
@@ -380,7 +381,7 @@ func (r *WebhookTriggerResource) Read(ctx context.Context, req resource.ReadRequ
 		resp.State.RemoveResource(ctx)
 		return
 	}
-	if apiResp.JSON200 == nil {
+	if apiResp.StatusCode() != http.StatusOK {
 		resp.Diagnostics.AddError(
 			"Unexpected API Response",
 			fmt.Sprintf("Expected 200 OK, got status %d: %s", apiResp.StatusCode(), string(apiResp.Body)),
@@ -428,12 +429,12 @@ func (r *WebhookTriggerResource) Update(ctx context.Context, req resource.Update
 	if len(patch) == 0 {
 		// Only previous_secret_valid_seconds (sent with a new secret) or
 		// the version unset changed: refresh the computed attributes.
-		apiResp, gerr := r.client.GetWebhookTriggerWithResponse(ctx, id)
+		apiResp, gerr := r.api.get(ctx, id)
 		if gerr != nil {
 			resp.Diagnostics.AddError("API Error", fmt.Sprintf("Unable to refresh webhook trigger: %s", gerr))
 			return
 		}
-		if apiResp.JSON200 == nil {
+		if apiResp.StatusCode() != http.StatusOK {
 			resp.Diagnostics.AddError(
 				"Unexpected API Response",
 				fmt.Sprintf("Expected 200 OK, got status %d: %s", apiResp.StatusCode(), string(apiResp.Body)),
@@ -453,7 +454,7 @@ func (r *WebhookTriggerResource) Update(ctx context.Context, req resource.Update
 		resp.Diagnostics.AddError("Marshal Error", err.Error())
 		return
 	}
-	apiResp, err := r.client.UpdateWebhookTriggerWithBodyWithResponse(ctx, id, "application/json", bytes.NewReader(bodyBytes))
+	apiResp, err := r.api.update(ctx, id, bodyBytes)
 	if err != nil {
 		resp.Diagnostics.AddError("API Error", fmt.Sprintf("Unable to update webhook trigger: %s", err))
 		return
@@ -465,7 +466,7 @@ func (r *WebhookTriggerResource) Update(ctx context.Context, req resource.Update
 		)
 		return
 	}
-	if apiResp.JSON200 == nil {
+	if apiResp.StatusCode() != http.StatusOK {
 		resp.Diagnostics.AddError(
 			"Unexpected API Response",
 			fmt.Sprintf("Expected 200 OK, got status %d: %s", apiResp.StatusCode(), string(apiResp.Body)),
@@ -489,12 +490,12 @@ func (r *WebhookTriggerResource) Delete(ctx context.Context, req resource.Delete
 		resp.Diagnostics.AddError("Invalid ID", err.Error())
 		return
 	}
-	apiResp, err := r.client.DeleteWebhookTriggerWithResponse(ctx, id)
+	apiResp, err := r.api.delete(ctx, id)
 	if err != nil {
 		resp.Diagnostics.AddError("API Error", fmt.Sprintf("Unable to delete webhook trigger: %s", err))
 		return
 	}
-	if apiResp.JSON200 == nil && !IsNotFound(apiResp) {
+	if apiResp.StatusCode() != http.StatusOK && !IsNotFound(apiResp) {
 		resp.Diagnostics.AddError(
 			"Unexpected API Response",
 			fmt.Sprintf("Expected 200 OK or 404 Not Found, got status %d: %s", apiResp.StatusCode(), string(apiResp.Body)),
