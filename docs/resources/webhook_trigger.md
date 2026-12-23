@@ -3,12 +3,12 @@
 page_title: "archestra_webhook_trigger Resource - archestra"
 subcategory: ""
 description: |-
-  A URL that starts an agent run for each signed event a sender posts to it: Sentry, PostHog and other Standard Webhooks senders, Grafana alerting or GitHub. Each delivery is checked against the trigger's signing secret, and only the payload values named in fields reach the agent. Requires an Enterprise license and ARCHESTRA_WEBHOOK_TRIGGERS_ENABLED=true. The signing secret is write-only: set it with secret_wo and secret_wo_version.
+  A URL that starts an agent run for each signed event another app posts to it. Each delivery is checked against the trigger's signing secret, and only the payload values named in fields reach the agent. Requires an Enterprise license. The signing secret is write-only: set it with secret_wo and secret_wo_version.
 ---
 
 # archestra_webhook_trigger (Resource)
 
-A URL that starts an agent run for each signed event a sender posts to it: Sentry, PostHog and other Standard Webhooks senders, Grafana alerting or GitHub. Each delivery is checked against the trigger's signing secret, and only the payload values named in `fields` reach the agent. Requires an Enterprise license and `ARCHESTRA_WEBHOOK_TRIGGERS_ENABLED=true`. The signing secret is write-only: set it with `secret_wo` and `secret_wo_version`.
+A URL that starts an agent run for each signed event another app posts to it. Each delivery is checked against the trigger's signing secret, and only the payload values named in `fields` reach the agent. Requires an Enterprise license. The signing secret is write-only: set it with `secret_wo` and `secret_wo_version`.
 
 ## Example Usage
 
@@ -75,20 +75,20 @@ output "sentry_webhook_url" {
 - `agent_id` (String) ID of the internal agent (`agent_type = "agent"`) each delivery runs.
 - `instructions` (String) What the agent is asked to do. Each run's message is these instructions followed by the delivery's field values.
 - `name` (String) Human-readable name of the trigger.
-- `signature_scheme` (String) How the sender signs its deliveries: `sentry`, `standard_webhooks` (PostHog and other Standard Webhooks senders), `grafana` or `github`. Changing it needs a new secret, so change `secret_wo_version` in the same apply.
+- `signature_scheme` (String) The signature format the sender uses: `standard_webhooks` (the Standard Webhooks specification), `github` (HMAC-SHA256 of the body in `X-Hub-Signature-256`), `sentry` (HMAC-SHA256 of the body in `Sentry-Hook-Signature`) or `grafana` (HMAC-SHA256 of the timestamp and body in `X-Grafana-Alerting-Signature`). Changing it needs a new secret, so change `secret_wo_version` in the same apply.
 
 ### Optional
 
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
 - `cooldown_seconds` (Number) After a run starts, deliveries of the same group are recorded and ignored for this many seconds. Unset: no cooldown.
-- `dedup_window_seconds` (Number) For senders without a delivery ID (Grafana): a delivery whose field values equal one accepted within this many seconds is ignored. Unset: no such check.
+- `dedup_window_seconds` (Number) For formats without a delivery ID (`grafana`): a delivery whose field values equal one accepted within this many seconds is ignored. Unset: no such check.
 - `enabled` (Boolean) Whether deliveries start runs. Disabled, the URL answers as if it did not exist.
 - `fields` (Map of String) Values copied from each payload into the run's message: field name to JSON Pointer (for example `issue_url = "/data/issue/web_url"`). Only these values reach the agent, never the whole payload. Each must be a string, number or boolean of at most 500 characters.
 - `filters` (Map of List of String) Deliveries to act on: JSON Pointer to the values allowed there. A delivery starts a run only when every pointer holds one of its values (numbers and booleans compare as text); others are answered and ignored.
 - `group_fields` (List of String) Names from `fields` whose values make a cooldown group, such as an alert's agent ID. Empty: one group for the whole trigger.
 - `previous_secret_valid_seconds` (Number) When `secret_wo_version` changes, how many seconds the replaced secret still verifies deliveries, so the sender can be switched over without dropping any. Defaults to 0: the replaced secret stops working at once.
-- `secret_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Signing secret the sender uses (Sentry: the integration's client secret; Standard Webhooks: `whsec_` followed by base64; Grafana and GitHub: at least 16 characters), never stored in plan or state. Terraform sends it when the trigger is created and whenever `secret_wo_version` changes.
+- `secret_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Signing secret the sender uses (`standard_webhooks`: `whsec_` followed by base64; `sentry`: 64 hexadecimal characters; `github` and `grafana`: at least 16 characters), never stored in plan or state. Terraform sends it when the trigger is created and whenever `secret_wo_version` changes.
 - `secret_wo_version` (String) Any value that identifies the current `secret_wo`, such as the secret version it came from. Terraform sends `secret_wo` when the trigger is created and whenever this changes.
 - `service_account_id` (String) ID of the service account the trigger runs as. Omit to run as the identity that applies; when that is a service account, its ID is read back here. The applying identity must be able to issue the account credentials, and the account must be able to use the agent. A trigger never changes who it runs as, so changing this replaces the trigger.
 

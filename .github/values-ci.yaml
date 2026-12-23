@@ -29,8 +29,6 @@ archestra:
 
     ARCHESTRA_ENTERPRISE_LICENSE_ACTIVATED: "true"
     ARCHESTRA_LLM_MODEL_POOLS_ENABLED: "true"
-    # archestra_webhook_trigger acceptance skips without it.
-    ARCHESTRA_WEBHOOK_TRIGGERS_ENABLED: "true"
     # ALPHA auto routing; archestra_auto_router acceptance skips without it.
     ARCHESTRA_AUTO_ROUTING_ENABLED: "true"
     # Leave CPU headroom for Kind system pods and the Helm probe hooks.

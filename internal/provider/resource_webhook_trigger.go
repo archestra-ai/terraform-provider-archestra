@@ -114,7 +114,7 @@ func (r *WebhookTriggerResource) Metadata(_ context.Context, req resource.Metada
 func (r *WebhookTriggerResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	emptyStrings := types.ListValueMust(types.StringType, []attr.Value{})
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "A URL that starts an agent run for each signed event a sender posts to it: Sentry, PostHog and other Standard Webhooks senders, Grafana alerting or GitHub. Each delivery is checked against the trigger's signing secret, and only the payload values named in `fields` reach the agent. Requires an Enterprise license and `ARCHESTRA_WEBHOOK_TRIGGERS_ENABLED=true`. The signing secret is write-only: set it with `secret_wo` and `secret_wo_version`.",
+		MarkdownDescription: "A URL that starts an agent run for each signed event another app posts to it. Each delivery is checked against the trigger's signing secret, and only the payload values named in `fields` reach the agent. Requires an Enterprise license. The signing secret is write-only: set it with `secret_wo` and `secret_wo_version`.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:            true,
@@ -133,10 +133,10 @@ func (r *WebhookTriggerResource) Schema(_ context.Context, _ resource.SchemaRequ
 			},
 			"signature_scheme": schema.StringAttribute{
 				Required:            true,
-				MarkdownDescription: "How the sender signs its deliveries: `sentry`, `standard_webhooks` (PostHog and other Standard Webhooks senders), `grafana` or `github`. Changing it needs a new secret, so change `secret_wo_version` in the same apply.",
+				MarkdownDescription: "The signature format the sender uses: `standard_webhooks` (the Standard Webhooks specification), `github` (HMAC-SHA256 of the body in `X-Hub-Signature-256`), `sentry` (HMAC-SHA256 of the body in `Sentry-Hook-Signature`) or `grafana` (HMAC-SHA256 of the timestamp and body in `X-Grafana-Alerting-Signature`). Changing it needs a new secret, so change `secret_wo_version` in the same apply.",
 				Validators:          []validator.String{stringvalidator.OneOf("sentry", "standard_webhooks", "grafana", "github")},
 			},
-			"secret_wo":         writeOnlyString("", "secret_wo_version", "trigger", "Signing secret the sender uses (Sentry: the integration's client secret; Standard Webhooks: `whsec_` followed by base64; Grafana and GitHub: at least 16 characters)"),
+			"secret_wo":         writeOnlyString("", "secret_wo_version", "trigger", "Signing secret the sender uses (`standard_webhooks`: `whsec_` followed by base64; `sentry`: 64 hexadecimal characters; `github` and `grafana`: at least 16 characters)"),
 			"secret_wo_version": writeOnlyVersion([]path.Expression{path.MatchRoot("secret_wo")}, "trigger", "", false),
 			"previous_secret_valid_seconds": schema.Int64Attribute{
 				Optional:            true,
@@ -176,7 +176,7 @@ func (r *WebhookTriggerResource) Schema(_ context.Context, _ resource.SchemaRequ
 			},
 			"dedup_window_seconds": schema.Int64Attribute{
 				Optional:            true,
-				MarkdownDescription: "For senders without a delivery ID (Grafana): a delivery whose field values equal one accepted within this many seconds is ignored. Unset: no such check.",
+				MarkdownDescription: "For formats without a delivery ID (`grafana`): a delivery whose field values equal one accepted within this many seconds is ignored. Unset: no such check.",
 				Validators:          []validator.Int64{int64validator.AtLeast(1)},
 			},
 			"enabled": schema.BoolAttribute{
