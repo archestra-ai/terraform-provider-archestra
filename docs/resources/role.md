@@ -35,6 +35,10 @@ resource "archestra_role" "support_reader" {
     mcpServerInstallation = ["read"]
     mcpGateway            = ["read"]
   }
+
+  # With the organization's iac_managed_label (archestra_organization_settings),
+  # this makes the role read-only in the app. It can still be assigned.
+  labels = [{ key = "managed-by", value = "terraform" }]
 }
 
 resource "archestra_role" "team_lead" {
@@ -60,6 +64,7 @@ resource "archestra_role" "team_lead" {
 ### Optional
 
 - `description` (String) Free-form description, up to 200 characters.
+- `labels` (Attributes Set) Key/value labels on the role. The organization's `iac_managed_label` among them makes the role read-only in the app. (see [below for nested schema](#nestedatt--labels))
 
 ### Read-Only
 
@@ -68,6 +73,14 @@ resource "archestra_role" "team_lead" {
 - `predefined` (Boolean) True for backend-managed roles that can't be modified through this resource.
 - `role` (String) Immutable role slug derived from `name` at create time.
 - `updated_at` (String) Last-update timestamp (RFC 3339), or null if never updated.
+
+<a id="nestedatt--labels"></a>
+### Nested Schema for `labels`
+
+Required:
+
+- `key` (String) Label key.
+- `value` (String) Label value.
 
 ## Import
 

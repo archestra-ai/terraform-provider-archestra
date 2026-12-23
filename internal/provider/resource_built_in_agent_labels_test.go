@@ -67,7 +67,7 @@ func TestBuiltInAgentLabels(t *testing.T) {
 		data := BuiltInAgentResourceModel{Labels: managed}
 		var diags diag.Diagnostics
 		r.save(t.Context(), uuid.MustParse(id), labelPatch, &data, &diags)
-		if !diags.HasError() || diags.Errors()[0].Summary() != "Labels not supported on built-in agents" {
+		if !diags.HasError() || diags.Errors()[0].Summary() != "Labels not supported on a built-in agent" {
 			t.Fatalf("dropped labels were accepted: %v", diags)
 		}
 	})

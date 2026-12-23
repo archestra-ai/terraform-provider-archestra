@@ -20,6 +20,10 @@ resource "archestra_role" "support_reader" {
     mcpServerInstallation = ["read"]
     mcpGateway            = ["read"]
   }
+
+  # With the organization's iac_managed_label (archestra_organization_settings),
+  # this makes the role read-only in the app. It can still be assigned.
+  labels = [{ key = "managed-by", value = "terraform" }]
 }
 
 resource "archestra_role" "team_lead" {

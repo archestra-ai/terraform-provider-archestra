@@ -19,6 +19,7 @@ var scheduleTriggerAttrSpec = []AttrSpec{
 	{TFName: "timezone", JSONName: "timezone", Kind: Scalar},
 	{TFName: "enabled", JSONName: "enabled", Kind: Scalar},
 	{TFName: "service_account_id", JSONName: "serviceAccountId", Kind: Scalar, OmitOnNull: true, CreateOnly: true},
+	iacLabelsAttrSpec,
 }
 
 func (r *ScheduleTriggerResource) AttrSpecs() []AttrSpec {

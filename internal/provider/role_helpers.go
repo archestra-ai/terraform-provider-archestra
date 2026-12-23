@@ -18,6 +18,7 @@ var roleAttrSpec = []AttrSpec{
 	{TFName: "name", JSONName: "name", Kind: Scalar},
 	{TFName: "description", JSONName: "description", Kind: Scalar, OmitOnNull: true},
 	{TFName: "permission", JSONName: "permission", Kind: Map},
+	iacLabelsAttrSpec,
 }
 
 func (r *RoleResource) AttrSpecs() []AttrSpec {

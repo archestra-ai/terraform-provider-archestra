@@ -33,6 +33,11 @@ resource "archestra_credential" "openrouter" {
   allow_personal     = false
   allow_organization = true
   organization_value = var.openrouter_api_key
+
+  # With the organization's iac_managed_label (archestra_organization_settings),
+  # this makes the credential read-only in the app. Its value can still be
+  # replaced there.
+  labels = [{ key = "managed-by", value = "terraform" }]
 }
 
 # Or keep the value out of plan and state: read it with an ephemeral resource
@@ -119,6 +124,7 @@ resource "archestra_credential" "github_user" {
 - `icon` (String) Emoji or base64 image data URL
 - `installation_id` (String) GitHub App installation ID.
 - `kind` (String) Credential type: secret, github_app, github_app_user, or gitlab_token.
+- `labels` (Attributes Set) Key/value labels on the credential. The organization's `iac_managed_label` among them makes the credential read-only in the app. (see [below for nested schema](#nestedatt--labels))
 - `organization_value` (String, Sensitive) The organization-scoped secret value. Only valid with `allow_organization = true`. Write-only: the backend never echoes it, so out-of-band rotation is invisible to Terraform (out-of-band *deletion* is detected via `organization_configured`). Removing the attribute disconnects the stored value.
 - `organization_value_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) The organization-scoped secret value, never stored in plan or state. Use it in place of `organization_value`, for example with a value from an ephemeral resource. Terraform sends it when the credential is created and whenever `organization_value_wo_version` changes. Only valid with `allow_organization = true`. For a `github_app` credential, the value is `jsonencode({ privateKey = <PEM>, clientSecret = <OAuth client secret> })`.
 - `organization_value_wo_version` (String) Any value that identifies the current `organization_value_wo`, such as the secret version it came from. Change it to send `organization_value_wo` again. Becomes null when the backend no longer holds a value, so the next apply sends the value again.
@@ -129,6 +135,15 @@ resource "archestra_credential" "github_user" {
 - `definition_id` (String) Underlying credential definition UUID for permission policies.
 - `id` (String) Same as `key` — the backend addresses definitions by key
 - `organization_configured` (Boolean) Whether an organization-scoped value is currently deposited
+
+<a id="nestedatt--labels"></a>
+### Nested Schema for `labels`
+
+Required:
+
+- `key` (String) Label key.
+- `value` (String) Label value.
+
 
 <a id="nestedatt--permissions"></a>
 ### Nested Schema for `permissions`
