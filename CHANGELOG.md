@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.8.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.7.0...v4.8.0) (2026-12-23)
+
+
+### Features
+
+* add labels to roles, schedules, credentials and Slack agent bots ([#379](https://github.com/archestra-ai/terraform-provider-archestra/issues/379)) ([c79f9d1](https://github.com/archestra-ai/terraform-provider-archestra/commit/c79f9d128440780e3ec5dfea67877ca975ada3e2))
+
 ## [4.7.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.6.0...v4.7.0) (2026-12-21)
 
 
