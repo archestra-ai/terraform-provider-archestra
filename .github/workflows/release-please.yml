@@ -160,15 +160,18 @@ jobs:
         run: go -C crossplane install golang.org/x/tools/cmd/goimports
 
       - name: Log in to GHCR
-        env:
-          GHCR_TOKEN: ${{ github.token }}
-          GHCR_USER: ${{ github.actor }}
-        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GHCR_USER" --password-stdin
+        uses: archestra-ai/.github/actions/docker-login@v2.2.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
 
       - name: Log in to Docker Hardened Images
-        env:
-          DHI_TOKEN: ${{ secrets.DOCKERHUB_DHI_TOKEN }}
-        run: printf '%s' "$DHI_TOKEN" | docker login dhi.io --username archestra --password-stdin
+        uses: archestra-ai/.github/actions/docker-login@v2.2.0
+        with:
+          registry: dhi.io
+          username: archestra
+          password: ${{ secrets.DOCKERHUB_DHI_TOKEN }}
 
       # The package's images unpack the zips built above (provider-zips in the
       # image build context), not a download from the GitHub release, so it

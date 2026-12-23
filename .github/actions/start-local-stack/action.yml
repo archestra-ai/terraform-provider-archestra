@@ -1,0 +1,33 @@
+name: Start the local stack
+description: >-
+  Deploys an Archestra release in a Kind cluster whose nodes pull Docker Hub
+  images through a public cache: runners share Docker Hub's anonymous pull
+  limit. Leaves the `retry` command on PATH.
+
+inputs:
+  archestra-version:
+    description: Archestra platform release to deploy, for example 1.5.0-rc.2.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Set up retry
+      uses: archestra-ai/.github/actions/retry@2f31a9a701f4216a87bd0bced579bb9fe22622db # v2.2.0
+
+    # The cache applies to a cluster that exists and must be there before the
+    # first pull.
+    - name: Create the cluster
+      shell: bash
+      run: scripts/bootstrap-local-stack.sh --create-cluster
+
+    - name: Pull Docker Hub images through a cache
+      uses: archestra-ai/.github/actions/configure-kind-registry-cache@2f31a9a701f4216a87bd0bced579bb9fe22622db # v2.2.0
+      with:
+        cluster-name: archestra-ci-cluster
+
+    - name: Deploy the platform
+      shell: bash
+      env:
+        ARCHESTRA_VERSION: ${{ inputs.archestra-version }}
+      run: scripts/bootstrap-local-stack.sh
