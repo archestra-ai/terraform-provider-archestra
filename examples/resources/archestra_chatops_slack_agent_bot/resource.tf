@@ -19,6 +19,10 @@ resource "archestra_chatops_slack_agent_bot" "support" {
   app_id          = "A0987654321"
   bot_token       = var.support_bot_token
   app_level_token = var.support_app_level_token
+
+  # With the organization's iac_managed_label (archestra_organization_settings),
+  # this makes the bot read-only in the app.
+  labels = [{ key = "managed-by", value = "terraform" }]
 }
 
 # The same bot with its tokens read from Google Secret Manager at apply and

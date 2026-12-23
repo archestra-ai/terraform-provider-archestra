@@ -50,17 +50,18 @@ type RuntimeCredentialResourceModel struct {
 	GithubClientId         types.String `tfsdk:"github_client_id"`
 	GithubAppCredentialKey types.String `tfsdk:"github_app_credential_key"`
 
-	ID                     types.String `tfsdk:"id"`
-	Key                    types.String `tfsdk:"key"`
-	Name                   types.String `tfsdk:"name"`
-	Description            types.String `tfsdk:"description"`
-	Icon                   types.String `tfsdk:"icon"`
-	AllowPersonal          types.Bool   `tfsdk:"allow_personal"`
-	AllowOrganization      types.Bool   `tfsdk:"allow_organization"`
-	OrganizationValue      types.String `tfsdk:"organization_value"`
-	OrganizationValueWO    types.String `tfsdk:"organization_value_wo"`
-	OrganizationValueWOVer types.String `tfsdk:"organization_value_wo_version"`
-	OrganizationConfigured types.Bool   `tfsdk:"organization_configured"`
+	ID                     types.String      `tfsdk:"id"`
+	Key                    types.String      `tfsdk:"key"`
+	Name                   types.String      `tfsdk:"name"`
+	Description            types.String      `tfsdk:"description"`
+	Icon                   types.String      `tfsdk:"icon"`
+	AllowPersonal          types.Bool        `tfsdk:"allow_personal"`
+	AllowOrganization      types.Bool        `tfsdk:"allow_organization"`
+	OrganizationValue      types.String      `tfsdk:"organization_value"`
+	OrganizationValueWO    types.String      `tfsdk:"organization_value_wo"`
+	OrganizationValueWOVer types.String      `tfsdk:"organization_value_wo_version"`
+	OrganizationConfigured types.Bool        `tfsdk:"organization_configured"`
+	Labels                 []AgentLabelModel `tfsdk:"labels"`
 }
 
 func (r *RuntimeCredentialResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -147,6 +148,7 @@ func (r *RuntimeCredentialResource) Schema(_ context.Context, _ resource.SchemaR
 					stringvalidator.AlsoRequires(path.MatchRoot("organization_value_wo")),
 				},
 			},
+			"labels": iacLabelsAttribute("credential"),
 			"organization_configured": schema.BoolAttribute{
 				Computed:            true,
 				MarkdownDescription: "Whether an organization-scoped value is currently deposited",
@@ -227,6 +229,7 @@ func (r *RuntimeCredentialResource) Create(ctx context.Context, req resource.Cre
 	}
 	LogPatch(ctx, "archestra_credential Create", patch, runtimeCredentialAttrSpec)
 
+	encodeRemovedLabels(patch)
 	body, err := json.Marshal(patch)
 	if err != nil {
 		resp.Diagnostics.AddError("Marshal Error", fmt.Sprintf("unable to marshal request body: %s", err))
@@ -255,6 +258,11 @@ func (r *RuntimeCredentialResource) Create(ctx context.Context, req resource.Cre
 	plan.ID = types.StringValue(apiResp.JSON200.Key)
 	plan.DefinitionID = types.StringValue(apiResp.JSON200.Id.String())
 	plan.Description = types.StringValue(apiResp.JSON200.Description)
+	planned := plan.Labels
+	plan.Labels = labelsFromBody(planned, apiResp.Body, &resp.Diagnostics)
+	defer func() {
+		requireLabelsSaved(patch, planned, plan.Labels, "credential", &resp.Diagnostics)
+	}()
 
 	// A write-only value is only in the configuration, never in the plan.
 	var writeOnly types.String
@@ -318,6 +326,7 @@ func (r *RuntimeCredentialResource) Read(ctx context.Context, req resource.ReadR
 	optionalStringFromAPI(&data.Icon, view.Icon)
 	data.AllowPersonal = types.BoolValue(view.AllowPersonal)
 	data.AllowOrganization = types.BoolValue(view.AllowOrganization)
+	data.Labels = flattenAgentLabels(data.Labels, view.Labels)
 	data.OrganizationConfigured = types.BoolValue(view.OrganizationConfigured)
 
 	// The value itself is write-only (never echoed), so preserve it from
@@ -360,6 +369,7 @@ func (r *RuntimeCredentialResource) Update(ctx context.Context, req resource.Upd
 	// the name included, uses the definition PATCH endpoint.
 	if len(patch) > 0 {
 		LogPatch(ctx, "archestra_credential Update", patch, runtimeCredentialAttrSpec)
+		encodeRemovedLabels(patch)
 		body, err := json.Marshal(patch)
 		if err != nil {
 			resp.Diagnostics.AddError("Marshal Error", fmt.Sprintf("unable to marshal request body: %s", err))
@@ -378,6 +388,12 @@ func (r *RuntimeCredentialResource) Update(ctx context.Context, req resource.Upd
 			return
 		}
 		plan.Description = types.StringValue(apiResp.JSON200.Description)
+		planned := plan.Labels
+		plan.Labels = labelsFromBody(planned, apiResp.Body, &resp.Diagnostics)
+		requireLabelsSaved(patch, planned, plan.Labels, "credential", &resp.Diagnostics)
+		if resp.Diagnostics.HasError() {
+			return
+		}
 	}
 
 	if plan.Description.IsUnknown() {
@@ -496,6 +512,7 @@ var runtimeCredentialAttrSpec = []AttrSpec{
 	{TFName: "icon", JSONName: "icon", Kind: Scalar},
 	{TFName: "allow_personal", JSONName: "allowPersonal", Kind: Scalar, OmitOnNull: true},
 	{TFName: "allow_organization", JSONName: "allowOrganization", Kind: Scalar, OmitOnNull: true},
+	iacLabelsAttrSpec,
 	// Deposited via PUT /api/runtime-credentials/:key/organization, never
 	// part of the definition body.
 	{TFName: "organization_value", Kind: Synthetic, Sensitive: true},
@@ -518,8 +535,8 @@ func organizationValueToSend(stored, writeOnly types.String) (string, bool) {
 
 var runtimeCredentialKeyRegexp = regexp.MustCompile(`^[a-z][a-z0-9._-]*$`)
 
-// runtimeCredentialView is a named copy of the list endpoint's element
-// shape so findByKey can return it (struct conversion ignores field tags).
+// runtimeCredentialView is the part of the list endpoint's element shape that
+// this resource reads.
 type runtimeCredentialView struct {
 	AllowOrganization      bool                                                 `json:"allowOrganization"`
 	AllowPersonal          bool                                                 `json:"allowPersonal"`
@@ -535,6 +552,7 @@ type runtimeCredentialView struct {
 	InstallationId         *string                                              `json:"installationId"`
 	Key                    string                                               `json:"key"`
 	Kind                   client.ListRuntimeCredentials200JSONResponseBodyKind `json:"kind"`
+	Labels                 []apiLabel                                           `json:"labels"`
 	Name                   string                                               `json:"name"`
 	OrganizationConfigured bool                                                 `json:"organizationConfigured"`
 	PersonalConfigured     bool                                                 `json:"personalConfigured"`
@@ -558,9 +576,14 @@ func (r *RuntimeCredentialResource) findByKey(ctx context.Context, key string, d
 		)
 		return runtimeCredentialView{}, false
 	}
-	for _, view := range *apiResp.JSON200 {
+	var views []runtimeCredentialView
+	if err := json.Unmarshal(apiResp.Body, &views); err != nil {
+		diags.AddError("API Response Decode Error", "Unable to decode runtime credentials: "+err.Error())
+		return runtimeCredentialView{}, false
+	}
+	for _, view := range views {
 		if view.Key == key {
-			return runtimeCredentialView(view), true
+			return view, true
 		}
 	}
 	return runtimeCredentialView{}, false

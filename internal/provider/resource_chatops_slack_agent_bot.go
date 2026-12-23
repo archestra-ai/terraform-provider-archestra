@@ -40,6 +40,7 @@ var chatOpsSlackAgentBotAttrSpec = []AttrSpec{
 	{TFName: "app_level_token", JSONName: "appLevelToken", Kind: Scalar, Sensitive: true, OmitOnNull: true},
 	{TFName: "app_id", JSONName: "appId", Kind: Scalar, OmitOnNull: true},
 	{TFName: "connection_mode", JSONName: "connectionMode", Kind: Scalar, OmitOnNull: true},
+	iacLabelsAttrSpec,
 	// Write-only secrets and their version: save sends them itself.
 	{TFName: "bot_token_wo", Kind: Synthetic, Sensitive: true},
 	{TFName: "signing_secret_wo", Kind: Synthetic, Sensitive: true},
@@ -75,6 +76,7 @@ func (r *ChatOpsSlackAgentBotResource) Schema(_ context.Context, _ resource.Sche
 				Optional:            true,
 				MarkdownDescription: "Any value that identifies the current `_wo` secrets, such as the secret versions they came from. Terraform sends the `_wo` secrets when the bot is created and whenever this changes. Becomes null when the bot no longer holds its bot token, or its app-level token in socket mode, so the next apply sends them again.",
 			},
+			"labels":      iacLabelsAttribute("bot"),
 			"connected":   schema.BoolAttribute{Computed: true, MarkdownDescription: "Whether the bot is connected to Slack."},
 			"bot_user_id": schema.StringAttribute{Computed: true, MarkdownDescription: "Slack user ID of the bot."},
 			"team_id":     schema.StringAttribute{Computed: true, MarkdownDescription: "Slack workspace ID."},
@@ -187,6 +189,8 @@ func (r *ChatOpsSlackAgentBotResource) save(ctx context.Context, plan, prior tft
 			return
 		}
 	}
+	encodeRemovedLabels(patch)
+	planned := chatOpsLabels(ctx, state, diags)
 	body, err := json.Marshal(patch)
 	if err != nil {
 		diags.AddError("Request Encoding Failed", err.Error())
@@ -205,6 +209,7 @@ func (r *ChatOpsSlackAgentBotResource) save(ctx context.Context, plan, prior tft
 	if !r.refresh(ctx, agentID, state, diags) && !diags.HasError() {
 		diags.AddError("Bot Not Found", "The bot was saved, but the API does not list it.")
 	}
+	requireLabelsSaved(patch, planned, chatOpsLabels(ctx, state, diags), "Slack bot", diags)
 }
 
 // refresh copies the stored, non-secret values into state, and reports
@@ -240,6 +245,12 @@ func (r *ChatOpsSlackAgentBotResource) refresh(ctx context.Context, agentID stri
 		set("connection_mode", chatOpsString(bot["connectionMode"]))
 		set("bot_user_id", chatOpsString(bot["botUserId"]))
 		set("team_id", chatOpsString(bot["teamId"]))
+		encoded, err := json.Marshal(bot)
+		if err != nil {
+			diags.AddError("Invalid API Response", err.Error())
+			return true
+		}
+		set("labels", labelsFromBody(chatOpsLabels(ctx, state, diags), encoded, diags))
 		// A bot that lost a token it needs gets the write-only secrets again
 		// on the next apply.
 		if installed, _ := bot["installed"].(bool); !installed || bot["needsAppLevelToken"] == true {
@@ -248,6 +259,13 @@ func (r *ChatOpsSlackAgentBotResource) refresh(ctx context.Context, agentID stri
 		return true
 	}
 	return false
+}
+
+// chatOpsLabels reads the labels a state holds.
+func chatOpsLabels(ctx context.Context, state *tfsdk.State, diags *diag.Diagnostics) []AgentLabelModel {
+	var labels []AgentLabelModel
+	diags.Append(state.GetAttribute(ctx, path.Root("labels"), &labels)...)
+	return labels
 }
 
 func chatOpsAgentID(ctx context.Context, state tfsdk.State, diags *diag.Diagnostics) string {

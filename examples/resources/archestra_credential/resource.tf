@@ -18,6 +18,11 @@ resource "archestra_credential" "openrouter" {
   allow_personal     = false
   allow_organization = true
   organization_value = var.openrouter_api_key
+
+  # With the organization's iac_managed_label (archestra_organization_settings),
+  # this makes the credential read-only in the app. Its value can still be
+  # replaced there.
+  labels = [{ key = "managed-by", value = "terraform" }]
 }
 
 # Or keep the value out of plan and state: read it with an ephemeral resource

@@ -40,6 +40,10 @@ resource "archestra_chatops_slack_agent_bot" "support" {
   app_id          = "A0987654321"
   bot_token       = var.support_bot_token
   app_level_token = var.support_app_level_token
+
+  # With the organization's iac_managed_label (archestra_organization_settings),
+  # this makes the bot read-only in the app.
+  labels = [{ key = "managed-by", value = "terraform" }]
 }
 
 # The same bot with its tokens read from Google Secret Manager at apply and
@@ -84,6 +88,7 @@ resource "archestra_chatops_slack_agent_bot" "release" {
 - `bot_token_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Slack bot token (`xoxb-…`), never stored in plan or state. Use it in place of `bot_token`. Terraform sends it when the bot is created and whenever `secrets_wo_version` changes.
 - `connection_mode` (String) How Slack reaches Archestra: `socket` or `webhook`.
 - `enabled` (Boolean) Whether the bot is on.
+- `labels` (Attributes Set) Key/value labels on the bot. The organization's `iac_managed_label` among them makes the bot read-only in the app. (see [below for nested schema](#nestedatt--labels))
 - `secrets_wo_version` (String) Any value that identifies the current `_wo` secrets, such as the secret versions they came from. Terraform sends the `_wo` secrets when the bot is created and whenever this changes. Becomes null when the bot no longer holds its bot token, or its app-level token in socket mode, so the next apply sends them again.
 - `signing_secret` (String, Sensitive) Slack signing secret, used in webhook mode.
 - `signing_secret_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Slack signing secret, used in webhook mode, never stored in plan or state. Use it in place of `signing_secret`. Terraform sends it when the bot is created and whenever `secrets_wo_version` changes.
@@ -94,6 +99,14 @@ resource "archestra_chatops_slack_agent_bot" "release" {
 - `connected` (Boolean) Whether the bot is connected to Slack.
 - `id` (String) Agent ID.
 - `team_id` (String) Slack workspace ID.
+
+<a id="nestedatt--labels"></a>
+### Nested Schema for `labels`
+
+Required:
+
+- `key` (String) Label key.
+- `value` (String) Label value.
 
 ## Import
 
