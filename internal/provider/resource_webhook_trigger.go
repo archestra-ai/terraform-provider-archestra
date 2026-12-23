@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"regexp"
 	"time"
 
 	"github.com/archestra-ai/archestra/terraform-provider-archestra/internal/client"
@@ -28,6 +29,7 @@ import (
 
 var _ resource.Resource = &WebhookTriggerResource{}
 var _ resource.ResourceWithImportState = &WebhookTriggerResource{}
+var _ resource.ResourceWithValidateConfig = &WebhookTriggerResource{}
 
 func NewWebhookTriggerResource() resource.Resource {
 	return &WebhookTriggerResource{}
@@ -42,6 +44,7 @@ type WebhookTriggerResourceModel struct {
 	Name                       types.String `tfsdk:"name"`
 	AgentID                    types.String `tfsdk:"agent_id"`
 	SignatureScheme            types.String `tfsdk:"signature_scheme"`
+	Hmac                       types.Object `tfsdk:"hmac"`
 	SecretWO                   types.String `tfsdk:"secret_wo"`
 	SecretWOVersion            types.String `tfsdk:"secret_wo_version"`
 	PreviousSecretValidSeconds types.Int64  `tfsdk:"previous_secret_valid_seconds"`
@@ -59,10 +62,30 @@ type WebhookTriggerResourceModel struct {
 	CreatedAt                  types.String `tfsdk:"created_at"`
 }
 
+var webhookTriggerHmacAttrTypes = map[string]attr.Type{
+	"signature_header":   types.StringType,
+	"signature_prefix":   types.StringType,
+	"timestamp_header":   types.StringType,
+	"delivery_id_header": types.StringType,
+}
+
+// The API stores header names in lower case, so a mixed-case name would read
+// back changed.
+var webhookHeaderNameValidator = stringvalidator.RegexMatches(
+	regexp.MustCompile(`^[a-z0-9_-]{1,100}$`),
+	"must be a header name in lower case: letters, digits, dashes and underscores",
+)
+
 var webhookTriggerAttrSpec = []AttrSpec{
 	{TFName: "name", JSONName: "name", Kind: Scalar},
 	{TFName: "agent_id", JSONName: "agentId", Kind: Scalar},
 	{TFName: "signature_scheme", JSONName: "signatureScheme", Kind: Scalar},
+	{TFName: "hmac", JSONName: "hmac", Kind: AtomicObject, Children: []AttrSpec{
+		{TFName: "signature_header", JSONName: "signatureHeader", Kind: Scalar},
+		{TFName: "signature_prefix", JSONName: "signaturePrefix", Kind: Scalar},
+		{TFName: "timestamp_header", JSONName: "timestampHeader", Kind: Scalar},
+		{TFName: "delivery_id_header", JSONName: "deliveryIdHeader", Kind: Scalar},
+	}},
 	{TFName: "secret_wo", Kind: Synthetic, Sensitive: true},
 	{TFName: "secret_wo_version", Kind: Synthetic},
 	{TFName: "previous_secret_valid_seconds", Kind: Synthetic},
@@ -93,6 +116,7 @@ type webhookTriggerAPIResponse struct {
 	Name               string              `json:"name"`
 	AgentID            string              `json:"agentId"`
 	SignatureScheme    string              `json:"signatureScheme"`
+	Hmac               *webhookTriggerHmac `json:"hmac"`
 	Instructions       string              `json:"instructions"`
 	Fields             map[string]string   `json:"fields"`
 	Filters            map[string][]string `json:"filters"`
@@ -105,6 +129,13 @@ type webhookTriggerAPIResponse struct {
 	URL                string              `json:"url"`
 	HasSecret          bool                `json:"hasSecret"`
 	CreatedAt          time.Time           `json:"createdAt"`
+}
+
+type webhookTriggerHmac struct {
+	SignatureHeader  string  `json:"signatureHeader"`
+	SignaturePrefix  *string `json:"signaturePrefix"`
+	TimestampHeader  *string `json:"timestampHeader"`
+	DeliveryIDHeader *string `json:"deliveryIdHeader"`
 }
 
 func (r *WebhookTriggerResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -133,10 +164,36 @@ func (r *WebhookTriggerResource) Schema(_ context.Context, _ resource.SchemaRequ
 			},
 			"signature_scheme": schema.StringAttribute{
 				Required:            true,
-				MarkdownDescription: "The signature format the sender uses: `standard_webhooks` (the Standard Webhooks specification), `github` (HMAC-SHA256 of the body in `X-Hub-Signature-256`), `sentry` (HMAC-SHA256 of the body in `Sentry-Hook-Signature`) or `grafana` (HMAC-SHA256 of the timestamp and body in `X-Grafana-Alerting-Signature`). Changing it needs a new secret, so change `secret_wo_version` in the same apply.",
-				Validators:          []validator.String{stringvalidator.OneOf("sentry", "standard_webhooks", "grafana", "github")},
+				MarkdownDescription: "How the sender signs its deliveries: `standard_webhooks` (the Standard Webhooks specification) or `hmac_sha256` (an HMAC-SHA256 in a header that `hmac` names). Changing it needs a new secret, so change `secret_wo_version` in the same apply.",
+				Validators:          []validator.String{stringvalidator.OneOf("standard_webhooks", "hmac_sha256")},
 			},
-			"secret_wo":         writeOnlyString("", "secret_wo_version", "trigger", "Signing secret the sender uses (`standard_webhooks`: `whsec_` followed by base64; `sentry`: 64 hexadecimal characters; `github` and `grafana`: at least 16 characters)"),
+			"hmac": schema.SingleNestedAttribute{
+				Optional:            true,
+				MarkdownDescription: "Where an `hmac_sha256` sender puts its signature, and what it signs. Required with `hmac_sha256`, and not allowed with `standard_webhooks`. Header names are in lower case.",
+				Attributes: map[string]schema.Attribute{
+					"signature_header": schema.StringAttribute{
+						Required:            true,
+						MarkdownDescription: "Header holding the signature, as hex or base64 (for example `x-hub-signature-256`).",
+						Validators:          []validator.String{webhookHeaderNameValidator},
+					},
+					"signature_prefix": schema.StringAttribute{
+						Optional:            true,
+						MarkdownDescription: "Text before the signature in its header, such as `sha256=`.",
+						Validators:          []validator.String{stringvalidator.LengthBetween(1, 32)},
+					},
+					"timestamp_header": schema.StringAttribute{
+						Optional:            true,
+						MarkdownDescription: "Header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Unset: the body alone is signed.",
+						Validators:          []validator.String{webhookHeaderNameValidator},
+					},
+					"delivery_id_header": schema.StringAttribute{
+						Optional:            true,
+						MarkdownDescription: "Header holding the sender's ID for a delivery, so a retry is recognized. Unset: retries are recognized by identical signed bytes only.",
+						Validators:          []validator.String{webhookHeaderNameValidator},
+					},
+				},
+			},
+			"secret_wo":         writeOnlyString("", "secret_wo_version", "trigger", "Signing secret the sender uses (`standard_webhooks`: `whsec_` followed by base64; `hmac_sha256`: at least 16 characters)"),
 			"secret_wo_version": writeOnlyVersion([]path.Expression{path.MatchRoot("secret_wo")}, "trigger", "", false),
 			"previous_secret_valid_seconds": schema.Int64Attribute{
 				Optional:            true,
@@ -176,7 +233,7 @@ func (r *WebhookTriggerResource) Schema(_ context.Context, _ resource.SchemaRequ
 			},
 			"dedup_window_seconds": schema.Int64Attribute{
 				Optional:            true,
-				MarkdownDescription: "For formats without a delivery ID (`grafana`): a delivery whose field values equal one accepted within this many seconds is ignored. Unset: no such check.",
+				MarkdownDescription: "For senders without a delivery ID: a delivery whose field values equal one accepted within this many seconds is ignored. Unset: no such check.",
 				Validators:          []validator.Int64{int64validator.AtLeast(1)},
 			},
 			"enabled": schema.BoolAttribute{
@@ -215,6 +272,25 @@ func (r *WebhookTriggerResource) Schema(_ context.Context, _ resource.SchemaRequ
 				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
 		},
+	}
+}
+
+// ValidateConfig checks that hmac is set exactly with the hmac_sha256 scheme.
+func (r *WebhookTriggerResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
+	var scheme types.String
+	var hmac types.Object
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("signature_scheme"), &scheme)...)
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("hmac"), &hmac)...)
+	if resp.Diagnostics.HasError() || scheme.IsUnknown() || scheme.IsNull() || hmac.IsUnknown() {
+		return
+	}
+	switch {
+	case scheme.ValueString() == "hmac_sha256" && hmac.IsNull():
+		resp.Diagnostics.AddAttributeError(path.Root("hmac"), "Missing HMAC Settings",
+			"Set `hmac` with at least `signature_header` when `signature_scheme` is `hmac_sha256`.")
+	case scheme.ValueString() == "standard_webhooks" && !hmac.IsNull():
+		resp.Diagnostics.AddAttributeError(path.Root("hmac"), "Unexpected HMAC Settings",
+			"Standard Webhooks headers are fixed. Remove `hmac`, or set `signature_scheme` to `hmac_sha256`.")
 	}
 }
 
@@ -460,6 +536,15 @@ func flattenWebhookTriggerBody(data *WebhookTriggerResourceModel, body []byte, d
 	data.Name = types.StringValue(src.Name)
 	data.AgentID = types.StringValue(src.AgentID)
 	data.SignatureScheme = types.StringValue(src.SignatureScheme)
+	data.Hmac = types.ObjectNull(webhookTriggerHmacAttrTypes)
+	if src.Hmac != nil {
+		data.Hmac = types.ObjectValueMust(webhookTriggerHmacAttrTypes, map[string]attr.Value{
+			"signature_header":   types.StringValue(src.Hmac.SignatureHeader),
+			"signature_prefix":   types.StringPointerValue(src.Hmac.SignaturePrefix),
+			"timestamp_header":   types.StringPointerValue(src.Hmac.TimestampHeader),
+			"delivery_id_header": types.StringPointerValue(src.Hmac.DeliveryIDHeader),
+		})
+	}
 	data.Instructions = types.StringValue(src.Instructions)
 	data.Fields = types.MapValueMust(types.StringType, fields)
 	data.Filters = types.MapValueMust(types.ListType{ElemType: types.StringType}, filters)

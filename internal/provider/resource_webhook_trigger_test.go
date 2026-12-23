@@ -28,10 +28,13 @@ func TestAccWebhookTriggerResource(t *testing.T) {
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccWebhookTriggerConfig("Sentry errors", "1", `{ "/action" = ["created"] }`, ""),
+				Config: testAccWebhookTriggerConfig("New issues", "1", `{ "/action" = ["created"] }`, ""),
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckResourceAttr(name, "name", "Sentry errors"),
-					resource.TestCheckResourceAttr(name, "signature_scheme", "github"),
+					resource.TestCheckResourceAttr(name, "name", "New issues"),
+					resource.TestCheckResourceAttr(name, "signature_scheme", "hmac_sha256"),
+					resource.TestCheckResourceAttr(name, "hmac.signature_header", "x-hub-signature-256"),
+					resource.TestCheckResourceAttr(name, "hmac.signature_prefix", "sha256="),
+					resource.TestCheckNoResourceAttr(name, "hmac.timestamp_header"),
 					resource.TestCheckResourceAttr(name, "enabled", "true"),
 					resource.TestCheckResourceAttr(name, "has_secret", "true"),
 					resource.TestCheckResourceAttr(name, "fields.issue", "/issue/html_url"),
@@ -44,7 +47,7 @@ func TestAccWebhookTriggerResource(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccWebhookTriggerConfig("Sentry errors", "1", `{ "/action" = ["created"] }`, ""),
+				Config: testAccWebhookTriggerConfig("New issues", "1", `{ "/action" = ["created"] }`, ""),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()},
 				},
@@ -84,7 +87,12 @@ resource "archestra_agent" "test" {
 resource "archestra_webhook_trigger" "test" {
   name              = %q
   agent_id          = archestra_agent.test.id
-  signature_scheme  = "github"
+  signature_scheme  = "hmac_sha256"
+  hmac = {
+    signature_header   = "x-hub-signature-256"
+    signature_prefix   = "sha256="
+    delivery_id_header = "x-github-delivery"
+  }
   secret_wo         = "acceptance-test-signing-secret-v%s"
   secret_wo_version = %q
   instructions      = "Triage this issue."

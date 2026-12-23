@@ -595,7 +595,8 @@ func TestWriteOnlyVersionOptional(t *testing.T) {
 		"webhook trigger": `resource "archestra_webhook_trigger" "test" {
   name             = "github"
   agent_id         = "33333333-3333-4333-8333-333333333333"
-  signature_scheme = "github"
+  signature_scheme = "hmac_sha256"
+  hmac             = { signature_header = "x-signature" }
   instructions     = "Triage."
 }`,
 		"remote agent": `resource "archestra_remote_agent" "test" {

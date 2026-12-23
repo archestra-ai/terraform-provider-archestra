@@ -50221,20 +50221,14 @@ func (e GetToolsWithAssignments500JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for CreateWebhookTriggerJSONBodySignatureScheme.
 const (
-	CreateWebhookTriggerJSONBodySignatureSchemeGithub           CreateWebhookTriggerJSONBodySignatureScheme = "github"
-	CreateWebhookTriggerJSONBodySignatureSchemeGrafana          CreateWebhookTriggerJSONBodySignatureScheme = "grafana"
-	CreateWebhookTriggerJSONBodySignatureSchemeSentry           CreateWebhookTriggerJSONBodySignatureScheme = "sentry"
+	CreateWebhookTriggerJSONBodySignatureSchemeHmacSha256       CreateWebhookTriggerJSONBodySignatureScheme = "hmac_sha256"
 	CreateWebhookTriggerJSONBodySignatureSchemeStandardWebhooks CreateWebhookTriggerJSONBodySignatureScheme = "standard_webhooks"
 )
 
 // Valid indicates whether the value is a known member of the CreateWebhookTriggerJSONBodySignatureScheme enum.
 func (e CreateWebhookTriggerJSONBodySignatureScheme) Valid() bool {
 	switch e {
-	case CreateWebhookTriggerJSONBodySignatureSchemeGithub:
-		return true
-	case CreateWebhookTriggerJSONBodySignatureSchemeGrafana:
-		return true
-	case CreateWebhookTriggerJSONBodySignatureSchemeSentry:
+	case CreateWebhookTriggerJSONBodySignatureSchemeHmacSha256:
 		return true
 	case CreateWebhookTriggerJSONBodySignatureSchemeStandardWebhooks:
 		return true
@@ -50245,20 +50239,14 @@ func (e CreateWebhookTriggerJSONBodySignatureScheme) Valid() bool {
 
 // Defines values for CreateWebhookTrigger200JSONResponseBodySignatureScheme.
 const (
-	CreateWebhookTrigger200JSONResponseBodySignatureSchemeGithub           CreateWebhookTrigger200JSONResponseBodySignatureScheme = "github"
-	CreateWebhookTrigger200JSONResponseBodySignatureSchemeGrafana          CreateWebhookTrigger200JSONResponseBodySignatureScheme = "grafana"
-	CreateWebhookTrigger200JSONResponseBodySignatureSchemeSentry           CreateWebhookTrigger200JSONResponseBodySignatureScheme = "sentry"
+	CreateWebhookTrigger200JSONResponseBodySignatureSchemeHmacSha256       CreateWebhookTrigger200JSONResponseBodySignatureScheme = "hmac_sha256"
 	CreateWebhookTrigger200JSONResponseBodySignatureSchemeStandardWebhooks CreateWebhookTrigger200JSONResponseBodySignatureScheme = "standard_webhooks"
 )
 
 // Valid indicates whether the value is a known member of the CreateWebhookTrigger200JSONResponseBodySignatureScheme enum.
 func (e CreateWebhookTrigger200JSONResponseBodySignatureScheme) Valid() bool {
 	switch e {
-	case CreateWebhookTrigger200JSONResponseBodySignatureSchemeGithub:
-		return true
-	case CreateWebhookTrigger200JSONResponseBodySignatureSchemeGrafana:
-		return true
-	case CreateWebhookTrigger200JSONResponseBodySignatureSchemeSentry:
+	case CreateWebhookTrigger200JSONResponseBodySignatureSchemeHmacSha256:
 		return true
 	case CreateWebhookTrigger200JSONResponseBodySignatureSchemeStandardWebhooks:
 		return true
@@ -50449,20 +50437,14 @@ func (e DeleteWebhookTrigger500JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetWebhookTrigger200JSONResponseBodySignatureScheme.
 const (
-	GetWebhookTrigger200JSONResponseBodySignatureSchemeGithub           GetWebhookTrigger200JSONResponseBodySignatureScheme = "github"
-	GetWebhookTrigger200JSONResponseBodySignatureSchemeGrafana          GetWebhookTrigger200JSONResponseBodySignatureScheme = "grafana"
-	GetWebhookTrigger200JSONResponseBodySignatureSchemeSentry           GetWebhookTrigger200JSONResponseBodySignatureScheme = "sentry"
+	GetWebhookTrigger200JSONResponseBodySignatureSchemeHmacSha256       GetWebhookTrigger200JSONResponseBodySignatureScheme = "hmac_sha256"
 	GetWebhookTrigger200JSONResponseBodySignatureSchemeStandardWebhooks GetWebhookTrigger200JSONResponseBodySignatureScheme = "standard_webhooks"
 )
 
 // Valid indicates whether the value is a known member of the GetWebhookTrigger200JSONResponseBodySignatureScheme enum.
 func (e GetWebhookTrigger200JSONResponseBodySignatureScheme) Valid() bool {
 	switch e {
-	case GetWebhookTrigger200JSONResponseBodySignatureSchemeGithub:
-		return true
-	case GetWebhookTrigger200JSONResponseBodySignatureSchemeGrafana:
-		return true
-	case GetWebhookTrigger200JSONResponseBodySignatureSchemeSentry:
+	case GetWebhookTrigger200JSONResponseBodySignatureSchemeHmacSha256:
 		return true
 	case GetWebhookTrigger200JSONResponseBodySignatureSchemeStandardWebhooks:
 		return true
@@ -50563,20 +50545,14 @@ func (e GetWebhookTrigger500JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for UpdateWebhookTriggerJSONBodySignatureScheme.
 const (
-	UpdateWebhookTriggerJSONBodySignatureSchemeGithub           UpdateWebhookTriggerJSONBodySignatureScheme = "github"
-	UpdateWebhookTriggerJSONBodySignatureSchemeGrafana          UpdateWebhookTriggerJSONBodySignatureScheme = "grafana"
-	UpdateWebhookTriggerJSONBodySignatureSchemeSentry           UpdateWebhookTriggerJSONBodySignatureScheme = "sentry"
+	UpdateWebhookTriggerJSONBodySignatureSchemeHmacSha256       UpdateWebhookTriggerJSONBodySignatureScheme = "hmac_sha256"
 	UpdateWebhookTriggerJSONBodySignatureSchemeStandardWebhooks UpdateWebhookTriggerJSONBodySignatureScheme = "standard_webhooks"
 )
 
 // Valid indicates whether the value is a known member of the UpdateWebhookTriggerJSONBodySignatureScheme enum.
 func (e UpdateWebhookTriggerJSONBodySignatureScheme) Valid() bool {
 	switch e {
-	case UpdateWebhookTriggerJSONBodySignatureSchemeGithub:
-		return true
-	case UpdateWebhookTriggerJSONBodySignatureSchemeGrafana:
-		return true
-	case UpdateWebhookTriggerJSONBodySignatureSchemeSentry:
+	case UpdateWebhookTriggerJSONBodySignatureSchemeHmacSha256:
 		return true
 	case UpdateWebhookTriggerJSONBodySignatureSchemeStandardWebhooks:
 		return true
@@ -50587,20 +50563,14 @@ func (e UpdateWebhookTriggerJSONBodySignatureScheme) Valid() bool {
 
 // Defines values for UpdateWebhookTrigger200JSONResponseBodySignatureScheme.
 const (
-	UpdateWebhookTrigger200JSONResponseBodySignatureSchemeGithub           UpdateWebhookTrigger200JSONResponseBodySignatureScheme = "github"
-	UpdateWebhookTrigger200JSONResponseBodySignatureSchemeGrafana          UpdateWebhookTrigger200JSONResponseBodySignatureScheme = "grafana"
-	UpdateWebhookTrigger200JSONResponseBodySignatureSchemeSentry           UpdateWebhookTrigger200JSONResponseBodySignatureScheme = "sentry"
+	UpdateWebhookTrigger200JSONResponseBodySignatureSchemeHmacSha256       UpdateWebhookTrigger200JSONResponseBodySignatureScheme = "hmac_sha256"
 	UpdateWebhookTrigger200JSONResponseBodySignatureSchemeStandardWebhooks UpdateWebhookTrigger200JSONResponseBodySignatureScheme = "standard_webhooks"
 )
 
 // Valid indicates whether the value is a known member of the UpdateWebhookTrigger200JSONResponseBodySignatureScheme enum.
 func (e UpdateWebhookTrigger200JSONResponseBodySignatureScheme) Valid() bool {
 	switch e {
-	case UpdateWebhookTrigger200JSONResponseBodySignatureSchemeGithub:
-		return true
-	case UpdateWebhookTrigger200JSONResponseBodySignatureSchemeGrafana:
-		return true
-	case UpdateWebhookTrigger200JSONResponseBodySignatureSchemeSentry:
+	case UpdateWebhookTrigger200JSONResponseBodySignatureSchemeHmacSha256:
 		return true
 	case UpdateWebhookTrigger200JSONResponseBodySignatureSchemeStandardWebhooks:
 		return true
@@ -63935,7 +63905,7 @@ type CreateWebhookTriggerJSONBody struct {
 	// CooldownSeconds After a run starts, deliveries of the same group are recorded and ignored for this many seconds. Null: no cooldown.
 	CooldownSeconds *int `json:"cooldownSeconds,omitempty"`
 
-	// DedupWindowSeconds For senders without a delivery id (Grafana): a delivery whose field values equal one accepted within this many seconds is ignored. Null: no such check.
+	// DedupWindowSeconds For senders without a delivery id: a delivery whose field values equal one accepted within this many seconds is ignored. Null: no such check.
 	DedupWindowSeconds *int `json:"dedupWindowSeconds,omitempty"`
 
 	// Enabled Defaults to true when a secret is given. A trigger without a secret cannot be enabled.
@@ -63950,11 +63920,26 @@ type CreateWebhookTriggerJSONBody struct {
 	// GroupFields Field names whose values make a cooldown group, such as an agent id. Empty: one group for the whole trigger.
 	GroupFields *[]string `json:"groupFields,omitempty"`
 
+	// Hmac Required with `hmac_sha256`, and not allowed otherwise.
+	Hmac *struct {
+		// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+		DeliveryIdHeader *string `json:"deliveryIdHeader,omitempty"`
+
+		// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+		SignatureHeader string `json:"signatureHeader"`
+
+		// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+		SignaturePrefix *string `json:"signaturePrefix,omitempty"`
+
+		// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+		TimestampHeader *string `json:"timestampHeader,omitempty"`
+	} `json:"hmac,omitempty"`
+
 	// Instructions What the agent is asked to do. Each run's message is these instructions followed by the delivery's field values.
 	Instructions string `json:"instructions"`
 	Name         string `json:"name"`
 
-	// Secret The signing secret the sender uses. Write-only: responses only say whether one is set. Sentry: the integration's client secret (64 hex characters). Standard Webhooks: whsec_ followed by base64. Grafana and GitHub: at least 16 characters.
+	// Secret The signing secret the sender uses. Write-only: responses only say whether one is set. Standard Webhooks: whsec_ followed by base64. HMAC-SHA256: at least 16 characters.
 	Secret *string `json:"secret,omitempty"`
 
 	// ServiceAccountId Run as this service account instead of the caller. Takes authority to issue the account credentials, and the account must be able to use the agent.
@@ -64032,7 +64017,7 @@ type UpdateWebhookTriggerJSONBody struct {
 	// CooldownSeconds After a run starts, deliveries of the same group are recorded and ignored for this many seconds. Null: no cooldown.
 	CooldownSeconds *int `json:"cooldownSeconds,omitempty"`
 
-	// DedupWindowSeconds For senders without a delivery id (Grafana): a delivery whose field values equal one accepted within this many seconds is ignored. Null: no such check.
+	// DedupWindowSeconds For senders without a delivery id: a delivery whose field values equal one accepted within this many seconds is ignored. Null: no such check.
 	DedupWindowSeconds *int  `json:"dedupWindowSeconds,omitempty"`
 	Enabled            *bool `json:"enabled,omitempty"`
 
@@ -64044,6 +64029,21 @@ type UpdateWebhookTriggerJSONBody struct {
 
 	// GroupFields Field names whose values make a cooldown group, such as an agent id. Empty: one group for the whole trigger.
 	GroupFields *[]string `json:"groupFields,omitempty"`
+
+	// Hmac The HMAC-SHA256 headers. Required when the scheme becomes `hmac_sha256`; cleared when it becomes `standard_webhooks`.
+	Hmac *struct {
+		// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+		DeliveryIdHeader *string `json:"deliveryIdHeader,omitempty"`
+
+		// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+		SignatureHeader string `json:"signatureHeader"`
+
+		// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+		SignaturePrefix *string `json:"signaturePrefix,omitempty"`
+
+		// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+		TimestampHeader *string `json:"timestampHeader,omitempty"`
+	} `json:"hmac,omitempty"`
 
 	// Instructions What the agent is asked to do. Each run's message is these instructions followed by the delivery's field values.
 	Instructions *string `json:"instructions,omitempty"`
@@ -76461,7 +76461,7 @@ type ClientInterface interface {
 	// CreateWebhookTriggerWithBody performs a POST /api/webhook-triggers (the `CreateWebhookTrigger` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Create a webhook trigger: a URL a sender (Sentry, Grafana, GitHub, or any Standard Webhooks sender) posts signed events to, each starting a run of the agent. The secret is write-only.
+	// Create a webhook trigger: a URL another app posts signed events to, each starting a run of the agent. The secret is write-only.
 	//
 	// Authentication:
 	//
@@ -76475,7 +76475,7 @@ type ClientInterface interface {
 	// CreateWebhookTrigger performs a POST /api/webhook-triggers (the `CreateWebhookTrigger` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Create a webhook trigger: a URL a sender (Sentry, Grafana, GitHub, or any Standard Webhooks sender) posts signed events to, each starting a run of the agent. The secret is write-only.
+	// Create a webhook trigger: a URL another app posts signed events to, each starting a run of the agent. The secret is write-only.
 	//
 	// Authentication:
 	//
@@ -85161,7 +85161,7 @@ func (c *Client) GetToolsWithAssignments(ctx context.Context, params *GetToolsWi
 // CreateWebhookTriggerWithBody performs a POST /api/webhook-triggers (the `CreateWebhookTrigger` operationId) request,
 // with any type of body and a specified content type.
 //
-// Create a webhook trigger: a URL a sender (Sentry, Grafana, GitHub, or any Standard Webhooks sender) posts signed events to, each starting a run of the agent. The secret is write-only.
+// Create a webhook trigger: a URL another app posts signed events to, each starting a run of the agent. The secret is write-only.
 //
 // Authentication:
 //
@@ -85185,7 +85185,7 @@ func (c *Client) CreateWebhookTriggerWithBody(ctx context.Context, contentType s
 // CreateWebhookTrigger performs a POST /api/webhook-triggers (the `CreateWebhookTrigger` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Create a webhook trigger: a URL a sender (Sentry, Grafana, GitHub, or any Standard Webhooks sender) posts signed events to, each starting a run of the agent. The secret is write-only.
+// Create a webhook trigger: a URL another app posts signed events to, each starting a run of the agent. The secret is write-only.
 //
 // Authentication:
 //
@@ -103122,7 +103122,7 @@ type ClientWithResponsesInterface interface {
 	// CreateWebhookTriggerWithBodyWithResponse performs a POST /api/webhook-triggers (the `CreateWebhookTrigger` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Create a webhook trigger: a URL a sender (Sentry, Grafana, GitHub, or any Standard Webhooks sender) posts signed events to, each starting a run of the agent. The secret is write-only.
+	// Create a webhook trigger: a URL another app posts signed events to, each starting a run of the agent. The secret is write-only.
 	//
 	// Authentication:
 	//
@@ -103138,7 +103138,7 @@ type ClientWithResponsesInterface interface {
 	// CreateWebhookTriggerWithResponse performs a POST /api/webhook-triggers (the `CreateWebhookTrigger` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Create a webhook trigger: a URL a sender (Sentry, Grafana, GitHub, or any Standard Webhooks sender) posts signed events to, each starting a run of the agent. The secret is write-only.
+	// Create a webhook trigger: a URL another app posts signed events to, each starting a run of the agent. The secret is write-only.
 	//
 	// Authentication:
 	//
@@ -158598,8 +158598,21 @@ type CreateWebhookTriggerResponse struct {
 		GroupFields []string            `json:"groupFields"`
 
 		// HasPreviousSecret A replaced secret that still verifies until it expires.
-		HasPreviousSecret       bool               `json:"hasPreviousSecret"`
-		HasSecret               bool               `json:"hasSecret"`
+		HasPreviousSecret bool `json:"hasPreviousSecret"`
+		HasSecret         bool `json:"hasSecret"`
+		Hmac              *struct {
+			// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+			DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+			// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+			SignatureHeader string `json:"signatureHeader"`
+
+			// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+			SignaturePrefix *string `json:"signaturePrefix"`
+
+			// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+			TimestampHeader *string `json:"timestampHeader"`
+		} `json:"hmac"`
 		Id                      openapi_types.UUID `json:"id"`
 		Instructions            string             `json:"instructions"`
 		LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
@@ -158683,8 +158696,21 @@ func (r CreateWebhookTriggerResponse) GetJSON200() *struct {
 	GroupFields []string            `json:"groupFields"`
 
 	// HasPreviousSecret A replaced secret that still verifies until it expires.
-	HasPreviousSecret       bool               `json:"hasPreviousSecret"`
-	HasSecret               bool               `json:"hasSecret"`
+	HasPreviousSecret bool `json:"hasPreviousSecret"`
+	HasSecret         bool `json:"hasSecret"`
+	Hmac              *struct {
+		// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+		DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+		// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+		SignatureHeader string `json:"signatureHeader"`
+
+		// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+		SignaturePrefix *string `json:"signaturePrefix"`
+
+		// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+		TimestampHeader *string `json:"timestampHeader"`
+	} `json:"hmac"`
 	Id                      openapi_types.UUID `json:"id"`
 	Instructions            string             `json:"instructions"`
 	LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
@@ -158980,8 +159006,21 @@ type GetWebhookTriggerResponse struct {
 		GroupFields []string            `json:"groupFields"`
 
 		// HasPreviousSecret A replaced secret that still verifies until it expires.
-		HasPreviousSecret       bool               `json:"hasPreviousSecret"`
-		HasSecret               bool               `json:"hasSecret"`
+		HasPreviousSecret bool `json:"hasPreviousSecret"`
+		HasSecret         bool `json:"hasSecret"`
+		Hmac              *struct {
+			// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+			DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+			// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+			SignatureHeader string `json:"signatureHeader"`
+
+			// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+			SignaturePrefix *string `json:"signaturePrefix"`
+
+			// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+			TimestampHeader *string `json:"timestampHeader"`
+		} `json:"hmac"`
 		Id                      openapi_types.UUID `json:"id"`
 		Instructions            string             `json:"instructions"`
 		LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
@@ -159065,8 +159104,21 @@ func (r GetWebhookTriggerResponse) GetJSON200() *struct {
 	GroupFields []string            `json:"groupFields"`
 
 	// HasPreviousSecret A replaced secret that still verifies until it expires.
-	HasPreviousSecret       bool               `json:"hasPreviousSecret"`
-	HasSecret               bool               `json:"hasSecret"`
+	HasPreviousSecret bool `json:"hasPreviousSecret"`
+	HasSecret         bool `json:"hasSecret"`
+	Hmac              *struct {
+		// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+		DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+		// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+		SignatureHeader string `json:"signatureHeader"`
+
+		// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+		SignaturePrefix *string `json:"signaturePrefix"`
+
+		// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+		TimestampHeader *string `json:"timestampHeader"`
+	} `json:"hmac"`
 	Id                      openapi_types.UUID `json:"id"`
 	Instructions            string             `json:"instructions"`
 	LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
@@ -159201,8 +159253,21 @@ type UpdateWebhookTriggerResponse struct {
 		GroupFields []string            `json:"groupFields"`
 
 		// HasPreviousSecret A replaced secret that still verifies until it expires.
-		HasPreviousSecret       bool               `json:"hasPreviousSecret"`
-		HasSecret               bool               `json:"hasSecret"`
+		HasPreviousSecret bool `json:"hasPreviousSecret"`
+		HasSecret         bool `json:"hasSecret"`
+		Hmac              *struct {
+			// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+			DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+			// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+			SignatureHeader string `json:"signatureHeader"`
+
+			// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+			SignaturePrefix *string `json:"signaturePrefix"`
+
+			// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+			TimestampHeader *string `json:"timestampHeader"`
+		} `json:"hmac"`
 		Id                      openapi_types.UUID `json:"id"`
 		Instructions            string             `json:"instructions"`
 		LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
@@ -159286,8 +159351,21 @@ func (r UpdateWebhookTriggerResponse) GetJSON200() *struct {
 	GroupFields []string            `json:"groupFields"`
 
 	// HasPreviousSecret A replaced secret that still verifies until it expires.
-	HasPreviousSecret       bool               `json:"hasPreviousSecret"`
-	HasSecret               bool               `json:"hasSecret"`
+	HasPreviousSecret bool `json:"hasPreviousSecret"`
+	HasSecret         bool `json:"hasSecret"`
+	Hmac              *struct {
+		// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+		DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+		// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+		SignatureHeader string `json:"signatureHeader"`
+
+		// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+		SignaturePrefix *string `json:"signaturePrefix"`
+
+		// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+		TimestampHeader *string `json:"timestampHeader"`
+	} `json:"hmac"`
 	Id                      openapi_types.UUID `json:"id"`
 	Instructions            string             `json:"instructions"`
 	LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
@@ -167720,7 +167798,7 @@ func (c *ClientWithResponses) GetToolsWithAssignmentsWithResponse(ctx context.Co
 // CreateWebhookTriggerWithBodyWithResponse performs a POST /api/webhook-triggers (the `CreateWebhookTrigger` operationId) request,
 // with any type of body and a specified content type.
 //
-// Create a webhook trigger: a URL a sender (Sentry, Grafana, GitHub, or any Standard Webhooks sender) posts signed events to, each starting a run of the agent. The secret is write-only.
+// Create a webhook trigger: a URL another app posts signed events to, each starting a run of the agent. The secret is write-only.
 //
 // Authentication:
 //
@@ -167742,7 +167820,7 @@ func (c *ClientWithResponses) CreateWebhookTriggerWithBodyWithResponse(ctx conte
 // CreateWebhookTriggerWithResponse performs a POST /api/webhook-triggers (the `CreateWebhookTrigger` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Create a webhook trigger: a URL a sender (Sentry, Grafana, GitHub, or any Standard Webhooks sender) posts signed events to, each starting a run of the agent. The secret is write-only.
+// Create a webhook trigger: a URL another app posts signed events to, each starting a run of the agent. The secret is write-only.
 //
 // Authentication:
 //
@@ -202209,8 +202287,21 @@ func ParseCreateWebhookTriggerResponse(rsp *http.Response) (*CreateWebhookTrigge
 			GroupFields []string            `json:"groupFields"`
 
 			// HasPreviousSecret A replaced secret that still verifies until it expires.
-			HasPreviousSecret       bool               `json:"hasPreviousSecret"`
-			HasSecret               bool               `json:"hasSecret"`
+			HasPreviousSecret bool `json:"hasPreviousSecret"`
+			HasSecret         bool `json:"hasSecret"`
+			Hmac              *struct {
+				// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+				DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+				// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+				SignatureHeader string `json:"signatureHeader"`
+
+				// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+				SignaturePrefix *string `json:"signaturePrefix"`
+
+				// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+				TimestampHeader *string `json:"timestampHeader"`
+			} `json:"hmac"`
 			Id                      openapi_types.UUID `json:"id"`
 			Instructions            string             `json:"instructions"`
 			LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
@@ -202453,8 +202544,21 @@ func ParseGetWebhookTriggerResponse(rsp *http.Response) (*GetWebhookTriggerRespo
 			GroupFields []string            `json:"groupFields"`
 
 			// HasPreviousSecret A replaced secret that still verifies until it expires.
-			HasPreviousSecret       bool               `json:"hasPreviousSecret"`
-			HasSecret               bool               `json:"hasSecret"`
+			HasPreviousSecret bool `json:"hasPreviousSecret"`
+			HasSecret         bool `json:"hasSecret"`
+			Hmac              *struct {
+				// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+				DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+				// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+				SignatureHeader string `json:"signatureHeader"`
+
+				// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+				SignaturePrefix *string `json:"signaturePrefix"`
+
+				// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+				TimestampHeader *string `json:"timestampHeader"`
+			} `json:"hmac"`
 			Id                      openapi_types.UUID `json:"id"`
 			Instructions            string             `json:"instructions"`
 			LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
@@ -202590,8 +202694,21 @@ func ParseUpdateWebhookTriggerResponse(rsp *http.Response) (*UpdateWebhookTrigge
 			GroupFields []string            `json:"groupFields"`
 
 			// HasPreviousSecret A replaced secret that still verifies until it expires.
-			HasPreviousSecret       bool               `json:"hasPreviousSecret"`
-			HasSecret               bool               `json:"hasSecret"`
+			HasPreviousSecret bool `json:"hasPreviousSecret"`
+			HasSecret         bool `json:"hasSecret"`
+			Hmac              *struct {
+				// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+				DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+				// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+				SignatureHeader string `json:"signatureHeader"`
+
+				// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+				SignaturePrefix *string `json:"signaturePrefix"`
+
+				// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+				TimestampHeader *string `json:"timestampHeader"`
+			} `json:"hmac"`
 			Id                      openapi_types.UUID `json:"id"`
 			Instructions            string             `json:"instructions"`
 			LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`

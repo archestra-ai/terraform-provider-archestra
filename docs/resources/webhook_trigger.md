@@ -13,57 +13,62 @@ A URL that starts an agent run for each signed event another app posts to it. Ea
 ## Example Usage
 
 ```terraform
-# Start an agent run for each new Sentry issue.
+# Start an agent run for each issue another app reports.
 #
-# Paste `url` into the Sentry integration's webhook URL. The signing secret
-# is the integration's client secret; it never enters plan or state.
+# Paste `url` into the app's webhook settings. The signing secret is the one
+# the app signs with; it never enters plan or state.
 
-ephemeral "google_secret_manager_secret_version" "sentry_client_secret" {
-  secret = "sentry-integration-client-secret"
+ephemeral "google_secret_manager_secret_version" "issues_signing_secret" {
+  secret = "issues-webhook-signing-secret"
 }
 
-resource "archestra_webhook_trigger" "sentry_errors" {
-  name              = "Sentry production errors"
+resource "archestra_webhook_trigger" "issues" {
+  name              = "New issues"
   agent_id          = archestra_agent.triage.id
-  signature_scheme  = "sentry"
-  secret_wo         = ephemeral.google_secret_manager_secret_version.sentry_client_secret.secret_data
+  signature_scheme  = "standard_webhooks"
+  secret_wo         = ephemeral.google_secret_manager_secret_version.issues_signing_secret.secret_data
   secret_wo_version = "1"
 
-  instructions = "Investigate this Sentry issue and open a fix if the cause is clear."
+  instructions = "Investigate this issue and open a fix if the cause is clear."
   fields = {
-    issue_url = "/data/issue/web_url"
+    issue_url = "/data/issue/url"
     title     = "/data/issue/title"
-    project   = "/data/issue/project/slug"
   }
   filters = {
     "/action" = ["created"]
   }
 }
 
-# Grafana alerts carry no delivery ID: drop repeats of the same alert for an
-# hour, and run at most once every 30 minutes per alerting agent.
-resource "archestra_webhook_trigger" "runtime_alerts" {
-  name              = "Runtime alerts"
-  agent_id          = archestra_agent.triage.id
-  signature_scheme  = "grafana"
-  secret_wo         = var.grafana_webhook_secret
+# An app that signs with a plain HMAC-SHA256: name the headers it sends. This
+# one sends no delivery ID, so drop repeats of the same alert for an hour, and
+# run at most once every 30 minutes per alerting service.
+resource "archestra_webhook_trigger" "alerts" {
+  name             = "Alerts"
+  agent_id         = archestra_agent.triage.id
+  signature_scheme = "hmac_sha256"
+  hmac = {
+    signature_header = "x-signature"
+    signature_prefix = "sha256="
+    timestamp_header = "x-timestamp"
+  }
+  secret_wo         = var.alerts_signing_secret
   secret_wo_version = "1"
 
-  instructions = "Diagnose this runtime alert."
+  instructions = "Diagnose this alert."
   fields = {
-    alert    = "/commonLabels/alertname"
-    agent_id = "/commonLabels/agent_id"
+    alert   = "/labels/alertname"
+    service = "/labels/service"
   }
   filters = {
     "/status" = ["firing"]
   }
   dedup_window_seconds = 3600
-  group_fields         = ["agent_id"]
+  group_fields         = ["service"]
   cooldown_seconds     = 1800
 }
 
-output "sentry_webhook_url" {
-  value = archestra_webhook_trigger.sentry_errors.url
+output "issues_webhook_url" {
+  value = archestra_webhook_trigger.issues.url
 }
 ```
 
@@ -75,20 +80,21 @@ output "sentry_webhook_url" {
 - `agent_id` (String) ID of the internal agent (`agent_type = "agent"`) each delivery runs.
 - `instructions` (String) What the agent is asked to do. Each run's message is these instructions followed by the delivery's field values.
 - `name` (String) Human-readable name of the trigger.
-- `signature_scheme` (String) The signature format the sender uses: `standard_webhooks` (the Standard Webhooks specification), `github` (HMAC-SHA256 of the body in `X-Hub-Signature-256`), `sentry` (HMAC-SHA256 of the body in `Sentry-Hook-Signature`) or `grafana` (HMAC-SHA256 of the timestamp and body in `X-Grafana-Alerting-Signature`). Changing it needs a new secret, so change `secret_wo_version` in the same apply.
+- `signature_scheme` (String) How the sender signs its deliveries: `standard_webhooks` (the Standard Webhooks specification) or `hmac_sha256` (an HMAC-SHA256 in a header that `hmac` names). Changing it needs a new secret, so change `secret_wo_version` in the same apply.
 
 ### Optional
 
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
 - `cooldown_seconds` (Number) After a run starts, deliveries of the same group are recorded and ignored for this many seconds. Unset: no cooldown.
-- `dedup_window_seconds` (Number) For formats without a delivery ID (`grafana`): a delivery whose field values equal one accepted within this many seconds is ignored. Unset: no such check.
+- `dedup_window_seconds` (Number) For senders without a delivery ID: a delivery whose field values equal one accepted within this many seconds is ignored. Unset: no such check.
 - `enabled` (Boolean) Whether deliveries start runs. Disabled, the URL answers as if it did not exist.
 - `fields` (Map of String) Values copied from each payload into the run's message: field name to JSON Pointer (for example `issue_url = "/data/issue/web_url"`). Only these values reach the agent, never the whole payload. Each must be a string, number or boolean of at most 500 characters.
 - `filters` (Map of List of String) Deliveries to act on: JSON Pointer to the values allowed there. A delivery starts a run only when every pointer holds one of its values (numbers and booleans compare as text); others are answered and ignored.
 - `group_fields` (List of String) Names from `fields` whose values make a cooldown group, such as an alert's agent ID. Empty: one group for the whole trigger.
+- `hmac` (Attributes) Where an `hmac_sha256` sender puts its signature, and what it signs. Required with `hmac_sha256`, and not allowed with `standard_webhooks`. Header names are in lower case. (see [below for nested schema](#nestedatt--hmac))
 - `previous_secret_valid_seconds` (Number) When `secret_wo_version` changes, how many seconds the replaced secret still verifies deliveries, so the sender can be switched over without dropping any. Defaults to 0: the replaced secret stops working at once.
-- `secret_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Signing secret the sender uses (`standard_webhooks`: `whsec_` followed by base64; `sentry`: 64 hexadecimal characters; `github` and `grafana`: at least 16 characters), never stored in plan or state. Terraform sends it when the trigger is created and whenever `secret_wo_version` changes.
+- `secret_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Signing secret the sender uses (`standard_webhooks`: `whsec_` followed by base64; `hmac_sha256`: at least 16 characters), never stored in plan or state. Terraform sends it when the trigger is created and whenever `secret_wo_version` changes.
 - `secret_wo_version` (String) Any value that identifies the current `secret_wo`, such as the secret version it came from. Terraform sends `secret_wo` when the trigger is created and whenever this changes.
 - `service_account_id` (String) ID of the service account the trigger runs as. Omit to run as the identity that applies; when that is a service account, its ID is read back here. The applying identity must be able to issue the account credentials, and the account must be able to use the agent. A trigger never changes who it runs as, so changing this replaces the trigger.
 
@@ -99,6 +105,19 @@ output "sentry_webhook_url" {
 - `has_secret` (Boolean) Whether the trigger holds a signing secret. False after an import until `secret_wo_version` is set.
 - `id` (String) Webhook trigger identifier.
 - `url` (String) Where the sender posts its deliveries.
+
+<a id="nestedatt--hmac"></a>
+### Nested Schema for `hmac`
+
+Required:
+
+- `signature_header` (String) Header holding the signature, as hex or base64 (for example `x-hub-signature-256`).
+
+Optional:
+
+- `delivery_id_header` (String) Header holding the sender's ID for a delivery, so a retry is recognized. Unset: retries are recognized by identical signed bytes only.
+- `signature_prefix` (String) Text before the signature in its header, such as `sha256=`.
+- `timestamp_header` (String) Header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Unset: the body alone is signed.
 
 ## Import
 
