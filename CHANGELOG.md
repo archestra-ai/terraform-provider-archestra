@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.10.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.9.0...v4.10.0) (2026-12-24)
+
+
+### Features
+
+* site notification tone and link; sync platform API to 1.6.0-rc.8 ([#383](https://github.com/archestra-ai/terraform-provider-archestra/issues/383)) ([9be715a](https://github.com/archestra-ai/terraform-provider-archestra/commit/9be715a1244ab62e698c4f1d7e35ce15d09efe5b))
+
 ## [4.9.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.8.0...v4.9.0) (2026-12-23)
 
 
