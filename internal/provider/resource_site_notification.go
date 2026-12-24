@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"regexp"
 	"time"
 
 	"github.com/archestra-ai/archestra/terraform-provider-archestra/internal/client"
@@ -15,6 +16,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -35,6 +37,9 @@ type SiteNotificationResourceModel struct {
 	ExpiresAt   types.String `tfsdk:"expires_at"`
 	IsActive    types.Bool   `tfsdk:"is_active"`
 	Dismissible types.Bool   `tfsdk:"dismissible"`
+	Tone        types.String `tfsdk:"tone"`
+	LinkText    types.String `tfsdk:"link_text"`
+	LinkURL     types.String `tfsdk:"link_url"`
 	CreatedAt   types.String `tfsdk:"created_at"`
 }
 
@@ -43,7 +48,16 @@ var siteNotificationAttrSpec = []AttrSpec{
 	{TFName: "expires_at", JSONName: "expiresAt", Kind: Scalar},
 	{TFName: "is_active", JSONName: "isActive", Kind: Scalar},
 	{TFName: "dismissible", JSONName: "dismissible", Kind: Scalar},
+	{TFName: "tone", JSONName: "tone", Kind: Scalar},
+	{TFName: "link_text", JSONName: "linkText", Kind: Scalar},
+	{TFName: "link_url", JSONName: "linkUrl", Kind: Scalar},
 }
+
+// The API trims both link values, so an untrimmed one would read back changed.
+var (
+	trimmedTextRegexp = regexp.MustCompile(`^\S(.*\S)?$`)
+	webLinkRegexp     = regexp.MustCompile(`^(?i:https?)://\S+$`)
+)
 
 func (r *SiteNotificationResource) AttrSpecs() []AttrSpec { return siteNotificationAttrSpec }
 func (r *SiteNotificationResource) APIShape() any {
@@ -63,8 +77,30 @@ func (r *SiteNotificationResource) Schema(_ context.Context, _ resource.SchemaRe
 			"content":     schema.StringAttribute{Required: true, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, MarkdownDescription: "Text of the banner. Markdown is supported."},
 			"expires_at":  schema.StringAttribute{Optional: true, MarkdownDescription: "RFC 3339 time after which the banner is hidden."},
 			"is_active":   schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), MarkdownDescription: "Whether the banner is shown."},
-			"dismissible": schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), MarkdownDescription: "Whether members can close the banner."},
-			"created_at":  schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Creation timestamp."},
+			"dismissible": schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true), MarkdownDescription: "Whether members can close the banner. A `critical` banner never closes."},
+			"tone": schema.StringAttribute{
+				Optional: true, Computed: true, Default: stringdefault.StaticString("info"),
+				Validators:          []validator.String{stringvalidator.OneOf("info", "warning", "critical")},
+				MarkdownDescription: "How the banner looks: `info` (default), `warning` or `critical`.",
+			},
+			"link_text": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{
+					stringvalidator.UTF8LengthBetween(1, 80),
+					stringvalidator.RegexMatches(trimmedTextRegexp, "must not start or end with a space"),
+					stringvalidator.AlsoRequires(path.MatchRoot("link_url")),
+				},
+				MarkdownDescription: "Text of a link shown after the content, at most 80 characters. Set it together with `link_url`.",
+			},
+			"link_url": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{
+					stringvalidator.RegexMatches(webLinkRegexp, "must be a URL that starts with http:// or https://"),
+					stringvalidator.AlsoRequires(path.MatchRoot("link_text")),
+				},
+				MarkdownDescription: "Address the link opens, starting with `http://` or `https://`. Set it together with `link_text`.",
+			},
+			"created_at": schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Creation timestamp."},
 		},
 	}
 }
@@ -97,8 +133,10 @@ func (r *SiteNotificationResource) Create(ctx context.Context, req resource.Crea
 		resp.Diagnostics.AddError("Creation Failed", fmt.Sprintf("API returned status %d: %s", result.StatusCode(), string(result.Body)))
 		return
 	}
+	planned := data
 	flattenSiteNotification(&data, result.Body, &resp.Diagnostics)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+	requireToneAndLinkSaved(planned, data, &resp.Diagnostics)
 }
 
 func (r *SiteNotificationResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
@@ -152,8 +190,10 @@ func (r *SiteNotificationResource) Update(ctx context.Context, req resource.Upda
 		resp.Diagnostics.AddError("Update Failed", fmt.Sprintf("API returned status %d: %s", result.StatusCode(), string(result.Body)))
 		return
 	}
+	planned := data
 	flattenSiteNotification(&data, result.Body, &resp.Diagnostics)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+	requireToneAndLinkSaved(planned, data, &resp.Diagnostics)
 }
 
 func (r *SiteNotificationResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
@@ -184,6 +224,9 @@ func flattenSiteNotification(data *SiteNotificationResourceModel, body []byte, d
 		CreatedAt   *time.Time `json:"createdAt"`
 		IsActive    bool       `json:"isActive"`
 		Dismissible *bool      `json:"dismissible"`
+		Tone        *string    `json:"tone"`
+		LinkText    *string    `json:"linkText"`
+		LinkURL     *string    `json:"linkUrl"`
 	}
 	if err := json.Unmarshal(body, &value); err != nil {
 		diags.AddError("Invalid API Response", err.Error())
@@ -200,5 +243,37 @@ func flattenSiteNotification(data *SiteNotificationResourceModel, body []byte, d
 		data.Dismissible = types.BoolValue(*value.Dismissible)
 	} else if data.Dismissible.IsNull() || data.Dismissible.IsUnknown() {
 		data.Dismissible = types.BoolValue(true)
+	}
+	// Archestra releases before banner tones omit the field and show every
+	// banner alike, which is what "info" stands for.
+	data.Tone = types.StringValue("info")
+	if value.Tone != nil {
+		data.Tone = types.StringValue(*value.Tone)
+	}
+	data.LinkText = types.StringPointerValue(value.LinkText)
+	data.LinkURL = types.StringPointerValue(value.LinkURL)
+}
+
+// requireToneAndLinkSaved reports a release that drops the tone or link it was
+// sent without an error, which Terraform would call an inconsistent result.
+func requireToneAndLinkSaved(planned, saved SiteNotificationResourceModel, diags *diag.Diagnostics) {
+	if diags.HasError() {
+		return
+	}
+	for _, attribute := range []struct {
+		name           string
+		planned, saved types.String
+	}{
+		{"tone", planned.Tone, saved.Tone},
+		{"link_text", planned.LinkText, saved.LinkText},
+		{"link_url", planned.LinkURL, saved.LinkURL},
+	} {
+		if !attribute.planned.Equal(attribute.saved) {
+			diags.AddAttributeError(
+				path.Root(attribute.name),
+				"Banner Setting Not Supported",
+				fmt.Sprintf("This Archestra release did not save `%[1]s`. Upgrade Archestra, or remove `%[1]s`.", attribute.name),
+			)
+		}
 	}
 }
