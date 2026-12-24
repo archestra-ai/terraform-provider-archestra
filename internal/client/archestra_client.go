@@ -31588,14 +31588,17 @@ func (e GetOpenappaBatteries200JSONResponseBodyScope) Valid() bool {
 
 // Defines values for GetOpenappaBatteries200JSONResponseBodySource.
 const (
-	GetOpenappaBatteries200JSONResponseBodySourceBundled GetOpenappaBatteries200JSONResponseBodySource = "bundled"
-	GetOpenappaBatteries200JSONResponseBodySourceUpload  GetOpenappaBatteries200JSONResponseBodySource = "upload"
+	GetOpenappaBatteries200JSONResponseBodySourceBundled    GetOpenappaBatteries200JSONResponseBodySource = "bundled"
+	GetOpenappaBatteries200JSONResponseBodySourceRepository GetOpenappaBatteries200JSONResponseBodySource = "repository"
+	GetOpenappaBatteries200JSONResponseBodySourceUpload     GetOpenappaBatteries200JSONResponseBodySource = "upload"
 )
 
 // Valid indicates whether the value is a known member of the GetOpenappaBatteries200JSONResponseBodySource enum.
 func (e GetOpenappaBatteries200JSONResponseBodySource) Valid() bool {
 	switch e {
 	case GetOpenappaBatteries200JSONResponseBodySourceBundled:
+		return true
+	case GetOpenappaBatteries200JSONResponseBodySourceRepository:
 		return true
 	case GetOpenappaBatteries200JSONResponseBodySourceUpload:
 		return true
@@ -31735,14 +31738,17 @@ func (e CreateOpenappaBatteryInstall200JSONResponseBodyScope) Valid() bool {
 
 // Defines values for CreateOpenappaBatteryInstall200JSONResponseBodySource.
 const (
-	CreateOpenappaBatteryInstall200JSONResponseBodySourceBundled CreateOpenappaBatteryInstall200JSONResponseBodySource = "bundled"
-	CreateOpenappaBatteryInstall200JSONResponseBodySourceUpload  CreateOpenappaBatteryInstall200JSONResponseBodySource = "upload"
+	CreateOpenappaBatteryInstall200JSONResponseBodySourceBundled    CreateOpenappaBatteryInstall200JSONResponseBodySource = "bundled"
+	CreateOpenappaBatteryInstall200JSONResponseBodySourceRepository CreateOpenappaBatteryInstall200JSONResponseBodySource = "repository"
+	CreateOpenappaBatteryInstall200JSONResponseBodySourceUpload     CreateOpenappaBatteryInstall200JSONResponseBodySource = "upload"
 )
 
 // Valid indicates whether the value is a known member of the CreateOpenappaBatteryInstall200JSONResponseBodySource enum.
 func (e CreateOpenappaBatteryInstall200JSONResponseBodySource) Valid() bool {
 	switch e {
 	case CreateOpenappaBatteryInstall200JSONResponseBodySourceBundled:
+		return true
+	case CreateOpenappaBatteryInstall200JSONResponseBodySourceRepository:
 		return true
 	case CreateOpenappaBatteryInstall200JSONResponseBodySourceUpload:
 		return true
@@ -32161,14 +32167,17 @@ func (e UpdateOpenappaBatteryInstall200JSONResponseBodyScope) Valid() bool {
 
 // Defines values for UpdateOpenappaBatteryInstall200JSONResponseBodySource.
 const (
-	UpdateOpenappaBatteryInstall200JSONResponseBodySourceBundled UpdateOpenappaBatteryInstall200JSONResponseBodySource = "bundled"
-	UpdateOpenappaBatteryInstall200JSONResponseBodySourceUpload  UpdateOpenappaBatteryInstall200JSONResponseBodySource = "upload"
+	UpdateOpenappaBatteryInstall200JSONResponseBodySourceBundled    UpdateOpenappaBatteryInstall200JSONResponseBodySource = "bundled"
+	UpdateOpenappaBatteryInstall200JSONResponseBodySourceRepository UpdateOpenappaBatteryInstall200JSONResponseBodySource = "repository"
+	UpdateOpenappaBatteryInstall200JSONResponseBodySourceUpload     UpdateOpenappaBatteryInstall200JSONResponseBodySource = "upload"
 )
 
 // Valid indicates whether the value is a known member of the UpdateOpenappaBatteryInstall200JSONResponseBodySource enum.
 func (e UpdateOpenappaBatteryInstall200JSONResponseBodySource) Valid() bool {
 	switch e {
 	case UpdateOpenappaBatteryInstall200JSONResponseBodySourceBundled:
+		return true
+	case UpdateOpenappaBatteryInstall200JSONResponseBodySourceRepository:
 		return true
 	case UpdateOpenappaBatteryInstall200JSONResponseBodySourceUpload:
 		return true
@@ -44872,6 +44881,7 @@ const (
 	CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsServiceAccountHasApiKeys    CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "service_account_has_api_keys"
 	CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserInactive                CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_inactive"
 	CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserLostAgentAccess         CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_lost_agent_access"
+	CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsWebhookTriggersChanged      CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "webhook_triggers_changed"
 )
 
 // Valid indicates whether the value is a known member of the CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons enum.
@@ -44888,6 +44898,8 @@ func (e CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons) Valid() 
 	case CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserInactive:
 		return true
 	case CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserLostAgentAccess:
+		return true
+	case CreateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsWebhookTriggersChanged:
 		return true
 	default:
 		return false
@@ -45121,6 +45133,7 @@ const (
 	GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsServiceAccountHasApiKeys    GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "service_account_has_api_keys"
 	GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserInactive                GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_inactive"
 	GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserLostAgentAccess         GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_lost_agent_access"
+	GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsWebhookTriggersChanged      GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "webhook_triggers_changed"
 )
 
 // Valid indicates whether the value is a known member of the GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons enum.
@@ -45137,6 +45150,8 @@ func (e GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons) Valid() boo
 	case GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserInactive:
 		return true
 	case GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserLostAgentAccess:
+		return true
+	case GetServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsWebhookTriggersChanged:
 		return true
 	default:
 		return false
@@ -45280,6 +45295,7 @@ const (
 	UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsServiceAccountHasApiKeys    UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "service_account_has_api_keys"
 	UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserInactive                UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_inactive"
 	UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserLostAgentAccess         UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "user_lost_agent_access"
+	UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsWebhookTriggersChanged      UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons = "webhook_triggers_changed"
 )
 
 // Valid indicates whether the value is a known member of the UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons enum.
@@ -45296,6 +45312,8 @@ func (e UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasons) Valid() 
 	case UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserInactive:
 		return true
 	case UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsUserLostAgentAccess:
+		return true
+	case UpdateServiceAccount200JSONResponseBodyOnBehalfOfPausedReasonsWebhookTriggersChanged:
 		return true
 	default:
 		return false
@@ -46043,6 +46061,27 @@ func (e UpdateServiceAccountToken500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
+// Defines values for GetSiteNotification200JSONResponseBodyTone.
+const (
+	GetSiteNotification200JSONResponseBodyToneCritical GetSiteNotification200JSONResponseBodyTone = "critical"
+	GetSiteNotification200JSONResponseBodyToneInfo     GetSiteNotification200JSONResponseBodyTone = "info"
+	GetSiteNotification200JSONResponseBodyToneWarning  GetSiteNotification200JSONResponseBodyTone = "warning"
+)
+
+// Valid indicates whether the value is a known member of the GetSiteNotification200JSONResponseBodyTone enum.
+func (e GetSiteNotification200JSONResponseBodyTone) Valid() bool {
+	switch e {
+	case GetSiteNotification200JSONResponseBodyToneCritical:
+		return true
+	case GetSiteNotification200JSONResponseBodyToneInfo:
+		return true
+	case GetSiteNotification200JSONResponseBodyToneWarning:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetSiteNotification400JSONResponseBodyErrorType.
 const (
 	GetSiteNotification400JSONResponseBodyErrorTypeApiValidationError GetSiteNotification400JSONResponseBodyErrorType = "api_validation_error"
@@ -46133,6 +46172,48 @@ func (e GetSiteNotification500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
+// Defines values for CreateSiteNotificationJSONBodyTone.
+const (
+	CreateSiteNotificationJSONBodyToneCritical CreateSiteNotificationJSONBodyTone = "critical"
+	CreateSiteNotificationJSONBodyToneInfo     CreateSiteNotificationJSONBodyTone = "info"
+	CreateSiteNotificationJSONBodyToneWarning  CreateSiteNotificationJSONBodyTone = "warning"
+)
+
+// Valid indicates whether the value is a known member of the CreateSiteNotificationJSONBodyTone enum.
+func (e CreateSiteNotificationJSONBodyTone) Valid() bool {
+	switch e {
+	case CreateSiteNotificationJSONBodyToneCritical:
+		return true
+	case CreateSiteNotificationJSONBodyToneInfo:
+		return true
+	case CreateSiteNotificationJSONBodyToneWarning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateSiteNotification200JSONResponseBodyTone.
+const (
+	CreateSiteNotification200JSONResponseBodyToneCritical CreateSiteNotification200JSONResponseBodyTone = "critical"
+	CreateSiteNotification200JSONResponseBodyToneInfo     CreateSiteNotification200JSONResponseBodyTone = "info"
+	CreateSiteNotification200JSONResponseBodyToneWarning  CreateSiteNotification200JSONResponseBodyTone = "warning"
+)
+
+// Valid indicates whether the value is a known member of the CreateSiteNotification200JSONResponseBodyTone enum.
+func (e CreateSiteNotification200JSONResponseBodyTone) Valid() bool {
+	switch e {
+	case CreateSiteNotification200JSONResponseBodyToneCritical:
+		return true
+	case CreateSiteNotification200JSONResponseBodyToneInfo:
+		return true
+	case CreateSiteNotification200JSONResponseBodyToneWarning:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateSiteNotification400JSONResponseBodyErrorType.
 const (
 	CreateSiteNotification400JSONResponseBodyErrorTypeApiValidationError CreateSiteNotification400JSONResponseBodyErrorType = "api_validation_error"
@@ -46217,6 +46298,27 @@ const (
 func (e CreateSiteNotification500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
 	case CreateSiteNotification500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSiteNotificationSettings200JSONResponseBodyTone.
+const (
+	GetSiteNotificationSettings200JSONResponseBodyToneCritical GetSiteNotificationSettings200JSONResponseBodyTone = "critical"
+	GetSiteNotificationSettings200JSONResponseBodyToneInfo     GetSiteNotificationSettings200JSONResponseBodyTone = "info"
+	GetSiteNotificationSettings200JSONResponseBodyToneWarning  GetSiteNotificationSettings200JSONResponseBodyTone = "warning"
+)
+
+// Valid indicates whether the value is a known member of the GetSiteNotificationSettings200JSONResponseBodyTone enum.
+func (e GetSiteNotificationSettings200JSONResponseBodyTone) Valid() bool {
+	switch e {
+	case GetSiteNotificationSettings200JSONResponseBodyToneCritical:
+		return true
+	case GetSiteNotificationSettings200JSONResponseBodyToneInfo:
+		return true
+	case GetSiteNotificationSettings200JSONResponseBodyToneWarning:
 		return true
 	default:
 		return false
@@ -46397,6 +46499,48 @@ const (
 func (e DeleteSiteNotification500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
 	case DeleteSiteNotification500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateSiteNotificationJSONBodyTone.
+const (
+	UpdateSiteNotificationJSONBodyToneCritical UpdateSiteNotificationJSONBodyTone = "critical"
+	UpdateSiteNotificationJSONBodyToneInfo     UpdateSiteNotificationJSONBodyTone = "info"
+	UpdateSiteNotificationJSONBodyToneWarning  UpdateSiteNotificationJSONBodyTone = "warning"
+)
+
+// Valid indicates whether the value is a known member of the UpdateSiteNotificationJSONBodyTone enum.
+func (e UpdateSiteNotificationJSONBodyTone) Valid() bool {
+	switch e {
+	case UpdateSiteNotificationJSONBodyToneCritical:
+		return true
+	case UpdateSiteNotificationJSONBodyToneInfo:
+		return true
+	case UpdateSiteNotificationJSONBodyToneWarning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateSiteNotification200JSONResponseBodyTone.
+const (
+	UpdateSiteNotification200JSONResponseBodyToneCritical UpdateSiteNotification200JSONResponseBodyTone = "critical"
+	UpdateSiteNotification200JSONResponseBodyToneInfo     UpdateSiteNotification200JSONResponseBodyTone = "info"
+	UpdateSiteNotification200JSONResponseBodyToneWarning  UpdateSiteNotification200JSONResponseBodyTone = "warning"
+)
+
+// Valid indicates whether the value is a known member of the UpdateSiteNotification200JSONResponseBodyTone enum.
+func (e UpdateSiteNotification200JSONResponseBodyTone) Valid() bool {
+	switch e {
+	case UpdateSiteNotification200JSONResponseBodyToneCritical:
+		return true
+	case UpdateSiteNotification200JSONResponseBodyToneInfo:
+		return true
+	case UpdateSiteNotification200JSONResponseBodyToneWarning:
 		return true
 	default:
 		return false
@@ -50213,6 +50357,456 @@ const (
 func (e GetToolsWithAssignments500JSONResponseBodyErrorType) Valid() bool {
 	switch e {
 	case GetToolsWithAssignments500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWebhookTriggerJSONBodySignatureScheme.
+const (
+	CreateWebhookTriggerJSONBodySignatureSchemeHmacSha256       CreateWebhookTriggerJSONBodySignatureScheme = "hmac_sha256"
+	CreateWebhookTriggerJSONBodySignatureSchemeStandardWebhooks CreateWebhookTriggerJSONBodySignatureScheme = "standard_webhooks"
+)
+
+// Valid indicates whether the value is a known member of the CreateWebhookTriggerJSONBodySignatureScheme enum.
+func (e CreateWebhookTriggerJSONBodySignatureScheme) Valid() bool {
+	switch e {
+	case CreateWebhookTriggerJSONBodySignatureSchemeHmacSha256:
+		return true
+	case CreateWebhookTriggerJSONBodySignatureSchemeStandardWebhooks:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWebhookTrigger200JSONResponseBodySignatureScheme.
+const (
+	CreateWebhookTrigger200JSONResponseBodySignatureSchemeHmacSha256       CreateWebhookTrigger200JSONResponseBodySignatureScheme = "hmac_sha256"
+	CreateWebhookTrigger200JSONResponseBodySignatureSchemeStandardWebhooks CreateWebhookTrigger200JSONResponseBodySignatureScheme = "standard_webhooks"
+)
+
+// Valid indicates whether the value is a known member of the CreateWebhookTrigger200JSONResponseBodySignatureScheme enum.
+func (e CreateWebhookTrigger200JSONResponseBodySignatureScheme) Valid() bool {
+	switch e {
+	case CreateWebhookTrigger200JSONResponseBodySignatureSchemeHmacSha256:
+		return true
+	case CreateWebhookTrigger200JSONResponseBodySignatureSchemeStandardWebhooks:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWebhookTrigger400JSONResponseBodyErrorType.
+const (
+	CreateWebhookTrigger400JSONResponseBodyErrorTypeApiValidationError CreateWebhookTrigger400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the CreateWebhookTrigger400JSONResponseBodyErrorType enum.
+func (e CreateWebhookTrigger400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case CreateWebhookTrigger400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWebhookTrigger401JSONResponseBodyErrorType.
+const (
+	CreateWebhookTrigger401JSONResponseBodyErrorTypeApiAuthenticationError CreateWebhookTrigger401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the CreateWebhookTrigger401JSONResponseBodyErrorType enum.
+func (e CreateWebhookTrigger401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case CreateWebhookTrigger401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWebhookTrigger403JSONResponseBodyErrorType.
+const (
+	CreateWebhookTrigger403JSONResponseBodyErrorTypeApiAuthorizationError CreateWebhookTrigger403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the CreateWebhookTrigger403JSONResponseBodyErrorType enum.
+func (e CreateWebhookTrigger403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case CreateWebhookTrigger403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWebhookTrigger404JSONResponseBodyErrorType.
+const (
+	CreateWebhookTrigger404JSONResponseBodyErrorTypeApiNotFoundError CreateWebhookTrigger404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the CreateWebhookTrigger404JSONResponseBodyErrorType enum.
+func (e CreateWebhookTrigger404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case CreateWebhookTrigger404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWebhookTrigger409JSONResponseBodyErrorType.
+const (
+	CreateWebhookTrigger409JSONResponseBodyErrorTypeApiConflictError CreateWebhookTrigger409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the CreateWebhookTrigger409JSONResponseBodyErrorType enum.
+func (e CreateWebhookTrigger409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case CreateWebhookTrigger409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateWebhookTrigger500JSONResponseBodyErrorType.
+const (
+	CreateWebhookTrigger500JSONResponseBodyErrorTypeApiInternalServerError CreateWebhookTrigger500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the CreateWebhookTrigger500JSONResponseBodyErrorType enum.
+func (e CreateWebhookTrigger500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case CreateWebhookTrigger500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteWebhookTrigger400JSONResponseBodyErrorType.
+const (
+	DeleteWebhookTrigger400JSONResponseBodyErrorTypeApiValidationError DeleteWebhookTrigger400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the DeleteWebhookTrigger400JSONResponseBodyErrorType enum.
+func (e DeleteWebhookTrigger400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case DeleteWebhookTrigger400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteWebhookTrigger401JSONResponseBodyErrorType.
+const (
+	DeleteWebhookTrigger401JSONResponseBodyErrorTypeApiAuthenticationError DeleteWebhookTrigger401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the DeleteWebhookTrigger401JSONResponseBodyErrorType enum.
+func (e DeleteWebhookTrigger401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case DeleteWebhookTrigger401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteWebhookTrigger403JSONResponseBodyErrorType.
+const (
+	DeleteWebhookTrigger403JSONResponseBodyErrorTypeApiAuthorizationError DeleteWebhookTrigger403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the DeleteWebhookTrigger403JSONResponseBodyErrorType enum.
+func (e DeleteWebhookTrigger403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case DeleteWebhookTrigger403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteWebhookTrigger404JSONResponseBodyErrorType.
+const (
+	DeleteWebhookTrigger404JSONResponseBodyErrorTypeApiNotFoundError DeleteWebhookTrigger404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the DeleteWebhookTrigger404JSONResponseBodyErrorType enum.
+func (e DeleteWebhookTrigger404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case DeleteWebhookTrigger404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteWebhookTrigger409JSONResponseBodyErrorType.
+const (
+	DeleteWebhookTrigger409JSONResponseBodyErrorTypeApiConflictError DeleteWebhookTrigger409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the DeleteWebhookTrigger409JSONResponseBodyErrorType enum.
+func (e DeleteWebhookTrigger409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case DeleteWebhookTrigger409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteWebhookTrigger500JSONResponseBodyErrorType.
+const (
+	DeleteWebhookTrigger500JSONResponseBodyErrorTypeApiInternalServerError DeleteWebhookTrigger500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the DeleteWebhookTrigger500JSONResponseBodyErrorType enum.
+func (e DeleteWebhookTrigger500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case DeleteWebhookTrigger500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWebhookTrigger200JSONResponseBodySignatureScheme.
+const (
+	GetWebhookTrigger200JSONResponseBodySignatureSchemeHmacSha256       GetWebhookTrigger200JSONResponseBodySignatureScheme = "hmac_sha256"
+	GetWebhookTrigger200JSONResponseBodySignatureSchemeStandardWebhooks GetWebhookTrigger200JSONResponseBodySignatureScheme = "standard_webhooks"
+)
+
+// Valid indicates whether the value is a known member of the GetWebhookTrigger200JSONResponseBodySignatureScheme enum.
+func (e GetWebhookTrigger200JSONResponseBodySignatureScheme) Valid() bool {
+	switch e {
+	case GetWebhookTrigger200JSONResponseBodySignatureSchemeHmacSha256:
+		return true
+	case GetWebhookTrigger200JSONResponseBodySignatureSchemeStandardWebhooks:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWebhookTrigger400JSONResponseBodyErrorType.
+const (
+	GetWebhookTrigger400JSONResponseBodyErrorTypeApiValidationError GetWebhookTrigger400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the GetWebhookTrigger400JSONResponseBodyErrorType enum.
+func (e GetWebhookTrigger400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetWebhookTrigger400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWebhookTrigger401JSONResponseBodyErrorType.
+const (
+	GetWebhookTrigger401JSONResponseBodyErrorTypeApiAuthenticationError GetWebhookTrigger401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the GetWebhookTrigger401JSONResponseBodyErrorType enum.
+func (e GetWebhookTrigger401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetWebhookTrigger401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWebhookTrigger403JSONResponseBodyErrorType.
+const (
+	GetWebhookTrigger403JSONResponseBodyErrorTypeApiAuthorizationError GetWebhookTrigger403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the GetWebhookTrigger403JSONResponseBodyErrorType enum.
+func (e GetWebhookTrigger403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetWebhookTrigger403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWebhookTrigger404JSONResponseBodyErrorType.
+const (
+	GetWebhookTrigger404JSONResponseBodyErrorTypeApiNotFoundError GetWebhookTrigger404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the GetWebhookTrigger404JSONResponseBodyErrorType enum.
+func (e GetWebhookTrigger404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetWebhookTrigger404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWebhookTrigger409JSONResponseBodyErrorType.
+const (
+	GetWebhookTrigger409JSONResponseBodyErrorTypeApiConflictError GetWebhookTrigger409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the GetWebhookTrigger409JSONResponseBodyErrorType enum.
+func (e GetWebhookTrigger409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetWebhookTrigger409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetWebhookTrigger500JSONResponseBodyErrorType.
+const (
+	GetWebhookTrigger500JSONResponseBodyErrorTypeApiInternalServerError GetWebhookTrigger500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the GetWebhookTrigger500JSONResponseBodyErrorType enum.
+func (e GetWebhookTrigger500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case GetWebhookTrigger500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWebhookTriggerJSONBodySignatureScheme.
+const (
+	UpdateWebhookTriggerJSONBodySignatureSchemeHmacSha256       UpdateWebhookTriggerJSONBodySignatureScheme = "hmac_sha256"
+	UpdateWebhookTriggerJSONBodySignatureSchemeStandardWebhooks UpdateWebhookTriggerJSONBodySignatureScheme = "standard_webhooks"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWebhookTriggerJSONBodySignatureScheme enum.
+func (e UpdateWebhookTriggerJSONBodySignatureScheme) Valid() bool {
+	switch e {
+	case UpdateWebhookTriggerJSONBodySignatureSchemeHmacSha256:
+		return true
+	case UpdateWebhookTriggerJSONBodySignatureSchemeStandardWebhooks:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWebhookTrigger200JSONResponseBodySignatureScheme.
+const (
+	UpdateWebhookTrigger200JSONResponseBodySignatureSchemeHmacSha256       UpdateWebhookTrigger200JSONResponseBodySignatureScheme = "hmac_sha256"
+	UpdateWebhookTrigger200JSONResponseBodySignatureSchemeStandardWebhooks UpdateWebhookTrigger200JSONResponseBodySignatureScheme = "standard_webhooks"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWebhookTrigger200JSONResponseBodySignatureScheme enum.
+func (e UpdateWebhookTrigger200JSONResponseBodySignatureScheme) Valid() bool {
+	switch e {
+	case UpdateWebhookTrigger200JSONResponseBodySignatureSchemeHmacSha256:
+		return true
+	case UpdateWebhookTrigger200JSONResponseBodySignatureSchemeStandardWebhooks:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWebhookTrigger400JSONResponseBodyErrorType.
+const (
+	UpdateWebhookTrigger400JSONResponseBodyErrorTypeApiValidationError UpdateWebhookTrigger400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWebhookTrigger400JSONResponseBodyErrorType enum.
+func (e UpdateWebhookTrigger400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWebhookTrigger400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWebhookTrigger401JSONResponseBodyErrorType.
+const (
+	UpdateWebhookTrigger401JSONResponseBodyErrorTypeApiAuthenticationError UpdateWebhookTrigger401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWebhookTrigger401JSONResponseBodyErrorType enum.
+func (e UpdateWebhookTrigger401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWebhookTrigger401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWebhookTrigger403JSONResponseBodyErrorType.
+const (
+	UpdateWebhookTrigger403JSONResponseBodyErrorTypeApiAuthorizationError UpdateWebhookTrigger403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWebhookTrigger403JSONResponseBodyErrorType enum.
+func (e UpdateWebhookTrigger403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWebhookTrigger403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWebhookTrigger404JSONResponseBodyErrorType.
+const (
+	UpdateWebhookTrigger404JSONResponseBodyErrorTypeApiNotFoundError UpdateWebhookTrigger404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWebhookTrigger404JSONResponseBodyErrorType enum.
+func (e UpdateWebhookTrigger404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWebhookTrigger404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWebhookTrigger409JSONResponseBodyErrorType.
+const (
+	UpdateWebhookTrigger409JSONResponseBodyErrorTypeApiConflictError UpdateWebhookTrigger409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWebhookTrigger409JSONResponseBodyErrorType enum.
+func (e UpdateWebhookTrigger409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWebhookTrigger409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWebhookTrigger500JSONResponseBodyErrorType.
+const (
+	UpdateWebhookTrigger500JSONResponseBodyErrorTypeApiInternalServerError UpdateWebhookTrigger500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWebhookTrigger500JSONResponseBodyErrorType enum.
+func (e UpdateWebhookTrigger500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWebhookTrigger500JSONResponseBodyErrorTypeApiInternalServerError:
 		return true
 	default:
 		return false
@@ -54378,7 +54972,15 @@ type UpdateSlackAgentBotJSONBody struct {
 	BotToken       *string                                    `json:"botToken,omitempty"`
 	ConnectionMode *UpdateSlackAgentBotJSONBodyConnectionMode `json:"connectionMode,omitempty"`
 	Enabled        *bool                                      `json:"enabled,omitempty"`
-	SigningSecret  *string                                    `json:"signingSecret,omitempty"`
+
+	// Labels Key/value labels for the bot. Given, they replace its labels.
+	Labels *[]struct {
+		Key     string              `json:"key"`
+		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+		Value   string              `json:"value"`
+		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+	} `json:"labels,omitempty"`
+	SigningSecret *string `json:"signingSecret,omitempty"`
 }
 
 // UpdateSlackAgentBotJSONBodyConnectionMode defines model for UpdateSlackAgentBotJSONBody.ConnectionMode.
@@ -54636,7 +55238,13 @@ type CreateRuntimeCredentialJSONBody struct {
 	InstallationId *string                              `json:"installationId,omitempty"`
 	Key            string                               `json:"key"`
 	Kind           *CreateRuntimeCredentialJSONBodyKind `json:"kind,omitempty"`
-	Name           string                               `json:"name"`
+	Labels         *[]struct {
+		Key     string              `json:"key"`
+		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+		Value   string              `json:"value"`
+		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+	} `json:"labels,omitempty"`
+	Name string `json:"name"`
 }
 
 // CreateRuntimeCredentialJSONBodyInitialGrantsActions defines model for CreateRuntimeCredentialJSONBody.InitialGrants.Actions.
@@ -54759,7 +55367,13 @@ type UpdateRuntimeCredentialJSONBody struct {
 	GitlabUrl              *string `json:"gitlabUrl,omitempty"`
 	Icon                   *string `json:"icon,omitempty"`
 	InstallationId         *string `json:"installationId,omitempty"`
-	Name                   *string `json:"name,omitempty"`
+	Labels                 *[]struct {
+		Key     string              `json:"key"`
+		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+		Value   string              `json:"value"`
+		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+	} `json:"labels,omitempty"`
+	Name *string `json:"name,omitempty"`
 }
 
 // UpdateRuntimeCredential200JSONResponseBodyKind defines model for UpdateRuntimeCredential200JSONResponseBody.Kind.
@@ -61714,9 +62328,17 @@ type GetRoles500JSONResponseBodyErrorType string
 
 // CreateRoleJSONBody defines body for CreateRole for application/json ContentType.
 type CreateRoleJSONBody struct {
-	Description *string                                   `json:"description,omitempty"`
-	Name        string                                    `json:"name"`
-	Permission  map[string][]CreateRoleJSONBodyPermission `json:"permission"`
+	Description *string `json:"description,omitempty"`
+
+	// Labels Key/value labels for the role. Given, they replace its labels.
+	Labels *[]struct {
+		Key     string              `json:"key"`
+		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+		Value   string              `json:"value"`
+		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+	} `json:"labels,omitempty"`
+	Name       string                                    `json:"name"`
+	Permission map[string][]CreateRoleJSONBodyPermission `json:"permission"`
 }
 
 // CreateRoleJSONBodyPermission defines model for CreateRoleJSONBody.Permission.
@@ -61784,9 +62406,17 @@ type GetRole500JSONResponseBodyErrorType string
 
 // UpdateRoleJSONBody defines body for UpdateRole for application/json ContentType.
 type UpdateRoleJSONBody struct {
-	Description *string                                    `json:"description,omitempty"`
-	Name        *string                                    `json:"name,omitempty"`
-	Permission  *map[string][]UpdateRoleJSONBodyPermission `json:"permission,omitempty"`
+	Description *string `json:"description,omitempty"`
+
+	// Labels Key/value labels for the role. Given, they replace its labels.
+	Labels *[]struct {
+		Key     string              `json:"key"`
+		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+		Value   string              `json:"value"`
+		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+	} `json:"labels,omitempty"`
+	Name       *string                                    `json:"name,omitempty"`
+	Permission *map[string][]UpdateRoleJSONBodyPermission `json:"permission,omitempty"`
 }
 
 // UpdateRoleJSONBodyPermission defines model for UpdateRoleJSONBody.Permission.
@@ -61815,11 +62445,19 @@ type UpdateRole500JSONResponseBodyErrorType string
 
 // CreateScheduleTriggerJSONBody defines body for CreateScheduleTrigger for application/json ContentType.
 type CreateScheduleTriggerJSONBody struct {
-	AgentId         *openapi_types.UUID `json:"agentId,omitempty"`
-	CronExpression  string              `json:"cronExpression"`
-	Enabled         *bool               `json:"enabled,omitempty"`
-	MessageTemplate string              `json:"messageTemplate"`
-	Name            *string             `json:"name,omitempty"`
+	AgentId        *openapi_types.UUID `json:"agentId,omitempty"`
+	CronExpression string              `json:"cronExpression"`
+	Enabled        *bool               `json:"enabled,omitempty"`
+
+	// Labels Key/value labels. Given, they replace the schedule's labels.
+	Labels *[]struct {
+		Key     string              `json:"key"`
+		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+		Value   string              `json:"value"`
+		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+	} `json:"labels,omitempty"`
+	MessageTemplate string  `json:"messageTemplate"`
+	Name            *string `json:"name,omitempty"`
 
 	// ProjectId Project that holds the schedule. Omit to create a private project named after the schedule; agentId and name are then required.
 	ProjectId *openapi_types.UUID `json:"projectId,omitempty"`
@@ -61885,9 +62523,17 @@ type GetScheduleTrigger500JSONResponseBodyErrorType string
 
 // UpdateScheduleTriggerJSONBody defines body for UpdateScheduleTrigger for application/json ContentType.
 type UpdateScheduleTriggerJSONBody struct {
-	AgentId         *openapi_types.UUID `json:"agentId,omitempty"`
-	CronExpression  *string             `json:"cronExpression,omitempty"`
-	Enabled         *bool               `json:"enabled,omitempty"`
+	AgentId        *openapi_types.UUID `json:"agentId,omitempty"`
+	CronExpression *string             `json:"cronExpression,omitempty"`
+	Enabled        *bool               `json:"enabled,omitempty"`
+
+	// Labels Key/value labels. Given, they replace the schedule's labels.
+	Labels *[]struct {
+		Key     string              `json:"key"`
+		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+		Value   string              `json:"value"`
+		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+	} `json:"labels,omitempty"`
 	MessageTemplate *string             `json:"messageTemplate,omitempty"`
 	Name            *string             `json:"name,omitempty"`
 	ProjectId       *openapi_types.UUID `json:"projectId,omitempty"`
@@ -62311,6 +62957,9 @@ type UpdateServiceAccountToken409JSONResponseBodyErrorType string
 // UpdateServiceAccountToken500JSONResponseBodyErrorType defines model for UpdateServiceAccountToken500JSONResponseBody.Error.Type.
 type UpdateServiceAccountToken500JSONResponseBodyErrorType string
 
+// GetSiteNotification200JSONResponseBodyTone defines model for GetSiteNotification200JSONResponseBody.Tone.
+type GetSiteNotification200JSONResponseBodyTone string
+
 // GetSiteNotification400JSONResponseBodyErrorType defines model for GetSiteNotification400JSONResponseBody.Error.Type.
 type GetSiteNotification400JSONResponseBodyErrorType string
 
@@ -62331,11 +62980,20 @@ type GetSiteNotification500JSONResponseBodyErrorType string
 
 // CreateSiteNotificationJSONBody defines body for CreateSiteNotification for application/json ContentType.
 type CreateSiteNotificationJSONBody struct {
-	Content     string     `json:"content"`
-	Dismissible *bool      `json:"dismissible,omitempty"`
-	ExpiresAt   *time.Time `json:"expiresAt,omitempty"`
-	IsActive    *bool      `json:"isActive,omitempty"`
+	Content     string                              `json:"content"`
+	Dismissible *bool                               `json:"dismissible,omitempty"`
+	ExpiresAt   *time.Time                          `json:"expiresAt,omitempty"`
+	IsActive    *bool                               `json:"isActive,omitempty"`
+	LinkText    *string                             `json:"linkText,omitempty"`
+	LinkUrl     *string                             `json:"linkUrl,omitempty"`
+	Tone        *CreateSiteNotificationJSONBodyTone `json:"tone,omitempty"`
 }
+
+// CreateSiteNotificationJSONBodyTone defines model for CreateSiteNotificationJSONBody.Tone.
+type CreateSiteNotificationJSONBodyTone string
+
+// CreateSiteNotification200JSONResponseBodyTone defines model for CreateSiteNotification200JSONResponseBody.Tone.
+type CreateSiteNotification200JSONResponseBodyTone string
 
 // CreateSiteNotification400JSONResponseBodyErrorType defines model for CreateSiteNotification400JSONResponseBody.Error.Type.
 type CreateSiteNotification400JSONResponseBodyErrorType string
@@ -62354,6 +63012,9 @@ type CreateSiteNotification409JSONResponseBodyErrorType string
 
 // CreateSiteNotification500JSONResponseBodyErrorType defines model for CreateSiteNotification500JSONResponseBody.Error.Type.
 type CreateSiteNotification500JSONResponseBodyErrorType string
+
+// GetSiteNotificationSettings200JSONResponseBodyTone defines model for GetSiteNotificationSettings200JSONResponseBody.Tone.
+type GetSiteNotificationSettings200JSONResponseBodyTone string
 
 // GetSiteNotificationSettings400JSONResponseBodyErrorType defines model for GetSiteNotificationSettings400JSONResponseBody.Error.Type.
 type GetSiteNotificationSettings400JSONResponseBodyErrorType string
@@ -62393,11 +63054,20 @@ type DeleteSiteNotification500JSONResponseBodyErrorType string
 
 // UpdateSiteNotificationJSONBody defines body for UpdateSiteNotification for application/json ContentType.
 type UpdateSiteNotificationJSONBody struct {
-	Content     *string    `json:"content,omitempty"`
-	Dismissible *bool      `json:"dismissible,omitempty"`
-	ExpiresAt   *time.Time `json:"expiresAt,omitempty"`
-	IsActive    *bool      `json:"isActive,omitempty"`
+	Content     *string                             `json:"content,omitempty"`
+	Dismissible *bool                               `json:"dismissible,omitempty"`
+	ExpiresAt   *time.Time                          `json:"expiresAt,omitempty"`
+	IsActive    *bool                               `json:"isActive,omitempty"`
+	LinkText    *string                             `json:"linkText,omitempty"`
+	LinkUrl     *string                             `json:"linkUrl,omitempty"`
+	Tone        *UpdateSiteNotificationJSONBodyTone `json:"tone,omitempty"`
 }
+
+// UpdateSiteNotificationJSONBodyTone defines model for UpdateSiteNotificationJSONBody.Tone.
+type UpdateSiteNotificationJSONBodyTone string
+
+// UpdateSiteNotification200JSONResponseBodyTone defines model for UpdateSiteNotification200JSONResponseBody.Tone.
+type UpdateSiteNotification200JSONResponseBodyTone string
 
 // UpdateSiteNotification400JSONResponseBodyErrorType defines model for UpdateSiteNotification400JSONResponseBody.Error.Type.
 type UpdateSiteNotification400JSONResponseBodyErrorType string
@@ -63448,6 +64118,191 @@ type GetToolsWithAssignments409JSONResponseBodyErrorType string
 // GetToolsWithAssignments500JSONResponseBodyErrorType defines model for GetToolsWithAssignments500JSONResponseBody.Error.Type.
 type GetToolsWithAssignments500JSONResponseBodyErrorType string
 
+// CreateWebhookTriggerJSONBody defines body for CreateWebhookTrigger for application/json ContentType.
+type CreateWebhookTriggerJSONBody struct {
+	AgentId openapi_types.UUID `json:"agentId"`
+
+	// CooldownSeconds After a run starts, deliveries of the same group are recorded and ignored for this many seconds. Null: no cooldown.
+	CooldownSeconds *int `json:"cooldownSeconds,omitempty"`
+
+	// DedupWindowSeconds For senders without a delivery id: a delivery whose field values equal one accepted within this many seconds is ignored. Null: no such check.
+	DedupWindowSeconds *int `json:"dedupWindowSeconds,omitempty"`
+
+	// Enabled Defaults to true when a secret is given. A trigger without a secret cannot be enabled.
+	Enabled *bool `json:"enabled,omitempty"`
+
+	// Fields Values copied from each payload into the run's message: field name -> JSON Pointer. Only these values reach the agent, never the whole payload. A value must be a string, number or boolean of at most 500 characters.
+	Fields *map[string]string `json:"fields,omitempty"`
+
+	// Filters Deliveries to act on: JSON Pointer -> allowed values. A delivery starts a run only when every pointer holds one of its values (numbers and booleans compare as text); others are answered 200 and ignored.
+	Filters *map[string][]string `json:"filters,omitempty"`
+
+	// GroupFields Field names whose values make a cooldown group, such as an agent id. Empty: one group for the whole trigger.
+	GroupFields *[]string `json:"groupFields,omitempty"`
+
+	// Hmac Required with `hmac_sha256`, and not allowed otherwise.
+	Hmac *struct {
+		// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+		DeliveryIdHeader *string `json:"deliveryIdHeader,omitempty"`
+
+		// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+		SignatureHeader string `json:"signatureHeader"`
+
+		// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+		SignaturePrefix *string `json:"signaturePrefix,omitempty"`
+
+		// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+		TimestampHeader *string `json:"timestampHeader,omitempty"`
+	} `json:"hmac,omitempty"`
+
+	// Instructions What the agent is asked to do. Each run's message is these instructions followed by the delivery's field values.
+	Instructions string `json:"instructions"`
+	Name         string `json:"name"`
+
+	// Secret The signing secret the sender uses. Write-only: responses only say whether one is set. Standard Webhooks: whsec_ followed by base64. HMAC-SHA256: at least 16 characters.
+	Secret *string `json:"secret,omitempty"`
+
+	// ServiceAccountId Run as this service account instead of the caller. Takes authority to issue the account credentials, and the account must be able to use the agent.
+	ServiceAccountId *openapi_types.UUID                         `json:"serviceAccountId,omitempty"`
+	SignatureScheme  CreateWebhookTriggerJSONBodySignatureScheme `json:"signatureScheme"`
+}
+
+// CreateWebhookTriggerJSONBodySignatureScheme defines model for CreateWebhookTriggerJSONBody.SignatureScheme.
+type CreateWebhookTriggerJSONBodySignatureScheme string
+
+// CreateWebhookTrigger200JSONResponseBodySignatureScheme defines model for CreateWebhookTrigger200JSONResponseBody.SignatureScheme.
+type CreateWebhookTrigger200JSONResponseBodySignatureScheme string
+
+// CreateWebhookTrigger400JSONResponseBodyErrorType defines model for CreateWebhookTrigger400JSONResponseBody.Error.Type.
+type CreateWebhookTrigger400JSONResponseBodyErrorType string
+
+// CreateWebhookTrigger401JSONResponseBodyErrorType defines model for CreateWebhookTrigger401JSONResponseBody.Error.Type.
+type CreateWebhookTrigger401JSONResponseBodyErrorType string
+
+// CreateWebhookTrigger403JSONResponseBodyErrorType defines model for CreateWebhookTrigger403JSONResponseBody.Error.Type.
+type CreateWebhookTrigger403JSONResponseBodyErrorType string
+
+// CreateWebhookTrigger404JSONResponseBodyErrorType defines model for CreateWebhookTrigger404JSONResponseBody.Error.Type.
+type CreateWebhookTrigger404JSONResponseBodyErrorType string
+
+// CreateWebhookTrigger409JSONResponseBodyErrorType defines model for CreateWebhookTrigger409JSONResponseBody.Error.Type.
+type CreateWebhookTrigger409JSONResponseBodyErrorType string
+
+// CreateWebhookTrigger500JSONResponseBodyErrorType defines model for CreateWebhookTrigger500JSONResponseBody.Error.Type.
+type CreateWebhookTrigger500JSONResponseBodyErrorType string
+
+// DeleteWebhookTrigger400JSONResponseBodyErrorType defines model for DeleteWebhookTrigger400JSONResponseBody.Error.Type.
+type DeleteWebhookTrigger400JSONResponseBodyErrorType string
+
+// DeleteWebhookTrigger401JSONResponseBodyErrorType defines model for DeleteWebhookTrigger401JSONResponseBody.Error.Type.
+type DeleteWebhookTrigger401JSONResponseBodyErrorType string
+
+// DeleteWebhookTrigger403JSONResponseBodyErrorType defines model for DeleteWebhookTrigger403JSONResponseBody.Error.Type.
+type DeleteWebhookTrigger403JSONResponseBodyErrorType string
+
+// DeleteWebhookTrigger404JSONResponseBodyErrorType defines model for DeleteWebhookTrigger404JSONResponseBody.Error.Type.
+type DeleteWebhookTrigger404JSONResponseBodyErrorType string
+
+// DeleteWebhookTrigger409JSONResponseBodyErrorType defines model for DeleteWebhookTrigger409JSONResponseBody.Error.Type.
+type DeleteWebhookTrigger409JSONResponseBodyErrorType string
+
+// DeleteWebhookTrigger500JSONResponseBodyErrorType defines model for DeleteWebhookTrigger500JSONResponseBody.Error.Type.
+type DeleteWebhookTrigger500JSONResponseBodyErrorType string
+
+// GetWebhookTrigger200JSONResponseBodySignatureScheme defines model for GetWebhookTrigger200JSONResponseBody.SignatureScheme.
+type GetWebhookTrigger200JSONResponseBodySignatureScheme string
+
+// GetWebhookTrigger400JSONResponseBodyErrorType defines model for GetWebhookTrigger400JSONResponseBody.Error.Type.
+type GetWebhookTrigger400JSONResponseBodyErrorType string
+
+// GetWebhookTrigger401JSONResponseBodyErrorType defines model for GetWebhookTrigger401JSONResponseBody.Error.Type.
+type GetWebhookTrigger401JSONResponseBodyErrorType string
+
+// GetWebhookTrigger403JSONResponseBodyErrorType defines model for GetWebhookTrigger403JSONResponseBody.Error.Type.
+type GetWebhookTrigger403JSONResponseBodyErrorType string
+
+// GetWebhookTrigger404JSONResponseBodyErrorType defines model for GetWebhookTrigger404JSONResponseBody.Error.Type.
+type GetWebhookTrigger404JSONResponseBodyErrorType string
+
+// GetWebhookTrigger409JSONResponseBodyErrorType defines model for GetWebhookTrigger409JSONResponseBody.Error.Type.
+type GetWebhookTrigger409JSONResponseBodyErrorType string
+
+// GetWebhookTrigger500JSONResponseBodyErrorType defines model for GetWebhookTrigger500JSONResponseBody.Error.Type.
+type GetWebhookTrigger500JSONResponseBodyErrorType string
+
+// UpdateWebhookTriggerJSONBody defines body for UpdateWebhookTrigger for application/json ContentType.
+type UpdateWebhookTriggerJSONBody struct {
+	AgentId *openapi_types.UUID `json:"agentId,omitempty"`
+
+	// CooldownSeconds After a run starts, deliveries of the same group are recorded and ignored for this many seconds. Null: no cooldown.
+	CooldownSeconds *int `json:"cooldownSeconds,omitempty"`
+
+	// DedupWindowSeconds For senders without a delivery id: a delivery whose field values equal one accepted within this many seconds is ignored. Null: no such check.
+	DedupWindowSeconds *int  `json:"dedupWindowSeconds,omitempty"`
+	Enabled            *bool `json:"enabled,omitempty"`
+
+	// Fields Values copied from each payload into the run's message: field name -> JSON Pointer. Only these values reach the agent, never the whole payload. A value must be a string, number or boolean of at most 500 characters.
+	Fields *map[string]string `json:"fields,omitempty"`
+
+	// Filters Deliveries to act on: JSON Pointer -> allowed values. A delivery starts a run only when every pointer holds one of its values (numbers and booleans compare as text); others are answered 200 and ignored.
+	Filters *map[string][]string `json:"filters,omitempty"`
+
+	// GroupFields Field names whose values make a cooldown group, such as an agent id. Empty: one group for the whole trigger.
+	GroupFields *[]string `json:"groupFields,omitempty"`
+
+	// Hmac The HMAC-SHA256 headers. Required when the scheme becomes `hmac_sha256`; cleared when it becomes `standard_webhooks`.
+	Hmac *struct {
+		// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+		DeliveryIdHeader *string `json:"deliveryIdHeader,omitempty"`
+
+		// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+		SignatureHeader string `json:"signatureHeader"`
+
+		// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+		SignaturePrefix *string `json:"signaturePrefix,omitempty"`
+
+		// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+		TimestampHeader *string `json:"timestampHeader,omitempty"`
+	} `json:"hmac,omitempty"`
+
+	// Instructions What the agent is asked to do. Each run's message is these instructions followed by the delivery's field values.
+	Instructions *string `json:"instructions,omitempty"`
+	Name         *string `json:"name,omitempty"`
+
+	// PreviousSecretValidSeconds With a new secret: how long the replaced secret still verifies deliveries, so a sender can be switched over without dropping any. Default 0.
+	PreviousSecretValidSeconds *int `json:"previousSecretValidSeconds,omitempty"`
+
+	// Secret A new signing secret. The old one is discarded, or kept verifying for previousSecretValidSeconds.
+	Secret *string `json:"secret,omitempty"`
+
+	// SignatureScheme Changing the scheme needs a new secret in the same request.
+	SignatureScheme *UpdateWebhookTriggerJSONBodySignatureScheme `json:"signatureScheme,omitempty"`
+}
+
+// UpdateWebhookTriggerJSONBodySignatureScheme defines model for UpdateWebhookTriggerJSONBody.SignatureScheme.
+type UpdateWebhookTriggerJSONBodySignatureScheme string
+
+// UpdateWebhookTrigger200JSONResponseBodySignatureScheme defines model for UpdateWebhookTrigger200JSONResponseBody.SignatureScheme.
+type UpdateWebhookTrigger200JSONResponseBodySignatureScheme string
+
+// UpdateWebhookTrigger400JSONResponseBodyErrorType defines model for UpdateWebhookTrigger400JSONResponseBody.Error.Type.
+type UpdateWebhookTrigger400JSONResponseBodyErrorType string
+
+// UpdateWebhookTrigger401JSONResponseBodyErrorType defines model for UpdateWebhookTrigger401JSONResponseBody.Error.Type.
+type UpdateWebhookTrigger401JSONResponseBodyErrorType string
+
+// UpdateWebhookTrigger403JSONResponseBodyErrorType defines model for UpdateWebhookTrigger403JSONResponseBody.Error.Type.
+type UpdateWebhookTrigger403JSONResponseBodyErrorType string
+
+// UpdateWebhookTrigger404JSONResponseBodyErrorType defines model for UpdateWebhookTrigger404JSONResponseBody.Error.Type.
+type UpdateWebhookTrigger404JSONResponseBodyErrorType string
+
+// UpdateWebhookTrigger409JSONResponseBodyErrorType defines model for UpdateWebhookTrigger409JSONResponseBody.Error.Type.
+type UpdateWebhookTrigger409JSONResponseBodyErrorType string
+
+// UpdateWebhookTrigger500JSONResponseBodyErrorType defines model for UpdateWebhookTrigger500JSONResponseBody.Error.Type.
+type UpdateWebhookTrigger500JSONResponseBodyErrorType string
+
 // CreateWorkloadIdentityProviderJSONBody defines body for CreateWorkloadIdentityProvider for application/json ContentType.
 type CreateWorkloadIdentityProviderJSONBody struct {
 	Issuer string `json:"issuer"`
@@ -63901,6 +64756,12 @@ type AddTeamExternalGroupJSONRequestBody AddTeamExternalGroupJSONBody
 
 // AddTeamMemberJSONRequestBody defines body for AddTeamMember for application/json ContentType.
 type AddTeamMemberJSONRequestBody AddTeamMemberJSONBody
+
+// CreateWebhookTriggerJSONRequestBody defines body for CreateWebhookTrigger for application/json ContentType.
+type CreateWebhookTriggerJSONRequestBody CreateWebhookTriggerJSONBody
+
+// UpdateWebhookTriggerJSONRequestBody defines body for UpdateWebhookTrigger for application/json ContentType.
+type UpdateWebhookTriggerJSONRequestBody UpdateWebhookTriggerJSONBody
 
 // CreateWorkloadIdentityProviderJSONRequestBody defines body for CreateWorkloadIdentityProvider for application/json ContentType.
 type CreateWorkloadIdentityProviderJSONRequestBody CreateWorkloadIdentityProviderJSONBody
@@ -75817,6 +76678,88 @@ type ClientInterface interface {
 	// [`mcpRegistry:read`](/docs/reference/permissions#mcpRegistry:read): Open the MCP registry and use its built-in servers
 	GetToolsWithAssignments(ctx context.Context, params *GetToolsWithAssignmentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CreateWebhookTriggerWithBody performs a POST /api/webhook-triggers (the `CreateWebhookTrigger` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Create a webhook trigger: a URL another app posts signed events to, each starting a run of the agent. The secret is write-only.
+	//
+	// Authentication:
+	//
+	// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+	//
+	// Authorization:
+	//
+	// None (no additional RBAC permission required)
+	CreateWebhookTriggerWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateWebhookTrigger performs a POST /api/webhook-triggers (the `CreateWebhookTrigger` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Create a webhook trigger: a URL another app posts signed events to, each starting a run of the agent. The secret is write-only.
+	//
+	// Authentication:
+	//
+	// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+	//
+	// Authorization:
+	//
+	// None (no additional RBAC permission required)
+	CreateWebhookTrigger(ctx context.Context, body CreateWebhookTriggerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteWebhookTrigger performs a DELETE /api/webhook-triggers/{id} (the `DeleteWebhookTrigger` operationId) request.
+	//
+	// Delete a webhook trigger, its secrets and its delivery history.
+	//
+	// Authentication:
+	//
+	// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+	//
+	// Authorization:
+	//
+	// None (no additional RBAC permission required)
+	DeleteWebhookTrigger(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWebhookTrigger performs a GET /api/webhook-triggers/{id} (the `GetWebhookTrigger` operationId) request.
+	//
+	// Get a webhook trigger.
+	//
+	// Authentication:
+	//
+	// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+	//
+	// Authorization:
+	//
+	// None (no additional RBAC permission required)
+	GetWebhookTrigger(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateWebhookTriggerWithBody performs a PATCH /api/webhook-triggers/{id} (the `UpdateWebhookTrigger` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Update a webhook trigger. A new secret replaces the old one, which can keep verifying for a while (previousSecretValidSeconds) so the sender can switch over.
+	//
+	// Authentication:
+	//
+	// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+	//
+	// Authorization:
+	//
+	// None (no additional RBAC permission required)
+	UpdateWebhookTriggerWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateWebhookTrigger performs a PATCH /api/webhook-triggers/{id} (the `UpdateWebhookTrigger` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Update a webhook trigger. A new secret replaces the old one, which can keep verifying for a while (previousSecretValidSeconds) so the sender can switch over.
+	//
+	// Authentication:
+	//
+	// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+	//
+	// Authorization:
+	//
+	// None (no additional RBAC permission required)
+	UpdateWebhookTrigger(ctx context.Context, id openapi_types.UUID, body UpdateWebhookTriggerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CreateWorkloadIdentityProviderWithBody performs a POST /api/workload-identity-providers (the `CreateWorkloadIdentityProvider` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -84425,6 +85368,148 @@ func (c *Client) RemoveTeamMember(ctx context.Context, id string, userId string,
 // [`mcpRegistry:read`](/docs/reference/permissions#mcpRegistry:read): Open the MCP registry and use its built-in servers
 func (c *Client) GetToolsWithAssignments(ctx context.Context, params *GetToolsWithAssignmentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetToolsWithAssignmentsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateWebhookTriggerWithBody performs a POST /api/webhook-triggers (the `CreateWebhookTrigger` operationId) request,
+// with any type of body and a specified content type.
+//
+// Create a webhook trigger: a URL another app posts signed events to, each starting a run of the agent. The secret is write-only.
+//
+// Authentication:
+//
+// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+//
+// Authorization:
+//
+// None (no additional RBAC permission required)
+func (c *Client) CreateWebhookTriggerWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateWebhookTriggerRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateWebhookTrigger performs a POST /api/webhook-triggers (the `CreateWebhookTrigger` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Create a webhook trigger: a URL another app posts signed events to, each starting a run of the agent. The secret is write-only.
+//
+// Authentication:
+//
+// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+//
+// Authorization:
+//
+// None (no additional RBAC permission required)
+func (c *Client) CreateWebhookTrigger(ctx context.Context, body CreateWebhookTriggerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateWebhookTriggerRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteWebhookTrigger performs a DELETE /api/webhook-triggers/{id} (the `DeleteWebhookTrigger` operationId) request.
+//
+// Delete a webhook trigger, its secrets and its delivery history.
+//
+// Authentication:
+//
+// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+//
+// Authorization:
+//
+// None (no additional RBAC permission required)
+func (c *Client) DeleteWebhookTrigger(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteWebhookTriggerRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWebhookTrigger performs a GET /api/webhook-triggers/{id} (the `GetWebhookTrigger` operationId) request.
+//
+// Get a webhook trigger.
+//
+// Authentication:
+//
+// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+//
+// Authorization:
+//
+// None (no additional RBAC permission required)
+func (c *Client) GetWebhookTrigger(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWebhookTriggerRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateWebhookTriggerWithBody performs a PATCH /api/webhook-triggers/{id} (the `UpdateWebhookTrigger` operationId) request,
+// with any type of body and a specified content type.
+//
+// Update a webhook trigger. A new secret replaces the old one, which can keep verifying for a while (previousSecretValidSeconds) so the sender can switch over.
+//
+// Authentication:
+//
+// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+//
+// Authorization:
+//
+// None (no additional RBAC permission required)
+func (c *Client) UpdateWebhookTriggerWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWebhookTriggerRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateWebhookTrigger performs a PATCH /api/webhook-triggers/{id} (the `UpdateWebhookTrigger` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Update a webhook trigger. A new secret replaces the old one, which can keep verifying for a while (previousSecretValidSeconds) so the sender can switch over.
+//
+// Authentication:
+//
+// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+//
+// Authorization:
+//
+// None (no additional RBAC permission required)
+func (c *Client) UpdateWebhookTrigger(ctx context.Context, id openapi_types.UUID, body UpdateWebhookTriggerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWebhookTriggerRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -96485,6 +97570,161 @@ func NewGetToolsWithAssignmentsRequest(server string, params *GetToolsWithAssign
 	return req, nil
 }
 
+// NewCreateWebhookTriggerRequest calls the generic CreateWebhookTrigger builder with application/json body
+func NewCreateWebhookTriggerRequest(server string, body CreateWebhookTriggerJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateWebhookTriggerRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateWebhookTriggerRequestWithBody constructs an http.Request for the CreateWebhookTrigger method, with any body, and a specified content type
+func NewCreateWebhookTriggerRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/webhook-triggers"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteWebhookTriggerRequest constructs an http.Request for the DeleteWebhookTrigger method
+func NewDeleteWebhookTriggerRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/webhook-triggers/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWebhookTriggerRequest constructs an http.Request for the GetWebhookTrigger method
+func NewGetWebhookTriggerRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/webhook-triggers/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateWebhookTriggerRequest calls the generic UpdateWebhookTrigger builder with application/json body
+func NewUpdateWebhookTriggerRequest(server string, id openapi_types.UUID, body UpdateWebhookTriggerJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateWebhookTriggerRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewUpdateWebhookTriggerRequestWithBody constructs an http.Request for the UpdateWebhookTrigger method, with any body, and a specified content type
+func NewUpdateWebhookTriggerRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/webhook-triggers/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewCreateWorkloadIdentityProviderRequest calls the generic CreateWorkloadIdentityProvider builder with application/json body
 func NewCreateWorkloadIdentityProviderRequest(server string, body CreateWorkloadIdentityProviderJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -102098,6 +103338,96 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	GetToolsWithAssignmentsWithResponse(ctx context.Context, params *GetToolsWithAssignmentsParams, reqEditors ...RequestEditorFn) (*GetToolsWithAssignmentsResponse, error)
+
+	// CreateWebhookTriggerWithBodyWithResponse performs a POST /api/webhook-triggers (the `CreateWebhookTrigger` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Create a webhook trigger: a URL another app posts signed events to, each starting a run of the agent. The secret is write-only.
+	//
+	// Authentication:
+	//
+	// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+	//
+	// Authorization:
+	//
+	// None (no additional RBAC permission required)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	CreateWebhookTriggerWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateWebhookTriggerResponse, error)
+
+	// CreateWebhookTriggerWithResponse performs a POST /api/webhook-triggers (the `CreateWebhookTrigger` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Create a webhook trigger: a URL another app posts signed events to, each starting a run of the agent. The secret is write-only.
+	//
+	// Authentication:
+	//
+	// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+	//
+	// Authorization:
+	//
+	// None (no additional RBAC permission required)
+	CreateWebhookTriggerWithResponse(ctx context.Context, body CreateWebhookTriggerJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateWebhookTriggerResponse, error)
+
+	// DeleteWebhookTriggerWithResponse performs a DELETE /api/webhook-triggers/{id} (the `DeleteWebhookTrigger` operationId) request.
+	//
+	// Delete a webhook trigger, its secrets and its delivery history.
+	//
+	// Authentication:
+	//
+	// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+	//
+	// Authorization:
+	//
+	// None (no additional RBAC permission required)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	DeleteWebhookTriggerWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteWebhookTriggerResponse, error)
+
+	// GetWebhookTriggerWithResponse performs a GET /api/webhook-triggers/{id} (the `GetWebhookTrigger` operationId) request.
+	//
+	// Get a webhook trigger.
+	//
+	// Authentication:
+	//
+	// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+	//
+	// Authorization:
+	//
+	// None (no additional RBAC permission required)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetWebhookTriggerWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetWebhookTriggerResponse, error)
+
+	// UpdateWebhookTriggerWithBodyWithResponse performs a PATCH /api/webhook-triggers/{id} (the `UpdateWebhookTrigger` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Update a webhook trigger. A new secret replaces the old one, which can keep verifying for a while (previousSecretValidSeconds) so the sender can switch over.
+	//
+	// Authentication:
+	//
+	// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+	//
+	// Authorization:
+	//
+	// None (no additional RBAC permission required)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UpdateWebhookTriggerWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWebhookTriggerResponse, error)
+
+	// UpdateWebhookTriggerWithResponse performs a PATCH /api/webhook-triggers/{id} (the `UpdateWebhookTrigger` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Update a webhook trigger. A new secret replaces the old one, which can keep verifying for a while (previousSecretValidSeconds) so the sender can switch over.
+	//
+	// Authentication:
+	//
+	// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+	//
+	// Authorization:
+	//
+	// None (no additional RBAC permission required)
+	UpdateWebhookTriggerWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateWebhookTriggerJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWebhookTriggerResponse, error)
 
 	// CreateWorkloadIdentityProviderWithBodyWithResponse performs a POST /api/workload-identity-providers (the `CreateWorkloadIdentityProvider` operationId) request,
 	// with any type of body and a specified content type.
@@ -114401,11 +115731,17 @@ type ListSlackAgentBotsResponse struct {
 				Id   string  `json:"id"`
 				Name *string `json:"name"`
 			} `json:"createdBy"`
-			CreatedByArchestra bool     `json:"createdByArchestra"`
-			Enabled            bool     `json:"enabled"`
-			Handle             *string  `json:"handle"`
-			IdentitySyncError  *string  `json:"identitySyncError"`
-			Installed          bool     `json:"installed"`
+			CreatedByArchestra bool    `json:"createdByArchestra"`
+			Enabled            bool    `json:"enabled"`
+			Handle             *string `json:"handle"`
+			IdentitySyncError  *string `json:"identitySyncError"`
+			Installed          bool    `json:"installed"`
+			Labels             []struct {
+				Key     string              `json:"key"`
+				KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+				Value   string              `json:"value"`
+				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+			} `json:"labels"`
 			MissingScopes      []string `json:"missingScopes"`
 			NeedsAppLevelToken bool     `json:"needsAppLevelToken"`
 			ReinstallUrl       *string  `json:"reinstallUrl"`
@@ -114496,11 +115832,17 @@ func (r ListSlackAgentBotsResponse) GetJSON200() *struct {
 			Id   string  `json:"id"`
 			Name *string `json:"name"`
 		} `json:"createdBy"`
-		CreatedByArchestra bool     `json:"createdByArchestra"`
-		Enabled            bool     `json:"enabled"`
-		Handle             *string  `json:"handle"`
-		IdentitySyncError  *string  `json:"identitySyncError"`
-		Installed          bool     `json:"installed"`
+		CreatedByArchestra bool    `json:"createdByArchestra"`
+		Enabled            bool    `json:"enabled"`
+		Handle             *string `json:"handle"`
+		IdentitySyncError  *string `json:"identitySyncError"`
+		Installed          bool    `json:"installed"`
+		Labels             []struct {
+			Key     string              `json:"key"`
+			KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+			Value   string              `json:"value"`
+			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+		} `json:"labels"`
 		MissingScopes      []string `json:"missingScopes"`
 		NeedsAppLevelToken bool     `json:"needsAppLevelToken"`
 		ReinstallUrl       *string  `json:"reinstallUrl"`
@@ -116063,9 +117405,15 @@ type ListRuntimeCredentialsResponse struct {
 		InstallationId         *string                                       `json:"installationId"`
 		Key                    string                                        `json:"key"`
 		Kind                   ListRuntimeCredentials200JSONResponseBodyKind `json:"kind"`
-		Name                   string                                        `json:"name"`
-		OrganizationConfigured bool                                          `json:"organizationConfigured"`
-		PersonalConfigured     bool                                          `json:"personalConfigured"`
+		Labels                 []struct {
+			Key     string              `json:"key"`
+			KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+			Value   string              `json:"value"`
+			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+		} `json:"labels"`
+		Name                   string `json:"name"`
+		OrganizationConfigured bool   `json:"organizationConfigured"`
+		PersonalConfigured     bool   `json:"personalConfigured"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *struct {
@@ -116134,9 +117482,15 @@ func (r ListRuntimeCredentialsResponse) GetJSON200() *[]struct {
 	InstallationId         *string                                       `json:"installationId"`
 	Key                    string                                        `json:"key"`
 	Kind                   ListRuntimeCredentials200JSONResponseBodyKind `json:"kind"`
-	Name                   string                                        `json:"name"`
-	OrganizationConfigured bool                                          `json:"organizationConfigured"`
-	PersonalConfigured     bool                                          `json:"personalConfigured"`
+	Labels                 []struct {
+		Key     string              `json:"key"`
+		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+		Value   string              `json:"value"`
+		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+	} `json:"labels"`
+	Name                   string `json:"name"`
+	OrganizationConfigured bool   `json:"organizationConfigured"`
+	PersonalConfigured     bool   `json:"personalConfigured"`
 } {
 	return r.JSON200
 }
@@ -116258,9 +117612,15 @@ type CreateRuntimeCredentialResponse struct {
 		InstallationId            *string                                        `json:"installationId"`
 		Key                       string                                         `json:"key"`
 		Kind                      CreateRuntimeCredential200JSONResponseBodyKind `json:"kind"`
-		Name                      string                                         `json:"name"`
-		OrganizationId            string                                         `json:"organizationId"`
-		UpdatedAt                 time.Time                                      `json:"updatedAt"`
+		Labels                    []struct {
+			Key     string              `json:"key"`
+			KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+			Value   string              `json:"value"`
+			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+		} `json:"labels"`
+		Name           string    `json:"name"`
+		OrganizationId string    `json:"organizationId"`
+		UpdatedAt      time.Time `json:"updatedAt"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *struct {
@@ -116331,9 +117691,15 @@ func (r CreateRuntimeCredentialResponse) GetJSON200() *struct {
 	InstallationId            *string                                        `json:"installationId"`
 	Key                       string                                         `json:"key"`
 	Kind                      CreateRuntimeCredential200JSONResponseBodyKind `json:"kind"`
-	Name                      string                                         `json:"name"`
-	OrganizationId            string                                         `json:"organizationId"`
-	UpdatedAt                 time.Time                                      `json:"updatedAt"`
+	Labels                    []struct {
+		Key     string              `json:"key"`
+		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+		Value   string              `json:"value"`
+		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+	} `json:"labels"`
+	Name           string    `json:"name"`
+	OrganizationId string    `json:"organizationId"`
+	UpdatedAt      time.Time `json:"updatedAt"`
 } {
 	return r.JSON200
 }
@@ -116616,9 +117982,15 @@ type UpdateRuntimeCredentialResponse struct {
 		InstallationId            *string                                        `json:"installationId"`
 		Key                       string                                         `json:"key"`
 		Kind                      UpdateRuntimeCredential200JSONResponseBodyKind `json:"kind"`
-		Name                      string                                         `json:"name"`
-		OrganizationId            string                                         `json:"organizationId"`
-		UpdatedAt                 time.Time                                      `json:"updatedAt"`
+		Labels                    []struct {
+			Key     string              `json:"key"`
+			KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+			Value   string              `json:"value"`
+			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+		} `json:"labels"`
+		Name           string    `json:"name"`
+		OrganizationId string    `json:"organizationId"`
+		UpdatedAt      time.Time `json:"updatedAt"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *struct {
@@ -116689,9 +118061,15 @@ func (r UpdateRuntimeCredentialResponse) GetJSON200() *struct {
 	InstallationId            *string                                        `json:"installationId"`
 	Key                       string                                         `json:"key"`
 	Kind                      UpdateRuntimeCredential200JSONResponseBodyKind `json:"kind"`
-	Name                      string                                         `json:"name"`
-	OrganizationId            string                                         `json:"organizationId"`
-	UpdatedAt                 time.Time                                      `json:"updatedAt"`
+	Labels                    []struct {
+		Key     string              `json:"key"`
+		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+		Value   string              `json:"value"`
+		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+	} `json:"labels"`
+	Name           string    `json:"name"`
+	OrganizationId string    `json:"organizationId"`
+	UpdatedAt      time.Time `json:"updatedAt"`
 } {
 	return r.JSON200
 }
@@ -136037,8 +137415,13 @@ type GetOpenappaBatteriesResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]struct {
-		Annotators  []string `json:"annotators"`
-		ContentHash *string  `json:"contentHash"`
+		Annotators      []string `json:"annotators"`
+		ContentHash     *string  `json:"contentHash"`
+		CredentialNotes []struct {
+			Description *string `json:"description"`
+			Label       string  `json:"label"`
+			Variable    string  `json:"variable"`
+		} `json:"credentialNotes"`
 		Credentials []string `json:"credentials"`
 		Description string   `json:"description"`
 		Helpers     []string `json:"helpers"`
@@ -136056,11 +137439,14 @@ type GetOpenappaBatteriesResponse struct {
 			Target             GetOpenappaBatteries200JSONResponseBodyInstallsTarget `json:"target"`
 			UpdatedAt          time.Time                                             `json:"updatedAt"`
 		} `json:"installs"`
-		Name       string                                        `json:"name"`
-		Namespaces []string                                      `json:"namespaces"`
-		Scope      GetOpenappaBatteries200JSONResponseBodyScope  `json:"scope"`
-		Setup      *string                                       `json:"setup"`
-		Source     GetOpenappaBatteries200JSONResponseBodySource `json:"source"`
+		Name                 string                                        `json:"name"`
+		Namespaces           []string                                      `json:"namespaces"`
+		OptionalCredentials  []string                                      `json:"optionalCredentials"`
+		PrincipalCredentials []string                                      `json:"principalCredentials"`
+		PrincipalFallbacks   map[string]string                             `json:"principalFallbacks"`
+		Scope                GetOpenappaBatteries200JSONResponseBodyScope  `json:"scope"`
+		Setup                *string                                       `json:"setup"`
+		Source               GetOpenappaBatteries200JSONResponseBodySource `json:"source"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *struct {
@@ -136115,8 +137501,13 @@ type GetOpenappaBatteriesResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetOpenappaBatteriesResponse) GetJSON200() *[]struct {
-	Annotators  []string `json:"annotators"`
-	ContentHash *string  `json:"contentHash"`
+	Annotators      []string `json:"annotators"`
+	ContentHash     *string  `json:"contentHash"`
+	CredentialNotes []struct {
+		Description *string `json:"description"`
+		Label       string  `json:"label"`
+		Variable    string  `json:"variable"`
+	} `json:"credentialNotes"`
 	Credentials []string `json:"credentials"`
 	Description string   `json:"description"`
 	Helpers     []string `json:"helpers"`
@@ -136134,11 +137525,14 @@ func (r GetOpenappaBatteriesResponse) GetJSON200() *[]struct {
 		Target             GetOpenappaBatteries200JSONResponseBodyInstallsTarget `json:"target"`
 		UpdatedAt          time.Time                                             `json:"updatedAt"`
 	} `json:"installs"`
-	Name       string                                        `json:"name"`
-	Namespaces []string                                      `json:"namespaces"`
-	Scope      GetOpenappaBatteries200JSONResponseBodyScope  `json:"scope"`
-	Setup      *string                                       `json:"setup"`
-	Source     GetOpenappaBatteries200JSONResponseBodySource `json:"source"`
+	Name                 string                                        `json:"name"`
+	Namespaces           []string                                      `json:"namespaces"`
+	OptionalCredentials  []string                                      `json:"optionalCredentials"`
+	PrincipalCredentials []string                                      `json:"principalCredentials"`
+	PrincipalFallbacks   map[string]string                             `json:"principalFallbacks"`
+	Scope                GetOpenappaBatteries200JSONResponseBodyScope  `json:"scope"`
+	Setup                *string                                       `json:"setup"`
+	Source               GetOpenappaBatteries200JSONResponseBodySource `json:"source"`
 } {
 	return r.JSON200
 }
@@ -136244,20 +137638,28 @@ type CreateOpenappaBatteryInstallResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		Composed    bool `json:"composed"`
+		Composed        bool `json:"composed"`
+		CredentialNotes []struct {
+			Description *string `json:"description"`
+			Label       string  `json:"label"`
+			Variable    string  `json:"variable"`
+		} `json:"credentialNotes"`
 		Credentials []struct {
 			Key      *string                                                          `json:"key"`
+			Optional bool                                                             `json:"optional"`
 			Readers  []string                                                         `json:"readers"`
 			Source   CreateOpenappaBatteryInstall200JSONResponseBodyCredentialsSource `json:"source"`
 			Variable string                                                           `json:"variable"`
 		} `json:"credentials"`
-		Entry       string                                               `json:"entry"`
-		Helpers     []string                                             `json:"helpers"`
-		Line        float32                                              `json:"line"`
-		Name        string                                               `json:"name"`
-		PackageHash *string                                              `json:"packageHash"`
-		Scope       CreateOpenappaBatteryInstall200JSONResponseBodyScope `json:"scope"`
-		Servers     []struct {
+		Entry                string                                               `json:"entry"`
+		Helpers              []string                                             `json:"helpers"`
+		Line                 float32                                              `json:"line"`
+		Name                 string                                               `json:"name"`
+		PackageHash          *string                                              `json:"packageHash"`
+		PrincipalCredentials []string                                             `json:"principalCredentials"`
+		PrincipalFallbacks   map[string]string                                    `json:"principalFallbacks"`
+		Scope                CreateOpenappaBatteryInstall200JSONResponseBodyScope `json:"scope"`
+		Servers              []struct {
 			CatalogId *string `json:"catalogId"`
 			Target    string  `json:"target"`
 		} `json:"servers"`
@@ -136317,20 +137719,28 @@ type CreateOpenappaBatteryInstallResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r CreateOpenappaBatteryInstallResponse) GetJSON200() *struct {
-	Composed    bool `json:"composed"`
+	Composed        bool `json:"composed"`
+	CredentialNotes []struct {
+		Description *string `json:"description"`
+		Label       string  `json:"label"`
+		Variable    string  `json:"variable"`
+	} `json:"credentialNotes"`
 	Credentials []struct {
 		Key      *string                                                          `json:"key"`
+		Optional bool                                                             `json:"optional"`
 		Readers  []string                                                         `json:"readers"`
 		Source   CreateOpenappaBatteryInstall200JSONResponseBodyCredentialsSource `json:"source"`
 		Variable string                                                           `json:"variable"`
 	} `json:"credentials"`
-	Entry       string                                               `json:"entry"`
-	Helpers     []string                                             `json:"helpers"`
-	Line        float32                                              `json:"line"`
-	Name        string                                               `json:"name"`
-	PackageHash *string                                              `json:"packageHash"`
-	Scope       CreateOpenappaBatteryInstall200JSONResponseBodyScope `json:"scope"`
-	Servers     []struct {
+	Entry                string                                               `json:"entry"`
+	Helpers              []string                                             `json:"helpers"`
+	Line                 float32                                              `json:"line"`
+	Name                 string                                               `json:"name"`
+	PackageHash          *string                                              `json:"packageHash"`
+	PrincipalCredentials []string                                             `json:"principalCredentials"`
+	PrincipalFallbacks   map[string]string                                    `json:"principalFallbacks"`
+	Scope                CreateOpenappaBatteryInstall200JSONResponseBodyScope `json:"scope"`
+	Servers              []struct {
 		CatalogId *string `json:"catalogId"`
 		Target    string  `json:"target"`
 	} `json:"servers"`
@@ -136785,20 +138195,28 @@ type UpdateOpenappaBatteryInstallResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		Composed    bool `json:"composed"`
+		Composed        bool `json:"composed"`
+		CredentialNotes []struct {
+			Description *string `json:"description"`
+			Label       string  `json:"label"`
+			Variable    string  `json:"variable"`
+		} `json:"credentialNotes"`
 		Credentials []struct {
 			Key      *string                                                          `json:"key"`
+			Optional bool                                                             `json:"optional"`
 			Readers  []string                                                         `json:"readers"`
 			Source   UpdateOpenappaBatteryInstall200JSONResponseBodyCredentialsSource `json:"source"`
 			Variable string                                                           `json:"variable"`
 		} `json:"credentials"`
-		Entry       string                                               `json:"entry"`
-		Helpers     []string                                             `json:"helpers"`
-		Line        float32                                              `json:"line"`
-		Name        string                                               `json:"name"`
-		PackageHash *string                                              `json:"packageHash"`
-		Scope       UpdateOpenappaBatteryInstall200JSONResponseBodyScope `json:"scope"`
-		Servers     []struct {
+		Entry                string                                               `json:"entry"`
+		Helpers              []string                                             `json:"helpers"`
+		Line                 float32                                              `json:"line"`
+		Name                 string                                               `json:"name"`
+		PackageHash          *string                                              `json:"packageHash"`
+		PrincipalCredentials []string                                             `json:"principalCredentials"`
+		PrincipalFallbacks   map[string]string                                    `json:"principalFallbacks"`
+		Scope                UpdateOpenappaBatteryInstall200JSONResponseBodyScope `json:"scope"`
+		Servers              []struct {
 			CatalogId *string `json:"catalogId"`
 			Target    string  `json:"target"`
 		} `json:"servers"`
@@ -136858,20 +138276,28 @@ type UpdateOpenappaBatteryInstallResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateOpenappaBatteryInstallResponse) GetJSON200() *struct {
-	Composed    bool `json:"composed"`
+	Composed        bool `json:"composed"`
+	CredentialNotes []struct {
+		Description *string `json:"description"`
+		Label       string  `json:"label"`
+		Variable    string  `json:"variable"`
+	} `json:"credentialNotes"`
 	Credentials []struct {
 		Key      *string                                                          `json:"key"`
+		Optional bool                                                             `json:"optional"`
 		Readers  []string                                                         `json:"readers"`
 		Source   UpdateOpenappaBatteryInstall200JSONResponseBodyCredentialsSource `json:"source"`
 		Variable string                                                           `json:"variable"`
 	} `json:"credentials"`
-	Entry       string                                               `json:"entry"`
-	Helpers     []string                                             `json:"helpers"`
-	Line        float32                                              `json:"line"`
-	Name        string                                               `json:"name"`
-	PackageHash *string                                              `json:"packageHash"`
-	Scope       UpdateOpenappaBatteryInstall200JSONResponseBodyScope `json:"scope"`
-	Servers     []struct {
+	Entry                string                                               `json:"entry"`
+	Helpers              []string                                             `json:"helpers"`
+	Line                 float32                                              `json:"line"`
+	Name                 string                                               `json:"name"`
+	PackageHash          *string                                              `json:"packageHash"`
+	PrincipalCredentials []string                                             `json:"principalCredentials"`
+	PrincipalFallbacks   map[string]string                                    `json:"principalFallbacks"`
+	Scope                UpdateOpenappaBatteryInstall200JSONResponseBodyScope `json:"scope"`
+	Servers              []struct {
 		CatalogId *string `json:"catalogId"`
 		Target    string  `json:"target"`
 	} `json:"servers"`
@@ -147468,9 +148894,15 @@ type GetRolesResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
 		Data []struct {
-			CreatedAt      time.Time                                              `json:"createdAt"`
-			Description    *string                                                `json:"description"`
-			Id             string                                                 `json:"id"`
+			CreatedAt   time.Time `json:"createdAt"`
+			Description *string   `json:"description"`
+			Id          string    `json:"id"`
+			Labels      []struct {
+				Key     string              `json:"key"`
+				KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+				Value   string              `json:"value"`
+				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+			} `json:"labels"`
 			Name           string                                                 `json:"name"`
 			OrganizationId string                                                 `json:"organizationId"`
 			Permission     map[string][]GetRoles200JSONResponseBodyDataPermission `json:"permission"`
@@ -147541,9 +148973,15 @@ type GetRolesResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetRolesResponse) GetJSON200() *struct {
 	Data []struct {
-		CreatedAt      time.Time                                              `json:"createdAt"`
-		Description    *string                                                `json:"description"`
-		Id             string                                                 `json:"id"`
+		CreatedAt   time.Time `json:"createdAt"`
+		Description *string   `json:"description"`
+		Id          string    `json:"id"`
+		Labels      []struct {
+			Key     string              `json:"key"`
+			KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+			Value   string              `json:"value"`
+			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+		} `json:"labels"`
 		Name           string                                                 `json:"name"`
 		OrganizationId string                                                 `json:"organizationId"`
 		Permission     map[string][]GetRoles200JSONResponseBodyDataPermission `json:"permission"`
@@ -147664,9 +149102,15 @@ type CreateRoleResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		CreatedAt      time.Time                                            `json:"createdAt"`
-		Description    *string                                              `json:"description"`
-		Id             string                                               `json:"id"`
+		CreatedAt   time.Time `json:"createdAt"`
+		Description *string   `json:"description"`
+		Id          string    `json:"id"`
+		Labels      []struct {
+			Key     string              `json:"key"`
+			KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+			Value   string              `json:"value"`
+			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+		} `json:"labels"`
 		Name           string                                               `json:"name"`
 		OrganizationId string                                               `json:"organizationId"`
 		Permission     map[string][]CreateRole200JSONResponseBodyPermission `json:"permission"`
@@ -147727,9 +149171,15 @@ type CreateRoleResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r CreateRoleResponse) GetJSON200() *struct {
-	CreatedAt      time.Time                                            `json:"createdAt"`
-	Description    *string                                              `json:"description"`
-	Id             string                                               `json:"id"`
+	CreatedAt   time.Time `json:"createdAt"`
+	Description *string   `json:"description"`
+	Id          string    `json:"id"`
+	Labels      []struct {
+		Key     string              `json:"key"`
+		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+		Value   string              `json:"value"`
+		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+	} `json:"labels"`
 	Name           string                                               `json:"name"`
 	OrganizationId string                                               `json:"organizationId"`
 	Permission     map[string][]CreateRole200JSONResponseBodyPermission `json:"permission"`
@@ -148002,9 +149452,15 @@ type GetRoleResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		CreatedAt      time.Time                                         `json:"createdAt"`
-		Description    *string                                           `json:"description"`
-		Id             string                                            `json:"id"`
+		CreatedAt   time.Time `json:"createdAt"`
+		Description *string   `json:"description"`
+		Id          string    `json:"id"`
+		Labels      []struct {
+			Key     string              `json:"key"`
+			KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+			Value   string              `json:"value"`
+			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+		} `json:"labels"`
 		Name           string                                            `json:"name"`
 		OrganizationId string                                            `json:"organizationId"`
 		Permission     map[string][]GetRole200JSONResponseBodyPermission `json:"permission"`
@@ -148065,9 +149521,15 @@ type GetRoleResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetRoleResponse) GetJSON200() *struct {
-	CreatedAt      time.Time                                         `json:"createdAt"`
-	Description    *string                                           `json:"description"`
-	Id             string                                            `json:"id"`
+	CreatedAt   time.Time `json:"createdAt"`
+	Description *string   `json:"description"`
+	Id          string    `json:"id"`
+	Labels      []struct {
+		Key     string              `json:"key"`
+		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+		Value   string              `json:"value"`
+		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+	} `json:"labels"`
 	Name           string                                            `json:"name"`
 	OrganizationId string                                            `json:"organizationId"`
 	Permission     map[string][]GetRole200JSONResponseBodyPermission `json:"permission"`
@@ -148179,9 +149641,15 @@ type UpdateRoleResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		CreatedAt      time.Time                                            `json:"createdAt"`
-		Description    *string                                              `json:"description"`
-		Id             string                                               `json:"id"`
+		CreatedAt   time.Time `json:"createdAt"`
+		Description *string   `json:"description"`
+		Id          string    `json:"id"`
+		Labels      []struct {
+			Key     string              `json:"key"`
+			KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+			Value   string              `json:"value"`
+			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+		} `json:"labels"`
 		Name           string                                               `json:"name"`
 		OrganizationId string                                               `json:"organizationId"`
 		Permission     map[string][]UpdateRole200JSONResponseBodyPermission `json:"permission"`
@@ -148242,9 +149710,15 @@ type UpdateRoleResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateRoleResponse) GetJSON200() *struct {
-	CreatedAt      time.Time                                            `json:"createdAt"`
-	Description    *string                                              `json:"description"`
-	Id             string                                               `json:"id"`
+	CreatedAt   time.Time `json:"createdAt"`
+	Description *string   `json:"description"`
+	Id          string    `json:"id"`
+	Labels      []struct {
+		Key     string              `json:"key"`
+		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+		Value   string              `json:"value"`
+		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+	} `json:"labels"`
 	Name           string                                               `json:"name"`
 	OrganizationId string                                               `json:"organizationId"`
 	Permission     map[string][]UpdateRole200JSONResponseBodyPermission `json:"permission"`
@@ -148368,11 +149842,17 @@ type CreateScheduleTriggerResponse struct {
 			Name        *string `json:"name"`
 			UsesRuntime bool    `json:"usesRuntime"`
 		} `json:"agent,omitempty"`
-		AgentId         openapi_types.UUID  `json:"agentId"`
-		CreatedAt       time.Time           `json:"createdAt"`
-		CronExpression  string              `json:"cronExpression"`
-		Enabled         bool                `json:"enabled"`
-		Id              openapi_types.UUID  `json:"id"`
+		AgentId        openapi_types.UUID `json:"agentId"`
+		CreatedAt      time.Time          `json:"createdAt"`
+		CronExpression string             `json:"cronExpression"`
+		Enabled        bool               `json:"enabled"`
+		Id             openapi_types.UUID `json:"id"`
+		Labels         *[]struct {
+			Key     string              `json:"key"`
+			KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+			Value   string              `json:"value"`
+			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+		} `json:"labels,omitempty"`
 		LastExecutedAt  *time.Time          `json:"lastExecutedAt"`
 		MessageTemplate string              `json:"messageTemplate"`
 		Name            string              `json:"name"`
@@ -148445,11 +149925,17 @@ func (r CreateScheduleTriggerResponse) GetJSON200() *struct {
 		Name        *string `json:"name"`
 		UsesRuntime bool    `json:"usesRuntime"`
 	} `json:"agent,omitempty"`
-	AgentId         openapi_types.UUID  `json:"agentId"`
-	CreatedAt       time.Time           `json:"createdAt"`
-	CronExpression  string              `json:"cronExpression"`
-	Enabled         bool                `json:"enabled"`
-	Id              openapi_types.UUID  `json:"id"`
+	AgentId        openapi_types.UUID `json:"agentId"`
+	CreatedAt      time.Time          `json:"createdAt"`
+	CronExpression string             `json:"cronExpression"`
+	Enabled        bool               `json:"enabled"`
+	Id             openapi_types.UUID `json:"id"`
+	Labels         *[]struct {
+		Key     string              `json:"key"`
+		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+		Value   string              `json:"value"`
+		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+	} `json:"labels,omitempty"`
 	LastExecutedAt  *time.Time          `json:"lastExecutedAt"`
 	MessageTemplate string              `json:"messageTemplate"`
 	Name            string              `json:"name"`
@@ -148734,11 +150220,17 @@ type GetScheduleTriggerResponse struct {
 			Name        *string `json:"name"`
 			UsesRuntime bool    `json:"usesRuntime"`
 		} `json:"agent,omitempty"`
-		AgentId         openapi_types.UUID  `json:"agentId"`
-		CreatedAt       time.Time           `json:"createdAt"`
-		CronExpression  string              `json:"cronExpression"`
-		Enabled         bool                `json:"enabled"`
-		Id              openapi_types.UUID  `json:"id"`
+		AgentId        openapi_types.UUID `json:"agentId"`
+		CreatedAt      time.Time          `json:"createdAt"`
+		CronExpression string             `json:"cronExpression"`
+		Enabled        bool               `json:"enabled"`
+		Id             openapi_types.UUID `json:"id"`
+		Labels         *[]struct {
+			Key     string              `json:"key"`
+			KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+			Value   string              `json:"value"`
+			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+		} `json:"labels,omitempty"`
 		LastExecutedAt  *time.Time          `json:"lastExecutedAt"`
 		MessageTemplate string              `json:"messageTemplate"`
 		Name            string              `json:"name"`
@@ -148811,11 +150303,17 @@ func (r GetScheduleTriggerResponse) GetJSON200() *struct {
 		Name        *string `json:"name"`
 		UsesRuntime bool    `json:"usesRuntime"`
 	} `json:"agent,omitempty"`
-	AgentId         openapi_types.UUID  `json:"agentId"`
-	CreatedAt       time.Time           `json:"createdAt"`
-	CronExpression  string              `json:"cronExpression"`
-	Enabled         bool                `json:"enabled"`
-	Id              openapi_types.UUID  `json:"id"`
+	AgentId        openapi_types.UUID `json:"agentId"`
+	CreatedAt      time.Time          `json:"createdAt"`
+	CronExpression string             `json:"cronExpression"`
+	Enabled        bool               `json:"enabled"`
+	Id             openapi_types.UUID `json:"id"`
+	Labels         *[]struct {
+		Key     string              `json:"key"`
+		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+		Value   string              `json:"value"`
+		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+	} `json:"labels,omitempty"`
 	LastExecutedAt  *time.Time          `json:"lastExecutedAt"`
 	MessageTemplate string              `json:"messageTemplate"`
 	Name            string              `json:"name"`
@@ -148939,11 +150437,17 @@ type UpdateScheduleTriggerResponse struct {
 			Name        *string `json:"name"`
 			UsesRuntime bool    `json:"usesRuntime"`
 		} `json:"agent,omitempty"`
-		AgentId         openapi_types.UUID  `json:"agentId"`
-		CreatedAt       time.Time           `json:"createdAt"`
-		CronExpression  string              `json:"cronExpression"`
-		Enabled         bool                `json:"enabled"`
-		Id              openapi_types.UUID  `json:"id"`
+		AgentId        openapi_types.UUID `json:"agentId"`
+		CreatedAt      time.Time          `json:"createdAt"`
+		CronExpression string             `json:"cronExpression"`
+		Enabled        bool               `json:"enabled"`
+		Id             openapi_types.UUID `json:"id"`
+		Labels         *[]struct {
+			Key     string              `json:"key"`
+			KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+			Value   string              `json:"value"`
+			ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+		} `json:"labels,omitempty"`
 		LastExecutedAt  *time.Time          `json:"lastExecutedAt"`
 		MessageTemplate string              `json:"messageTemplate"`
 		Name            string              `json:"name"`
@@ -149016,11 +150520,17 @@ func (r UpdateScheduleTriggerResponse) GetJSON200() *struct {
 		Name        *string `json:"name"`
 		UsesRuntime bool    `json:"usesRuntime"`
 	} `json:"agent,omitempty"`
-	AgentId         openapi_types.UUID  `json:"agentId"`
-	CreatedAt       time.Time           `json:"createdAt"`
-	CronExpression  string              `json:"cronExpression"`
-	Enabled         bool                `json:"enabled"`
-	Id              openapi_types.UUID  `json:"id"`
+	AgentId        openapi_types.UUID `json:"agentId"`
+	CreatedAt      time.Time          `json:"createdAt"`
+	CronExpression string             `json:"cronExpression"`
+	Enabled        bool               `json:"enabled"`
+	Id             openapi_types.UUID `json:"id"`
+	Labels         *[]struct {
+		Key     string              `json:"key"`
+		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+		Value   string              `json:"value"`
+		ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+	} `json:"labels,omitempty"`
 	LastExecutedAt  *time.Time          `json:"lastExecutedAt"`
 	MessageTemplate string              `json:"messageTemplate"`
 	Name            string              `json:"name"`
@@ -151460,12 +152970,15 @@ type GetSiteNotificationResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		Content     string  `json:"content"`
-		CreatedAt   string  `json:"createdAt"`
-		Dismissible bool    `json:"dismissible"`
-		ExpiresAt   *string `json:"expiresAt"`
-		Id          string  `json:"id"`
-		IsActive    bool    `json:"isActive"`
+		Content     string                                     `json:"content"`
+		CreatedAt   string                                     `json:"createdAt"`
+		Dismissible bool                                       `json:"dismissible"`
+		ExpiresAt   *string                                    `json:"expiresAt"`
+		Id          string                                     `json:"id"`
+		IsActive    bool                                       `json:"isActive"`
+		LinkText    *string                                    `json:"linkText"`
+		LinkUrl     *string                                    `json:"linkUrl"`
+		Tone        GetSiteNotification200JSONResponseBodyTone `json:"tone"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *struct {
@@ -151520,12 +153033,15 @@ type GetSiteNotificationResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetSiteNotificationResponse) GetJSON200() *struct {
-	Content     string  `json:"content"`
-	CreatedAt   string  `json:"createdAt"`
-	Dismissible bool    `json:"dismissible"`
-	ExpiresAt   *string `json:"expiresAt"`
-	Id          string  `json:"id"`
-	IsActive    bool    `json:"isActive"`
+	Content     string                                     `json:"content"`
+	CreatedAt   string                                     `json:"createdAt"`
+	Dismissible bool                                       `json:"dismissible"`
+	ExpiresAt   *string                                    `json:"expiresAt"`
+	Id          string                                     `json:"id"`
+	IsActive    bool                                       `json:"isActive"`
+	LinkText    *string                                    `json:"linkText"`
+	LinkUrl     *string                                    `json:"linkUrl"`
+	Tone        GetSiteNotification200JSONResponseBodyTone `json:"tone"`
 } {
 	return r.JSON200
 }
@@ -151631,12 +153147,15 @@ type CreateSiteNotificationResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		Content     string  `json:"content"`
-		CreatedAt   string  `json:"createdAt"`
-		Dismissible bool    `json:"dismissible"`
-		ExpiresAt   *string `json:"expiresAt"`
-		Id          string  `json:"id"`
-		IsActive    bool    `json:"isActive"`
+		Content     string                                        `json:"content"`
+		CreatedAt   string                                        `json:"createdAt"`
+		Dismissible bool                                          `json:"dismissible"`
+		ExpiresAt   *string                                       `json:"expiresAt"`
+		Id          string                                        `json:"id"`
+		IsActive    bool                                          `json:"isActive"`
+		LinkText    *string                                       `json:"linkText"`
+		LinkUrl     *string                                       `json:"linkUrl"`
+		Tone        CreateSiteNotification200JSONResponseBodyTone `json:"tone"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *struct {
@@ -151691,12 +153210,15 @@ type CreateSiteNotificationResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r CreateSiteNotificationResponse) GetJSON200() *struct {
-	Content     string  `json:"content"`
-	CreatedAt   string  `json:"createdAt"`
-	Dismissible bool    `json:"dismissible"`
-	ExpiresAt   *string `json:"expiresAt"`
-	Id          string  `json:"id"`
-	IsActive    bool    `json:"isActive"`
+	Content     string                                        `json:"content"`
+	CreatedAt   string                                        `json:"createdAt"`
+	Dismissible bool                                          `json:"dismissible"`
+	ExpiresAt   *string                                       `json:"expiresAt"`
+	Id          string                                        `json:"id"`
+	IsActive    bool                                          `json:"isActive"`
+	LinkText    *string                                       `json:"linkText"`
+	LinkUrl     *string                                       `json:"linkUrl"`
+	Tone        CreateSiteNotification200JSONResponseBodyTone `json:"tone"`
 } {
 	return r.JSON200
 }
@@ -151802,12 +153324,15 @@ type GetSiteNotificationSettingsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		Content     string  `json:"content"`
-		CreatedAt   string  `json:"createdAt"`
-		Dismissible bool    `json:"dismissible"`
-		ExpiresAt   *string `json:"expiresAt"`
-		Id          string  `json:"id"`
-		IsActive    bool    `json:"isActive"`
+		Content     string                                             `json:"content"`
+		CreatedAt   string                                             `json:"createdAt"`
+		Dismissible bool                                               `json:"dismissible"`
+		ExpiresAt   *string                                            `json:"expiresAt"`
+		Id          string                                             `json:"id"`
+		IsActive    bool                                               `json:"isActive"`
+		LinkText    *string                                            `json:"linkText"`
+		LinkUrl     *string                                            `json:"linkUrl"`
+		Tone        GetSiteNotificationSettings200JSONResponseBodyTone `json:"tone"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *struct {
@@ -151862,12 +153387,15 @@ type GetSiteNotificationSettingsResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetSiteNotificationSettingsResponse) GetJSON200() *struct {
-	Content     string  `json:"content"`
-	CreatedAt   string  `json:"createdAt"`
-	Dismissible bool    `json:"dismissible"`
-	ExpiresAt   *string `json:"expiresAt"`
-	Id          string  `json:"id"`
-	IsActive    bool    `json:"isActive"`
+	Content     string                                             `json:"content"`
+	CreatedAt   string                                             `json:"createdAt"`
+	Dismissible bool                                               `json:"dismissible"`
+	ExpiresAt   *string                                            `json:"expiresAt"`
+	Id          string                                             `json:"id"`
+	IsActive    bool                                               `json:"isActive"`
+	LinkText    *string                                            `json:"linkText"`
+	LinkUrl     *string                                            `json:"linkUrl"`
+	Tone        GetSiteNotificationSettings200JSONResponseBodyTone `json:"tone"`
 } {
 	return r.JSON200
 }
@@ -152130,12 +153658,15 @@ type UpdateSiteNotificationResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		Content     string  `json:"content"`
-		CreatedAt   string  `json:"createdAt"`
-		Dismissible bool    `json:"dismissible"`
-		ExpiresAt   *string `json:"expiresAt"`
-		Id          string  `json:"id"`
-		IsActive    bool    `json:"isActive"`
+		Content     string                                        `json:"content"`
+		CreatedAt   string                                        `json:"createdAt"`
+		Dismissible bool                                          `json:"dismissible"`
+		ExpiresAt   *string                                       `json:"expiresAt"`
+		Id          string                                        `json:"id"`
+		IsActive    bool                                          `json:"isActive"`
+		LinkText    *string                                       `json:"linkText"`
+		LinkUrl     *string                                       `json:"linkUrl"`
+		Tone        UpdateSiteNotification200JSONResponseBodyTone `json:"tone"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *struct {
@@ -152190,12 +153721,15 @@ type UpdateSiteNotificationResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateSiteNotificationResponse) GetJSON200() *struct {
-	Content     string  `json:"content"`
-	CreatedAt   string  `json:"createdAt"`
-	Dismissible bool    `json:"dismissible"`
-	ExpiresAt   *string `json:"expiresAt"`
-	Id          string  `json:"id"`
-	IsActive    bool    `json:"isActive"`
+	Content     string                                        `json:"content"`
+	CreatedAt   string                                        `json:"createdAt"`
+	Dismissible bool                                          `json:"dismissible"`
+	ExpiresAt   *string                                       `json:"expiresAt"`
+	Id          string                                        `json:"id"`
+	IsActive    bool                                          `json:"isActive"`
+	LinkText    *string                                       `json:"linkText"`
+	LinkUrl     *string                                       `json:"linkUrl"`
+	Tone        UpdateSiteNotification200JSONResponseBodyTone `json:"tone"`
 } {
 	return r.JSON200
 }
@@ -157462,6 +158996,908 @@ func (r GetToolsWithAssignmentsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetToolsWithAssignmentsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateWebhookTriggerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		ActorUserId        string             `json:"actorUserId"`
+		AgentId            openapi_types.UUID `json:"agentId"`
+		CooldownSeconds    *int               `json:"cooldownSeconds"`
+		CreatedAt          time.Time          `json:"createdAt"`
+		DedupWindowSeconds *int               `json:"dedupWindowSeconds"`
+		Enabled            bool               `json:"enabled"`
+
+		// Fields Values copied from each payload into the run's message: field name -> JSON Pointer. Only these values reach the agent, never the whole payload. A value must be a string, number or boolean of at most 500 characters.
+		Fields map[string]string `json:"fields"`
+
+		// Filters Deliveries to act on: JSON Pointer -> allowed values. A delivery starts a run only when every pointer holds one of its values (numbers and booleans compare as text); others are answered 200 and ignored.
+		Filters     map[string][]string `json:"filters"`
+		GroupFields []string            `json:"groupFields"`
+
+		// HasPreviousSecret A replaced secret that still verifies until it expires.
+		HasPreviousSecret bool `json:"hasPreviousSecret"`
+		HasSecret         bool `json:"hasSecret"`
+		Hmac              *struct {
+			// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+			DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+			// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+			SignatureHeader string `json:"signatureHeader"`
+
+			// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+			SignaturePrefix *string `json:"signaturePrefix"`
+
+			// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+			TimestampHeader *string `json:"timestampHeader"`
+		} `json:"hmac"`
+		Id                      openapi_types.UUID `json:"id"`
+		Instructions            string             `json:"instructions"`
+		LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
+		Name                    string             `json:"name"`
+		OrganizationId          string             `json:"organizationId"`
+		PreviousSecretExpiresAt *time.Time         `json:"previousSecretExpiresAt"`
+
+		// ServiceAccountId The service account the trigger runs as, if not a person.
+		ServiceAccountId *string                                                `json:"serviceAccountId"`
+		SignatureScheme  CreateWebhookTrigger200JSONResponseBodySignatureScheme `json:"signatureScheme"`
+		UpdatedAt        time.Time                                              `json:"updatedAt"`
+
+		// Url Where the sender posts its deliveries.
+		Url string `json:"url"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         CreateWebhookTrigger400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         CreateWebhookTrigger401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]any                                  `json:"details,omitempty"`
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         CreateWebhookTrigger403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         CreateWebhookTrigger404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         CreateWebhookTrigger409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         CreateWebhookTrigger500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateWebhookTriggerResponse) GetJSON200() *struct {
+	ActorUserId        string             `json:"actorUserId"`
+	AgentId            openapi_types.UUID `json:"agentId"`
+	CooldownSeconds    *int               `json:"cooldownSeconds"`
+	CreatedAt          time.Time          `json:"createdAt"`
+	DedupWindowSeconds *int               `json:"dedupWindowSeconds"`
+	Enabled            bool               `json:"enabled"`
+
+	// Fields Values copied from each payload into the run's message: field name -> JSON Pointer. Only these values reach the agent, never the whole payload. A value must be a string, number or boolean of at most 500 characters.
+	Fields map[string]string `json:"fields"`
+
+	// Filters Deliveries to act on: JSON Pointer -> allowed values. A delivery starts a run only when every pointer holds one of its values (numbers and booleans compare as text); others are answered 200 and ignored.
+	Filters     map[string][]string `json:"filters"`
+	GroupFields []string            `json:"groupFields"`
+
+	// HasPreviousSecret A replaced secret that still verifies until it expires.
+	HasPreviousSecret bool `json:"hasPreviousSecret"`
+	HasSecret         bool `json:"hasSecret"`
+	Hmac              *struct {
+		// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+		DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+		// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+		SignatureHeader string `json:"signatureHeader"`
+
+		// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+		SignaturePrefix *string `json:"signaturePrefix"`
+
+		// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+		TimestampHeader *string `json:"timestampHeader"`
+	} `json:"hmac"`
+	Id                      openapi_types.UUID `json:"id"`
+	Instructions            string             `json:"instructions"`
+	LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
+	Name                    string             `json:"name"`
+	OrganizationId          string             `json:"organizationId"`
+	PreviousSecretExpiresAt *time.Time         `json:"previousSecretExpiresAt"`
+
+	// ServiceAccountId The service account the trigger runs as, if not a person.
+	ServiceAccountId *string                                                `json:"serviceAccountId"`
+	SignatureScheme  CreateWebhookTrigger200JSONResponseBodySignatureScheme `json:"signatureScheme"`
+	UpdatedAt        time.Time                                              `json:"updatedAt"`
+
+	// Url Where the sender posts its deliveries.
+	Url string `json:"url"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateWebhookTriggerResponse) GetJSON400() *struct {
+	Error struct {
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         CreateWebhookTrigger400JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreateWebhookTriggerResponse) GetJSON401() *struct {
+	Error struct {
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         CreateWebhookTrigger401JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateWebhookTriggerResponse) GetJSON403() *struct {
+	Error struct {
+		Details      *map[string]any                                  `json:"details,omitempty"`
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         CreateWebhookTrigger403JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateWebhookTriggerResponse) GetJSON404() *struct {
+	Error struct {
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         CreateWebhookTrigger404JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateWebhookTriggerResponse) GetJSON409() *struct {
+	Error struct {
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         CreateWebhookTrigger409JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateWebhookTriggerResponse) GetJSON500() *struct {
+	Error struct {
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         CreateWebhookTrigger500JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateWebhookTriggerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateWebhookTriggerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateWebhookTriggerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateWebhookTriggerResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteWebhookTriggerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Success bool `json:"success"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         DeleteWebhookTrigger400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         DeleteWebhookTrigger401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]any                                  `json:"details,omitempty"`
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         DeleteWebhookTrigger403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         DeleteWebhookTrigger404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         DeleteWebhookTrigger409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         DeleteWebhookTrigger500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteWebhookTriggerResponse) GetJSON200() *struct {
+	Success bool `json:"success"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteWebhookTriggerResponse) GetJSON400() *struct {
+	Error struct {
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         DeleteWebhookTrigger400JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeleteWebhookTriggerResponse) GetJSON401() *struct {
+	Error struct {
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         DeleteWebhookTrigger401JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteWebhookTriggerResponse) GetJSON403() *struct {
+	Error struct {
+		Details      *map[string]any                                  `json:"details,omitempty"`
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         DeleteWebhookTrigger403JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteWebhookTriggerResponse) GetJSON404() *struct {
+	Error struct {
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         DeleteWebhookTrigger404JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeleteWebhookTriggerResponse) GetJSON409() *struct {
+	Error struct {
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         DeleteWebhookTrigger409JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteWebhookTriggerResponse) GetJSON500() *struct {
+	Error struct {
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         DeleteWebhookTrigger500JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteWebhookTriggerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteWebhookTriggerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteWebhookTriggerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteWebhookTriggerResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWebhookTriggerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		ActorUserId        string             `json:"actorUserId"`
+		AgentId            openapi_types.UUID `json:"agentId"`
+		CooldownSeconds    *int               `json:"cooldownSeconds"`
+		CreatedAt          time.Time          `json:"createdAt"`
+		DedupWindowSeconds *int               `json:"dedupWindowSeconds"`
+		Enabled            bool               `json:"enabled"`
+
+		// Fields Values copied from each payload into the run's message: field name -> JSON Pointer. Only these values reach the agent, never the whole payload. A value must be a string, number or boolean of at most 500 characters.
+		Fields map[string]string `json:"fields"`
+
+		// Filters Deliveries to act on: JSON Pointer -> allowed values. A delivery starts a run only when every pointer holds one of its values (numbers and booleans compare as text); others are answered 200 and ignored.
+		Filters     map[string][]string `json:"filters"`
+		GroupFields []string            `json:"groupFields"`
+
+		// HasPreviousSecret A replaced secret that still verifies until it expires.
+		HasPreviousSecret bool `json:"hasPreviousSecret"`
+		HasSecret         bool `json:"hasSecret"`
+		Hmac              *struct {
+			// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+			DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+			// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+			SignatureHeader string `json:"signatureHeader"`
+
+			// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+			SignaturePrefix *string `json:"signaturePrefix"`
+
+			// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+			TimestampHeader *string `json:"timestampHeader"`
+		} `json:"hmac"`
+		Id                      openapi_types.UUID `json:"id"`
+		Instructions            string             `json:"instructions"`
+		LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
+		Name                    string             `json:"name"`
+		OrganizationId          string             `json:"organizationId"`
+		PreviousSecretExpiresAt *time.Time         `json:"previousSecretExpiresAt"`
+
+		// ServiceAccountId The service account the trigger runs as, if not a person.
+		ServiceAccountId *string                                             `json:"serviceAccountId"`
+		SignatureScheme  GetWebhookTrigger200JSONResponseBodySignatureScheme `json:"signatureScheme"`
+		UpdatedAt        time.Time                                           `json:"updatedAt"`
+
+		// Url Where the sender posts its deliveries.
+		Url string `json:"url"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *struct {
+		Error struct {
+			InternalCode *string                                       `json:"internal_code,omitempty"`
+			Message      string                                        `json:"message"`
+			Type         GetWebhookTrigger400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                                       `json:"internal_code,omitempty"`
+			Message      string                                        `json:"message"`
+			Type         GetWebhookTrigger401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]any                               `json:"details,omitempty"`
+			InternalCode *string                                       `json:"internal_code,omitempty"`
+			Message      string                                        `json:"message"`
+			Type         GetWebhookTrigger403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                                       `json:"internal_code,omitempty"`
+			Message      string                                        `json:"message"`
+			Type         GetWebhookTrigger404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                                       `json:"internal_code,omitempty"`
+			Message      string                                        `json:"message"`
+			Type         GetWebhookTrigger409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                                       `json:"internal_code,omitempty"`
+			Message      string                                        `json:"message"`
+			Type         GetWebhookTrigger500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWebhookTriggerResponse) GetJSON200() *struct {
+	ActorUserId        string             `json:"actorUserId"`
+	AgentId            openapi_types.UUID `json:"agentId"`
+	CooldownSeconds    *int               `json:"cooldownSeconds"`
+	CreatedAt          time.Time          `json:"createdAt"`
+	DedupWindowSeconds *int               `json:"dedupWindowSeconds"`
+	Enabled            bool               `json:"enabled"`
+
+	// Fields Values copied from each payload into the run's message: field name -> JSON Pointer. Only these values reach the agent, never the whole payload. A value must be a string, number or boolean of at most 500 characters.
+	Fields map[string]string `json:"fields"`
+
+	// Filters Deliveries to act on: JSON Pointer -> allowed values. A delivery starts a run only when every pointer holds one of its values (numbers and booleans compare as text); others are answered 200 and ignored.
+	Filters     map[string][]string `json:"filters"`
+	GroupFields []string            `json:"groupFields"`
+
+	// HasPreviousSecret A replaced secret that still verifies until it expires.
+	HasPreviousSecret bool `json:"hasPreviousSecret"`
+	HasSecret         bool `json:"hasSecret"`
+	Hmac              *struct {
+		// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+		DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+		// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+		SignatureHeader string `json:"signatureHeader"`
+
+		// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+		SignaturePrefix *string `json:"signaturePrefix"`
+
+		// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+		TimestampHeader *string `json:"timestampHeader"`
+	} `json:"hmac"`
+	Id                      openapi_types.UUID `json:"id"`
+	Instructions            string             `json:"instructions"`
+	LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
+	Name                    string             `json:"name"`
+	OrganizationId          string             `json:"organizationId"`
+	PreviousSecretExpiresAt *time.Time         `json:"previousSecretExpiresAt"`
+
+	// ServiceAccountId The service account the trigger runs as, if not a person.
+	ServiceAccountId *string                                             `json:"serviceAccountId"`
+	SignatureScheme  GetWebhookTrigger200JSONResponseBodySignatureScheme `json:"signatureScheme"`
+	UpdatedAt        time.Time                                           `json:"updatedAt"`
+
+	// Url Where the sender posts its deliveries.
+	Url string `json:"url"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetWebhookTriggerResponse) GetJSON400() *struct {
+	Error struct {
+		InternalCode *string                                       `json:"internal_code,omitempty"`
+		Message      string                                        `json:"message"`
+		Type         GetWebhookTrigger400JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetWebhookTriggerResponse) GetJSON401() *struct {
+	Error struct {
+		InternalCode *string                                       `json:"internal_code,omitempty"`
+		Message      string                                        `json:"message"`
+		Type         GetWebhookTrigger401JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetWebhookTriggerResponse) GetJSON403() *struct {
+	Error struct {
+		Details      *map[string]any                               `json:"details,omitempty"`
+		InternalCode *string                                       `json:"internal_code,omitempty"`
+		Message      string                                        `json:"message"`
+		Type         GetWebhookTrigger403JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetWebhookTriggerResponse) GetJSON404() *struct {
+	Error struct {
+		InternalCode *string                                       `json:"internal_code,omitempty"`
+		Message      string                                        `json:"message"`
+		Type         GetWebhookTrigger404JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r GetWebhookTriggerResponse) GetJSON409() *struct {
+	Error struct {
+		InternalCode *string                                       `json:"internal_code,omitempty"`
+		Message      string                                        `json:"message"`
+		Type         GetWebhookTrigger409JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetWebhookTriggerResponse) GetJSON500() *struct {
+	Error struct {
+		InternalCode *string                                       `json:"internal_code,omitempty"`
+		Message      string                                        `json:"message"`
+		Type         GetWebhookTrigger500JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWebhookTriggerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWebhookTriggerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWebhookTriggerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWebhookTriggerResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateWebhookTriggerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		ActorUserId        string             `json:"actorUserId"`
+		AgentId            openapi_types.UUID `json:"agentId"`
+		CooldownSeconds    *int               `json:"cooldownSeconds"`
+		CreatedAt          time.Time          `json:"createdAt"`
+		DedupWindowSeconds *int               `json:"dedupWindowSeconds"`
+		Enabled            bool               `json:"enabled"`
+
+		// Fields Values copied from each payload into the run's message: field name -> JSON Pointer. Only these values reach the agent, never the whole payload. A value must be a string, number or boolean of at most 500 characters.
+		Fields map[string]string `json:"fields"`
+
+		// Filters Deliveries to act on: JSON Pointer -> allowed values. A delivery starts a run only when every pointer holds one of its values (numbers and booleans compare as text); others are answered 200 and ignored.
+		Filters     map[string][]string `json:"filters"`
+		GroupFields []string            `json:"groupFields"`
+
+		// HasPreviousSecret A replaced secret that still verifies until it expires.
+		HasPreviousSecret bool `json:"hasPreviousSecret"`
+		HasSecret         bool `json:"hasSecret"`
+		Hmac              *struct {
+			// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+			DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+			// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+			SignatureHeader string `json:"signatureHeader"`
+
+			// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+			SignaturePrefix *string `json:"signaturePrefix"`
+
+			// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+			TimestampHeader *string `json:"timestampHeader"`
+		} `json:"hmac"`
+		Id                      openapi_types.UUID `json:"id"`
+		Instructions            string             `json:"instructions"`
+		LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
+		Name                    string             `json:"name"`
+		OrganizationId          string             `json:"organizationId"`
+		PreviousSecretExpiresAt *time.Time         `json:"previousSecretExpiresAt"`
+
+		// ServiceAccountId The service account the trigger runs as, if not a person.
+		ServiceAccountId *string                                                `json:"serviceAccountId"`
+		SignatureScheme  UpdateWebhookTrigger200JSONResponseBodySignatureScheme `json:"signatureScheme"`
+		UpdatedAt        time.Time                                              `json:"updatedAt"`
+
+		// Url Where the sender posts its deliveries.
+		Url string `json:"url"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         UpdateWebhookTrigger400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         UpdateWebhookTrigger401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]any                                  `json:"details,omitempty"`
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         UpdateWebhookTrigger403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         UpdateWebhookTrigger404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         UpdateWebhookTrigger409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                                          `json:"internal_code,omitempty"`
+			Message      string                                           `json:"message"`
+			Type         UpdateWebhookTrigger500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateWebhookTriggerResponse) GetJSON200() *struct {
+	ActorUserId        string             `json:"actorUserId"`
+	AgentId            openapi_types.UUID `json:"agentId"`
+	CooldownSeconds    *int               `json:"cooldownSeconds"`
+	CreatedAt          time.Time          `json:"createdAt"`
+	DedupWindowSeconds *int               `json:"dedupWindowSeconds"`
+	Enabled            bool               `json:"enabled"`
+
+	// Fields Values copied from each payload into the run's message: field name -> JSON Pointer. Only these values reach the agent, never the whole payload. A value must be a string, number or boolean of at most 500 characters.
+	Fields map[string]string `json:"fields"`
+
+	// Filters Deliveries to act on: JSON Pointer -> allowed values. A delivery starts a run only when every pointer holds one of its values (numbers and booleans compare as text); others are answered 200 and ignored.
+	Filters     map[string][]string `json:"filters"`
+	GroupFields []string            `json:"groupFields"`
+
+	// HasPreviousSecret A replaced secret that still verifies until it expires.
+	HasPreviousSecret bool `json:"hasPreviousSecret"`
+	HasSecret         bool `json:"hasSecret"`
+	Hmac              *struct {
+		// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+		DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+		// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+		SignatureHeader string `json:"signatureHeader"`
+
+		// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+		SignaturePrefix *string `json:"signaturePrefix"`
+
+		// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+		TimestampHeader *string `json:"timestampHeader"`
+	} `json:"hmac"`
+	Id                      openapi_types.UUID `json:"id"`
+	Instructions            string             `json:"instructions"`
+	LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
+	Name                    string             `json:"name"`
+	OrganizationId          string             `json:"organizationId"`
+	PreviousSecretExpiresAt *time.Time         `json:"previousSecretExpiresAt"`
+
+	// ServiceAccountId The service account the trigger runs as, if not a person.
+	ServiceAccountId *string                                                `json:"serviceAccountId"`
+	SignatureScheme  UpdateWebhookTrigger200JSONResponseBodySignatureScheme `json:"signatureScheme"`
+	UpdatedAt        time.Time                                              `json:"updatedAt"`
+
+	// Url Where the sender posts its deliveries.
+	Url string `json:"url"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateWebhookTriggerResponse) GetJSON400() *struct {
+	Error struct {
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         UpdateWebhookTrigger400JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateWebhookTriggerResponse) GetJSON401() *struct {
+	Error struct {
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         UpdateWebhookTrigger401JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateWebhookTriggerResponse) GetJSON403() *struct {
+	Error struct {
+		Details      *map[string]any                                  `json:"details,omitempty"`
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         UpdateWebhookTrigger403JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateWebhookTriggerResponse) GetJSON404() *struct {
+	Error struct {
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         UpdateWebhookTrigger404JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateWebhookTriggerResponse) GetJSON409() *struct {
+	Error struct {
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         UpdateWebhookTrigger409JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateWebhookTriggerResponse) GetJSON500() *struct {
+	Error struct {
+		InternalCode *string                                          `json:"internal_code,omitempty"`
+		Message      string                                           `json:"message"`
+		Type         UpdateWebhookTrigger500JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateWebhookTriggerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateWebhookTriggerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateWebhookTriggerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateWebhookTriggerResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -165783,6 +168219,132 @@ func (c *ClientWithResponses) GetToolsWithAssignmentsWithResponse(ctx context.Co
 	return ParseGetToolsWithAssignmentsResponse(rsp)
 }
 
+// CreateWebhookTriggerWithBodyWithResponse performs a POST /api/webhook-triggers (the `CreateWebhookTrigger` operationId) request,
+// with any type of body and a specified content type.
+//
+// Create a webhook trigger: a URL another app posts signed events to, each starting a run of the agent. The secret is write-only.
+//
+// Authentication:
+//
+// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+//
+// Authorization:
+//
+// None (no additional RBAC permission required)
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreateWebhookTriggerWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateWebhookTriggerResponse, error) {
+	rsp, err := c.CreateWebhookTriggerWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateWebhookTriggerResponse(rsp)
+}
+
+// CreateWebhookTriggerWithResponse performs a POST /api/webhook-triggers (the `CreateWebhookTrigger` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Create a webhook trigger: a URL another app posts signed events to, each starting a run of the agent. The secret is write-only.
+//
+// Authentication:
+//
+// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+//
+// Authorization:
+//
+// None (no additional RBAC permission required)
+func (c *ClientWithResponses) CreateWebhookTriggerWithResponse(ctx context.Context, body CreateWebhookTriggerJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateWebhookTriggerResponse, error) {
+	rsp, err := c.CreateWebhookTrigger(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateWebhookTriggerResponse(rsp)
+}
+
+// DeleteWebhookTriggerWithResponse performs a DELETE /api/webhook-triggers/{id} (the `DeleteWebhookTrigger` operationId) request.
+//
+// Delete a webhook trigger, its secrets and its delivery history.
+//
+// Authentication:
+//
+// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+//
+// Authorization:
+//
+// None (no additional RBAC permission required)
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) DeleteWebhookTriggerWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteWebhookTriggerResponse, error) {
+	rsp, err := c.DeleteWebhookTrigger(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteWebhookTriggerResponse(rsp)
+}
+
+// GetWebhookTriggerWithResponse performs a GET /api/webhook-triggers/{id} (the `GetWebhookTrigger` operationId) request.
+//
+// Get a webhook trigger.
+//
+// Authentication:
+//
+// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+//
+// Authorization:
+//
+// None (no additional RBAC permission required)
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetWebhookTriggerWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetWebhookTriggerResponse, error) {
+	rsp, err := c.GetWebhookTrigger(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWebhookTriggerResponse(rsp)
+}
+
+// UpdateWebhookTriggerWithBodyWithResponse performs a PATCH /api/webhook-triggers/{id} (the `UpdateWebhookTrigger` operationId) request,
+// with any type of body and a specified content type.
+//
+// Update a webhook trigger. A new secret replaces the old one, which can keep verifying for a while (previousSecretValidSeconds) so the sender can switch over.
+//
+// Authentication:
+//
+// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+//
+// Authorization:
+//
+// None (no additional RBAC permission required)
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateWebhookTriggerWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWebhookTriggerResponse, error) {
+	rsp, err := c.UpdateWebhookTriggerWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWebhookTriggerResponse(rsp)
+}
+
+// UpdateWebhookTriggerWithResponse performs a PATCH /api/webhook-triggers/{id} (the `UpdateWebhookTrigger` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Update a webhook trigger. A new secret replaces the old one, which can keep verifying for a while (previousSecretValidSeconds) so the sender can switch over.
+//
+// Authentication:
+//
+// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+//
+// Authorization:
+//
+// None (no additional RBAC permission required)
+func (c *ClientWithResponses) UpdateWebhookTriggerWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateWebhookTriggerJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWebhookTriggerResponse, error) {
+	rsp, err := c.UpdateWebhookTrigger(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWebhookTriggerResponse(rsp)
+}
+
 // CreateWorkloadIdentityProviderWithBodyWithResponse performs a POST /api/workload-identity-providers (the `CreateWorkloadIdentityProvider` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -173544,11 +176106,17 @@ func ParseListSlackAgentBotsResponse(rsp *http.Response) (*ListSlackAgentBotsRes
 					Id   string  `json:"id"`
 					Name *string `json:"name"`
 				} `json:"createdBy"`
-				CreatedByArchestra bool     `json:"createdByArchestra"`
-				Enabled            bool     `json:"enabled"`
-				Handle             *string  `json:"handle"`
-				IdentitySyncError  *string  `json:"identitySyncError"`
-				Installed          bool     `json:"installed"`
+				CreatedByArchestra bool    `json:"createdByArchestra"`
+				Enabled            bool    `json:"enabled"`
+				Handle             *string `json:"handle"`
+				IdentitySyncError  *string `json:"identitySyncError"`
+				Installed          bool    `json:"installed"`
+				Labels             []struct {
+					Key     string              `json:"key"`
+					KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+					Value   string              `json:"value"`
+					ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+				} `json:"labels"`
 				MissingScopes      []string `json:"missingScopes"`
 				NeedsAppLevelToken bool     `json:"needsAppLevelToken"`
 				ReinstallUrl       *string  `json:"reinstallUrl"`
@@ -174615,9 +177183,15 @@ func ParseListRuntimeCredentialsResponse(rsp *http.Response) (*ListRuntimeCreden
 			InstallationId         *string                                       `json:"installationId"`
 			Key                    string                                        `json:"key"`
 			Kind                   ListRuntimeCredentials200JSONResponseBodyKind `json:"kind"`
-			Name                   string                                        `json:"name"`
-			OrganizationConfigured bool                                          `json:"organizationConfigured"`
-			PersonalConfigured     bool                                          `json:"personalConfigured"`
+			Labels                 []struct {
+				Key     string              `json:"key"`
+				KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+				Value   string              `json:"value"`
+				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+			} `json:"labels"`
+			Name                   string `json:"name"`
+			OrganizationConfigured bool   `json:"organizationConfigured"`
+			PersonalConfigured     bool   `json:"personalConfigured"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -174740,9 +177314,15 @@ func ParseCreateRuntimeCredentialResponse(rsp *http.Response) (*CreateRuntimeCre
 			InstallationId            *string                                        `json:"installationId"`
 			Key                       string                                         `json:"key"`
 			Kind                      CreateRuntimeCredential200JSONResponseBodyKind `json:"kind"`
-			Name                      string                                         `json:"name"`
-			OrganizationId            string                                         `json:"organizationId"`
-			UpdatedAt                 time.Time                                      `json:"updatedAt"`
+			Labels                    []struct {
+				Key     string              `json:"key"`
+				KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+				Value   string              `json:"value"`
+				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+			} `json:"labels"`
+			Name           string    `json:"name"`
+			OrganizationId string    `json:"organizationId"`
+			UpdatedAt      time.Time `json:"updatedAt"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -174972,9 +177552,15 @@ func ParseUpdateRuntimeCredentialResponse(rsp *http.Response) (*UpdateRuntimeCre
 			InstallationId            *string                                        `json:"installationId"`
 			Key                       string                                         `json:"key"`
 			Kind                      UpdateRuntimeCredential200JSONResponseBodyKind `json:"kind"`
-			Name                      string                                         `json:"name"`
-			OrganizationId            string                                         `json:"organizationId"`
-			UpdatedAt                 time.Time                                      `json:"updatedAt"`
+			Labels                    []struct {
+				Key     string              `json:"key"`
+				KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+				Value   string              `json:"value"`
+				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+			} `json:"labels"`
+			Name           string    `json:"name"`
+			OrganizationId string    `json:"organizationId"`
+			UpdatedAt      time.Time `json:"updatedAt"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -186979,8 +189565,13 @@ func ParseGetOpenappaBatteriesResponse(rsp *http.Response) (*GetOpenappaBatterie
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest []struct {
-			Annotators  []string `json:"annotators"`
-			ContentHash *string  `json:"contentHash"`
+			Annotators      []string `json:"annotators"`
+			ContentHash     *string  `json:"contentHash"`
+			CredentialNotes []struct {
+				Description *string `json:"description"`
+				Label       string  `json:"label"`
+				Variable    string  `json:"variable"`
+			} `json:"credentialNotes"`
 			Credentials []string `json:"credentials"`
 			Description string   `json:"description"`
 			Helpers     []string `json:"helpers"`
@@ -186998,11 +189589,14 @@ func ParseGetOpenappaBatteriesResponse(rsp *http.Response) (*GetOpenappaBatterie
 				Target             GetOpenappaBatteries200JSONResponseBodyInstallsTarget `json:"target"`
 				UpdatedAt          time.Time                                             `json:"updatedAt"`
 			} `json:"installs"`
-			Name       string                                        `json:"name"`
-			Namespaces []string                                      `json:"namespaces"`
-			Scope      GetOpenappaBatteries200JSONResponseBodyScope  `json:"scope"`
-			Setup      *string                                       `json:"setup"`
-			Source     GetOpenappaBatteries200JSONResponseBodySource `json:"source"`
+			Name                 string                                        `json:"name"`
+			Namespaces           []string                                      `json:"namespaces"`
+			OptionalCredentials  []string                                      `json:"optionalCredentials"`
+			PrincipalCredentials []string                                      `json:"principalCredentials"`
+			PrincipalFallbacks   map[string]string                             `json:"principalFallbacks"`
+			Scope                GetOpenappaBatteries200JSONResponseBodyScope  `json:"scope"`
+			Setup                *string                                       `json:"setup"`
+			Source               GetOpenappaBatteries200JSONResponseBodySource `json:"source"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -187109,20 +189703,28 @@ func ParseCreateOpenappaBatteryInstallResponse(rsp *http.Response) (*CreateOpena
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			Composed    bool `json:"composed"`
+			Composed        bool `json:"composed"`
+			CredentialNotes []struct {
+				Description *string `json:"description"`
+				Label       string  `json:"label"`
+				Variable    string  `json:"variable"`
+			} `json:"credentialNotes"`
 			Credentials []struct {
 				Key      *string                                                          `json:"key"`
+				Optional bool                                                             `json:"optional"`
 				Readers  []string                                                         `json:"readers"`
 				Source   CreateOpenappaBatteryInstall200JSONResponseBodyCredentialsSource `json:"source"`
 				Variable string                                                           `json:"variable"`
 			} `json:"credentials"`
-			Entry       string                                               `json:"entry"`
-			Helpers     []string                                             `json:"helpers"`
-			Line        float32                                              `json:"line"`
-			Name        string                                               `json:"name"`
-			PackageHash *string                                              `json:"packageHash"`
-			Scope       CreateOpenappaBatteryInstall200JSONResponseBodyScope `json:"scope"`
-			Servers     []struct {
+			Entry                string                                               `json:"entry"`
+			Helpers              []string                                             `json:"helpers"`
+			Line                 float32                                              `json:"line"`
+			Name                 string                                               `json:"name"`
+			PackageHash          *string                                              `json:"packageHash"`
+			PrincipalCredentials []string                                             `json:"principalCredentials"`
+			PrincipalFallbacks   map[string]string                                    `json:"principalFallbacks"`
+			Scope                CreateOpenappaBatteryInstall200JSONResponseBodyScope `json:"scope"`
+			Servers              []struct {
 				CatalogId *string `json:"catalogId"`
 				Target    string  `json:"target"`
 			} `json:"servers"`
@@ -187459,20 +190061,28 @@ func ParseUpdateOpenappaBatteryInstallResponse(rsp *http.Response) (*UpdateOpena
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			Composed    bool `json:"composed"`
+			Composed        bool `json:"composed"`
+			CredentialNotes []struct {
+				Description *string `json:"description"`
+				Label       string  `json:"label"`
+				Variable    string  `json:"variable"`
+			} `json:"credentialNotes"`
 			Credentials []struct {
 				Key      *string                                                          `json:"key"`
+				Optional bool                                                             `json:"optional"`
 				Readers  []string                                                         `json:"readers"`
 				Source   UpdateOpenappaBatteryInstall200JSONResponseBodyCredentialsSource `json:"source"`
 				Variable string                                                           `json:"variable"`
 			} `json:"credentials"`
-			Entry       string                                               `json:"entry"`
-			Helpers     []string                                             `json:"helpers"`
-			Line        float32                                              `json:"line"`
-			Name        string                                               `json:"name"`
-			PackageHash *string                                              `json:"packageHash"`
-			Scope       UpdateOpenappaBatteryInstall200JSONResponseBodyScope `json:"scope"`
-			Servers     []struct {
+			Entry                string                                               `json:"entry"`
+			Helpers              []string                                             `json:"helpers"`
+			Line                 float32                                              `json:"line"`
+			Name                 string                                               `json:"name"`
+			PackageHash          *string                                              `json:"packageHash"`
+			PrincipalCredentials []string                                             `json:"principalCredentials"`
+			PrincipalFallbacks   map[string]string                                    `json:"principalFallbacks"`
+			Scope                UpdateOpenappaBatteryInstall200JSONResponseBodyScope `json:"scope"`
+			Servers              []struct {
 				CatalogId *string `json:"catalogId"`
 				Target    string  `json:"target"`
 			} `json:"servers"`
@@ -193808,9 +196418,15 @@ func ParseGetRolesResponse(rsp *http.Response) (*GetRolesResponse, error) {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
 			Data []struct {
-				CreatedAt      time.Time                                              `json:"createdAt"`
-				Description    *string                                                `json:"description"`
-				Id             string                                                 `json:"id"`
+				CreatedAt   time.Time `json:"createdAt"`
+				Description *string   `json:"description"`
+				Id          string    `json:"id"`
+				Labels      []struct {
+					Key     string              `json:"key"`
+					KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+					Value   string              `json:"value"`
+					ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+				} `json:"labels"`
 				Name           string                                                 `json:"name"`
 				OrganizationId string                                                 `json:"organizationId"`
 				Permission     map[string][]GetRoles200JSONResponseBodyDataPermission `json:"permission"`
@@ -193932,9 +196548,15 @@ func ParseCreateRoleResponse(rsp *http.Response) (*CreateRoleResponse, error) {
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			CreatedAt      time.Time                                            `json:"createdAt"`
-			Description    *string                                              `json:"description"`
-			Id             string                                               `json:"id"`
+			CreatedAt   time.Time `json:"createdAt"`
+			Description *string   `json:"description"`
+			Id          string    `json:"id"`
+			Labels      []struct {
+				Key     string              `json:"key"`
+				KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+				Value   string              `json:"value"`
+				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+			} `json:"labels"`
 			Name           string                                               `json:"name"`
 			OrganizationId string                                               `json:"organizationId"`
 			Permission     map[string][]CreateRole200JSONResponseBodyPermission `json:"permission"`
@@ -194154,9 +196776,15 @@ func ParseGetRoleResponse(rsp *http.Response) (*GetRoleResponse, error) {
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			CreatedAt      time.Time                                         `json:"createdAt"`
-			Description    *string                                           `json:"description"`
-			Id             string                                            `json:"id"`
+			CreatedAt   time.Time `json:"createdAt"`
+			Description *string   `json:"description"`
+			Id          string    `json:"id"`
+			Labels      []struct {
+				Key     string              `json:"key"`
+				KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+				Value   string              `json:"value"`
+				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+			} `json:"labels"`
 			Name           string                                            `json:"name"`
 			OrganizationId string                                            `json:"organizationId"`
 			Permission     map[string][]GetRole200JSONResponseBodyPermission `json:"permission"`
@@ -194269,9 +196897,15 @@ func ParseUpdateRoleResponse(rsp *http.Response) (*UpdateRoleResponse, error) {
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			CreatedAt      time.Time                                            `json:"createdAt"`
-			Description    *string                                              `json:"description"`
-			Id             string                                               `json:"id"`
+			CreatedAt   time.Time `json:"createdAt"`
+			Description *string   `json:"description"`
+			Id          string    `json:"id"`
+			Labels      []struct {
+				Key     string              `json:"key"`
+				KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+				Value   string              `json:"value"`
+				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+			} `json:"labels"`
 			Name           string                                               `json:"name"`
 			OrganizationId string                                               `json:"organizationId"`
 			Permission     map[string][]UpdateRole200JSONResponseBodyPermission `json:"permission"`
@@ -194396,11 +197030,17 @@ func ParseCreateScheduleTriggerResponse(rsp *http.Response) (*CreateScheduleTrig
 				Name        *string `json:"name"`
 				UsesRuntime bool    `json:"usesRuntime"`
 			} `json:"agent,omitempty"`
-			AgentId         openapi_types.UUID  `json:"agentId"`
-			CreatedAt       time.Time           `json:"createdAt"`
-			CronExpression  string              `json:"cronExpression"`
-			Enabled         bool                `json:"enabled"`
-			Id              openapi_types.UUID  `json:"id"`
+			AgentId        openapi_types.UUID `json:"agentId"`
+			CreatedAt      time.Time          `json:"createdAt"`
+			CronExpression string             `json:"cronExpression"`
+			Enabled        bool               `json:"enabled"`
+			Id             openapi_types.UUID `json:"id"`
+			Labels         *[]struct {
+				Key     string              `json:"key"`
+				KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+				Value   string              `json:"value"`
+				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+			} `json:"labels,omitempty"`
 			LastExecutedAt  *time.Time          `json:"lastExecutedAt"`
 			MessageTemplate string              `json:"messageTemplate"`
 			Name            string              `json:"name"`
@@ -194632,11 +197272,17 @@ func ParseGetScheduleTriggerResponse(rsp *http.Response) (*GetScheduleTriggerRes
 				Name        *string `json:"name"`
 				UsesRuntime bool    `json:"usesRuntime"`
 			} `json:"agent,omitempty"`
-			AgentId         openapi_types.UUID  `json:"agentId"`
-			CreatedAt       time.Time           `json:"createdAt"`
-			CronExpression  string              `json:"cronExpression"`
-			Enabled         bool                `json:"enabled"`
-			Id              openapi_types.UUID  `json:"id"`
+			AgentId        openapi_types.UUID `json:"agentId"`
+			CreatedAt      time.Time          `json:"createdAt"`
+			CronExpression string             `json:"cronExpression"`
+			Enabled        bool               `json:"enabled"`
+			Id             openapi_types.UUID `json:"id"`
+			Labels         *[]struct {
+				Key     string              `json:"key"`
+				KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+				Value   string              `json:"value"`
+				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+			} `json:"labels,omitempty"`
 			LastExecutedAt  *time.Time          `json:"lastExecutedAt"`
 			MessageTemplate string              `json:"messageTemplate"`
 			Name            string              `json:"name"`
@@ -194761,11 +197407,17 @@ func ParseUpdateScheduleTriggerResponse(rsp *http.Response) (*UpdateScheduleTrig
 				Name        *string `json:"name"`
 				UsesRuntime bool    `json:"usesRuntime"`
 			} `json:"agent,omitempty"`
-			AgentId         openapi_types.UUID  `json:"agentId"`
-			CreatedAt       time.Time           `json:"createdAt"`
-			CronExpression  string              `json:"cronExpression"`
-			Enabled         bool                `json:"enabled"`
-			Id              openapi_types.UUID  `json:"id"`
+			AgentId        openapi_types.UUID `json:"agentId"`
+			CreatedAt      time.Time          `json:"createdAt"`
+			CronExpression string             `json:"cronExpression"`
+			Enabled        bool               `json:"enabled"`
+			Id             openapi_types.UUID `json:"id"`
+			Labels         *[]struct {
+				Key     string              `json:"key"`
+				KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
+				Value   string              `json:"value"`
+				ValueId *openapi_types.UUID `json:"valueId,omitempty"`
+			} `json:"labels,omitempty"`
 			LastExecutedAt  *time.Time          `json:"lastExecutedAt"`
 			MessageTemplate string              `json:"messageTemplate"`
 			Name            string              `json:"name"`
@@ -196360,12 +199012,15 @@ func ParseGetSiteNotificationResponse(rsp *http.Response) (*GetSiteNotificationR
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			Content     string  `json:"content"`
-			CreatedAt   string  `json:"createdAt"`
-			Dismissible bool    `json:"dismissible"`
-			ExpiresAt   *string `json:"expiresAt"`
-			Id          string  `json:"id"`
-			IsActive    bool    `json:"isActive"`
+			Content     string                                     `json:"content"`
+			CreatedAt   string                                     `json:"createdAt"`
+			Dismissible bool                                       `json:"dismissible"`
+			ExpiresAt   *string                                    `json:"expiresAt"`
+			Id          string                                     `json:"id"`
+			IsActive    bool                                       `json:"isActive"`
+			LinkText    *string                                    `json:"linkText"`
+			LinkUrl     *string                                    `json:"linkUrl"`
+			Tone        GetSiteNotification200JSONResponseBodyTone `json:"tone"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -196472,12 +199127,15 @@ func ParseCreateSiteNotificationResponse(rsp *http.Response) (*CreateSiteNotific
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			Content     string  `json:"content"`
-			CreatedAt   string  `json:"createdAt"`
-			Dismissible bool    `json:"dismissible"`
-			ExpiresAt   *string `json:"expiresAt"`
-			Id          string  `json:"id"`
-			IsActive    bool    `json:"isActive"`
+			Content     string                                        `json:"content"`
+			CreatedAt   string                                        `json:"createdAt"`
+			Dismissible bool                                          `json:"dismissible"`
+			ExpiresAt   *string                                       `json:"expiresAt"`
+			Id          string                                        `json:"id"`
+			IsActive    bool                                          `json:"isActive"`
+			LinkText    *string                                       `json:"linkText"`
+			LinkUrl     *string                                       `json:"linkUrl"`
+			Tone        CreateSiteNotification200JSONResponseBodyTone `json:"tone"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -196584,12 +199242,15 @@ func ParseGetSiteNotificationSettingsResponse(rsp *http.Response) (*GetSiteNotif
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			Content     string  `json:"content"`
-			CreatedAt   string  `json:"createdAt"`
-			Dismissible bool    `json:"dismissible"`
-			ExpiresAt   *string `json:"expiresAt"`
-			Id          string  `json:"id"`
-			IsActive    bool    `json:"isActive"`
+			Content     string                                             `json:"content"`
+			CreatedAt   string                                             `json:"createdAt"`
+			Dismissible bool                                               `json:"dismissible"`
+			ExpiresAt   *string                                            `json:"expiresAt"`
+			Id          string                                             `json:"id"`
+			IsActive    bool                                               `json:"isActive"`
+			LinkText    *string                                            `json:"linkText"`
+			LinkUrl     *string                                            `json:"linkUrl"`
+			Tone        GetSiteNotificationSettings200JSONResponseBodyTone `json:"tone"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -196801,12 +199462,15 @@ func ParseUpdateSiteNotificationResponse(rsp *http.Response) (*UpdateSiteNotific
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			Content     string  `json:"content"`
-			CreatedAt   string  `json:"createdAt"`
-			Dismissible bool    `json:"dismissible"`
-			ExpiresAt   *string `json:"expiresAt"`
-			Id          string  `json:"id"`
-			IsActive    bool    `json:"isActive"`
+			Content     string                                        `json:"content"`
+			CreatedAt   string                                        `json:"createdAt"`
+			Dismissible bool                                          `json:"dismissible"`
+			ExpiresAt   *string                                       `json:"expiresAt"`
+			Id          string                                        `json:"id"`
+			IsActive    bool                                          `json:"isActive"`
+			LinkText    *string                                       `json:"linkText"`
+			LinkUrl     *string                                       `json:"linkUrl"`
+			Tone        UpdateSiteNotification200JSONResponseBodyTone `json:"tone"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -200106,6 +202770,563 @@ func ParseGetToolsWithAssignmentsResponse(rsp *http.Response) (*GetToolsWithAssi
 				InternalCode *string                                             `json:"internal_code,omitempty"`
 				Message      string                                              `json:"message"`
 				Type         GetToolsWithAssignments500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateWebhookTriggerResponse parses an HTTP response from a CreateWebhookTriggerWithResponse call
+func ParseCreateWebhookTriggerResponse(rsp *http.Response) (*CreateWebhookTriggerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateWebhookTriggerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			ActorUserId        string             `json:"actorUserId"`
+			AgentId            openapi_types.UUID `json:"agentId"`
+			CooldownSeconds    *int               `json:"cooldownSeconds"`
+			CreatedAt          time.Time          `json:"createdAt"`
+			DedupWindowSeconds *int               `json:"dedupWindowSeconds"`
+			Enabled            bool               `json:"enabled"`
+
+			// Fields Values copied from each payload into the run's message: field name -> JSON Pointer. Only these values reach the agent, never the whole payload. A value must be a string, number or boolean of at most 500 characters.
+			Fields map[string]string `json:"fields"`
+
+			// Filters Deliveries to act on: JSON Pointer -> allowed values. A delivery starts a run only when every pointer holds one of its values (numbers and booleans compare as text); others are answered 200 and ignored.
+			Filters     map[string][]string `json:"filters"`
+			GroupFields []string            `json:"groupFields"`
+
+			// HasPreviousSecret A replaced secret that still verifies until it expires.
+			HasPreviousSecret bool `json:"hasPreviousSecret"`
+			HasSecret         bool `json:"hasSecret"`
+			Hmac              *struct {
+				// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+				DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+				// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+				SignatureHeader string `json:"signatureHeader"`
+
+				// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+				SignaturePrefix *string `json:"signaturePrefix"`
+
+				// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+				TimestampHeader *string `json:"timestampHeader"`
+			} `json:"hmac"`
+			Id                      openapi_types.UUID `json:"id"`
+			Instructions            string             `json:"instructions"`
+			LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
+			Name                    string             `json:"name"`
+			OrganizationId          string             `json:"organizationId"`
+			PreviousSecretExpiresAt *time.Time         `json:"previousSecretExpiresAt"`
+
+			// ServiceAccountId The service account the trigger runs as, if not a person.
+			ServiceAccountId *string                                                `json:"serviceAccountId"`
+			SignatureScheme  CreateWebhookTrigger200JSONResponseBodySignatureScheme `json:"signatureScheme"`
+			UpdatedAt        time.Time                                              `json:"updatedAt"`
+
+			// Url Where the sender posts its deliveries.
+			Url string `json:"url"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         CreateWebhookTrigger400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         CreateWebhookTrigger401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]any                                  `json:"details,omitempty"`
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         CreateWebhookTrigger403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         CreateWebhookTrigger404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         CreateWebhookTrigger409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         CreateWebhookTrigger500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteWebhookTriggerResponse parses an HTTP response from a DeleteWebhookTriggerWithResponse call
+func ParseDeleteWebhookTriggerResponse(rsp *http.Response) (*DeleteWebhookTriggerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteWebhookTriggerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Success bool `json:"success"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         DeleteWebhookTrigger400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         DeleteWebhookTrigger401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]any                                  `json:"details,omitempty"`
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         DeleteWebhookTrigger403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         DeleteWebhookTrigger404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         DeleteWebhookTrigger409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         DeleteWebhookTrigger500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWebhookTriggerResponse parses an HTTP response from a GetWebhookTriggerWithResponse call
+func ParseGetWebhookTriggerResponse(rsp *http.Response) (*GetWebhookTriggerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWebhookTriggerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			ActorUserId        string             `json:"actorUserId"`
+			AgentId            openapi_types.UUID `json:"agentId"`
+			CooldownSeconds    *int               `json:"cooldownSeconds"`
+			CreatedAt          time.Time          `json:"createdAt"`
+			DedupWindowSeconds *int               `json:"dedupWindowSeconds"`
+			Enabled            bool               `json:"enabled"`
+
+			// Fields Values copied from each payload into the run's message: field name -> JSON Pointer. Only these values reach the agent, never the whole payload. A value must be a string, number or boolean of at most 500 characters.
+			Fields map[string]string `json:"fields"`
+
+			// Filters Deliveries to act on: JSON Pointer -> allowed values. A delivery starts a run only when every pointer holds one of its values (numbers and booleans compare as text); others are answered 200 and ignored.
+			Filters     map[string][]string `json:"filters"`
+			GroupFields []string            `json:"groupFields"`
+
+			// HasPreviousSecret A replaced secret that still verifies until it expires.
+			HasPreviousSecret bool `json:"hasPreviousSecret"`
+			HasSecret         bool `json:"hasSecret"`
+			Hmac              *struct {
+				// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+				DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+				// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+				SignatureHeader string `json:"signatureHeader"`
+
+				// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+				SignaturePrefix *string `json:"signaturePrefix"`
+
+				// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+				TimestampHeader *string `json:"timestampHeader"`
+			} `json:"hmac"`
+			Id                      openapi_types.UUID `json:"id"`
+			Instructions            string             `json:"instructions"`
+			LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
+			Name                    string             `json:"name"`
+			OrganizationId          string             `json:"organizationId"`
+			PreviousSecretExpiresAt *time.Time         `json:"previousSecretExpiresAt"`
+
+			// ServiceAccountId The service account the trigger runs as, if not a person.
+			ServiceAccountId *string                                             `json:"serviceAccountId"`
+			SignatureScheme  GetWebhookTrigger200JSONResponseBodySignatureScheme `json:"signatureScheme"`
+			UpdatedAt        time.Time                                           `json:"updatedAt"`
+
+			// Url Where the sender posts its deliveries.
+			Url string `json:"url"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                       `json:"internal_code,omitempty"`
+				Message      string                                        `json:"message"`
+				Type         GetWebhookTrigger400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                       `json:"internal_code,omitempty"`
+				Message      string                                        `json:"message"`
+				Type         GetWebhookTrigger401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]any                               `json:"details,omitempty"`
+				InternalCode *string                                       `json:"internal_code,omitempty"`
+				Message      string                                        `json:"message"`
+				Type         GetWebhookTrigger403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                       `json:"internal_code,omitempty"`
+				Message      string                                        `json:"message"`
+				Type         GetWebhookTrigger404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                       `json:"internal_code,omitempty"`
+				Message      string                                        `json:"message"`
+				Type         GetWebhookTrigger409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                       `json:"internal_code,omitempty"`
+				Message      string                                        `json:"message"`
+				Type         GetWebhookTrigger500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateWebhookTriggerResponse parses an HTTP response from a UpdateWebhookTriggerWithResponse call
+func ParseUpdateWebhookTriggerResponse(rsp *http.Response) (*UpdateWebhookTriggerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateWebhookTriggerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			ActorUserId        string             `json:"actorUserId"`
+			AgentId            openapi_types.UUID `json:"agentId"`
+			CooldownSeconds    *int               `json:"cooldownSeconds"`
+			CreatedAt          time.Time          `json:"createdAt"`
+			DedupWindowSeconds *int               `json:"dedupWindowSeconds"`
+			Enabled            bool               `json:"enabled"`
+
+			// Fields Values copied from each payload into the run's message: field name -> JSON Pointer. Only these values reach the agent, never the whole payload. A value must be a string, number or boolean of at most 500 characters.
+			Fields map[string]string `json:"fields"`
+
+			// Filters Deliveries to act on: JSON Pointer -> allowed values. A delivery starts a run only when every pointer holds one of its values (numbers and booleans compare as text); others are answered 200 and ignored.
+			Filters     map[string][]string `json:"filters"`
+			GroupFields []string            `json:"groupFields"`
+
+			// HasPreviousSecret A replaced secret that still verifies until it expires.
+			HasPreviousSecret bool `json:"hasPreviousSecret"`
+			HasSecret         bool `json:"hasSecret"`
+			Hmac              *struct {
+				// DeliveryIdHeader A header holding the sender's id for a delivery, so a retry is recognized. Null: retries are recognized by identical signed bytes only.
+				DeliveryIdHeader *string `json:"deliveryIdHeader"`
+
+				// SignatureHeader The header holding the signature: hex or base64 of the HMAC-SHA256.
+				SignatureHeader string `json:"signatureHeader"`
+
+				// SignaturePrefix Text before the signature in its header, such as `sha256=`. Null: none.
+				SignaturePrefix *string `json:"signaturePrefix"`
+
+				// TimestampHeader A header holding a Unix timestamp the sender signs with the body, as `<timestamp>:<body>`. A timestamp more than five minutes off is refused. Null: the body alone is signed.
+				TimestampHeader *string `json:"timestampHeader"`
+			} `json:"hmac"`
+			Id                      openapi_types.UUID `json:"id"`
+			Instructions            string             `json:"instructions"`
+			LastDeliveryAt          *time.Time         `json:"lastDeliveryAt"`
+			Name                    string             `json:"name"`
+			OrganizationId          string             `json:"organizationId"`
+			PreviousSecretExpiresAt *time.Time         `json:"previousSecretExpiresAt"`
+
+			// ServiceAccountId The service account the trigger runs as, if not a person.
+			ServiceAccountId *string                                                `json:"serviceAccountId"`
+			SignatureScheme  UpdateWebhookTrigger200JSONResponseBodySignatureScheme `json:"signatureScheme"`
+			UpdatedAt        time.Time                                              `json:"updatedAt"`
+
+			// Url Where the sender posts its deliveries.
+			Url string `json:"url"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         UpdateWebhookTrigger400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         UpdateWebhookTrigger401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]any                                  `json:"details,omitempty"`
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         UpdateWebhookTrigger403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         UpdateWebhookTrigger404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         UpdateWebhookTrigger409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                          `json:"internal_code,omitempty"`
+				Message      string                                           `json:"message"`
+				Type         UpdateWebhookTrigger500JSONResponseBodyErrorType `json:"type"`
 			} `json:"error"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {

@@ -144,6 +144,10 @@ output-options:
     - deleteKnowledgeBase
     - deleteRole
     - deleteScheduleTrigger
+    - createWebhookTrigger
+    - getWebhookTrigger
+    - updateWebhookTrigger
+    - deleteWebhookTrigger
     - getApiKey
     - getKnowledgeBase
     - getRole
