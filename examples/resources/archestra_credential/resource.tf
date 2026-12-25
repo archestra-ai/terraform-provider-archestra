@@ -19,6 +19,10 @@ resource "archestra_credential" "openrouter" {
   allow_organization = true
   organization_value = var.openrouter_api_key
 
+  # Agent runs and MCP servers see a placeholder; Archestra adds the key only
+  # to HTTPS requests to these hosts.
+  allowed_hosts = ["openrouter.ai"]
+
   # With the organization's iac_managed_label (archestra_organization_settings),
   # this makes the credential read-only in the app. Its value can still be
   # replaced there.
