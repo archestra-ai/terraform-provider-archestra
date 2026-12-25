@@ -38635,6 +38635,7 @@ func (e UpdateSkillsSettings500JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for CreatePluginJSONBodyClientType.
 const (
+	CreatePluginJSONBodyClientTypeAntigravity   CreatePluginJSONBodyClientType = "antigravity"
 	CreatePluginJSONBodyClientTypeClaudeCode    CreatePluginJSONBodyClientType = "claude-code"
 	CreatePluginJSONBodyClientTypeClaudeDesktop CreatePluginJSONBodyClientType = "claude-desktop"
 	CreatePluginJSONBodyClientTypeCodex         CreatePluginJSONBodyClientType = "codex"
@@ -38645,6 +38646,8 @@ const (
 // Valid indicates whether the value is a known member of the CreatePluginJSONBodyClientType enum.
 func (e CreatePluginJSONBodyClientType) Valid() bool {
 	switch e {
+	case CreatePluginJSONBodyClientTypeAntigravity:
+		return true
 	case CreatePluginJSONBodyClientTypeClaudeCode:
 		return true
 	case CreatePluginJSONBodyClientTypeClaudeDesktop:
@@ -38872,6 +38875,7 @@ func (e CreatePluginJSONBodySupportedPlatforms) Valid() bool {
 
 // Defines values for CreatePlugin200JSONResponseBodyClientType.
 const (
+	CreatePlugin200JSONResponseBodyClientTypeAntigravity   CreatePlugin200JSONResponseBodyClientType = "antigravity"
 	CreatePlugin200JSONResponseBodyClientTypeClaudeCode    CreatePlugin200JSONResponseBodyClientType = "claude-code"
 	CreatePlugin200JSONResponseBodyClientTypeClaudeDesktop CreatePlugin200JSONResponseBodyClientType = "claude-desktop"
 	CreatePlugin200JSONResponseBodyClientTypeCodex         CreatePlugin200JSONResponseBodyClientType = "codex"
@@ -38882,6 +38886,8 @@ const (
 // Valid indicates whether the value is a known member of the CreatePlugin200JSONResponseBodyClientType enum.
 func (e CreatePlugin200JSONResponseBodyClientType) Valid() bool {
 	switch e {
+	case CreatePlugin200JSONResponseBodyClientTypeAntigravity:
+		return true
 	case CreatePlugin200JSONResponseBodyClientTypeClaudeCode:
 		return true
 	case CreatePlugin200JSONResponseBodyClientTypeClaudeDesktop:
@@ -39145,6 +39151,7 @@ func (e CreatePlugin500JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for ImportGithubPluginJSONBodyClientType.
 const (
+	ImportGithubPluginJSONBodyClientTypeAntigravity   ImportGithubPluginJSONBodyClientType = "antigravity"
 	ImportGithubPluginJSONBodyClientTypeClaudeCode    ImportGithubPluginJSONBodyClientType = "claude-code"
 	ImportGithubPluginJSONBodyClientTypeClaudeDesktop ImportGithubPluginJSONBodyClientType = "claude-desktop"
 	ImportGithubPluginJSONBodyClientTypeCodex         ImportGithubPluginJSONBodyClientType = "codex"
@@ -39155,6 +39162,8 @@ const (
 // Valid indicates whether the value is a known member of the ImportGithubPluginJSONBodyClientType enum.
 func (e ImportGithubPluginJSONBodyClientType) Valid() bool {
 	switch e {
+	case ImportGithubPluginJSONBodyClientTypeAntigravity:
+		return true
 	case ImportGithubPluginJSONBodyClientTypeClaudeCode:
 		return true
 	case ImportGithubPluginJSONBodyClientTypeClaudeDesktop:
@@ -39364,6 +39373,7 @@ func (e ImportGithubPluginJSONBodySupportedPlatforms) Valid() bool {
 
 // Defines values for ImportGithubPlugin200JSONResponseBodyClientType.
 const (
+	ImportGithubPlugin200JSONResponseBodyClientTypeAntigravity   ImportGithubPlugin200JSONResponseBodyClientType = "antigravity"
 	ImportGithubPlugin200JSONResponseBodyClientTypeClaudeCode    ImportGithubPlugin200JSONResponseBodyClientType = "claude-code"
 	ImportGithubPlugin200JSONResponseBodyClientTypeClaudeDesktop ImportGithubPlugin200JSONResponseBodyClientType = "claude-desktop"
 	ImportGithubPlugin200JSONResponseBodyClientTypeCodex         ImportGithubPlugin200JSONResponseBodyClientType = "codex"
@@ -39374,6 +39384,8 @@ const (
 // Valid indicates whether the value is a known member of the ImportGithubPlugin200JSONResponseBodyClientType enum.
 func (e ImportGithubPlugin200JSONResponseBodyClientType) Valid() bool {
 	switch e {
+	case ImportGithubPlugin200JSONResponseBodyClientTypeAntigravity:
+		return true
 	case ImportGithubPlugin200JSONResponseBodyClientTypeClaudeCode:
 		return true
 	case ImportGithubPlugin200JSONResponseBodyClientTypeClaudeDesktop:
@@ -39727,6 +39739,7 @@ func (e DeletePlugin500JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for GetPlugin200JSONResponseBodyClientType.
 const (
+	GetPlugin200JSONResponseBodyClientTypeAntigravity   GetPlugin200JSONResponseBodyClientType = "antigravity"
 	GetPlugin200JSONResponseBodyClientTypeClaudeCode    GetPlugin200JSONResponseBodyClientType = "claude-code"
 	GetPlugin200JSONResponseBodyClientTypeClaudeDesktop GetPlugin200JSONResponseBodyClientType = "claude-desktop"
 	GetPlugin200JSONResponseBodyClientTypeCodex         GetPlugin200JSONResponseBodyClientType = "codex"
@@ -39737,6 +39750,8 @@ const (
 // Valid indicates whether the value is a known member of the GetPlugin200JSONResponseBodyClientType enum.
 func (e GetPlugin200JSONResponseBodyClientType) Valid() bool {
 	switch e {
+	case GetPlugin200JSONResponseBodyClientTypeAntigravity:
+		return true
 	case GetPlugin200JSONResponseBodyClientTypeClaudeCode:
 		return true
 	case GetPlugin200JSONResponseBodyClientTypeClaudeDesktop:
@@ -40000,6 +40015,7 @@ func (e GetPlugin500JSONResponseBodyErrorType) Valid() bool {
 
 // Defines values for UpdatePluginJSONBodyClientType.
 const (
+	UpdatePluginJSONBodyClientTypeAntigravity   UpdatePluginJSONBodyClientType = "antigravity"
 	UpdatePluginJSONBodyClientTypeClaudeCode    UpdatePluginJSONBodyClientType = "claude-code"
 	UpdatePluginJSONBodyClientTypeClaudeDesktop UpdatePluginJSONBodyClientType = "claude-desktop"
 	UpdatePluginJSONBodyClientTypeCodex         UpdatePluginJSONBodyClientType = "codex"
@@ -40010,6 +40026,8 @@ const (
 // Valid indicates whether the value is a known member of the UpdatePluginJSONBodyClientType enum.
 func (e UpdatePluginJSONBodyClientType) Valid() bool {
 	switch e {
+	case UpdatePluginJSONBodyClientTypeAntigravity:
+		return true
 	case UpdatePluginJSONBodyClientTypeClaudeCode:
 		return true
 	case UpdatePluginJSONBodyClientTypeClaudeDesktop:
@@ -40105,6 +40123,7 @@ func (e UpdatePluginJSONBodySupportedPlatforms) Valid() bool {
 
 // Defines values for UpdatePlugin200JSONResponseBodyClientType.
 const (
+	UpdatePlugin200JSONResponseBodyClientTypeAntigravity   UpdatePlugin200JSONResponseBodyClientType = "antigravity"
 	UpdatePlugin200JSONResponseBodyClientTypeClaudeCode    UpdatePlugin200JSONResponseBodyClientType = "claude-code"
 	UpdatePlugin200JSONResponseBodyClientTypeClaudeDesktop UpdatePlugin200JSONResponseBodyClientType = "claude-desktop"
 	UpdatePlugin200JSONResponseBodyClientTypeCodex         UpdatePlugin200JSONResponseBodyClientType = "codex"
@@ -40115,6 +40134,8 @@ const (
 // Valid indicates whether the value is a known member of the UpdatePlugin200JSONResponseBodyClientType enum.
 func (e UpdatePlugin200JSONResponseBodyClientType) Valid() bool {
 	switch e {
+	case UpdatePlugin200JSONResponseBodyClientTypeAntigravity:
+		return true
 	case UpdatePlugin200JSONResponseBodyClientTypeClaudeCode:
 		return true
 	case UpdatePlugin200JSONResponseBodyClientTypeClaudeDesktop:
@@ -137654,6 +137675,7 @@ type CreateOpenappaBatteryInstallResponse struct {
 		Entry                string                                               `json:"entry"`
 		Helpers              []string                                             `json:"helpers"`
 		Line                 float32                                              `json:"line"`
+		MissingSharedKey     any                                                  `json:"missingSharedKey"`
 		Name                 string                                               `json:"name"`
 		PackageHash          *string                                              `json:"packageHash"`
 		PrincipalCredentials []string                                             `json:"principalCredentials"`
@@ -137735,6 +137757,7 @@ func (r CreateOpenappaBatteryInstallResponse) GetJSON200() *struct {
 	Entry                string                                               `json:"entry"`
 	Helpers              []string                                             `json:"helpers"`
 	Line                 float32                                              `json:"line"`
+	MissingSharedKey     any                                                  `json:"missingSharedKey"`
 	Name                 string                                               `json:"name"`
 	PackageHash          *string                                              `json:"packageHash"`
 	PrincipalCredentials []string                                             `json:"principalCredentials"`
@@ -138211,6 +138234,7 @@ type UpdateOpenappaBatteryInstallResponse struct {
 		Entry                string                                               `json:"entry"`
 		Helpers              []string                                             `json:"helpers"`
 		Line                 float32                                              `json:"line"`
+		MissingSharedKey     any                                                  `json:"missingSharedKey"`
 		Name                 string                                               `json:"name"`
 		PackageHash          *string                                              `json:"packageHash"`
 		PrincipalCredentials []string                                             `json:"principalCredentials"`
@@ -138292,6 +138316,7 @@ func (r UpdateOpenappaBatteryInstallResponse) GetJSON200() *struct {
 	Entry                string                                               `json:"entry"`
 	Helpers              []string                                             `json:"helpers"`
 	Line                 float32                                              `json:"line"`
+	MissingSharedKey     any                                                  `json:"missingSharedKey"`
 	Name                 string                                               `json:"name"`
 	PackageHash          *string                                              `json:"packageHash"`
 	PrincipalCredentials []string                                             `json:"principalCredentials"`
@@ -189719,6 +189744,7 @@ func ParseCreateOpenappaBatteryInstallResponse(rsp *http.Response) (*CreateOpena
 			Entry                string                                               `json:"entry"`
 			Helpers              []string                                             `json:"helpers"`
 			Line                 float32                                              `json:"line"`
+			MissingSharedKey     any                                                  `json:"missingSharedKey"`
 			Name                 string                                               `json:"name"`
 			PackageHash          *string                                              `json:"packageHash"`
 			PrincipalCredentials []string                                             `json:"principalCredentials"`
@@ -190077,6 +190103,7 @@ func ParseUpdateOpenappaBatteryInstallResponse(rsp *http.Response) (*UpdateOpena
 			Entry                string                                               `json:"entry"`
 			Helpers              []string                                             `json:"helpers"`
 			Line                 float32                                              `json:"line"`
+			MissingSharedKey     any                                                  `json:"missingSharedKey"`
 			Name                 string                                               `json:"name"`
 			PackageHash          *string                                              `json:"packageHash"`
 			PrincipalCredentials []string                                             `json:"principalCredentials"`
