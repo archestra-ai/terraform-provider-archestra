@@ -12329,6 +12329,7 @@ const (
 	ListRuntimeCredentials200JSONResponseBodyKindGithubAppUser ListRuntimeCredentials200JSONResponseBodyKind = "github_app_user"
 	ListRuntimeCredentials200JSONResponseBodyKindGitlabToken   ListRuntimeCredentials200JSONResponseBodyKind = "gitlab_token"
 	ListRuntimeCredentials200JSONResponseBodyKindSecret        ListRuntimeCredentials200JSONResponseBodyKind = "secret"
+	ListRuntimeCredentials200JSONResponseBodyKindSshKey        ListRuntimeCredentials200JSONResponseBodyKind = "ssh_key"
 )
 
 // Valid indicates whether the value is a known member of the ListRuntimeCredentials200JSONResponseBodyKind enum.
@@ -12341,6 +12342,8 @@ func (e ListRuntimeCredentials200JSONResponseBodyKind) Valid() bool {
 	case ListRuntimeCredentials200JSONResponseBodyKindGitlabToken:
 		return true
 	case ListRuntimeCredentials200JSONResponseBodyKindSecret:
+		return true
+	case ListRuntimeCredentials200JSONResponseBodyKindSshKey:
 		return true
 	default:
 		return false
@@ -12599,6 +12602,7 @@ const (
 	CreateRuntimeCredentialJSONBodyKindGithubAppUser CreateRuntimeCredentialJSONBodyKind = "github_app_user"
 	CreateRuntimeCredentialJSONBodyKindGitlabToken   CreateRuntimeCredentialJSONBodyKind = "gitlab_token"
 	CreateRuntimeCredentialJSONBodyKindSecret        CreateRuntimeCredentialJSONBodyKind = "secret"
+	CreateRuntimeCredentialJSONBodyKindSshKey        CreateRuntimeCredentialJSONBodyKind = "ssh_key"
 )
 
 // Valid indicates whether the value is a known member of the CreateRuntimeCredentialJSONBodyKind enum.
@@ -12612,6 +12616,8 @@ func (e CreateRuntimeCredentialJSONBodyKind) Valid() bool {
 		return true
 	case CreateRuntimeCredentialJSONBodyKindSecret:
 		return true
+	case CreateRuntimeCredentialJSONBodyKindSshKey:
+		return true
 	default:
 		return false
 	}
@@ -12623,6 +12629,7 @@ const (
 	CreateRuntimeCredential200JSONResponseBodyKindGithubAppUser CreateRuntimeCredential200JSONResponseBodyKind = "github_app_user"
 	CreateRuntimeCredential200JSONResponseBodyKindGitlabToken   CreateRuntimeCredential200JSONResponseBodyKind = "gitlab_token"
 	CreateRuntimeCredential200JSONResponseBodyKindSecret        CreateRuntimeCredential200JSONResponseBodyKind = "secret"
+	CreateRuntimeCredential200JSONResponseBodyKindSshKey        CreateRuntimeCredential200JSONResponseBodyKind = "ssh_key"
 )
 
 // Valid indicates whether the value is a known member of the CreateRuntimeCredential200JSONResponseBodyKind enum.
@@ -12635,6 +12642,8 @@ func (e CreateRuntimeCredential200JSONResponseBodyKind) Valid() bool {
 	case CreateRuntimeCredential200JSONResponseBodyKindGitlabToken:
 		return true
 	case CreateRuntimeCredential200JSONResponseBodyKindSecret:
+		return true
+	case CreateRuntimeCredential200JSONResponseBodyKindSshKey:
 		return true
 	default:
 		return false
@@ -12842,6 +12851,7 @@ const (
 	UpdateRuntimeCredential200JSONResponseBodyKindGithubAppUser UpdateRuntimeCredential200JSONResponseBodyKind = "github_app_user"
 	UpdateRuntimeCredential200JSONResponseBodyKindGitlabToken   UpdateRuntimeCredential200JSONResponseBodyKind = "gitlab_token"
 	UpdateRuntimeCredential200JSONResponseBodyKindSecret        UpdateRuntimeCredential200JSONResponseBodyKind = "secret"
+	UpdateRuntimeCredential200JSONResponseBodyKindSshKey        UpdateRuntimeCredential200JSONResponseBodyKind = "ssh_key"
 )
 
 // Valid indicates whether the value is a known member of the UpdateRuntimeCredential200JSONResponseBodyKind enum.
@@ -12854,6 +12864,8 @@ func (e UpdateRuntimeCredential200JSONResponseBodyKind) Valid() bool {
 	case UpdateRuntimeCredential200JSONResponseBodyKindGitlabToken:
 		return true
 	case UpdateRuntimeCredential200JSONResponseBodyKindSecret:
+		return true
+	case UpdateRuntimeCredential200JSONResponseBodyKindSshKey:
 		return true
 	default:
 		return false
@@ -56010,6 +56022,7 @@ type GetGuardrailsDeployment500JSONResponseBodyErrorType string
 type UpdateGuardrailsDeploymentJSONBody struct {
 	AnnotatorLlmApiKeyId     *openapi_types.UUID                                        `json:"annotatorLlmApiKeyId,omitempty"`
 	AnnotatorModelId         *openapi_types.UUID                                        `json:"annotatorModelId,omitempty"`
+	AnnotatorModelPoolId     *openapi_types.UUID                                        `json:"annotatorModelPoolId,omitempty"`
 	Enabled                  *bool                                                      `json:"enabled,omitempty"`
 	EnforcedMarks            *[]string                                                  `json:"enforcedMarks,omitempty"`
 	HumanApprovalMode        *UpdateGuardrailsDeploymentJSONBodyHumanApprovalMode       `json:"humanApprovalMode,omitempty"`
@@ -56017,6 +56030,7 @@ type UpdateGuardrailsDeploymentJSONBody struct {
 	PersonApproval           *UpdateGuardrailsDeploymentJSONBodyPersonApproval          `json:"personApproval,omitempty"`
 	ReviewSummaryLlmApiKeyId *openapi_types.UUID                                        `json:"reviewSummaryLlmApiKeyId,omitempty"`
 	ReviewSummaryModelId     *openapi_types.UUID                                        `json:"reviewSummaryModelId,omitempty"`
+	ReviewSummaryModelPoolId *openapi_types.UUID                                        `json:"reviewSummaryModelPoolId,omitempty"`
 	UnapprovableBlockMode    *UpdateGuardrailsDeploymentJSONBodyUnapprovableBlockMode   `json:"unapprovableBlockMode,omitempty"`
 	UnsupportedClientAction  *UpdateGuardrailsDeploymentJSONBodyUnsupportedClientAction `json:"unsupportedClientAction,omitempty"`
 }
@@ -60182,6 +60196,7 @@ type UpdateAgentSettingsJSONBody struct {
 	DefaultFastModelId  *openapi_types.UUID `json:"defaultFastModelId,omitempty"`
 	DefaultLlmApiKeyId  *openapi_types.UUID `json:"defaultLlmApiKeyId,omitempty"`
 	DefaultModelId      *openapi_types.UUID `json:"defaultModelId,omitempty"`
+	DefaultModelPoolId  *openapi_types.UUID `json:"defaultModelPoolId,omitempty"`
 	DefaultSmartModelId *openapi_types.UUID `json:"defaultSmartModelId,omitempty"`
 }
 
@@ -121737,6 +121752,7 @@ type GetGuardrailsDeploymentResponse struct {
 		Active               bool                `json:"active"`
 		AnnotatorLlmApiKeyId *openapi_types.UUID `json:"annotatorLlmApiKeyId"`
 		AnnotatorModelId     *openapi_types.UUID `json:"annotatorModelId"`
+		AnnotatorModelPoolId *openapi_types.UUID `json:"annotatorModelPoolId"`
 		Enabled              bool                `json:"enabled"`
 		EnforcedMarks        []string            `json:"enforcedMarks"`
 		EnvironmentOverrides []struct {
@@ -121749,6 +121765,7 @@ type GetGuardrailsDeploymentResponse struct {
 		PersonApproval           GetGuardrailsDeployment200JSONResponseBodyPersonApproval          `json:"personApproval"`
 		ReviewSummaryLlmApiKeyId *openapi_types.UUID                                               `json:"reviewSummaryLlmApiKeyId"`
 		ReviewSummaryModelId     *openapi_types.UUID                                               `json:"reviewSummaryModelId"`
+		ReviewSummaryModelPoolId *openapi_types.UUID                                               `json:"reviewSummaryModelPoolId"`
 		UnapprovableBlockMode    GetGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode   `json:"unapprovableBlockMode"`
 		UnsupportedClientAction  GetGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction `json:"unsupportedClientAction"`
 	}
@@ -121808,6 +121825,7 @@ func (r GetGuardrailsDeploymentResponse) GetJSON200() *struct {
 	Active               bool                `json:"active"`
 	AnnotatorLlmApiKeyId *openapi_types.UUID `json:"annotatorLlmApiKeyId"`
 	AnnotatorModelId     *openapi_types.UUID `json:"annotatorModelId"`
+	AnnotatorModelPoolId *openapi_types.UUID `json:"annotatorModelPoolId"`
 	Enabled              bool                `json:"enabled"`
 	EnforcedMarks        []string            `json:"enforcedMarks"`
 	EnvironmentOverrides []struct {
@@ -121820,6 +121838,7 @@ func (r GetGuardrailsDeploymentResponse) GetJSON200() *struct {
 	PersonApproval           GetGuardrailsDeployment200JSONResponseBodyPersonApproval          `json:"personApproval"`
 	ReviewSummaryLlmApiKeyId *openapi_types.UUID                                               `json:"reviewSummaryLlmApiKeyId"`
 	ReviewSummaryModelId     *openapi_types.UUID                                               `json:"reviewSummaryModelId"`
+	ReviewSummaryModelPoolId *openapi_types.UUID                                               `json:"reviewSummaryModelPoolId"`
 	UnapprovableBlockMode    GetGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode   `json:"unapprovableBlockMode"`
 	UnsupportedClientAction  GetGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction `json:"unsupportedClientAction"`
 } {
@@ -121930,6 +121949,7 @@ type UpdateGuardrailsDeploymentResponse struct {
 		Active               bool                `json:"active"`
 		AnnotatorLlmApiKeyId *openapi_types.UUID `json:"annotatorLlmApiKeyId"`
 		AnnotatorModelId     *openapi_types.UUID `json:"annotatorModelId"`
+		AnnotatorModelPoolId *openapi_types.UUID `json:"annotatorModelPoolId"`
 		Enabled              bool                `json:"enabled"`
 		EnforcedMarks        []string            `json:"enforcedMarks"`
 		EnvironmentOverrides []struct {
@@ -121942,6 +121962,7 @@ type UpdateGuardrailsDeploymentResponse struct {
 		PersonApproval           UpdateGuardrailsDeployment200JSONResponseBodyPersonApproval          `json:"personApproval"`
 		ReviewSummaryLlmApiKeyId *openapi_types.UUID                                                  `json:"reviewSummaryLlmApiKeyId"`
 		ReviewSummaryModelId     *openapi_types.UUID                                                  `json:"reviewSummaryModelId"`
+		ReviewSummaryModelPoolId *openapi_types.UUID                                                  `json:"reviewSummaryModelPoolId"`
 		UnapprovableBlockMode    UpdateGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode   `json:"unapprovableBlockMode"`
 		UnsupportedClientAction  UpdateGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction `json:"unsupportedClientAction"`
 		Warnings                 []string                                                             `json:"warnings"`
@@ -122002,6 +122023,7 @@ func (r UpdateGuardrailsDeploymentResponse) GetJSON200() *struct {
 	Active               bool                `json:"active"`
 	AnnotatorLlmApiKeyId *openapi_types.UUID `json:"annotatorLlmApiKeyId"`
 	AnnotatorModelId     *openapi_types.UUID `json:"annotatorModelId"`
+	AnnotatorModelPoolId *openapi_types.UUID `json:"annotatorModelPoolId"`
 	Enabled              bool                `json:"enabled"`
 	EnforcedMarks        []string            `json:"enforcedMarks"`
 	EnvironmentOverrides []struct {
@@ -122014,6 +122036,7 @@ func (r UpdateGuardrailsDeploymentResponse) GetJSON200() *struct {
 	PersonApproval           UpdateGuardrailsDeployment200JSONResponseBodyPersonApproval          `json:"personApproval"`
 	ReviewSummaryLlmApiKeyId *openapi_types.UUID                                                  `json:"reviewSummaryLlmApiKeyId"`
 	ReviewSummaryModelId     *openapi_types.UUID                                                  `json:"reviewSummaryModelId"`
+	ReviewSummaryModelPoolId *openapi_types.UUID                                                  `json:"reviewSummaryModelPoolId"`
 	UnapprovableBlockMode    UpdateGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode   `json:"unapprovableBlockMode"`
 	UnsupportedClientAction  UpdateGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction `json:"unsupportedClientAction"`
 	Warnings                 []string                                                             `json:"warnings"`
@@ -138494,6 +138517,7 @@ type GetOrganizationResponse struct {
 		DefaultLlmProvider                       *GetOrganization200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 		DefaultMemberRole                        *string                                               `json:"defaultMemberRole"`
 		DefaultModelId                           *openapi_types.UUID                                   `json:"defaultModelId"`
+		DefaultModelPoolId                       *openapi_types.UUID                                   `json:"defaultModelPoolId"`
 		DefaultNetworkPolicy                     *struct {
 			AllowedCidrs   []string                                                           `json:"allowedCidrs"`
 			AllowedDomains []string                                                           `json:"allowedDomains"`
@@ -138700,6 +138724,7 @@ func (r GetOrganizationResponse) GetJSON200() *struct {
 	DefaultLlmProvider                       *GetOrganization200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 	DefaultMemberRole                        *string                                               `json:"defaultMemberRole"`
 	DefaultModelId                           *openapi_types.UUID                                   `json:"defaultModelId"`
+	DefaultModelPoolId                       *openapi_types.UUID                                   `json:"defaultModelPoolId"`
 	DefaultNetworkPolicy                     *struct {
 		AllowedCidrs   []string                                                           `json:"allowedCidrs"`
 		AllowedDomains []string                                                           `json:"allowedDomains"`
@@ -139164,6 +139189,7 @@ type UpdateAgentSettingsResponse struct {
 		DefaultLlmProvider                       *UpdateAgentSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 		DefaultMemberRole                        *string                                                   `json:"defaultMemberRole"`
 		DefaultModelId                           *openapi_types.UUID                                       `json:"defaultModelId"`
+		DefaultModelPoolId                       *openapi_types.UUID                                       `json:"defaultModelPoolId"`
 		DefaultNetworkPolicy                     *struct {
 			AllowedCidrs   []string                                                               `json:"allowedCidrs"`
 			AllowedDomains []string                                                               `json:"allowedDomains"`
@@ -139370,6 +139396,7 @@ func (r UpdateAgentSettingsResponse) GetJSON200() *struct {
 	DefaultLlmProvider                       *UpdateAgentSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 	DefaultMemberRole                        *string                                                   `json:"defaultMemberRole"`
 	DefaultModelId                           *openapi_types.UUID                                       `json:"defaultModelId"`
+	DefaultModelPoolId                       *openapi_types.UUID                                       `json:"defaultModelPoolId"`
 	DefaultNetworkPolicy                     *struct {
 		AllowedCidrs   []string                                                               `json:"allowedCidrs"`
 		AllowedDomains []string                                                               `json:"allowedDomains"`
@@ -139627,6 +139654,7 @@ type UpdateAppearanceSettingsResponse struct {
 		DefaultLlmProvider                       *UpdateAppearanceSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 		DefaultMemberRole                        *string                                                        `json:"defaultMemberRole"`
 		DefaultModelId                           *openapi_types.UUID                                            `json:"defaultModelId"`
+		DefaultModelPoolId                       *openapi_types.UUID                                            `json:"defaultModelPoolId"`
 		DefaultNetworkPolicy                     *struct {
 			AllowedCidrs   []string                                                                    `json:"allowedCidrs"`
 			AllowedDomains []string                                                                    `json:"allowedDomains"`
@@ -139833,6 +139861,7 @@ func (r UpdateAppearanceSettingsResponse) GetJSON200() *struct {
 	DefaultLlmProvider                       *UpdateAppearanceSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 	DefaultMemberRole                        *string                                                        `json:"defaultMemberRole"`
 	DefaultModelId                           *openapi_types.UUID                                            `json:"defaultModelId"`
+	DefaultModelPoolId                       *openapi_types.UUID                                            `json:"defaultModelPoolId"`
 	DefaultNetworkPolicy                     *struct {
 		AllowedCidrs   []string                                                                    `json:"allowedCidrs"`
 		AllowedDomains []string                                                                    `json:"allowedDomains"`
@@ -140090,6 +140119,7 @@ type UpdateAuthSettingsResponse struct {
 		DefaultLlmProvider                       *UpdateAuthSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 		DefaultMemberRole                        *string                                                  `json:"defaultMemberRole"`
 		DefaultModelId                           *openapi_types.UUID                                      `json:"defaultModelId"`
+		DefaultModelPoolId                       *openapi_types.UUID                                      `json:"defaultModelPoolId"`
 		DefaultNetworkPolicy                     *struct {
 			AllowedCidrs   []string                                                              `json:"allowedCidrs"`
 			AllowedDomains []string                                                              `json:"allowedDomains"`
@@ -140296,6 +140326,7 @@ func (r UpdateAuthSettingsResponse) GetJSON200() *struct {
 	DefaultLlmProvider                       *UpdateAuthSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 	DefaultMemberRole                        *string                                                  `json:"defaultMemberRole"`
 	DefaultModelId                           *openapi_types.UUID                                      `json:"defaultModelId"`
+	DefaultModelPoolId                       *openapi_types.UUID                                      `json:"defaultModelPoolId"`
 	DefaultNetworkPolicy                     *struct {
 		AllowedCidrs   []string                                                              `json:"allowedCidrs"`
 		AllowedDomains []string                                                              `json:"allowedDomains"`
@@ -140553,6 +140584,7 @@ type CompleteOnboardingResponse struct {
 		DefaultLlmProvider                       *CompleteOnboarding200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 		DefaultMemberRole                        *string                                                  `json:"defaultMemberRole"`
 		DefaultModelId                           *openapi_types.UUID                                      `json:"defaultModelId"`
+		DefaultModelPoolId                       *openapi_types.UUID                                      `json:"defaultModelPoolId"`
 		DefaultNetworkPolicy                     *struct {
 			AllowedCidrs   []string                                                              `json:"allowedCidrs"`
 			AllowedDomains []string                                                              `json:"allowedDomains"`
@@ -140759,6 +140791,7 @@ func (r CompleteOnboardingResponse) GetJSON200() *struct {
 	DefaultLlmProvider                       *CompleteOnboarding200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 	DefaultMemberRole                        *string                                                  `json:"defaultMemberRole"`
 	DefaultModelId                           *openapi_types.UUID                                      `json:"defaultModelId"`
+	DefaultModelPoolId                       *openapi_types.UUID                                      `json:"defaultModelPoolId"`
 	DefaultNetworkPolicy                     *struct {
 		AllowedCidrs   []string                                                              `json:"allowedCidrs"`
 		AllowedDomains []string                                                              `json:"allowedDomains"`
@@ -141016,6 +141049,7 @@ type UpdateConnectionSettingsResponse struct {
 		DefaultLlmProvider                       *UpdateConnectionSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 		DefaultMemberRole                        *string                                                        `json:"defaultMemberRole"`
 		DefaultModelId                           *openapi_types.UUID                                            `json:"defaultModelId"`
+		DefaultModelPoolId                       *openapi_types.UUID                                            `json:"defaultModelPoolId"`
 		DefaultNetworkPolicy                     *struct {
 			AllowedCidrs   []string                                                                    `json:"allowedCidrs"`
 			AllowedDomains []string                                                                    `json:"allowedDomains"`
@@ -141222,6 +141256,7 @@ func (r UpdateConnectionSettingsResponse) GetJSON200() *struct {
 	DefaultLlmProvider                       *UpdateConnectionSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 	DefaultMemberRole                        *string                                                        `json:"defaultMemberRole"`
 	DefaultModelId                           *openapi_types.UUID                                            `json:"defaultModelId"`
+	DefaultModelPoolId                       *openapi_types.UUID                                            `json:"defaultModelPoolId"`
 	DefaultNetworkPolicy                     *struct {
 		AllowedCidrs   []string                                                                    `json:"allowedCidrs"`
 		AllowedDomains []string                                                                    `json:"allowedDomains"`
@@ -141479,6 +141514,7 @@ type UpdateDefaultEnvironmentResponse struct {
 		DefaultLlmProvider                       *UpdateDefaultEnvironment200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 		DefaultMemberRole                        *string                                                        `json:"defaultMemberRole"`
 		DefaultModelId                           *openapi_types.UUID                                            `json:"defaultModelId"`
+		DefaultModelPoolId                       *openapi_types.UUID                                            `json:"defaultModelPoolId"`
 		DefaultNetworkPolicy                     *struct {
 			AllowedCidrs   []string                                                                    `json:"allowedCidrs"`
 			AllowedDomains []string                                                                    `json:"allowedDomains"`
@@ -141685,6 +141721,7 @@ func (r UpdateDefaultEnvironmentResponse) GetJSON200() *struct {
 	DefaultLlmProvider                       *UpdateDefaultEnvironment200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 	DefaultMemberRole                        *string                                                        `json:"defaultMemberRole"`
 	DefaultModelId                           *openapi_types.UUID                                            `json:"defaultModelId"`
+	DefaultModelPoolId                       *openapi_types.UUID                                            `json:"defaultModelPoolId"`
 	DefaultNetworkPolicy                     *struct {
 		AllowedCidrs   []string                                                                    `json:"allowedCidrs"`
 		AllowedDomains []string                                                                    `json:"allowedDomains"`
@@ -141942,6 +141979,7 @@ type UpdateIntegrationSettingsResponse struct {
 		DefaultLlmProvider                       *UpdateIntegrationSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 		DefaultMemberRole                        *string                                                         `json:"defaultMemberRole"`
 		DefaultModelId                           *openapi_types.UUID                                             `json:"defaultModelId"`
+		DefaultModelPoolId                       *openapi_types.UUID                                             `json:"defaultModelPoolId"`
 		DefaultNetworkPolicy                     *struct {
 			AllowedCidrs   []string                                                                     `json:"allowedCidrs"`
 			AllowedDomains []string                                                                     `json:"allowedDomains"`
@@ -142148,6 +142186,7 @@ func (r UpdateIntegrationSettingsResponse) GetJSON200() *struct {
 	DefaultLlmProvider                       *UpdateIntegrationSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 	DefaultMemberRole                        *string                                                         `json:"defaultMemberRole"`
 	DefaultModelId                           *openapi_types.UUID                                             `json:"defaultModelId"`
+	DefaultModelPoolId                       *openapi_types.UUID                                             `json:"defaultModelPoolId"`
 	DefaultNetworkPolicy                     *struct {
 		AllowedCidrs   []string                                                                     `json:"allowedCidrs"`
 		AllowedDomains []string                                                                     `json:"allowedDomains"`
@@ -142405,6 +142444,7 @@ type UpdateKnowledgeSettingsResponse struct {
 		DefaultLlmProvider                       *UpdateKnowledgeSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 		DefaultMemberRole                        *string                                                       `json:"defaultMemberRole"`
 		DefaultModelId                           *openapi_types.UUID                                           `json:"defaultModelId"`
+		DefaultModelPoolId                       *openapi_types.UUID                                           `json:"defaultModelPoolId"`
 		DefaultNetworkPolicy                     *struct {
 			AllowedCidrs   []string                                                                   `json:"allowedCidrs"`
 			AllowedDomains []string                                                                   `json:"allowedDomains"`
@@ -142611,6 +142651,7 @@ func (r UpdateKnowledgeSettingsResponse) GetJSON200() *struct {
 	DefaultLlmProvider                       *UpdateKnowledgeSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 	DefaultMemberRole                        *string                                                       `json:"defaultMemberRole"`
 	DefaultModelId                           *openapi_types.UUID                                           `json:"defaultModelId"`
+	DefaultModelPoolId                       *openapi_types.UUID                                           `json:"defaultModelPoolId"`
 	DefaultNetworkPolicy                     *struct {
 		AllowedCidrs   []string                                                                   `json:"allowedCidrs"`
 		AllowedDomains []string                                                                   `json:"allowedDomains"`
@@ -143536,6 +143577,7 @@ type UpdateMcpSettingsResponse struct {
 		DefaultLlmProvider                       *UpdateMcpSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 		DefaultMemberRole                        *string                                                 `json:"defaultMemberRole"`
 		DefaultModelId                           *openapi_types.UUID                                     `json:"defaultModelId"`
+		DefaultModelPoolId                       *openapi_types.UUID                                     `json:"defaultModelPoolId"`
 		DefaultNetworkPolicy                     *struct {
 			AllowedCidrs   []string                                                             `json:"allowedCidrs"`
 			AllowedDomains []string                                                             `json:"allowedDomains"`
@@ -143742,6 +143784,7 @@ func (r UpdateMcpSettingsResponse) GetJSON200() *struct {
 	DefaultLlmProvider                       *UpdateMcpSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 	DefaultMemberRole                        *string                                                 `json:"defaultMemberRole"`
 	DefaultModelId                           *openapi_types.UUID                                     `json:"defaultModelId"`
+	DefaultModelPoolId                       *openapi_types.UUID                                     `json:"defaultModelPoolId"`
 	DefaultNetworkPolicy                     *struct {
 		AllowedCidrs   []string                                                             `json:"allowedCidrs"`
 		AllowedDomains []string                                                             `json:"allowedDomains"`
@@ -144166,6 +144209,7 @@ type UpdateSecuritySettingsResponse struct {
 		DefaultLlmProvider                       *UpdateSecuritySettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 		DefaultMemberRole                        *string                                                      `json:"defaultMemberRole"`
 		DefaultModelId                           *openapi_types.UUID                                          `json:"defaultModelId"`
+		DefaultModelPoolId                       *openapi_types.UUID                                          `json:"defaultModelPoolId"`
 		DefaultNetworkPolicy                     *struct {
 			AllowedCidrs   []string                                                                  `json:"allowedCidrs"`
 			AllowedDomains []string                                                                  `json:"allowedDomains"`
@@ -144372,6 +144416,7 @@ func (r UpdateSecuritySettingsResponse) GetJSON200() *struct {
 	DefaultLlmProvider                       *UpdateSecuritySettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 	DefaultMemberRole                        *string                                                      `json:"defaultMemberRole"`
 	DefaultModelId                           *openapi_types.UUID                                          `json:"defaultModelId"`
+	DefaultModelPoolId                       *openapi_types.UUID                                          `json:"defaultModelPoolId"`
 	DefaultNetworkPolicy                     *struct {
 		AllowedCidrs   []string                                                                  `json:"allowedCidrs"`
 		AllowedDomains []string                                                                  `json:"allowedDomains"`
@@ -144629,6 +144674,7 @@ type UpdateSkillsSettingsResponse struct {
 		DefaultLlmProvider                       *UpdateSkillsSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 		DefaultMemberRole                        *string                                                    `json:"defaultMemberRole"`
 		DefaultModelId                           *openapi_types.UUID                                        `json:"defaultModelId"`
+		DefaultModelPoolId                       *openapi_types.UUID                                        `json:"defaultModelPoolId"`
 		DefaultNetworkPolicy                     *struct {
 			AllowedCidrs   []string                                                                `json:"allowedCidrs"`
 			AllowedDomains []string                                                                `json:"allowedDomains"`
@@ -144835,6 +144881,7 @@ func (r UpdateSkillsSettingsResponse) GetJSON200() *struct {
 	DefaultLlmProvider                       *UpdateSkillsSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 	DefaultMemberRole                        *string                                                    `json:"defaultMemberRole"`
 	DefaultModelId                           *openapi_types.UUID                                        `json:"defaultModelId"`
+	DefaultModelPoolId                       *openapi_types.UUID                                        `json:"defaultModelPoolId"`
 	DefaultNetworkPolicy                     *struct {
 		AllowedCidrs   []string                                                                `json:"allowedCidrs"`
 		AllowedDomains []string                                                                `json:"allowedDomains"`
@@ -180001,6 +180048,7 @@ func ParseGetGuardrailsDeploymentResponse(rsp *http.Response) (*GetGuardrailsDep
 			Active               bool                `json:"active"`
 			AnnotatorLlmApiKeyId *openapi_types.UUID `json:"annotatorLlmApiKeyId"`
 			AnnotatorModelId     *openapi_types.UUID `json:"annotatorModelId"`
+			AnnotatorModelPoolId *openapi_types.UUID `json:"annotatorModelPoolId"`
 			Enabled              bool                `json:"enabled"`
 			EnforcedMarks        []string            `json:"enforcedMarks"`
 			EnvironmentOverrides []struct {
@@ -180013,6 +180061,7 @@ func ParseGetGuardrailsDeploymentResponse(rsp *http.Response) (*GetGuardrailsDep
 			PersonApproval           GetGuardrailsDeployment200JSONResponseBodyPersonApproval          `json:"personApproval"`
 			ReviewSummaryLlmApiKeyId *openapi_types.UUID                                               `json:"reviewSummaryLlmApiKeyId"`
 			ReviewSummaryModelId     *openapi_types.UUID                                               `json:"reviewSummaryModelId"`
+			ReviewSummaryModelPoolId *openapi_types.UUID                                               `json:"reviewSummaryModelPoolId"`
 			UnapprovableBlockMode    GetGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode   `json:"unapprovableBlockMode"`
 			UnsupportedClientAction  GetGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction `json:"unsupportedClientAction"`
 		}
@@ -180124,6 +180173,7 @@ func ParseUpdateGuardrailsDeploymentResponse(rsp *http.Response) (*UpdateGuardra
 			Active               bool                `json:"active"`
 			AnnotatorLlmApiKeyId *openapi_types.UUID `json:"annotatorLlmApiKeyId"`
 			AnnotatorModelId     *openapi_types.UUID `json:"annotatorModelId"`
+			AnnotatorModelPoolId *openapi_types.UUID `json:"annotatorModelPoolId"`
 			Enabled              bool                `json:"enabled"`
 			EnforcedMarks        []string            `json:"enforcedMarks"`
 			EnvironmentOverrides []struct {
@@ -180136,6 +180186,7 @@ func ParseUpdateGuardrailsDeploymentResponse(rsp *http.Response) (*UpdateGuardra
 			PersonApproval           UpdateGuardrailsDeployment200JSONResponseBodyPersonApproval          `json:"personApproval"`
 			ReviewSummaryLlmApiKeyId *openapi_types.UUID                                                  `json:"reviewSummaryLlmApiKeyId"`
 			ReviewSummaryModelId     *openapi_types.UUID                                                  `json:"reviewSummaryModelId"`
+			ReviewSummaryModelPoolId *openapi_types.UUID                                                  `json:"reviewSummaryModelPoolId"`
 			UnapprovableBlockMode    UpdateGuardrailsDeployment200JSONResponseBodyUnapprovableBlockMode   `json:"unapprovableBlockMode"`
 			UnsupportedClientAction  UpdateGuardrailsDeployment200JSONResponseBodyUnsupportedClientAction `json:"unsupportedClientAction"`
 			Warnings                 []string                                                             `json:"warnings"`
@@ -190285,6 +190336,7 @@ func ParseGetOrganizationResponse(rsp *http.Response) (*GetOrganizationResponse,
 			DefaultLlmProvider                       *GetOrganization200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 			DefaultMemberRole                        *string                                               `json:"defaultMemberRole"`
 			DefaultModelId                           *openapi_types.UUID                                   `json:"defaultModelId"`
+			DefaultModelPoolId                       *openapi_types.UUID                                   `json:"defaultModelPoolId"`
 			DefaultNetworkPolicy                     *struct {
 				AllowedCidrs   []string                                                           `json:"allowedCidrs"`
 				AllowedDomains []string                                                           `json:"allowedDomains"`
@@ -190673,6 +190725,7 @@ func ParseUpdateAgentSettingsResponse(rsp *http.Response) (*UpdateAgentSettingsR
 			DefaultLlmProvider                       *UpdateAgentSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 			DefaultMemberRole                        *string                                                   `json:"defaultMemberRole"`
 			DefaultModelId                           *openapi_types.UUID                                       `json:"defaultModelId"`
+			DefaultModelPoolId                       *openapi_types.UUID                                       `json:"defaultModelPoolId"`
 			DefaultNetworkPolicy                     *struct {
 				AllowedCidrs   []string                                                               `json:"allowedCidrs"`
 				AllowedDomains []string                                                               `json:"allowedDomains"`
@@ -190931,6 +190984,7 @@ func ParseUpdateAppearanceSettingsResponse(rsp *http.Response) (*UpdateAppearanc
 			DefaultLlmProvider                       *UpdateAppearanceSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 			DefaultMemberRole                        *string                                                        `json:"defaultMemberRole"`
 			DefaultModelId                           *openapi_types.UUID                                            `json:"defaultModelId"`
+			DefaultModelPoolId                       *openapi_types.UUID                                            `json:"defaultModelPoolId"`
 			DefaultNetworkPolicy                     *struct {
 				AllowedCidrs   []string                                                                    `json:"allowedCidrs"`
 				AllowedDomains []string                                                                    `json:"allowedDomains"`
@@ -191189,6 +191243,7 @@ func ParseUpdateAuthSettingsResponse(rsp *http.Response) (*UpdateAuthSettingsRes
 			DefaultLlmProvider                       *UpdateAuthSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 			DefaultMemberRole                        *string                                                  `json:"defaultMemberRole"`
 			DefaultModelId                           *openapi_types.UUID                                      `json:"defaultModelId"`
+			DefaultModelPoolId                       *openapi_types.UUID                                      `json:"defaultModelPoolId"`
 			DefaultNetworkPolicy                     *struct {
 				AllowedCidrs   []string                                                              `json:"allowedCidrs"`
 				AllowedDomains []string                                                              `json:"allowedDomains"`
@@ -191447,6 +191502,7 @@ func ParseCompleteOnboardingResponse(rsp *http.Response) (*CompleteOnboardingRes
 			DefaultLlmProvider                       *CompleteOnboarding200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 			DefaultMemberRole                        *string                                                  `json:"defaultMemberRole"`
 			DefaultModelId                           *openapi_types.UUID                                      `json:"defaultModelId"`
+			DefaultModelPoolId                       *openapi_types.UUID                                      `json:"defaultModelPoolId"`
 			DefaultNetworkPolicy                     *struct {
 				AllowedCidrs   []string                                                              `json:"allowedCidrs"`
 				AllowedDomains []string                                                              `json:"allowedDomains"`
@@ -191705,6 +191761,7 @@ func ParseUpdateConnectionSettingsResponse(rsp *http.Response) (*UpdateConnectio
 			DefaultLlmProvider                       *UpdateConnectionSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 			DefaultMemberRole                        *string                                                        `json:"defaultMemberRole"`
 			DefaultModelId                           *openapi_types.UUID                                            `json:"defaultModelId"`
+			DefaultModelPoolId                       *openapi_types.UUID                                            `json:"defaultModelPoolId"`
 			DefaultNetworkPolicy                     *struct {
 				AllowedCidrs   []string                                                                    `json:"allowedCidrs"`
 				AllowedDomains []string                                                                    `json:"allowedDomains"`
@@ -191963,6 +192020,7 @@ func ParseUpdateDefaultEnvironmentResponse(rsp *http.Response) (*UpdateDefaultEn
 			DefaultLlmProvider                       *UpdateDefaultEnvironment200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 			DefaultMemberRole                        *string                                                        `json:"defaultMemberRole"`
 			DefaultModelId                           *openapi_types.UUID                                            `json:"defaultModelId"`
+			DefaultModelPoolId                       *openapi_types.UUID                                            `json:"defaultModelPoolId"`
 			DefaultNetworkPolicy                     *struct {
 				AllowedCidrs   []string                                                                    `json:"allowedCidrs"`
 				AllowedDomains []string                                                                    `json:"allowedDomains"`
@@ -192221,6 +192279,7 @@ func ParseUpdateIntegrationSettingsResponse(rsp *http.Response) (*UpdateIntegrat
 			DefaultLlmProvider                       *UpdateIntegrationSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 			DefaultMemberRole                        *string                                                         `json:"defaultMemberRole"`
 			DefaultModelId                           *openapi_types.UUID                                             `json:"defaultModelId"`
+			DefaultModelPoolId                       *openapi_types.UUID                                             `json:"defaultModelPoolId"`
 			DefaultNetworkPolicy                     *struct {
 				AllowedCidrs   []string                                                                     `json:"allowedCidrs"`
 				AllowedDomains []string                                                                     `json:"allowedDomains"`
@@ -192479,6 +192538,7 @@ func ParseUpdateKnowledgeSettingsResponse(rsp *http.Response) (*UpdateKnowledgeS
 			DefaultLlmProvider                       *UpdateKnowledgeSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 			DefaultMemberRole                        *string                                                       `json:"defaultMemberRole"`
 			DefaultModelId                           *openapi_types.UUID                                           `json:"defaultModelId"`
+			DefaultModelPoolId                       *openapi_types.UUID                                           `json:"defaultModelPoolId"`
 			DefaultNetworkPolicy                     *struct {
 				AllowedCidrs   []string                                                                   `json:"allowedCidrs"`
 				AllowedDomains []string                                                                   `json:"allowedDomains"`
@@ -193177,6 +193237,7 @@ func ParseUpdateMcpSettingsResponse(rsp *http.Response) (*UpdateMcpSettingsRespo
 			DefaultLlmProvider                       *UpdateMcpSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 			DefaultMemberRole                        *string                                                 `json:"defaultMemberRole"`
 			DefaultModelId                           *openapi_types.UUID                                     `json:"defaultModelId"`
+			DefaultModelPoolId                       *openapi_types.UUID                                     `json:"defaultModelPoolId"`
 			DefaultNetworkPolicy                     *struct {
 				AllowedCidrs   []string                                                             `json:"allowedCidrs"`
 				AllowedDomains []string                                                             `json:"allowedDomains"`
@@ -193545,6 +193606,7 @@ func ParseUpdateSecuritySettingsResponse(rsp *http.Response) (*UpdateSecuritySet
 			DefaultLlmProvider                       *UpdateSecuritySettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 			DefaultMemberRole                        *string                                                      `json:"defaultMemberRole"`
 			DefaultModelId                           *openapi_types.UUID                                          `json:"defaultModelId"`
+			DefaultModelPoolId                       *openapi_types.UUID                                          `json:"defaultModelPoolId"`
 			DefaultNetworkPolicy                     *struct {
 				AllowedCidrs   []string                                                                  `json:"allowedCidrs"`
 				AllowedDomains []string                                                                  `json:"allowedDomains"`
@@ -193803,6 +193865,7 @@ func ParseUpdateSkillsSettingsResponse(rsp *http.Response) (*UpdateSkillsSetting
 			DefaultLlmProvider                       *UpdateSkillsSettings200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
 			DefaultMemberRole                        *string                                                    `json:"defaultMemberRole"`
 			DefaultModelId                           *openapi_types.UUID                                        `json:"defaultModelId"`
+			DefaultModelPoolId                       *openapi_types.UUID                                        `json:"defaultModelPoolId"`
 			DefaultNetworkPolicy                     *struct {
 				AllowedCidrs   []string                                                                `json:"allowedCidrs"`
 				AllowedDomains []string                                                                `json:"allowedDomains"`

@@ -2,7 +2,12 @@ package provider
 
 import (
 	"context"
+	"crypto/ed25519"
+	"crypto/rand"
+	"crypto/x509"
+	"encoding/pem"
 	"fmt"
+	"regexp"
 	"testing"
 
 	fwresource "github.com/hashicorp/terraform-plugin-framework/resource"
@@ -106,6 +111,59 @@ func TestAccRuntimeCredentialResource_AllowedHosts(t *testing.T) {
 			},
 		},
 	})
+}
+
+// sshKeyMinimumAPIVersion is the first Archestra release with SSH key
+// credentials.
+const sshKeyMinimumAPIVersion = "1.6.0-rc.11"
+
+func TestAccRuntimeCredentialResource_SSHKey(t *testing.T) {
+	key := acctest.RandomWithPrefix("tf-acc-cred-ssh")
+	_, private, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	der, err := x509.MarshalPKCS8PrivateKey(private)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pemKey := string(pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: der}))
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			testAccPreCheck(t)
+			testAccRequireAgentRuntimeEnabled(t)
+			if !testAccAPIVersionAtLeast(t, sshKeyMinimumAPIVersion) {
+				t.Skipf("SSH key credentials need Archestra %s or later", sshKeyMinimumAPIVersion)
+			}
+		},
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccRuntimeCredentialSSHKeyConfig(key, pemKey),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("archestra_credential.ssh", tfjsonpath.New("kind"), knownvalue.StringExact("ssh_key")),
+					statecheck.ExpectKnownValue("archestra_credential.ssh", tfjsonpath.New("organization_configured"), knownvalue.Bool(true)),
+				},
+			},
+			{
+				Config:      testAccRuntimeCredentialSSHKeyConfig(key, "ssh-ed25519 AAAA public"),
+				ExpectError: regexp.MustCompile("private key"),
+			},
+		},
+	})
+}
+
+func testAccRuntimeCredentialSSHKeyConfig(key, value string) string {
+	return fmt.Sprintf(`
+resource "archestra_credential" "ssh" {
+  key                = %q
+  name               = "Deploy key"
+  kind               = "ssh_key"
+  allow_personal     = false
+  allow_organization = true
+  organization_value = %q
+}
+`, key, value)
 }
 
 func TestRuntimeCredentialAllowedHostsValidation(t *testing.T) {

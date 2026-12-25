@@ -78,7 +78,7 @@ func (r *RuntimeCredentialResource) Schema(_ context.Context, _ resource.SchemaR
 		Attributes: map[string]schema.Attribute{
 			"definition_id":             schema.StringAttribute{Computed: true, MarkdownDescription: "Underlying credential definition UUID for permission policies.", PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}},
 			"permissions":               initialGrantsAttribute(),
-			"kind":                      schema.StringAttribute{Optional: true, PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()}, MarkdownDescription: "Credential type: secret, github_app, github_app_user, or gitlab_token.", Computed: true, Default: stringdefault.StaticString("secret"), Validators: []validator.String{stringvalidator.OneOf("secret", "github_app", "github_app_user", "gitlab_token")}},
+			"kind":                      schema.StringAttribute{Optional: true, PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()}, MarkdownDescription: "Credential type: secret, github_app, github_app_user, gitlab_token, or ssh_key. The value of an ssh_key is a private key without a passphrase; agents and MCP servers sign in with it over SSH and get only its public key.", Computed: true, Default: stringdefault.StaticString("secret"), Validators: []validator.String{stringvalidator.OneOf("secret", "github_app", "github_app_user", "gitlab_token", "ssh_key")}},
 			"app_id":                    schema.StringAttribute{Optional: true, MarkdownDescription: "GitHub App ID."},
 			"installation_id":           schema.StringAttribute{Optional: true, MarkdownDescription: "GitHub App installation ID."},
 			"github_url":                schema.StringAttribute{Optional: true, MarkdownDescription: "GitHub API base URL."},
