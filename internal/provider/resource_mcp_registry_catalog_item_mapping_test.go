@@ -675,7 +675,11 @@ func TestCatalogEnvironmentReadsCredentialBinding(t *testing.T) {
 	]}}`
 	got := mapCatalogLocalConfig(t.Context(), parseCatalogResp(t, body), types.ObjectNull(localConfigAttrTypes))
 	var environment []EnvironmentVariableModel
-	if d := got.Attributes()["environment"].(types.Set).ElementsAs(t.Context(), &environment, false); d.HasError() {
+	set, ok := got.Attributes()["environment"].(types.Set)
+	if !ok {
+		t.Fatalf("environment = %T, want a set", got.Attributes()["environment"])
+	}
+	if d := set.ElementsAs(t.Context(), &environment, false); d.HasError() {
 		t.Fatal(d)
 	}
 	byKey := map[string]EnvironmentVariableModel{}
