@@ -61,6 +61,79 @@ func TestAccRuntimeCredentialResource(t *testing.T) {
 	})
 }
 
+// allowedHostsMinimumAPIVersion is the first Archestra release that stores a
+// credential's allowed hosts.
+const allowedHostsMinimumAPIVersion = "1.6.0-rc.10"
+
+func TestAccRuntimeCredentialResource_AllowedHosts(t *testing.T) {
+	key := acctest.RandomWithPrefix("tf-acc-cred-hosts")
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			testAccPreCheck(t)
+			testAccRequireAgentRuntimeEnabled(t)
+			if !testAccAPIVersionAtLeast(t, allowedHostsMinimumAPIVersion) {
+				t.Skipf("allowed hosts need Archestra %s or later", allowedHostsMinimumAPIVersion)
+			}
+		},
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccRuntimeCredentialAllowedHostsConfig(key, `["api.example.com", "*.example.org"]`),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("archestra_credential.test", tfjsonpath.New("allowed_hosts"), knownvalue.SetExact([]knownvalue.Check{
+						knownvalue.StringExact("api.example.com"),
+						knownvalue.StringExact("*.example.org"),
+					})),
+				},
+			},
+			{
+				ResourceName:      "archestra_credential.test",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
+			// Clearing the hosts is an in-place PATCH: workloads get the real
+			// value again.
+			{
+				Config: testAccRuntimeCredentialConfig(key, "Example API key", "A key."),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction("archestra_credential.test", plancheck.ResourceActionUpdate),
+					},
+				},
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("archestra_credential.test", tfjsonpath.New("allowed_hosts"), knownvalue.SetExact([]knownvalue.Check{})),
+				},
+			},
+		},
+	})
+}
+
+func TestRuntimeCredentialAllowedHostsValidation(t *testing.T) {
+	for _, host := range []string{"api.example.com", "*.example.com", "a-b.example.co.uk"} {
+		if !networkPolicyDomainRegexp.MatchString(host) {
+			t.Errorf("%q should be accepted", host)
+		}
+	}
+	// The API lowercases hosts; accepting other spellings would show a diff
+	// on every plan.
+	for _, host := range []string{"API.example.com", "https://api.example.com", "api.example.com:443", "api.example.com/v1", "*", "localhost", "*.*.example.com"} {
+		if networkPolicyDomainRegexp.MatchString(host) {
+			t.Errorf("%q should be refused", host)
+		}
+	}
+}
+
+func testAccRuntimeCredentialAllowedHostsConfig(key, hosts string) string {
+	return fmt.Sprintf(`
+resource "archestra_credential" "test" {
+  key           = %q
+  name          = "Example API key"
+  description   = "A key."
+  allowed_hosts = %s
+}
+`, key, hosts)
+}
+
 func TestRuntimeCredentialNameUpdatesInPlace(t *testing.T) {
 	var resp fwresource.SchemaResponse
 	(&RuntimeCredentialResource{}).Schema(context.Background(), fwresource.SchemaRequest{}, &resp)

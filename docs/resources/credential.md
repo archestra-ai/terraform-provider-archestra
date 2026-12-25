@@ -34,6 +34,10 @@ resource "archestra_credential" "openrouter" {
   allow_organization = true
   organization_value = var.openrouter_api_key
 
+  # Agent runs and MCP servers see a placeholder; Archestra adds the key only
+  # to HTTPS requests to these hosts.
+  allowed_hosts = ["openrouter.ai"]
+
   # With the organization's iac_managed_label (archestra_organization_settings),
   # this makes the credential read-only in the app. Its value can still be
   # replaced there.
@@ -115,6 +119,7 @@ resource "archestra_credential" "github_user" {
 
 - `allow_organization` (Boolean) One organization-level value serves every user (default `false`). Exactly one of `allow_personal` / `allow_organization` must be `true`.
 - `allow_personal` (Boolean) Each user deposits their own value (default `true`). Exactly one of `allow_personal` / `allow_organization` must be `true`.
+- `allowed_hosts` (Set of String) Hosts this credential may be sent to, such as `api.openai.com` or `*.example.com` (any name under `example.com`). When set, agent runs and MCP servers get a placeholder in place of the value, and Archestra adds the real value only to HTTPS requests to these hosts. Empty (the default): they get the real value. GitHub App, GitHub user and GitLab credentials always include their own service's hosts.
 - `app_id` (String) GitHub App ID.
 - `description` (String) How to obtain the credential, shown when prompting users
 - `github_app_credential_key` (String) Organization GitHub App credential used for personal OAuth connections.

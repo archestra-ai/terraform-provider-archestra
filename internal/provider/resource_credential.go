@@ -8,7 +8,9 @@ import (
 	"regexp"
 
 	"github.com/archestra-ai/archestra/terraform-provider-archestra/internal/client"
+	"github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -16,6 +18,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/setdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
@@ -49,6 +52,7 @@ type RuntimeCredentialResourceModel struct {
 	GithubUrl              types.String `tfsdk:"github_url"`
 	GithubClientId         types.String `tfsdk:"github_client_id"`
 	GithubAppCredentialKey types.String `tfsdk:"github_app_credential_key"`
+	AllowedHosts           types.Set    `tfsdk:"allowed_hosts"`
 
 	ID                     types.String      `tfsdk:"id"`
 	Key                    types.String      `tfsdk:"key"`
@@ -81,6 +85,16 @@ func (r *RuntimeCredentialResource) Schema(_ context.Context, _ resource.SchemaR
 			"gitlab_url":                schema.StringAttribute{Optional: true, MarkdownDescription: "GitLab host for a GitLab-token credential definition."},
 			"github_client_id":          schema.StringAttribute{Optional: true, MarkdownDescription: "GitHub App OAuth client ID."},
 			"github_app_credential_key": schema.StringAttribute{Optional: true, MarkdownDescription: "Organization GitHub App credential used for personal OAuth connections."},
+			"allowed_hosts": schema.SetAttribute{
+				Optional: true, Computed: true, ElementType: types.StringType,
+				Default:             setdefault.StaticValue(types.SetValueMust(types.StringType, []attr.Value{})),
+				MarkdownDescription: "Hosts this credential may be sent to, such as `api.openai.com` or `*.example.com` (any name under `example.com`). When set, agent runs and MCP servers get a placeholder in place of the value, and Archestra adds the real value only to HTTPS requests to these hosts. Empty (the default): they get the real value. GitHub App, GitHub user and GitLab credentials always include their own service's hosts.",
+				Validators: []validator.Set{
+					setvalidator.SizeAtMost(50),
+					setvalidator.ValueStringsAre(stringvalidator.LengthBetween(1, 253), stringvalidator.RegexMatches(
+						networkPolicyDomainRegexp, "Use a lowercase host name such as api.example.com or *.example.com, without a scheme, port or path.")),
+				},
+			},
 
 			"id": schema.StringAttribute{
 				Computed:            true,
@@ -319,6 +333,12 @@ func (r *RuntimeCredentialResource) Read(ctx context.Context, req resource.ReadR
 	optionalStringFromAPI(&data.GitlabURL, view.GitlabUrl)
 	optionalStringFromAPI(&data.GithubClientId, view.GithubClientId)
 	optionalStringFromAPI(&data.GithubAppCredentialKey, view.GithubAppCredentialKey)
+	allowedHosts, d := types.SetValueFrom(ctx, types.StringType, view.AllowedHosts)
+	resp.Diagnostics.Append(d...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	data.AllowedHosts = allowedHosts
 
 	data.Key = types.StringValue(view.Key)
 	data.Name = types.StringValue(view.Name)
@@ -505,6 +525,7 @@ var runtimeCredentialAttrSpec = []AttrSpec{
 	{TFName: "gitlab_url", JSONName: "gitlabUrl", Kind: Scalar},
 	{TFName: "github_client_id", JSONName: "githubClientId", Kind: Scalar},
 	{TFName: "github_app_credential_key", JSONName: "githubAppCredentialKey", Kind: Scalar},
+	{TFName: "allowed_hosts", JSONName: "allowedHosts", Kind: Set},
 
 	{TFName: "key", JSONName: "key", Kind: Scalar},
 	{TFName: "name", JSONName: "name", Kind: Scalar},
@@ -539,6 +560,7 @@ var runtimeCredentialKeyRegexp = regexp.MustCompile(`^[a-z][a-z0-9._-]*$`)
 // this resource reads.
 type runtimeCredentialView struct {
 	AllowOrganization      bool                                                 `json:"allowOrganization"`
+	AllowedHosts           []string                                             `json:"allowedHosts"`
 	AllowPersonal          bool                                                 `json:"allowPersonal"`
 	AppId                  *string                                              `json:"appId"`
 	BuiltIn                bool                                                 `json:"builtIn"`

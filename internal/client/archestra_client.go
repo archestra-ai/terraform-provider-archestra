@@ -55243,15 +55243,16 @@ type ListRuntimeCredentials500JSONResponseBodyErrorType string
 
 // CreateRuntimeCredentialJSONBody defines body for CreateRuntimeCredential for application/json ContentType.
 type CreateRuntimeCredentialJSONBody struct {
-	AllowOrganization      *bool   `json:"allowOrganization,omitempty"`
-	AllowPersonal          *bool   `json:"allowPersonal,omitempty"`
-	AppId                  *string `json:"appId,omitempty"`
-	Description            *string `json:"description,omitempty"`
-	GithubAppCredentialKey *string `json:"githubAppCredentialKey,omitempty"`
-	GithubClientId         *string `json:"githubClientId,omitempty"`
-	GithubUrl              *string `json:"githubUrl,omitempty"`
-	GitlabUrl              *string `json:"gitlabUrl,omitempty"`
-	Icon                   *string `json:"icon,omitempty"`
+	AllowOrganization      *bool     `json:"allowOrganization,omitempty"`
+	AllowPersonal          *bool     `json:"allowPersonal,omitempty"`
+	AllowedHosts           *[]string `json:"allowedHosts,omitempty"`
+	AppId                  *string   `json:"appId,omitempty"`
+	Description            *string   `json:"description,omitempty"`
+	GithubAppCredentialKey *string   `json:"githubAppCredentialKey,omitempty"`
+	GithubClientId         *string   `json:"githubClientId,omitempty"`
+	GithubUrl              *string   `json:"githubUrl,omitempty"`
+	GitlabUrl              *string   `json:"gitlabUrl,omitempty"`
+	Icon                   *string   `json:"icon,omitempty"`
 	InitialGrants          *[]struct {
 		Actions []CreateRuntimeCredentialJSONBodyInitialGrantsActions `json:"actions"`
 		Subject CreateRuntimeCredentialJSONBody_InitialGrants_Subject `json:"subject"`
@@ -55380,14 +55381,15 @@ type DeleteRuntimeCredential500JSONResponseBodyErrorType string
 
 // UpdateRuntimeCredentialJSONBody defines body for UpdateRuntimeCredential for application/json ContentType.
 type UpdateRuntimeCredentialJSONBody struct {
-	AppId                  *string `json:"appId,omitempty"`
-	Description            *string `json:"description,omitempty"`
-	GithubAppCredentialKey *string `json:"githubAppCredentialKey,omitempty"`
-	GithubClientId         *string `json:"githubClientId,omitempty"`
-	GithubUrl              *string `json:"githubUrl,omitempty"`
-	GitlabUrl              *string `json:"gitlabUrl,omitempty"`
-	Icon                   *string `json:"icon,omitempty"`
-	InstallationId         *string `json:"installationId,omitempty"`
+	AllowedHosts           *[]string `json:"allowedHosts,omitempty"`
+	AppId                  *string   `json:"appId,omitempty"`
+	Description            *string   `json:"description,omitempty"`
+	GithubAppCredentialKey *string   `json:"githubAppCredentialKey,omitempty"`
+	GithubClientId         *string   `json:"githubClientId,omitempty"`
+	GithubUrl              *string   `json:"githubUrl,omitempty"`
+	GitlabUrl              *string   `json:"gitlabUrl,omitempty"`
+	Icon                   *string   `json:"icon,omitempty"`
+	InstallationId         *string   `json:"installationId,omitempty"`
 	Labels                 *[]struct {
 		Key     string              `json:"key"`
 		KeyId   *openapi_types.UUID `json:"keyId,omitempty"`
@@ -117414,6 +117416,7 @@ type ListRuntimeCredentialsResponse struct {
 	JSON200 *[]struct {
 		AllowOrganization      bool                                          `json:"allowOrganization"`
 		AllowPersonal          bool                                          `json:"allowPersonal"`
+		AllowedHosts           []string                                      `json:"allowedHosts"`
 		AppId                  *string                                       `json:"appId"`
 		BuiltIn                bool                                          `json:"builtIn"`
 		Description            string                                        `json:"description"`
@@ -117491,6 +117494,7 @@ type ListRuntimeCredentialsResponse struct {
 func (r ListRuntimeCredentialsResponse) GetJSON200() *[]struct {
 	AllowOrganization      bool                                          `json:"allowOrganization"`
 	AllowPersonal          bool                                          `json:"allowPersonal"`
+	AllowedHosts           []string                                      `json:"allowedHosts"`
 	AppId                  *string                                       `json:"appId"`
 	BuiltIn                bool                                          `json:"builtIn"`
 	Description            string                                        `json:"description"`
@@ -117619,6 +117623,7 @@ type CreateRuntimeCredentialResponse struct {
 	JSON200 *struct {
 		AllowOrganization         bool                                           `json:"allowOrganization"`
 		AllowPersonal             bool                                           `json:"allowPersonal"`
+		AllowedHosts              []string                                       `json:"allowedHosts"`
 		AppId                     *string                                        `json:"appId"`
 		CreatedAt                 time.Time                                      `json:"createdAt"`
 		CreatedBy                 *string                                        `json:"createdBy"`
@@ -117698,6 +117703,7 @@ type CreateRuntimeCredentialResponse struct {
 func (r CreateRuntimeCredentialResponse) GetJSON200() *struct {
 	AllowOrganization         bool                                           `json:"allowOrganization"`
 	AllowPersonal             bool                                           `json:"allowPersonal"`
+	AllowedHosts              []string                                       `json:"allowedHosts"`
 	AppId                     *string                                        `json:"appId"`
 	CreatedAt                 time.Time                                      `json:"createdAt"`
 	CreatedBy                 *string                                        `json:"createdBy"`
@@ -117989,6 +117995,7 @@ type UpdateRuntimeCredentialResponse struct {
 	JSON200 *struct {
 		AllowOrganization         bool                                           `json:"allowOrganization"`
 		AllowPersonal             bool                                           `json:"allowPersonal"`
+		AllowedHosts              []string                                       `json:"allowedHosts"`
 		AppId                     *string                                        `json:"appId"`
 		CreatedAt                 time.Time                                      `json:"createdAt"`
 		CreatedBy                 *string                                        `json:"createdBy"`
@@ -118068,6 +118075,7 @@ type UpdateRuntimeCredentialResponse struct {
 func (r UpdateRuntimeCredentialResponse) GetJSON200() *struct {
 	AllowOrganization         bool                                           `json:"allowOrganization"`
 	AllowPersonal             bool                                           `json:"allowPersonal"`
+	AllowedHosts              []string                                       `json:"allowedHosts"`
 	AppId                     *string                                        `json:"appId"`
 	CreatedAt                 time.Time                                      `json:"createdAt"`
 	CreatedBy                 *string                                        `json:"createdBy"`
@@ -177196,6 +177204,7 @@ func ParseListRuntimeCredentialsResponse(rsp *http.Response) (*ListRuntimeCreden
 		var dest []struct {
 			AllowOrganization      bool                                          `json:"allowOrganization"`
 			AllowPersonal          bool                                          `json:"allowPersonal"`
+			AllowedHosts           []string                                      `json:"allowedHosts"`
 			AppId                  *string                                       `json:"appId"`
 			BuiltIn                bool                                          `json:"builtIn"`
 			Description            string                                        `json:"description"`
@@ -177325,6 +177334,7 @@ func ParseCreateRuntimeCredentialResponse(rsp *http.Response) (*CreateRuntimeCre
 		var dest struct {
 			AllowOrganization         bool                                           `json:"allowOrganization"`
 			AllowPersonal             bool                                           `json:"allowPersonal"`
+			AllowedHosts              []string                                       `json:"allowedHosts"`
 			AppId                     *string                                        `json:"appId"`
 			CreatedAt                 time.Time                                      `json:"createdAt"`
 			CreatedBy                 *string                                        `json:"createdBy"`
@@ -177563,6 +177573,7 @@ func ParseUpdateRuntimeCredentialResponse(rsp *http.Response) (*UpdateRuntimeCre
 		var dest struct {
 			AllowOrganization         bool                                           `json:"allowOrganization"`
 			AllowPersonal             bool                                           `json:"allowPersonal"`
+			AllowedHosts              []string                                       `json:"allowedHosts"`
 			AppId                     *string                                        `json:"appId"`
 			CreatedAt                 time.Time                                      `json:"createdAt"`
 			CreatedBy                 *string                                        `json:"createdBy"`
