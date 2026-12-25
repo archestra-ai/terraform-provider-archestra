@@ -45,7 +45,7 @@ resource "archestra_plugin" "example" {
 
 ### Required
 
-- `client_type` (String) Immutable target client format.
+- `client_type` (String) Immutable target client format: `claude-code`, `claude-desktop`, `copilot-cli`, `codex`, `cursor` or `antigravity`.
 - `display_name` (String) Plugin display name.
 - `supported_platforms` (Set of String) Supported operating-system families.
 
