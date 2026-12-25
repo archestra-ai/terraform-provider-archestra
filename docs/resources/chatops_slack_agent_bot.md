@@ -5,7 +5,7 @@ subcategory: ""
 description: |-
   A Slack app of its own for one agent. Its bot always answers as that agent, whatever channel it is in, and people @mention it by name, for example @archestra_marketing. Several agents' bots can work in the same channel and thread; mentioning one does not wake another. Each agent has at most one bot, and each bot needs its own Slack app.
   This is separate from the organization's shared Slack app (archestra_chatops_slack), one bot that answers as whichever agent a channel or direct message is bound to. Use either or both.
-  Secrets are write-only: the API never returns them, so a change made outside Terraform is not detected. To keep them out of plan and state too, set them with the _wo attributes and secrets_wo_version, for example from an ephemeral resource. Destroying the resource disconnects the bot. Enabling it checks the bot token with Slack.
+  Secrets are write-only: the API never returns them, so a change made outside Terraform is not detected. To keep them out of plan and state too, set them with the _wo attributes and secrets_wo_version, for example from an ephemeral resource. Destroying the resource disconnects the bot. Enabling it checks the bot token with Slack and, in socket mode, that the tokens and app_id belong to the same Slack app.
 ---
 
 # archestra_chatops_slack_agent_bot (Resource)
@@ -14,7 +14,7 @@ A Slack app of its own for one agent. Its bot always answers as that agent, what
 
 This is separate from the organization's shared Slack app (`archestra_chatops_slack`), one bot that answers as whichever agent a channel or direct message is bound to. Use either or both.
 
-Secrets are write-only: the API never returns them, so a change made outside Terraform is not detected. To keep them out of plan and state too, set them with the `_wo` attributes and `secrets_wo_version`, for example from an ephemeral resource. Destroying the resource disconnects the bot. Enabling it checks the bot token with Slack.
+Secrets are write-only: the API never returns them, so a change made outside Terraform is not detected. To keep them out of plan and state too, set them with the `_wo` attributes and `secrets_wo_version`, for example from an ephemeral resource. Destroying the resource disconnects the bot. Enabling it checks the bot token with Slack and, in socket mode, that the tokens and `app_id` belong to the same Slack app.
 
 ## Example Usage
 
