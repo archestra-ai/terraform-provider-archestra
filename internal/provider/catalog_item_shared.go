@@ -119,6 +119,8 @@ var catalogItemAttrSpec = []AttrSpec{
 			{TFName: "description", JSONName: "description", Kind: Scalar},
 			{TFName: "default", JSONName: "default", Kind: Scalar},
 			{TFName: "mounted", JSONName: "mounted", Kind: Scalar},
+			{TFName: "credential_id", JSONName: "credentialId", Kind: Scalar},
+			{TFName: "credential_scope", JSONName: "credentialScope", Kind: Scalar},
 		}},
 		{TFName: "env_from", JSONName: "envFrom", Kind: List, Children: []AttrSpec{
 			{TFName: "type", JSONName: "type", Kind: Scalar},

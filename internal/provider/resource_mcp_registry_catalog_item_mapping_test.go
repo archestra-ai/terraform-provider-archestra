@@ -667,3 +667,27 @@ func TestMapCatalogKeepsSecretsTheAPIOmits(t *testing.T) {
 		}
 	})
 }
+
+func TestCatalogEnvironmentReadsCredentialBinding(t *testing.T) {
+	body := `{"localConfig":{"command":"npx","environment":[
+		{"key":"SLACK_BOT_TOKEN","type":"secret","promptOnInstallation":false,"required":true,"credentialId":"slack-bot","credentialScope":"organization"},
+		{"key":"SLACK_TEAM_ID","type":"plain_text","value":"T1","promptOnInstallation":false}
+	]}}`
+	got := mapCatalogLocalConfig(t.Context(), parseCatalogResp(t, body), types.ObjectNull(localConfigAttrTypes))
+	var environment []EnvironmentVariableModel
+	if d := got.Attributes()["environment"].(types.Set).ElementsAs(t.Context(), &environment, false); d.HasError() {
+		t.Fatal(d)
+	}
+	byKey := map[string]EnvironmentVariableModel{}
+	for _, variable := range environment {
+		byKey[variable.Key.ValueString()] = variable
+	}
+	token := byKey["SLACK_BOT_TOKEN"]
+	if token.CredentialID.ValueString() != "slack-bot" || token.CredentialScope.ValueString() != "organization" || !token.Value.IsNull() {
+		t.Fatalf("SLACK_BOT_TOKEN = %+v", token)
+	}
+	team := byKey["SLACK_TEAM_ID"]
+	if !team.CredentialID.IsNull() || !team.CredentialScope.IsNull() {
+		t.Fatalf("SLACK_TEAM_ID = %+v", team)
+	}
+}
