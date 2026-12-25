@@ -9,6 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
+	"os"
 	"regexp"
 	"testing"
 )
@@ -75,6 +76,29 @@ func TestAccPluginResource(t *testing.T) {
 		{PreConfig: func() { metadata.Store(true) }, Config: pluginFixtureConfig("tf-renamed-plugin", "Metadata only", true, false), ConfigPlanChecks: resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction("archestra_plugin.test", plancheck.ResourceActionUpdate)}}, Check: preserve},
 		{PreConfig: func() { metadata.Store(false) }, Config: pluginFixtureConfig("tf-renamed-plugin", "Metadata only", true, true), Check: resource.ComposeTestCheckFunc(changed, resource.TestCheckResourceAttr("archestra_plugin.test", "files.%", "3"), resource.TestCheckNoResourceAttr("archestra_plugin.test", "files.assets/icon.bin.content"), resource.TestCheckResourceAttr("archestra_plugin.test", "files.scripts/example0.sh.mode", "100644"), resource.TestCheckResourceAttr("archestra_plugin.test", "labels.#", "0"))},
 		{Config: pluginFixtureConfig("tf-renamed-plugin", "Metadata only", true, true), ConfigPlanChecks: resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()}}},
+	}})
+}
+
+// TestAccPluginAntigravityClient creates a plugin for a client type that older
+// API releases reject.
+func TestAccPluginAntigravityClient(t *testing.T) {
+	if os.Getenv("TF_ACC") == "" {
+		t.Skip("acceptance tests are disabled")
+	}
+	testAccPreCheck(t)
+	if !testAccAPIVersionAtLeast(t, "1.6.0-rc.9") {
+		t.Skip("The antigravity client type requires API 1.6.0-rc.9")
+	}
+	config := `resource "archestra_plugin" "test" {
+ display_name="tf-antigravity-plugin"
+ client_type="antigravity"
+ supported_platforms=["posix"]
+ files={"plugin.json"={content=jsonencode({name="tf-antigravity-plugin",version="1.0.0"})}}
+ }`
+	resource.Test(t, resource.TestCase{PreCheck: func() { testAccPreCheck(t) }, ProtoV6ProviderFactories: testAccProtoV6ProviderFactories, Steps: []resource.TestStep{
+		{Config: config, Check: resource.TestCheckResourceAttr("archestra_plugin.test", "client_type", "antigravity")},
+		{Config: config, ConfigPlanChecks: resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()}}},
+		{ResourceName: "archestra_plugin.test", ImportState: true, ImportStateVerify: true, ImportStateVerifyIgnore: []string{"enabled"}},
 	}})
 }
 func TestAccPluginRejectsInvalidInputs(t *testing.T) {
