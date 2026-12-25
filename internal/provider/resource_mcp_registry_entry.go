@@ -139,6 +139,8 @@ var envVariableAttrTypes = map[string]attr.Type{
 	"description":            types.StringType,
 	"default":                types.StringType,
 	"mounted":                types.BoolType,
+	"credential_id":          types.StringType,
+	"credential_scope":       types.StringType,
 }
 
 var ipSecretAttrTypes = map[string]attr.Type{
@@ -255,6 +257,8 @@ type EnvironmentVariableModel struct {
 	Description          types.String `tfsdk:"description"`
 	Default              types.String `tfsdk:"default"`
 	Mounted              types.Bool   `tfsdk:"mounted"`
+	CredentialID         types.String `tfsdk:"credential_id"`
+	CredentialScope      types.String `tfsdk:"credential_scope"`
 }
 
 type ImagePullSecretModel struct {
@@ -363,7 +367,7 @@ func (r *MCPServerRegistryResource) Schema(ctx context.Context, req resource.Sch
 						ElementType:         types.StringType,
 					},
 					"environment": schema.SetNestedAttribute{
-						MarkdownDescription: "Environment variables declared on the MCP server. Each entry mirrors the backend's wire shape one-to-one: `key`, `type`, optional `value`, `default`, `description`, plus `prompt_on_installation`, `required`, and `mounted` flags.",
+						MarkdownDescription: "Environment variables declared on the MCP server. Each entry mirrors the backend's wire shape one-to-one: `key`, `type`, optional `value`, `default`, `description`, plus `prompt_on_installation`, `required`, and `mounted` flags, and `credential_id` / `credential_scope` to fill a `secret` variable from a credential.",
 						Optional:            true,
 						NestedObject: schema.NestedAttributeObject{
 							Attributes: map[string]schema.Attribute{
@@ -403,6 +407,22 @@ func (r *MCPServerRegistryResource) Schema(ctx context.Context, req resource.Sch
 								"mounted": schema.BoolAttribute{
 									MarkdownDescription: "When true, the value is mounted as a file at `/secrets/<key>` rather than injected as an env var.",
 									Optional:            true,
+								},
+								"credential_id": schema.StringAttribute{
+									MarkdownDescription: "Key of the `archestra_credential` whose value fills this `secret` variable, instead of a value given at install. Requires `credential_scope`. A credential with `allowed_hosts` reaches the server as a placeholder, and the server's egress sidecar sends the real value only to those hosts.",
+									Optional:            true,
+									Validators: []validator.String{
+										stringvalidator.LengthBetween(1, 128),
+										stringvalidator.AlsoRequires(path.MatchRelative().AtParent().AtName("credential_scope")),
+									},
+								},
+								"credential_scope": schema.StringAttribute{
+									MarkdownDescription: "Whose value of `credential_id` to use: `organization` (the credential's organization value) or `personal` (the installing user's own value; only for a personal installation).",
+									Optional:            true,
+									Validators: []validator.String{
+										stringvalidator.OneOf("personal", "organization"),
+										stringvalidator.AlsoRequires(path.MatchRelative().AtParent().AtName("credential_id")),
+									},
 								},
 							},
 						},
@@ -1134,6 +1154,11 @@ func mapCatalogLocalConfig(ctx context.Context, apiResp *client.GetInternalMcpCa
 				"description":            stringValueOrNull(envVar.Description),
 				"default":                types.StringNull(),
 				"mounted":                boolValueOrNull(envVar.Mounted),
+				"credential_id":          stringValueOrNull(envVar.CredentialId),
+				"credential_scope":       types.StringNull(),
+			}
+			if envVar.CredentialScope != nil {
+				fields["credential_scope"] = types.StringValue(string(*envVar.CredentialScope))
 			}
 			if envVar.Default != nil {
 				if encoded, err := json.Marshal(envVar.Default); err == nil {

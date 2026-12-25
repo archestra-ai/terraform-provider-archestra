@@ -446,7 +446,7 @@ Optional:
 - `command` (String) The executable command to run (e.g., 'node', 'python', 'npx'). Optional if Docker Image is set (will use image's default CMD).
 - `docker_image` (String) Custom Docker image URL. If not specified, Archestra's default base image will be used.
 - `env_from` (Attributes List) List of sources to populate environment variables from (Kubernetes secrets or configMaps) (see [below for nested schema](#nestedatt--local_config--env_from))
-- `environment` (Attributes Set) Environment variables declared on the MCP server. Each entry mirrors the backend's wire shape one-to-one: `key`, `type`, optional `value`, `default`, `description`, plus `prompt_on_installation`, `required`, and `mounted` flags. (see [below for nested schema](#nestedatt--local_config--environment))
+- `environment` (Attributes Set) Environment variables declared on the MCP server. Each entry mirrors the backend's wire shape one-to-one: `key`, `type`, optional `value`, `default`, `description`, plus `prompt_on_installation`, `required`, and `mounted` flags, and `credential_id` / `credential_scope` to fill a `secret` variable from a credential. (see [below for nested schema](#nestedatt--local_config--environment))
 - `http_path` (String) HTTP path for streamable-http transport (e.g., '/sse')
 - `http_port` (Number) HTTP port for streamable-http transport. Range 0..65535.
 - `image_pull_secrets` (Attributes List) Kubernetes image pull secrets for the MCP server pod. Supports two variants: `source = "existing"` references a pre-existing secret by `name`; `source = "credentials"` creates a new secret from explicit registry credentials (`server`, `username`, `password`, optional `email`). (see [below for nested schema](#nestedatt--local_config--image_pull_secrets))
@@ -478,6 +478,8 @@ Required:
 
 Optional:
 
+- `credential_id` (String) Key of the `archestra_credential` whose value fills this `secret` variable, instead of a value given at install. Requires `credential_scope`. A credential with `allowed_hosts` reaches the server as a placeholder, and the server's egress sidecar sends the real value only to those hosts.
+- `credential_scope` (String) Whose value of `credential_id` to use: `organization` (the credential's organization value) or `personal` (the installing user's own value; only for a personal installation).
 - `default` (String) Default value. Use `jsonencode(...)` to encode non-string defaults (number, bool). Plain strings may be provided as-is.
 - `description` (String) Human-readable description of the variable.
 - `mounted` (Boolean) When true, the value is mounted as a file at `/secrets/<key>` rather than injected as an env var.
