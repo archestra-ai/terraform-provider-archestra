@@ -34,6 +34,10 @@ resource "archestra_credential" "openrouter" {
   allow_organization = true
   organization_value = var.openrouter_api_key
 
+  # Agent runs and MCP servers see a placeholder; Archestra adds the key only
+  # to HTTPS requests to these hosts.
+  allowed_hosts = ["openrouter.ai"]
+
   # With the organization's iac_managed_label (archestra_organization_settings),
   # this makes the credential read-only in the app. Its value can still be
   # replaced there.
@@ -115,6 +119,7 @@ resource "archestra_credential" "github_user" {
 
 - `allow_organization` (Boolean) One organization-level value serves every user (default `false`). Exactly one of `allow_personal` / `allow_organization` must be `true`.
 - `allow_personal` (Boolean) Each user deposits their own value (default `true`). Exactly one of `allow_personal` / `allow_organization` must be `true`.
+- `allowed_hosts` (Set of String) Hosts this credential may be sent to, such as `api.openai.com` or `*.example.com` (any name under `example.com`). When set, agent runs and MCP servers get a placeholder in place of the value, and Archestra adds the real value only to HTTPS requests to these hosts. Empty (the default): they get the real value. GitHub App, GitHub user and GitLab credentials always include their own service's hosts.
 - `app_id` (String) GitHub App ID.
 - `description` (String) How to obtain the credential, shown when prompting users
 - `github_app_credential_key` (String) Organization GitHub App credential used for personal OAuth connections.
@@ -123,7 +128,7 @@ resource "archestra_credential" "github_user" {
 - `gitlab_url` (String) GitLab host for a GitLab-token credential definition.
 - `icon` (String) Emoji or base64 image data URL
 - `installation_id` (String) GitHub App installation ID.
-- `kind` (String) Credential type: secret, github_app, github_app_user, or gitlab_token.
+- `kind` (String) Credential type: secret, github_app, github_app_user, gitlab_token, or ssh_key. The value of an ssh_key is a private key without a passphrase; agents and MCP servers sign in with it over SSH and get only its public key.
 - `labels` (Attributes Set) Key/value labels on the credential. The organization's `iac_managed_label` among them makes the credential read-only in the app. (see [below for nested schema](#nestedatt--labels))
 - `organization_value` (String, Sensitive) The organization-scoped secret value. Only valid with `allow_organization = true`. Write-only: the backend never echoes it, so out-of-band rotation is invisible to Terraform (out-of-band *deletion* is detected via `organization_configured`). Removing the attribute disconnects the stored value.
 - `organization_value_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) The organization-scoped secret value, never stored in plan or state. Use it in place of `organization_value`, for example with a value from an ephemeral resource. Terraform sends it when the credential is created and whenever `organization_value_wo_version` changes. Only valid with `allow_organization = true`. For a `github_app` credential, the value is `jsonencode({ privateKey = <PEM>, clientSecret = <OAuth client secret> })`.
