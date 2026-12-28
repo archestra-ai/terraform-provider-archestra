@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.11.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.10.0...v4.11.0) (2026-12-25)
+
+
+### Features
+
+* accept the antigravity plugin client type; sync platform API to 1.6.0-rc.9 ([#385](https://github.com/archestra-ai/terraform-provider-archestra/issues/385)) ([0615e04](https://github.com/archestra-ai/terraform-provider-archestra/commit/0615e04e1921a21fb905e8f91a68adeb5dfea918))
+* fill an MCP registry entry's secret variable from a credential ([#388](https://github.com/archestra-ai/terraform-provider-archestra/issues/388)) ([e23a805](https://github.com/archestra-ai/terraform-provider-archestra/commit/e23a80556dbed5963a8125bef9fb960a010a6166))
+
 ## [4.10.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.9.0...v4.10.0) (2026-12-24)
 
 
