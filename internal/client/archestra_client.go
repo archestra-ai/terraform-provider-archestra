@@ -55628,6 +55628,9 @@ type CreateEnvironmentJSONBody struct {
 		DomainPreset   *CreateEnvironmentJSONBodyNetworkPolicyDomainPreset `json:"domainPreset,omitempty"`
 		EgressMode     *CreateEnvironmentJSONBodyNetworkPolicyEgressMode   `json:"egressMode,omitempty"`
 	} `json:"networkPolicy,omitempty"`
+
+	// Placement Name of a node pool the deployment operator declared. The environment's Agent Runtime and MCP server pods run on its nodes; null keeps the deployment default.
+	Placement              *string   `json:"placement,omitempty"`
 	Restricted             any       `json:"restricted,omitempty"`
 	TrustedImageRegistries *[]string `json:"trustedImageRegistries,omitempty"`
 	ValidationRegex        *string   `json:"validationRegex,omitempty"`
@@ -55765,6 +55768,9 @@ type UpdateEnvironmentJSONBody struct {
 		DomainPreset   *UpdateEnvironmentJSONBodyNetworkPolicyDomainPreset `json:"domainPreset,omitempty"`
 		EgressMode     *UpdateEnvironmentJSONBodyNetworkPolicyEgressMode   `json:"egressMode,omitempty"`
 	} `json:"networkPolicy,omitempty"`
+
+	// Placement Name of a node pool the deployment operator declared. The environment's Agent Runtime and MCP server pods run on its nodes; null keeps the deployment default.
+	Placement              *string   `json:"placement,omitempty"`
 	Restricted             any       `json:"restricted,omitempty"`
 	TrustedImageRegistries *[]string `json:"trustedImageRegistries,omitempty"`
 	ValidationRegex        *string   `json:"validationRegex,omitempty"`
@@ -73386,7 +73392,7 @@ type ClientInterface interface {
 	// UpdateEnvironmentWithBody performs a PATCH /api/environments/{id} (the `UpdateEnvironment` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Update an environment's name, description, namespace, network policy, and restricted flag. When the namespace or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
+	// Update an environment's name, description, namespace, node pool, network policy, and restricted flag. When the namespace, node pool or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
 	//
 	// Authentication:
 	//
@@ -73400,7 +73406,7 @@ type ClientInterface interface {
 	// UpdateEnvironment performs a PATCH /api/environments/{id} (the `UpdateEnvironment` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Update an environment's name, description, namespace, network policy, and restricted flag. When the namespace or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
+	// Update an environment's name, description, namespace, node pool, network policy, and restricted flag. When the namespace, node pool or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
 	//
 	// Authentication:
 	//
@@ -79626,7 +79632,7 @@ func (c *Client) GetEnvironment(ctx context.Context, id openapi_types.UUID, para
 // UpdateEnvironmentWithBody performs a PATCH /api/environments/{id} (the `UpdateEnvironment` operationId) request,
 // with any type of body and a specified content type.
 //
-// Update an environment's name, description, namespace, network policy, and restricted flag. When the namespace or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
+// Update an environment's name, description, namespace, node pool, network policy, and restricted flag. When the namespace, node pool or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
 //
 // Authentication:
 //
@@ -79650,7 +79656,7 @@ func (c *Client) UpdateEnvironmentWithBody(ctx context.Context, id openapi_types
 // UpdateEnvironment performs a PATCH /api/environments/{id} (the `UpdateEnvironment` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Update an environment's name, description, namespace, network policy, and restricted flag. When the namespace or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
+// Update an environment's name, description, namespace, node pool, network policy, and restricted flag. When the namespace, node pool or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
 //
 // Authentication:
 //
@@ -99709,7 +99715,7 @@ type ClientWithResponsesInterface interface {
 	// UpdateEnvironmentWithBodyWithResponse performs a PATCH /api/environments/{id} (the `UpdateEnvironment` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Update an environment's name, description, namespace, network policy, and restricted flag. When the namespace or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
+	// Update an environment's name, description, namespace, node pool, network policy, and restricted flag. When the namespace, node pool or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
 	//
 	// Authentication:
 	//
@@ -99725,7 +99731,7 @@ type ClientWithResponsesInterface interface {
 	// UpdateEnvironmentWithResponse performs a PATCH /api/environments/{id} (the `UpdateEnvironment` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Update an environment's name, description, namespace, network policy, and restricted flag. When the namespace or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
+	// Update an environment's name, description, namespace, node pool, network policy, and restricted flag. When the namespace, node pool or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
 	//
 	// Authentication:
 	//
@@ -119253,6 +119259,7 @@ type ListEnvironmentsResponse struct {
 				EgressMode     ListEnvironments200JSONResponseBodyEnvironmentsNetworkPolicyEgressMode   `json:"egressMode"`
 			} `json:"networkPolicy"`
 			OrganizationId         string    `json:"organizationId"`
+			Placement              *string   `json:"placement"`
 			SortOrder              int       `json:"sortOrder"`
 			TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 			UpdatedAt              time.Time `json:"updatedAt"`
@@ -119345,6 +119352,7 @@ func (r ListEnvironmentsResponse) GetJSON200() *struct {
 			EgressMode     ListEnvironments200JSONResponseBodyEnvironmentsNetworkPolicyEgressMode   `json:"egressMode"`
 		} `json:"networkPolicy"`
 		OrganizationId         string    `json:"organizationId"`
+		Placement              *string   `json:"placement"`
 		SortOrder              int       `json:"sortOrder"`
 		TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 		UpdatedAt              time.Time `json:"updatedAt"`
@@ -119474,6 +119482,7 @@ type CreateEnvironmentResponse struct {
 			EgressMode     CreateEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 		} `json:"networkPolicy"`
 		OrganizationId         string    `json:"organizationId"`
+		Placement              *string   `json:"placement"`
 		SortOrder              int       `json:"sortOrder"`
 		TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 		UpdatedAt              time.Time `json:"updatedAt"`
@@ -119544,6 +119553,7 @@ func (r CreateEnvironmentResponse) GetJSON200() *struct {
 		EgressMode     CreateEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 	} `json:"networkPolicy"`
 	OrganizationId         string    `json:"organizationId"`
+	Placement              *string   `json:"placement"`
 	SortOrder              int       `json:"sortOrder"`
 	TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 	UpdatedAt              time.Time `json:"updatedAt"`
@@ -120009,6 +120019,7 @@ type GetEnvironmentResponse struct {
 			EgressMode     GetEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 		} `json:"networkPolicy"`
 		OrganizationId         string    `json:"organizationId"`
+		Placement              *string   `json:"placement"`
 		SortOrder              int       `json:"sortOrder"`
 		TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 		UpdatedAt              time.Time `json:"updatedAt"`
@@ -120094,6 +120105,7 @@ func (r GetEnvironmentResponse) GetJSON200() *struct {
 		EgressMode     GetEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 	} `json:"networkPolicy"`
 	OrganizationId         string    `json:"organizationId"`
+	Placement              *string   `json:"placement"`
 	SortOrder              int       `json:"sortOrder"`
 	TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 	UpdatedAt              time.Time `json:"updatedAt"`
@@ -120216,6 +120228,7 @@ type UpdateEnvironmentResponse struct {
 			EgressMode     UpdateEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 		} `json:"networkPolicy"`
 		OrganizationId         string    `json:"organizationId"`
+		Placement              *string   `json:"placement"`
 		SortOrder              int       `json:"sortOrder"`
 		TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 		UpdatedAt              time.Time `json:"updatedAt"`
@@ -120286,6 +120299,7 @@ func (r UpdateEnvironmentResponse) GetJSON200() *struct {
 		EgressMode     UpdateEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 	} `json:"networkPolicy"`
 	OrganizationId         string    `json:"organizationId"`
+	Placement              *string   `json:"placement"`
 	SortOrder              int       `json:"sortOrder"`
 	TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 	UpdatedAt              time.Time `json:"updatedAt"`
@@ -163155,7 +163169,7 @@ func (c *ClientWithResponses) GetEnvironmentWithResponse(ctx context.Context, id
 // UpdateEnvironmentWithBodyWithResponse performs a PATCH /api/environments/{id} (the `UpdateEnvironment` operationId) request,
 // with any type of body and a specified content type.
 //
-// Update an environment's name, description, namespace, network policy, and restricted flag. When the namespace or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
+// Update an environment's name, description, namespace, node pool, network policy, and restricted flag. When the namespace, node pool or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
 //
 // Authentication:
 //
@@ -163177,7 +163191,7 @@ func (c *ClientWithResponses) UpdateEnvironmentWithBodyWithResponse(ctx context.
 // UpdateEnvironmentWithResponse performs a PATCH /api/environments/{id} (the `UpdateEnvironment` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Update an environment's name, description, namespace, network policy, and restricted flag. When the namespace or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
+// Update an environment's name, description, namespace, node pool, network policy, and restricted flag. When the namespace, node pool or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
 //
 // Authentication:
 //
@@ -178439,6 +178453,7 @@ func ParseListEnvironmentsResponse(rsp *http.Response) (*ListEnvironmentsRespons
 					EgressMode     ListEnvironments200JSONResponseBodyEnvironmentsNetworkPolicyEgressMode   `json:"egressMode"`
 				} `json:"networkPolicy"`
 				OrganizationId         string    `json:"organizationId"`
+				Placement              *string   `json:"placement"`
 				SortOrder              int       `json:"sortOrder"`
 				TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 				UpdatedAt              time.Time `json:"updatedAt"`
@@ -178569,6 +178584,7 @@ func ParseCreateEnvironmentResponse(rsp *http.Response) (*CreateEnvironmentRespo
 				EgressMode     CreateEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 			} `json:"networkPolicy"`
 			OrganizationId         string    `json:"organizationId"`
+			Placement              *string   `json:"placement"`
 			SortOrder              int       `json:"sortOrder"`
 			TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 			UpdatedAt              time.Time `json:"updatedAt"`
@@ -178923,6 +178939,7 @@ func ParseGetEnvironmentResponse(rsp *http.Response) (*GetEnvironmentResponse, e
 				EgressMode     GetEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 			} `json:"networkPolicy"`
 			OrganizationId         string    `json:"organizationId"`
+			Placement              *string   `json:"placement"`
 			SortOrder              int       `json:"sortOrder"`
 			TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 			UpdatedAt              time.Time `json:"updatedAt"`
@@ -179046,6 +179063,7 @@ func ParseUpdateEnvironmentResponse(rsp *http.Response) (*UpdateEnvironmentRespo
 				EgressMode     UpdateEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 			} `json:"networkPolicy"`
 			OrganizationId         string    `json:"organizationId"`
+			Placement              *string   `json:"placement"`
 			SortOrder              int       `json:"sortOrder"`
 			TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 			UpdatedAt              time.Time `json:"updatedAt"`
