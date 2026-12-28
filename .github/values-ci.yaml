@@ -50,6 +50,10 @@ archestra:
     # Ollama probe stub for testProviderApiKey (no real Ollama in CI).
     ARCHESTRA_OLLAMA_BASE_URL: "http://ollama-mock.default.svc.cluster.local:11434/v1"
 
+    # Node pool the archestra_environment placement acceptance test names.
+    # Nothing is scheduled on it, so the kind node needs no matching label.
+    ARCHESTRA_ORCHESTRATOR_NODE_PLACEMENTS: '[{"name":"tf-acceptance","nodeSelector":{"archestra.io/pool":"tf-acceptance"}}]'
+
     # Enable test MCP server seeding (useful for acceptance tests)
     ENABLE_TEST_MCP_SERVER: "true"
 
