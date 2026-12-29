@@ -24,7 +24,7 @@ func permissionGrantNestedObject(actionsDescription string) schema.NestedAttribu
 	return schema.NestedAttributeObject{
 		Validators: []validator.Object{permissionGrantFormValidator{}},
 		Attributes: map[string]schema.Attribute{
-			"subject_type":       schema.StringAttribute{Optional: true, Computed: true, MarkdownDescription: "Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.", Validators: []validator.String{stringvalidator.OneOf(permissionSubjectTypes...)}},
+			"subject_type":       schema.StringAttribute{Optional: true, Computed: true, MarkdownDescription: "Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.", Validators: []validator.String{stringvalidator.OneOf(permissionSubjectTypes...)}},
 			"subject_id":         schema.StringAttribute{Optional: true, Computed: true, MarkdownDescription: "Principal ID; use * for the organization principal.", Validators: []validator.String{stringvalidator.LengthAtLeast(1)}},
 			"team_id":            schema.StringAttribute{Optional: true, Computed: true, MarkdownDescription: "Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.", Validators: []validator.String{stringvalidator.LengthAtLeast(1)}},
 			"service_account_id": schema.StringAttribute{Optional: true, Computed: true, MarkdownDescription: "Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.", Validators: []validator.String{stringvalidator.LengthAtLeast(1)}},
@@ -52,7 +52,7 @@ func permissionGrantValue(subjectType, subjectID string, actions types.Set) (typ
 	return value, nil
 }
 
-var permissionSubjectTypes = []string{"user", "team", "serviceAccount", "role", "organization"}
+var permissionSubjectTypes = []string{"user", "team", "serviceAccount", "oauthClient", "role", "organization"}
 
 // completePermissionGrants plans each configured grant in full, so the plan
 // matches what a read stores.

@@ -90,7 +90,7 @@ The remaining raw inputs are intentional or deferred:
 
 | Inputs | Reason |
 | --- | --- |
-| Generic `permissions.subject_id` (users, roles, the organization), default-permission subjects, generic Limit `entity_id` (organization, user), VirtualKey `owner_id`, OAuthClient `allowed_gateway_ids` | Polymorphic targets or special principals such as `*`; a single-kind reference would change their meaning. |
+| Generic `permissions.subject_id` (users, OAuth clients, roles, the organization), default-permission subjects, generic Limit `entity_id` (organization, user), VirtualKey `owner_id`, OAuthClient `allowed_gateway_ids` | Polymorphic targets or special principals such as `*`; a single-kind reference would change their meaning. |
 | Team members' `user_id`, server `user_id`, SSO `external_group_ids`, GitHub app/installation IDs, OIDC/SAML IDs | External or human identities without a corresponding managed resource. |
 | Connector IDs/exclusions, tool IDs/exclusions, stored-secret IDs | No corresponding independent managed-resource identity. Tool UUIDs are discovered from server outputs. |
 | ModelPool member `model_id`, model `model_id`, identity-provider `provider_id`, OAuth upstream client IDs | Provider-facing identifiers, distinct from Archestra database object IDs. |
