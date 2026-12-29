@@ -88,6 +88,10 @@ type OrganizationSettingsResourceModel struct {
 	MessagingChannelOverrides                jsontypes.Normalized `tfsdk:"messaging_channel_overrides"`
 	KnowledgeConnectorOverrides              jsontypes.Normalized `tfsdk:"knowledge_connector_overrides"`
 	PopularAgentOverrides                    jsontypes.Normalized `tfsdk:"popular_agent_overrides"`
+	AgentRuntimeNamespace                    types.String         `tfsdk:"agent_runtime_namespace"`
+	AgentRuntimePlacement                    types.String         `tfsdk:"agent_runtime_placement"`
+	AgentRuntimePrivilegedPlacement          types.String         `tfsdk:"agent_runtime_privileged_placement"`
+	McpServerPlacement                       types.String         `tfsdk:"mcp_server_placement"`
 	DefaultEnvironmentName                   types.String         `tfsdk:"default_environment_name"`
 	DefaultEnvironmentNamespace              types.String         `tfsdk:"default_environment_namespace"`
 	DefaultEnvironmentDescription            types.String         `tfsdk:"default_environment_description"`
@@ -624,6 +628,13 @@ func (r *OrganizationSettingsResource) applySettings(ctx context.Context, plan, 
 		}},
 		{"default-environment", currentOrganizationSpecs("default-environment"), func(body io.Reader) (int, []byte, error) {
 			response, err := r.client.UpdateDefaultEnvironmentWithBodyWithResponse(ctx, "application/json", body)
+			if err != nil {
+				return 0, nil, err
+			}
+			return response.StatusCode(), response.Body, nil
+		}},
+		{"workload-placement", currentOrganizationSpecs("workload-placement"), func(body io.Reader) (int, []byte, error) {
+			response, err := r.client.UpdateWorkloadPlacementWithBodyWithResponse(ctx, "application/json", body)
 			if err != nil {
 				return 0, nil, err
 			}

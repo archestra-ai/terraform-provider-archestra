@@ -169,6 +169,7 @@ output-options:
     - updateConnectionSettings
     - updateIntegrationSettings
     - updateDefaultEnvironment
+    - updateWorkloadPlacement
     - createHook
     - updateHook
     - deleteHook

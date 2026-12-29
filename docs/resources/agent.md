@@ -114,6 +114,11 @@ resource "archestra_agent" "worker" {
   access_all_tools            = true
   missing_credential_behavior = "warn"
 
+  # Start this agent's runs on its own nodes. It keeps its environment's tools,
+  # knowledge and network policy. Omit both to follow the environment.
+  runtime_namespace = "archestra-untrusted"
+  runtime_placement = "untrusted"
+
   runtime = {
     image              = "registry.example.com/repo-worker:latest"
     command            = ["run-worker"]
@@ -181,6 +186,8 @@ resource "archestra_agent" "worker" {
 - `progressive_subagent_loading` (Boolean) Whether manually assigned subagents stay behind `search_tools` and `run_tool` instead of each being listed as its own tool.
 - `remote_agent_ids` (Set of String) Registered remote-agent UUIDs assigned to this agent; omit to preserve or set an empty set to clear.
 - `runtime` (Attributes) Dedicated runtime used for interactive, delegated, and long-running work. Requires an Agent Runtime backend on the platform (e.g. the Kubernetes orchestrator). (see [below for nested schema](#nestedatt--runtime))
+- `runtime_namespace` (String) Kubernetes namespace this agent's runs start in, one of the namespaces the deployment lists. Omit to follow the agent's environment, then the organization's `agent_runtime_namespace`. The agent keeps its environment's tools, knowledge and network policy.
+- `runtime_placement` (String) Name of a node pool the deployment declares, for this agent's runs. Omit to follow the agent's environment, then the organization's `agent_runtime_placement`. The agent keeps its environment's tools, knowledge and network policy.
 - `skills` (Attributes) Skill activation mode and complete allowed/excluded references; omit to preserve the current policy. (see [below for nested schema](#nestedatt--skills))
 - `smart_model_id` (String) Database UUID of a stronger tool-capable chat model on the agent's `llm_api_key_id`, used when the agent forks a subagent on the `smart` tier; null falls back to the organization's `default_smart_model_id`, then the provider default
 - `subagent_ids` (Set of String) Local agents available as subagents; omit to preserve assignments or set an empty set to clear them.

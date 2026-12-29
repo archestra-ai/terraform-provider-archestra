@@ -64,8 +64,12 @@ func currentOrganizationAttributes() map[string]schema.Attribute {
 		"messaging_channel_overrides":                  schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, CustomType: jsontypes.NormalizedType{}, MarkdownDescription: "JSON configuration for messaging channel overrides."},
 		"knowledge_connector_overrides":                schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, CustomType: jsontypes.NormalizedType{}, MarkdownDescription: "JSON configuration for knowledge connector overrides."},
 		"popular_agent_overrides":                      schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, CustomType: jsontypes.NormalizedType{}, MarkdownDescription: "JSON configuration for popular agent overrides."},
+		"agent_runtime_namespace":                      schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, Validators: []validator.String{stringvalidator.LengthAtMost(63)}, MarkdownDescription: "Kubernetes namespace agent runs start in when neither the agent nor its environment names one; one of the namespaces the deployment lists. `\"\"` follows `default_environment_namespace`."},
+		"agent_runtime_placement":                      schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, Validators: []validator.String{stringvalidator.LengthAtMost(63)}, MarkdownDescription: "Name of a node pool the deployment declares, for agent runs when neither the agent nor its environment names one. `\"\"` leaves scheduling to the cluster."},
+		"agent_runtime_privileged_placement":           schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, Validators: []validator.String{stringvalidator.LengthAtMost(63)}, MarkdownDescription: "Name of a node pool for runs of agents with privileged mode on, when neither the agent nor its environment names one. The pool must allow privileged runs. `\"\"` uses `agent_runtime_placement`."},
+		"mcp_server_placement":                         schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, Validators: []validator.String{stringvalidator.LengthAtMost(63)}, MarkdownDescription: "Name of a node pool the deployment declares, for self-hosted MCP servers whose environment names none. `\"\"` schedules them like the platform. Changing it restarts those MCP servers."},
 		"default_environment_name":                     schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Name of the default deployment environment."},
-		"default_environment_namespace":                schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Kubernetes namespace of the default deployment environment."},
+		"default_environment_namespace":                schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Kubernetes namespace self-hosted MCP servers and code sandboxes start in when their environment names none; one of the namespaces the deployment lists. Changing it restarts those MCP servers."},
 		"default_environment_description":              schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Description of the default deployment environment."},
 		"default_network_policy":                       schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, CustomType: jsontypes.NormalizedType{}, MarkdownDescription: "JSON configuration for default network policy."},
 		"default_environment_validation_regex":         schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Validation expression for default-environment deployment names."},
@@ -168,12 +172,19 @@ func currentOrganizationSpecs(domain string) []AttrSpec {
 			{TFName: "default_environment_validation_regex", JSONName: "validationRegex", Kind: Scalar},
 			{TFName: "default_environment_trusted_image_registries", JSONName: "trustedImageRegistries", Kind: Scalar, Encoder: organizationJSONSetting},
 		}
+	case "workload-placement":
+		return []AttrSpec{
+			{TFName: "agent_runtime_namespace", JSONName: "agentRuntimeNamespace", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
+			{TFName: "agent_runtime_placement", JSONName: "agentRuntimePlacement", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
+			{TFName: "agent_runtime_privileged_placement", JSONName: "agentRuntimePrivilegedPlacement", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
+			{TFName: "mcp_server_placement", JSONName: "mcpServerPlacement", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
+		}
 	}
 	return nil
 }
 func allCurrentOrganizationSpecs() []AttrSpec {
 	var result []AttrSpec
-	for _, domain := range []string{"mcp-settings", "skills-settings", "security-settings", "knowledge-settings", "agent-settings", "auth-settings", "appearance-settings", "connection-settings", "integration-settings", "default-environment"} {
+	for _, domain := range []string{"mcp-settings", "skills-settings", "security-settings", "knowledge-settings", "agent-settings", "auth-settings", "appearance-settings", "connection-settings", "integration-settings", "default-environment", "workload-placement"} {
 		result = append(result, currentOrganizationSpecs(domain)...)
 	}
 	return result
@@ -767,9 +778,35 @@ func flattenCurrentOrganizationSettings(data *OrganizationSettingsResourceModel,
 	} else {
 		data.FileStorageBlobProviderID = types.StringNull()
 	}
+	// Null means "no default of its own" and reads as "" so it can be
+	// configured and compared; a release without the setting leaves it null.
+	for _, field := range []struct {
+		json   string
+		target *types.String
+	}{
+		{"agentRuntimeNamespace", &data.AgentRuntimeNamespace},
+		{"agentRuntimePlacement", &data.AgentRuntimePlacement},
+		{"agentRuntimePrivilegedPlacement", &data.AgentRuntimePrivilegedPlacement},
+		{"mcpServerPlacement", &data.McpServerPlacement},
+	} {
+		raw, ok := values[field.json]
+		if !ok {
+			*field.target = types.StringNull()
+			continue
+		}
+		var value *string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			diags.AddError("Invalid Organization Response", "Unexpected type for "+field.json+".")
+			return
+		}
+		if value == nil {
+			value = new(string)
+		}
+		*field.target = types.StringPointerValue(value)
+	}
 }
 
-// emptyStringAsNull sends "" as null, for IDs where null selects the default.
+// emptyStringAsNull sends "" as null, for settings where null selects the default.
 func emptyStringAsNull(value any) any {
 	if value == "" {
 		return nil

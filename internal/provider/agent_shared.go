@@ -35,6 +35,8 @@ type agentAPIResponse struct {
 	FastModelId                *openapi_types.UUID `json:"fastModelId"`
 	SmartModelId               *openapi_types.UUID `json:"smartModelId"`
 	EnvironmentId              *string             `json:"environmentId"`
+	RuntimeNamespace           *string             `json:"runtimeNamespace"`
+	RuntimePlacement           *string             `json:"runtimePlacement"`
 	IsDefault                  bool                `json:"isDefault"`
 	Scope                      string              `json:"scope"`
 	PassthroughHeaders         *[]string           `json:"passthroughHeaders"`

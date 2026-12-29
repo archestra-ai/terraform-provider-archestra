@@ -93,6 +93,8 @@ type AgentResourceModel struct {
 	FastModelId               types.String       `tfsdk:"fast_model_id"`
 	SmartModelId              types.String       `tfsdk:"smart_model_id"`
 	EnvironmentId             types.String       `tfsdk:"environment_id"`
+	RuntimeNamespace          types.String       `tfsdk:"runtime_namespace"`
+	RuntimePlacement          types.String       `tfsdk:"runtime_placement"`
 	Runtime                   *AgentRuntimeModel `tfsdk:"runtime"`
 }
 
@@ -215,6 +217,16 @@ func (r *AgentResource) Schema(_ context.Context, _ resource.SchemaRequest, resp
 			"environment_id": schema.StringAttribute{
 				Optional:            true,
 				MarkdownDescription: "Environment UUID scoping which MCP servers and connections the agent resolves against; omit for the default environment",
+			},
+			"runtime_namespace": schema.StringAttribute{
+				Optional:            true,
+				Validators:          []validator.String{stringvalidator.LengthBetween(1, 63)},
+				MarkdownDescription: "Kubernetes namespace this agent's runs start in, one of the namespaces the deployment lists. Omit to follow the agent's environment, then the organization's `agent_runtime_namespace`. The agent keeps its environment's tools, knowledge and network policy.",
+			},
+			"runtime_placement": schema.StringAttribute{
+				Optional:            true,
+				Validators:          []validator.String{stringvalidator.LengthBetween(1, 63)},
+				MarkdownDescription: "Name of a node pool the deployment declares, for this agent's runs. Omit to follow the agent's environment, then the organization's `agent_runtime_placement`. The agent keeps its environment's tools, knowledge and network policy.",
 			},
 			"runtime":               runtimeSchema(),
 			"built_in_agent_config": schema.StringAttribute{Computed: true, MarkdownDescription: "Server-owned built-in agent metadata as JSON."},
@@ -582,6 +594,8 @@ func (r *AgentResource) flattenAgentResponse(ctx context.Context, data *AgentRes
 	optionalUUIDFromAPI(&data.FastModelId, resp.FastModelId)
 	optionalUUIDFromAPI(&data.SmartModelId, resp.SmartModelId)
 	optionalStringFromAPI(&data.EnvironmentId, resp.EnvironmentId)
+	data.RuntimeNamespace = types.StringPointerValue(resp.RuntimeNamespace)
+	data.RuntimePlacement = types.StringPointerValue(resp.RuntimePlacement)
 	data.Runtime = runtimeFromResponse(ctx, body, diags)
 	data.SubagentLoadBalancing = subagentLoadBalancingFromResponse(body, data.SubagentLoadBalancing, diags)
 }
@@ -674,13 +688,16 @@ var agentAttrSpec = append(append(agentRelationshipAttrSpecs(), AttrSpec{TFName:
 	// accessAllTools / missingCredentialBehavior are non-nullable optionals on
 	// the backend zod (columns with defaults) — null would 400, so removal
 	// means "stop managing". modelId / fastModelId / smartModelId /
-	// environmentId are nullable columns and accept an explicit null to clear.
+	// environmentId / runtimeNamespace / runtimePlacement are nullable columns
+	// and accept an explicit null to clear.
 	{TFName: "access_all_tools", JSONName: "accessAllTools", Kind: Scalar, OmitOnNull: true},
 	{TFName: "missing_credential_behavior", JSONName: "missingCredentialBehavior", Kind: Scalar, OmitOnNull: true},
 	{TFName: "model_id", JSONName: "modelId", Kind: Scalar},
 	{TFName: "fast_model_id", JSONName: "fastModelId", Kind: Scalar},
 	{TFName: "smart_model_id", JSONName: "smartModelId", Kind: Scalar},
 	{TFName: "environment_id", JSONName: "environmentId", Kind: Scalar},
+	{TFName: "runtime_namespace", JSONName: "runtimeNamespace", Kind: Scalar},
+	{TFName: "runtime_placement", JSONName: "runtimePlacement", Kind: Scalar},
 	{
 		TFName: "runtime", JSONName: "runtime", Kind: AtomicObject,
 		Children: runtimeAttrSpec,

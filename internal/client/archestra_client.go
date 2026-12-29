@@ -38645,6 +38645,465 @@ func (e UpdateSkillsSettings500JSONResponseBodyErrorType) Valid() bool {
 	}
 }
 
+// Defines values for UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider.
+const (
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderAnthropic           UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "anthropic"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderArchestra           UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "archestra"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderAzure               UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "azure"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderBedrock             UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "bedrock"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderCerebras            UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "cerebras"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderCohere              UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "cohere"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderDeepseek            UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "deepseek"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderGemini              UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "gemini"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderGithubCopilot       UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "github-copilot"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderGroq                UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "groq"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderJev                 UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "jev"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderKimi                UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "kimi"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderKimiCode            UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "kimi-code"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderMicrosoft365Copilot UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "microsoft-365-copilot"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderMinimax             UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "minimax"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderMistral             UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "mistral"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderOllama              UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "ollama"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderOllamaNative        UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "ollama-native"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderOpenai              UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "openai"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderOpenrouter          UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "openrouter"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderPerplexity          UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "perplexity"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderVllm                UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "vllm"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderVoyage              UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "voyage"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderXai                 UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "xai"
+	UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderZhipuai             UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider = "zhipuai"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider enum.
+func (e UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider) Valid() bool {
+	switch e {
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderAnthropic:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderArchestra:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderAzure:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderBedrock:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderCerebras:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderCohere:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderDeepseek:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderGemini:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderGithubCopilot:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderGroq:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderJev:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderKimi:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderKimiCode:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderMicrosoft365Copilot:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderMinimax:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderMistral:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderOllama:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderOllamaNative:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderOpenai:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderOpenrouter:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderPerplexity:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderVllm:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderVoyage:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderXai:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProviderZhipuai:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadPlacement200JSONResponseBodyCustomFont.
+const (
+	UpdateWorkloadPlacement200JSONResponseBodyCustomFontInter         UpdateWorkloadPlacement200JSONResponseBodyCustomFont = "inter"
+	UpdateWorkloadPlacement200JSONResponseBodyCustomFontJetbrainsMono UpdateWorkloadPlacement200JSONResponseBodyCustomFont = "jetbrains-mono"
+	UpdateWorkloadPlacement200JSONResponseBodyCustomFontLato          UpdateWorkloadPlacement200JSONResponseBodyCustomFont = "lato"
+	UpdateWorkloadPlacement200JSONResponseBodyCustomFontOpenSans      UpdateWorkloadPlacement200JSONResponseBodyCustomFont = "open-sans"
+	UpdateWorkloadPlacement200JSONResponseBodyCustomFontRoboto        UpdateWorkloadPlacement200JSONResponseBodyCustomFont = "roboto"
+	UpdateWorkloadPlacement200JSONResponseBodyCustomFontSourceSansPro UpdateWorkloadPlacement200JSONResponseBodyCustomFont = "source-sans-pro"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadPlacement200JSONResponseBodyCustomFont enum.
+func (e UpdateWorkloadPlacement200JSONResponseBodyCustomFont) Valid() bool {
+	switch e {
+	case UpdateWorkloadPlacement200JSONResponseBodyCustomFontInter:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyCustomFontJetbrainsMono:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyCustomFontLato:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyCustomFontOpenSans:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyCustomFontRoboto:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyCustomFontSourceSansPro:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider.
+const (
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderAnthropic           UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "anthropic"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderArchestra           UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "archestra"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderAzure               UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "azure"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderBedrock             UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "bedrock"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderCerebras            UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "cerebras"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderCohere              UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "cohere"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderDeepseek            UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "deepseek"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderGemini              UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "gemini"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderGithubCopilot       UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "github-copilot"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderGroq                UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "groq"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderJev                 UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "jev"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderKimi                UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "kimi"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderKimiCode            UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "kimi-code"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderMicrosoft365Copilot UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "microsoft-365-copilot"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderMinimax             UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "minimax"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderMistral             UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "mistral"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderOllama              UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "ollama"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderOllamaNative        UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "ollama-native"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderOpenai              UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "openai"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderOpenrouter          UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "openrouter"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderPerplexity          UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "perplexity"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderVllm                UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "vllm"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderVoyage              UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "voyage"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderXai                 UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "xai"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderZhipuai             UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider = "zhipuai"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider enum.
+func (e UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider) Valid() bool {
+	switch e {
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderAnthropic:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderArchestra:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderAzure:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderBedrock:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderCerebras:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderCohere:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderDeepseek:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderGemini:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderGithubCopilot:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderGroq:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderJev:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderKimi:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderKimiCode:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderMicrosoft365Copilot:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderMinimax:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderMistral:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderOllama:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderOllamaNative:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderOpenai:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderOpenrouter:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderPerplexity:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderVllm:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderVoyage:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderXai:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProviderZhipuai:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPreset.
+const (
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPresetCommonDependencies UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPreset = "common_dependencies"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPresetNone               UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPreset = "none"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPresetPackageManagers    UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPreset = "package_managers"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPreset enum.
+func (e UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPreset) Valid() bool {
+	switch e {
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPresetCommonDependencies:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPresetNone:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPresetPackageManagers:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressMode.
+const (
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressModeOff          UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressMode = "off"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressModeRestricted   UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressMode = "restricted"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressModeUnrestricted UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressMode = "unrestricted"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressMode enum.
+func (e UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressMode) Valid() bool {
+	switch e {
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressModeOff:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressModeRestricted:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressModeUnrestricted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval.
+const (
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalCalendarDay        UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval = "calendar_day"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalCalendarMonth      UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval = "calendar_month"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalCalendarWeekMonday UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval = "calendar_week_monday"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalCalendarWeekSunday UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval = "calendar_week_sunday"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalN12h               UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval = "12h"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalN1h                UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval = "1h"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalN1m                UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval = "1m"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalN1w                UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval = "1w"
+	UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalN24h               UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval = "24h"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval enum.
+func (e UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval) Valid() bool {
+	switch e {
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalCalendarDay:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalCalendarMonth:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalCalendarWeekMonday:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalCalendarWeekSunday:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalN12h:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalN1h:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalN1m:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalN1w:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupIntervalN24h:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadPlacement200JSONResponseBodyTheme.
+const (
+	UpdateWorkloadPlacement200JSONResponseBodyThemeAmberMinimal     UpdateWorkloadPlacement200JSONResponseBodyTheme = "amber-minimal"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeBoxyMinimalistic UpdateWorkloadPlacement200JSONResponseBodyTheme = "boxy-minimalistic"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeBubblegum        UpdateWorkloadPlacement200JSONResponseBodyTheme = "bubblegum"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeCaffeine         UpdateWorkloadPlacement200JSONResponseBodyTheme = "caffeine"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeCatppuccin       UpdateWorkloadPlacement200JSONResponseBodyTheme = "catppuccin"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeClaude           UpdateWorkloadPlacement200JSONResponseBodyTheme = "claude"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeCleanSlate       UpdateWorkloadPlacement200JSONResponseBodyTheme = "clean-slate"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeCosmicNight      UpdateWorkloadPlacement200JSONResponseBodyTheme = "cosmic-night"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeDoom64           UpdateWorkloadPlacement200JSONResponseBodyTheme = "doom-64"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeDraculaDark      UpdateWorkloadPlacement200JSONResponseBodyTheme = "dracula-dark"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeGruvboxDark      UpdateWorkloadPlacement200JSONResponseBodyTheme = "gruvbox-dark"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeMochaMousse      UpdateWorkloadPlacement200JSONResponseBodyTheme = "mocha-mousse"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeModernMinimal    UpdateWorkloadPlacement200JSONResponseBodyTheme = "modern-minimal"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeMono             UpdateWorkloadPlacement200JSONResponseBodyTheme = "mono"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeMonokaiDark      UpdateWorkloadPlacement200JSONResponseBodyTheme = "monokai-dark"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeMoonlightDark    UpdateWorkloadPlacement200JSONResponseBodyTheme = "moonlight-dark"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeNature           UpdateWorkloadPlacement200JSONResponseBodyTheme = "nature"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeNeoBrutalism     UpdateWorkloadPlacement200JSONResponseBodyTheme = "neo-brutalism"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeSolarizedDark    UpdateWorkloadPlacement200JSONResponseBodyTheme = "solarized-dark"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeSunsetHorizon    UpdateWorkloadPlacement200JSONResponseBodyTheme = "sunset-horizon"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeTangerine        UpdateWorkloadPlacement200JSONResponseBodyTheme = "tangerine"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeTwitter          UpdateWorkloadPlacement200JSONResponseBodyTheme = "twitter"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeVercel           UpdateWorkloadPlacement200JSONResponseBodyTheme = "vercel"
+	UpdateWorkloadPlacement200JSONResponseBodyThemeVintagePaper     UpdateWorkloadPlacement200JSONResponseBodyTheme = "vintage-paper"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadPlacement200JSONResponseBodyTheme enum.
+func (e UpdateWorkloadPlacement200JSONResponseBodyTheme) Valid() bool {
+	switch e {
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeAmberMinimal:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeBoxyMinimalistic:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeBubblegum:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeCaffeine:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeCatppuccin:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeClaude:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeCleanSlate:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeCosmicNight:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeDoom64:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeDraculaDark:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeGruvboxDark:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeMochaMousse:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeModernMinimal:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeMono:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeMonokaiDark:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeMoonlightDark:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeNature:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeNeoBrutalism:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeSolarizedDark:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeSunsetHorizon:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeTangerine:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeTwitter:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeVercel:
+		return true
+	case UpdateWorkloadPlacement200JSONResponseBodyThemeVintagePaper:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadPlacement400JSONResponseBodyErrorType.
+const (
+	UpdateWorkloadPlacement400JSONResponseBodyErrorTypeApiValidationError UpdateWorkloadPlacement400JSONResponseBodyErrorType = "api_validation_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadPlacement400JSONResponseBodyErrorType enum.
+func (e UpdateWorkloadPlacement400JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWorkloadPlacement400JSONResponseBodyErrorTypeApiValidationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadPlacement401JSONResponseBodyErrorType.
+const (
+	UpdateWorkloadPlacement401JSONResponseBodyErrorTypeApiAuthenticationError UpdateWorkloadPlacement401JSONResponseBodyErrorType = "api_authentication_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadPlacement401JSONResponseBodyErrorType enum.
+func (e UpdateWorkloadPlacement401JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWorkloadPlacement401JSONResponseBodyErrorTypeApiAuthenticationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadPlacement403JSONResponseBodyErrorType.
+const (
+	UpdateWorkloadPlacement403JSONResponseBodyErrorTypeApiAuthorizationError UpdateWorkloadPlacement403JSONResponseBodyErrorType = "api_authorization_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadPlacement403JSONResponseBodyErrorType enum.
+func (e UpdateWorkloadPlacement403JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWorkloadPlacement403JSONResponseBodyErrorTypeApiAuthorizationError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadPlacement404JSONResponseBodyErrorType.
+const (
+	UpdateWorkloadPlacement404JSONResponseBodyErrorTypeApiNotFoundError UpdateWorkloadPlacement404JSONResponseBodyErrorType = "api_not_found_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadPlacement404JSONResponseBodyErrorType enum.
+func (e UpdateWorkloadPlacement404JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWorkloadPlacement404JSONResponseBodyErrorTypeApiNotFoundError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadPlacement409JSONResponseBodyErrorType.
+const (
+	UpdateWorkloadPlacement409JSONResponseBodyErrorTypeApiConflictError UpdateWorkloadPlacement409JSONResponseBodyErrorType = "api_conflict_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadPlacement409JSONResponseBodyErrorType enum.
+func (e UpdateWorkloadPlacement409JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWorkloadPlacement409JSONResponseBodyErrorTypeApiConflictError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkloadPlacement500JSONResponseBodyErrorType.
+const (
+	UpdateWorkloadPlacement500JSONResponseBodyErrorTypeApiInternalServerError UpdateWorkloadPlacement500JSONResponseBodyErrorType = "api_internal_server_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkloadPlacement500JSONResponseBodyErrorType enum.
+func (e UpdateWorkloadPlacement500JSONResponseBodyErrorType) Valid() bool {
+	switch e {
+	case UpdateWorkloadPlacement500JSONResponseBodyErrorTypeApiInternalServerError:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreatePluginJSONBodyClientType.
 const (
 	CreatePluginJSONBodyClientTypeAntigravity   CreatePluginJSONBodyClientType = "antigravity"
@@ -52150,7 +52609,13 @@ type CreateAgentJSONBody struct {
 		Tier               *string                                     `json:"tier,omitempty"`
 		TtlHours           *int                                        `json:"ttlHours"`
 	} `json:"runtime,omitempty"`
-	Scope                 any `json:"scope,omitempty"`
+
+	// RuntimeNamespace Kubernetes namespace for this agent's Agent Runtime pods, one of the namespaces the deployment lists. Null follows the agent's environment, then the organization default. The agent keeps its environment's tools, knowledge and network policy. Requires the environment:update permission.
+	RuntimeNamespace *string `json:"runtimeNamespace,omitempty"`
+
+	// RuntimePlacement Name of a node pool the deployment operator declared, for this agent's Agent Runtime pods. Null follows the agent's environment, then the organization default. The agent keeps its environment's tools, knowledge and network policy. Requires the environment:update permission.
+	RuntimePlacement      *string `json:"runtimePlacement,omitempty"`
+	Scope                 any     `json:"scope,omitempty"`
 	SubagentLoadBalancing *struct {
 		Algorithm *CreateAgentJSONBodySubagentLoadBalancingAlgorithm `json:"algorithm,omitempty"`
 		Enabled   *bool                                              `json:"enabled,omitempty"`
@@ -52940,7 +53405,13 @@ type UpdateAgentJSONBody struct {
 		Tier               *string                                     `json:"tier,omitempty"`
 		TtlHours           *int                                        `json:"ttlHours"`
 	} `json:"runtime,omitempty"`
-	Scope                 any `json:"scope,omitempty"`
+
+	// RuntimeNamespace Kubernetes namespace for this agent's Agent Runtime pods, one of the namespaces the deployment lists. Null follows the agent's environment, then the organization default. The agent keeps its environment's tools, knowledge and network policy. Requires the environment:update permission.
+	RuntimeNamespace *string `json:"runtimeNamespace,omitempty"`
+
+	// RuntimePlacement Name of a node pool the deployment operator declared, for this agent's Agent Runtime pods. Null follows the agent's environment, then the organization default. The agent keeps its environment's tools, knowledge and network policy. Requires the environment:update permission.
+	RuntimePlacement      *string `json:"runtimePlacement,omitempty"`
+	Scope                 any     `json:"scope,omitempty"`
 	SubagentLoadBalancing *struct {
 		Algorithm *UpdateAgentJSONBodySubagentLoadBalancingAlgorithm `json:"algorithm,omitempty"`
 		Enabled   *bool                                              `json:"enabled,omitempty"`
@@ -55628,6 +56099,9 @@ type CreateEnvironmentJSONBody struct {
 		DomainPreset   *CreateEnvironmentJSONBodyNetworkPolicyDomainPreset `json:"domainPreset,omitempty"`
 		EgressMode     *CreateEnvironmentJSONBodyNetworkPolicyEgressMode   `json:"egressMode,omitempty"`
 	} `json:"networkPolicy,omitempty"`
+
+	// Placement Name of a node pool the deployment operator declared. The environment's Agent Runtime and MCP server pods run on its nodes; null keeps the deployment default.
+	Placement              *string   `json:"placement,omitempty"`
 	Restricted             any       `json:"restricted,omitempty"`
 	TrustedImageRegistries *[]string `json:"trustedImageRegistries,omitempty"`
 	ValidationRegex        *string   `json:"validationRegex,omitempty"`
@@ -55765,6 +56239,9 @@ type UpdateEnvironmentJSONBody struct {
 		DomainPreset   *UpdateEnvironmentJSONBodyNetworkPolicyDomainPreset `json:"domainPreset,omitempty"`
 		EgressMode     *UpdateEnvironmentJSONBodyNetworkPolicyEgressMode   `json:"egressMode,omitempty"`
 	} `json:"networkPolicy,omitempty"`
+
+	// Placement Name of a node pool the deployment operator declared. The environment's Agent Runtime and MCP server pods run on its nodes; null keeps the deployment default.
+	Placement              *string   `json:"placement,omitempty"`
 	Restricted             any       `json:"restricted,omitempty"`
 	TrustedImageRegistries *[]string `json:"trustedImageRegistries,omitempty"`
 	ValidationRegex        *string   `json:"validationRegex,omitempty"`
@@ -60952,6 +61429,63 @@ type UpdateSkillsSettings409JSONResponseBodyErrorType string
 // UpdateSkillsSettings500JSONResponseBodyErrorType defines model for UpdateSkillsSettings500JSONResponseBody.Error.Type.
 type UpdateSkillsSettings500JSONResponseBodyErrorType string
 
+// UpdateWorkloadPlacementJSONBody defines body for UpdateWorkloadPlacement for application/json ContentType.
+type UpdateWorkloadPlacementJSONBody struct {
+	// AgentRuntimeNamespace Namespace for Agent Runtime pods whose Agent and environment name none. One of the namespaces the deployment lists. Null follows mcpServerNamespace.
+	AgentRuntimeNamespace *string `json:"agentRuntimeNamespace,omitempty"`
+
+	// AgentRuntimePlacement Node pool for Agent Runtime pods whose Agent and environment name none. Null keeps the cluster's default scheduling.
+	AgentRuntimePlacement *string `json:"agentRuntimePlacement,omitempty"`
+
+	// AgentRuntimePrivilegedPlacement Node pool for privileged Agent Runtime pods whose Agent and environment name none; it must allow privileged runs. Null uses agentRuntimePlacement.
+	AgentRuntimePrivilegedPlacement *string `json:"agentRuntimePrivilegedPlacement,omitempty"`
+
+	// McpServerNamespace Namespace for self-hosted MCP server pods and code sandboxes whose environment names none. One of the namespaces the deployment lists. Null uses the platform's own namespace. Changing it restarts those MCP servers.
+	McpServerNamespace *string `json:"mcpServerNamespace,omitempty"`
+
+	// McpServerPlacement Node pool for self-hosted MCP server pods whose environment names none. Null keeps the platform pod's scheduling.
+	McpServerPlacement *string `json:"mcpServerPlacement,omitempty"`
+}
+
+// UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider defines model for UpdateWorkloadPlacement200JSONResponseBody.ConnectionClientProviderKeys.Provider.
+type UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider string
+
+// UpdateWorkloadPlacement200JSONResponseBodyCustomFont defines model for UpdateWorkloadPlacement200JSONResponseBody.CustomFont.
+type UpdateWorkloadPlacement200JSONResponseBodyCustomFont string
+
+// UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider defines model for UpdateWorkloadPlacement200JSONResponseBody.DefaultLlmProvider.
+type UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider string
+
+// UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPreset defines model for UpdateWorkloadPlacement200JSONResponseBody.DefaultNetworkPolicy.DomainPreset.
+type UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPreset string
+
+// UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressMode defines model for UpdateWorkloadPlacement200JSONResponseBody.DefaultNetworkPolicy.EgressMode.
+type UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressMode string
+
+// UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval defines model for UpdateWorkloadPlacement200JSONResponseBody.DefaultUserLimitCleanupInterval.
+type UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval string
+
+// UpdateWorkloadPlacement200JSONResponseBodyTheme defines model for UpdateWorkloadPlacement200JSONResponseBody.Theme.
+type UpdateWorkloadPlacement200JSONResponseBodyTheme string
+
+// UpdateWorkloadPlacement400JSONResponseBodyErrorType defines model for UpdateWorkloadPlacement400JSONResponseBody.Error.Type.
+type UpdateWorkloadPlacement400JSONResponseBodyErrorType string
+
+// UpdateWorkloadPlacement401JSONResponseBodyErrorType defines model for UpdateWorkloadPlacement401JSONResponseBody.Error.Type.
+type UpdateWorkloadPlacement401JSONResponseBodyErrorType string
+
+// UpdateWorkloadPlacement403JSONResponseBodyErrorType defines model for UpdateWorkloadPlacement403JSONResponseBody.Error.Type.
+type UpdateWorkloadPlacement403JSONResponseBodyErrorType string
+
+// UpdateWorkloadPlacement404JSONResponseBodyErrorType defines model for UpdateWorkloadPlacement404JSONResponseBody.Error.Type.
+type UpdateWorkloadPlacement404JSONResponseBodyErrorType string
+
+// UpdateWorkloadPlacement409JSONResponseBodyErrorType defines model for UpdateWorkloadPlacement409JSONResponseBody.Error.Type.
+type UpdateWorkloadPlacement409JSONResponseBodyErrorType string
+
+// UpdateWorkloadPlacement500JSONResponseBodyErrorType defines model for UpdateWorkloadPlacement500JSONResponseBody.Error.Type.
+type UpdateWorkloadPlacement500JSONResponseBodyErrorType string
+
 // CreatePluginJSONBody defines body for CreatePlugin for application/json ContentType.
 type CreatePluginJSONBody struct {
 	ClientType  CreatePluginJSONBodyClientType `json:"clientType"`
@@ -64704,6 +65238,9 @@ type UpdateSecuritySettingsJSONRequestBody UpdateSecuritySettingsJSONBody
 
 // UpdateSkillsSettingsJSONRequestBody defines body for UpdateSkillsSettings for application/json ContentType.
 type UpdateSkillsSettingsJSONRequestBody UpdateSkillsSettingsJSONBody
+
+// UpdateWorkloadPlacementJSONRequestBody defines body for UpdateWorkloadPlacement for application/json ContentType.
+type UpdateWorkloadPlacementJSONRequestBody UpdateWorkloadPlacementJSONBody
 
 // CreatePluginJSONRequestBody defines body for CreatePlugin for application/json ContentType.
 type CreatePluginJSONRequestBody CreatePluginJSONBody
@@ -73386,7 +73923,7 @@ type ClientInterface interface {
 	// UpdateEnvironmentWithBody performs a PATCH /api/environments/{id} (the `UpdateEnvironment` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Update an environment's name, description, namespace, network policy, and restricted flag. When the namespace or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
+	// Update an environment's name, description, namespace, node pool, network policy, and restricted flag. When the namespace, node pool or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
 	//
 	// Authentication:
 	//
@@ -73400,7 +73937,7 @@ type ClientInterface interface {
 	// UpdateEnvironment performs a PATCH /api/environments/{id} (the `UpdateEnvironment` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Update an environment's name, description, namespace, network policy, and restricted flag. When the namespace or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
+	// Update an environment's name, description, namespace, node pool, network policy, and restricted flag. When the namespace, node pool or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
 	//
 	// Authentication:
 	//
@@ -75352,6 +75889,34 @@ type ClientInterface interface {
 	//
 	// [`organizationSettings:update`](/docs/reference/permissions#organizationSettings:update): Change organization settings, messaging channels, and site notifications
 	UpdateSkillsSettings(ctx context.Context, body UpdateSkillsSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateWorkloadPlacementWithBody performs a PATCH /api/organization/workload-placement (the `UpdateWorkloadPlacement` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Configure where the organization's pods run when nothing more specific says: the namespace and node pool for Agent Runtime pods, the node pool for privileged runs, and the node pool for self-hosted MCP servers. An Agent's own choice and its environment's come first. Omitted fields are left unchanged; null clears one. Changing the MCP server node pool restarts the MCP servers that follow it.
+	//
+	// Authentication:
+	//
+	// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+	//
+	// Authorization:
+	//
+	// [`environment:update`](/docs/reference/permissions#environment:update): Modify deployment environments, including the org default environment
+	UpdateWorkloadPlacementWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateWorkloadPlacement performs a PATCH /api/organization/workload-placement (the `UpdateWorkloadPlacement` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Configure where the organization's pods run when nothing more specific says: the namespace and node pool for Agent Runtime pods, the node pool for privileged runs, and the node pool for self-hosted MCP servers. An Agent's own choice and its environment's come first. Omitted fields are left unchanged; null clears one. Changing the MCP server node pool restarts the MCP servers that follow it.
+	//
+	// Authentication:
+	//
+	// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+	//
+	// Authorization:
+	//
+	// [`environment:update`](/docs/reference/permissions#environment:update): Modify deployment environments, including the org default environment
+	UpdateWorkloadPlacement(ctx context.Context, body UpdateWorkloadPlacementJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreatePluginWithBody performs a POST /api/plugins (the `CreatePlugin` operationId) request,
 	// with any type of body and a specified content type.
@@ -79626,7 +80191,7 @@ func (c *Client) GetEnvironment(ctx context.Context, id openapi_types.UUID, para
 // UpdateEnvironmentWithBody performs a PATCH /api/environments/{id} (the `UpdateEnvironment` operationId) request,
 // with any type of body and a specified content type.
 //
-// Update an environment's name, description, namespace, network policy, and restricted flag. When the namespace or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
+// Update an environment's name, description, namespace, node pool, network policy, and restricted flag. When the namespace, node pool or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
 //
 // Authentication:
 //
@@ -79650,7 +80215,7 @@ func (c *Client) UpdateEnvironmentWithBody(ctx context.Context, id openapi_types
 // UpdateEnvironment performs a PATCH /api/environments/{id} (the `UpdateEnvironment` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Update an environment's name, description, namespace, network policy, and restricted flag. When the namespace or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
+// Update an environment's name, description, namespace, node pool, network policy, and restricted flag. When the namespace, node pool or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
 //
 // Authentication:
 //
@@ -83043,6 +83608,54 @@ func (c *Client) UpdateSkillsSettingsWithBody(ctx context.Context, contentType s
 // [`organizationSettings:update`](/docs/reference/permissions#organizationSettings:update): Change organization settings, messaging channels, and site notifications
 func (c *Client) UpdateSkillsSettings(ctx context.Context, body UpdateSkillsSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateSkillsSettingsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateWorkloadPlacementWithBody performs a PATCH /api/organization/workload-placement (the `UpdateWorkloadPlacement` operationId) request,
+// with any type of body and a specified content type.
+//
+// Configure where the organization's pods run when nothing more specific says: the namespace and node pool for Agent Runtime pods, the node pool for privileged runs, and the node pool for self-hosted MCP servers. An Agent's own choice and its environment's come first. Omitted fields are left unchanged; null clears one. Changing the MCP server node pool restarts the MCP servers that follow it.
+//
+// Authentication:
+//
+// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+//
+// Authorization:
+//
+// [`environment:update`](/docs/reference/permissions#environment:update): Modify deployment environments, including the org default environment
+func (c *Client) UpdateWorkloadPlacementWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWorkloadPlacementRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateWorkloadPlacement performs a PATCH /api/organization/workload-placement (the `UpdateWorkloadPlacement` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Configure where the organization's pods run when nothing more specific says: the namespace and node pool for Agent Runtime pods, the node pool for privileged runs, and the node pool for self-hosted MCP servers. An Agent's own choice and its environment's come first. Omitted fields are left unchanged; null clears one. Changing the MCP server node pool restarts the MCP servers that follow it.
+//
+// Authentication:
+//
+// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+//
+// Authorization:
+//
+// [`environment:update`](/docs/reference/permissions#environment:update): Modify deployment environments, including the org default environment
+func (c *Client) UpdateWorkloadPlacement(ctx context.Context, body UpdateWorkloadPlacementJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWorkloadPlacementRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -94068,6 +94681,46 @@ func NewUpdateSkillsSettingsRequestWithBody(server string, contentType string, b
 	return req, nil
 }
 
+// NewUpdateWorkloadPlacementRequest calls the generic UpdateWorkloadPlacement builder with application/json body
+func NewUpdateWorkloadPlacementRequest(server string, body UpdateWorkloadPlacementJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateWorkloadPlacementRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUpdateWorkloadPlacementRequestWithBody constructs an http.Request for the UpdateWorkloadPlacement method, with any body, and a specified content type
+func NewUpdateWorkloadPlacementRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/organization/workload-placement"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewCreatePluginRequest calls the generic CreatePlugin builder with application/json body
 func NewCreatePluginRequest(server string, body CreatePluginJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -99709,7 +100362,7 @@ type ClientWithResponsesInterface interface {
 	// UpdateEnvironmentWithBodyWithResponse performs a PATCH /api/environments/{id} (the `UpdateEnvironment` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Update an environment's name, description, namespace, network policy, and restricted flag. When the namespace or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
+	// Update an environment's name, description, namespace, node pool, network policy, and restricted flag. When the namespace, node pool or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
 	//
 	// Authentication:
 	//
@@ -99725,7 +100378,7 @@ type ClientWithResponsesInterface interface {
 	// UpdateEnvironmentWithResponse performs a PATCH /api/environments/{id} (the `UpdateEnvironment` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Update an environment's name, description, namespace, network policy, and restricted flag. When the namespace or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
+	// Update an environment's name, description, namespace, node pool, network policy, and restricted flag. When the namespace, node pool or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
 	//
 	// Authentication:
 	//
@@ -101873,6 +102526,36 @@ type ClientWithResponsesInterface interface {
 	//
 	// [`organizationSettings:update`](/docs/reference/permissions#organizationSettings:update): Change organization settings, messaging channels, and site notifications
 	UpdateSkillsSettingsWithResponse(ctx context.Context, body UpdateSkillsSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSkillsSettingsResponse, error)
+
+	// UpdateWorkloadPlacementWithBodyWithResponse performs a PATCH /api/organization/workload-placement (the `UpdateWorkloadPlacement` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Configure where the organization's pods run when nothing more specific says: the namespace and node pool for Agent Runtime pods, the node pool for privileged runs, and the node pool for self-hosted MCP servers. An Agent's own choice and its environment's come first. Omitted fields are left unchanged; null clears one. Changing the MCP server node pool restarts the MCP servers that follow it.
+	//
+	// Authentication:
+	//
+	// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+	//
+	// Authorization:
+	//
+	// [`environment:update`](/docs/reference/permissions#environment:update): Modify deployment environments, including the org default environment
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UpdateWorkloadPlacementWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWorkloadPlacementResponse, error)
+
+	// UpdateWorkloadPlacementWithResponse performs a PATCH /api/organization/workload-placement (the `UpdateWorkloadPlacement` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Configure where the organization's pods run when nothing more specific says: the namespace and node pool for Agent Runtime pods, the node pool for privileged runs, and the node pool for self-hosted MCP servers. An Agent's own choice and its environment's come first. Omitted fields are left unchanged; null clears one. Changing the MCP server node pool restarts the MCP servers that follow it.
+	//
+	// Authentication:
+	//
+	// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+	//
+	// Authorization:
+	//
+	// [`environment:update`](/docs/reference/permissions#environment:update): Modify deployment environments, including the org default environment
+	UpdateWorkloadPlacementWithResponse(ctx context.Context, body UpdateWorkloadPlacementJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkloadPlacementResponse, error)
 
 	// CreatePluginWithBodyWithResponse performs a POST /api/plugins (the `CreatePlugin` operationId) request,
 	// with any type of body and a specified content type.
@@ -104974,6 +105657,8 @@ type GetAgentsResponse struct {
 				Tier               *string                                                  `json:"tier,omitempty"`
 				TtlHours           *int                                                     `json:"ttlHours"`
 			} `json:"runtime"`
+			RuntimeNamespace      *string                               `json:"runtimeNamespace,omitempty"`
+			RuntimePlacement      *string                               `json:"runtimePlacement,omitempty"`
 			RuntimeSecretId       *openapi_types.UUID                   `json:"runtimeSecretId"`
 			SandboxAvailable      *bool                                 `json:"sandboxAvailable,omitempty"`
 			Scope                 GetAgents200JSONResponseBodyDataScope `json:"scope"`
@@ -105183,6 +105868,8 @@ func (r GetAgentsResponse) GetJSON200() *struct {
 			Tier               *string                                                  `json:"tier,omitempty"`
 			TtlHours           *int                                                     `json:"ttlHours"`
 		} `json:"runtime"`
+		RuntimeNamespace      *string                               `json:"runtimeNamespace,omitempty"`
+		RuntimePlacement      *string                               `json:"runtimePlacement,omitempty"`
 		RuntimeSecretId       *openapi_types.UUID                   `json:"runtimeSecretId"`
 		SandboxAvailable      *bool                                 `json:"sandboxAvailable,omitempty"`
 		Scope                 GetAgents200JSONResponseBodyDataScope `json:"scope"`
@@ -105441,6 +106128,8 @@ type CreateAgentResponse struct {
 			Tier               *string                                                `json:"tier,omitempty"`
 			TtlHours           *int                                                   `json:"ttlHours"`
 		} `json:"runtime"`
+		RuntimeNamespace      *string                             `json:"runtimeNamespace,omitempty"`
+		RuntimePlacement      *string                             `json:"runtimePlacement,omitempty"`
 		RuntimeSecretId       *openapi_types.UUID                 `json:"runtimeSecretId"`
 		SandboxAvailable      *bool                               `json:"sandboxAvailable,omitempty"`
 		Scope                 CreateAgent200JSONResponseBodyScope `json:"scope"`
@@ -105633,6 +106322,8 @@ func (r CreateAgentResponse) GetJSON200() *struct {
 		Tier               *string                                                `json:"tier,omitempty"`
 		TtlHours           *int                                                   `json:"ttlHours"`
 	} `json:"runtime"`
+	RuntimeNamespace      *string                             `json:"runtimeNamespace,omitempty"`
+	RuntimePlacement      *string                             `json:"runtimePlacement,omitempty"`
 	RuntimeSecretId       *openapi_types.UUID                 `json:"runtimeSecretId"`
 	SandboxAvailable      *bool                               `json:"sandboxAvailable,omitempty"`
 	Scope                 CreateAgent200JSONResponseBodyScope `json:"scope"`
@@ -107530,6 +108221,8 @@ type GetAgentResponse struct {
 			Tier               *string                                             `json:"tier,omitempty"`
 			TtlHours           *int                                                `json:"ttlHours"`
 		} `json:"runtime"`
+		RuntimeNamespace      *string                          `json:"runtimeNamespace,omitempty"`
+		RuntimePlacement      *string                          `json:"runtimePlacement,omitempty"`
 		RuntimeSecretId       *openapi_types.UUID              `json:"runtimeSecretId"`
 		SandboxAvailable      *bool                            `json:"sandboxAvailable,omitempty"`
 		Scope                 GetAgent200JSONResponseBodyScope `json:"scope"`
@@ -107722,6 +108415,8 @@ func (r GetAgentResponse) GetJSON200() *struct {
 		Tier               *string                                             `json:"tier,omitempty"`
 		TtlHours           *int                                                `json:"ttlHours"`
 	} `json:"runtime"`
+	RuntimeNamespace      *string                          `json:"runtimeNamespace,omitempty"`
+	RuntimePlacement      *string                          `json:"runtimePlacement,omitempty"`
 	RuntimeSecretId       *openapi_types.UUID              `json:"runtimeSecretId"`
 	SandboxAvailable      *bool                            `json:"sandboxAvailable,omitempty"`
 	Scope                 GetAgent200JSONResponseBodyScope `json:"scope"`
@@ -107965,6 +108660,8 @@ type UpdateAgentResponse struct {
 			Tier               *string                                                `json:"tier,omitempty"`
 			TtlHours           *int                                                   `json:"ttlHours"`
 		} `json:"runtime"`
+		RuntimeNamespace      *string                             `json:"runtimeNamespace,omitempty"`
+		RuntimePlacement      *string                             `json:"runtimePlacement,omitempty"`
 		RuntimeSecretId       *openapi_types.UUID                 `json:"runtimeSecretId"`
 		SandboxAvailable      *bool                               `json:"sandboxAvailable,omitempty"`
 		Scope                 UpdateAgent200JSONResponseBodyScope `json:"scope"`
@@ -108157,6 +108854,8 @@ func (r UpdateAgentResponse) GetJSON200() *struct {
 		Tier               *string                                                `json:"tier,omitempty"`
 		TtlHours           *int                                                   `json:"ttlHours"`
 	} `json:"runtime"`
+	RuntimeNamespace      *string                             `json:"runtimeNamespace,omitempty"`
+	RuntimePlacement      *string                             `json:"runtimePlacement,omitempty"`
 	RuntimeSecretId       *openapi_types.UUID                 `json:"runtimeSecretId"`
 	SandboxAvailable      *bool                               `json:"sandboxAvailable,omitempty"`
 	Scope                 UpdateAgent200JSONResponseBodyScope `json:"scope"`
@@ -119253,6 +119952,7 @@ type ListEnvironmentsResponse struct {
 				EgressMode     ListEnvironments200JSONResponseBodyEnvironmentsNetworkPolicyEgressMode   `json:"egressMode"`
 			} `json:"networkPolicy"`
 			OrganizationId         string    `json:"organizationId"`
+			Placement              *string   `json:"placement"`
 			SortOrder              int       `json:"sortOrder"`
 			TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 			UpdatedAt              time.Time `json:"updatedAt"`
@@ -119345,6 +120045,7 @@ func (r ListEnvironmentsResponse) GetJSON200() *struct {
 			EgressMode     ListEnvironments200JSONResponseBodyEnvironmentsNetworkPolicyEgressMode   `json:"egressMode"`
 		} `json:"networkPolicy"`
 		OrganizationId         string    `json:"organizationId"`
+		Placement              *string   `json:"placement"`
 		SortOrder              int       `json:"sortOrder"`
 		TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 		UpdatedAt              time.Time `json:"updatedAt"`
@@ -119474,6 +120175,7 @@ type CreateEnvironmentResponse struct {
 			EgressMode     CreateEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 		} `json:"networkPolicy"`
 		OrganizationId         string    `json:"organizationId"`
+		Placement              *string   `json:"placement"`
 		SortOrder              int       `json:"sortOrder"`
 		TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 		UpdatedAt              time.Time `json:"updatedAt"`
@@ -119544,6 +120246,7 @@ func (r CreateEnvironmentResponse) GetJSON200() *struct {
 		EgressMode     CreateEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 	} `json:"networkPolicy"`
 	OrganizationId         string    `json:"organizationId"`
+	Placement              *string   `json:"placement"`
 	SortOrder              int       `json:"sortOrder"`
 	TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 	UpdatedAt              time.Time `json:"updatedAt"`
@@ -120009,6 +120712,7 @@ type GetEnvironmentResponse struct {
 			EgressMode     GetEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 		} `json:"networkPolicy"`
 		OrganizationId         string    `json:"organizationId"`
+		Placement              *string   `json:"placement"`
 		SortOrder              int       `json:"sortOrder"`
 		TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 		UpdatedAt              time.Time `json:"updatedAt"`
@@ -120094,6 +120798,7 @@ func (r GetEnvironmentResponse) GetJSON200() *struct {
 		EgressMode     GetEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 	} `json:"networkPolicy"`
 	OrganizationId         string    `json:"organizationId"`
+	Placement              *string   `json:"placement"`
 	SortOrder              int       `json:"sortOrder"`
 	TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 	UpdatedAt              time.Time `json:"updatedAt"`
@@ -120216,6 +120921,7 @@ type UpdateEnvironmentResponse struct {
 			EgressMode     UpdateEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 		} `json:"networkPolicy"`
 		OrganizationId         string    `json:"organizationId"`
+		Placement              *string   `json:"placement"`
 		SortOrder              int       `json:"sortOrder"`
 		TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 		UpdatedAt              time.Time `json:"updatedAt"`
@@ -120286,6 +120992,7 @@ func (r UpdateEnvironmentResponse) GetJSON200() *struct {
 		EgressMode     UpdateEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 	} `json:"networkPolicy"`
 	OrganizationId         string    `json:"organizationId"`
+	Placement              *string   `json:"placement"`
 	SortOrder              int       `json:"sortOrder"`
 	TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 	UpdatedAt              time.Time `json:"updatedAt"`
@@ -138464,6 +139171,9 @@ type GetOrganizationResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
+		AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+		AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+		AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 		AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 		AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 		AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -138563,6 +139273,7 @@ type GetOrganizationResponse struct {
 				Name             string   `json:"name"`
 			} `json:"tiers"`
 		} `json:"mcpRuntimeTiers"`
+		McpServerPlacement        *string `json:"mcpServerPlacement"`
 		MessagingChannelOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"messagingChannelOverrides"`
@@ -138671,6 +139382,9 @@ type GetOrganizationResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetOrganizationResponse) GetJSON200() *struct {
+	AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+	AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+	AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 	AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 	AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 	AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -138770,6 +139484,7 @@ func (r GetOrganizationResponse) GetJSON200() *struct {
 			Name             string   `json:"name"`
 		} `json:"tiers"`
 	} `json:"mcpRuntimeTiers"`
+	McpServerPlacement        *string `json:"mcpServerPlacement"`
 	MessagingChannelOverrides *map[string]struct {
 		Hidden *bool `json:"hidden,omitempty"`
 	} `json:"messagingChannelOverrides"`
@@ -139136,6 +139851,9 @@ type UpdateAgentSettingsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
+		AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+		AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+		AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 		AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 		AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 		AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -139235,6 +139953,7 @@ type UpdateAgentSettingsResponse struct {
 				Name             string   `json:"name"`
 			} `json:"tiers"`
 		} `json:"mcpRuntimeTiers"`
+		McpServerPlacement        *string `json:"mcpServerPlacement"`
 		MessagingChannelOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"messagingChannelOverrides"`
@@ -139343,6 +140062,9 @@ type UpdateAgentSettingsResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateAgentSettingsResponse) GetJSON200() *struct {
+	AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+	AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+	AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 	AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 	AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 	AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -139442,6 +140164,7 @@ func (r UpdateAgentSettingsResponse) GetJSON200() *struct {
 			Name             string   `json:"name"`
 		} `json:"tiers"`
 	} `json:"mcpRuntimeTiers"`
+	McpServerPlacement        *string `json:"mcpServerPlacement"`
 	MessagingChannelOverrides *map[string]struct {
 		Hidden *bool `json:"hidden,omitempty"`
 	} `json:"messagingChannelOverrides"`
@@ -139601,6 +140324,9 @@ type UpdateAppearanceSettingsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
+		AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+		AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+		AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 		AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 		AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 		AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -139700,6 +140426,7 @@ type UpdateAppearanceSettingsResponse struct {
 				Name             string   `json:"name"`
 			} `json:"tiers"`
 		} `json:"mcpRuntimeTiers"`
+		McpServerPlacement        *string `json:"mcpServerPlacement"`
 		MessagingChannelOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"messagingChannelOverrides"`
@@ -139808,6 +140535,9 @@ type UpdateAppearanceSettingsResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateAppearanceSettingsResponse) GetJSON200() *struct {
+	AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+	AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+	AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 	AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 	AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 	AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -139907,6 +140637,7 @@ func (r UpdateAppearanceSettingsResponse) GetJSON200() *struct {
 			Name             string   `json:"name"`
 		} `json:"tiers"`
 	} `json:"mcpRuntimeTiers"`
+	McpServerPlacement        *string `json:"mcpServerPlacement"`
 	MessagingChannelOverrides *map[string]struct {
 		Hidden *bool `json:"hidden,omitempty"`
 	} `json:"messagingChannelOverrides"`
@@ -140066,6 +140797,9 @@ type UpdateAuthSettingsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
+		AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+		AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+		AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 		AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 		AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 		AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -140165,6 +140899,7 @@ type UpdateAuthSettingsResponse struct {
 				Name             string   `json:"name"`
 			} `json:"tiers"`
 		} `json:"mcpRuntimeTiers"`
+		McpServerPlacement        *string `json:"mcpServerPlacement"`
 		MessagingChannelOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"messagingChannelOverrides"`
@@ -140273,6 +141008,9 @@ type UpdateAuthSettingsResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateAuthSettingsResponse) GetJSON200() *struct {
+	AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+	AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+	AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 	AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 	AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 	AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -140372,6 +141110,7 @@ func (r UpdateAuthSettingsResponse) GetJSON200() *struct {
 			Name             string   `json:"name"`
 		} `json:"tiers"`
 	} `json:"mcpRuntimeTiers"`
+	McpServerPlacement        *string `json:"mcpServerPlacement"`
 	MessagingChannelOverrides *map[string]struct {
 		Hidden *bool `json:"hidden,omitempty"`
 	} `json:"messagingChannelOverrides"`
@@ -140531,6 +141270,9 @@ type CompleteOnboardingResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
+		AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+		AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+		AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 		AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 		AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 		AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -140630,6 +141372,7 @@ type CompleteOnboardingResponse struct {
 				Name             string   `json:"name"`
 			} `json:"tiers"`
 		} `json:"mcpRuntimeTiers"`
+		McpServerPlacement        *string `json:"mcpServerPlacement"`
 		MessagingChannelOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"messagingChannelOverrides"`
@@ -140738,6 +141481,9 @@ type CompleteOnboardingResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r CompleteOnboardingResponse) GetJSON200() *struct {
+	AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+	AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+	AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 	AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 	AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 	AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -140837,6 +141583,7 @@ func (r CompleteOnboardingResponse) GetJSON200() *struct {
 			Name             string   `json:"name"`
 		} `json:"tiers"`
 	} `json:"mcpRuntimeTiers"`
+	McpServerPlacement        *string `json:"mcpServerPlacement"`
 	MessagingChannelOverrides *map[string]struct {
 		Hidden *bool `json:"hidden,omitempty"`
 	} `json:"messagingChannelOverrides"`
@@ -140996,6 +141743,9 @@ type UpdateConnectionSettingsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
+		AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+		AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+		AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 		AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 		AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 		AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -141095,6 +141845,7 @@ type UpdateConnectionSettingsResponse struct {
 				Name             string   `json:"name"`
 			} `json:"tiers"`
 		} `json:"mcpRuntimeTiers"`
+		McpServerPlacement        *string `json:"mcpServerPlacement"`
 		MessagingChannelOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"messagingChannelOverrides"`
@@ -141203,6 +141954,9 @@ type UpdateConnectionSettingsResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateConnectionSettingsResponse) GetJSON200() *struct {
+	AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+	AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+	AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 	AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 	AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 	AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -141302,6 +142056,7 @@ func (r UpdateConnectionSettingsResponse) GetJSON200() *struct {
 			Name             string   `json:"name"`
 		} `json:"tiers"`
 	} `json:"mcpRuntimeTiers"`
+	McpServerPlacement        *string `json:"mcpServerPlacement"`
 	MessagingChannelOverrides *map[string]struct {
 		Hidden *bool `json:"hidden,omitempty"`
 	} `json:"messagingChannelOverrides"`
@@ -141461,6 +142216,9 @@ type UpdateDefaultEnvironmentResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
+		AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+		AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+		AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 		AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 		AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 		AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -141560,6 +142318,7 @@ type UpdateDefaultEnvironmentResponse struct {
 				Name             string   `json:"name"`
 			} `json:"tiers"`
 		} `json:"mcpRuntimeTiers"`
+		McpServerPlacement        *string `json:"mcpServerPlacement"`
 		MessagingChannelOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"messagingChannelOverrides"`
@@ -141668,6 +142427,9 @@ type UpdateDefaultEnvironmentResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateDefaultEnvironmentResponse) GetJSON200() *struct {
+	AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+	AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+	AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 	AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 	AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 	AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -141767,6 +142529,7 @@ func (r UpdateDefaultEnvironmentResponse) GetJSON200() *struct {
 			Name             string   `json:"name"`
 		} `json:"tiers"`
 	} `json:"mcpRuntimeTiers"`
+	McpServerPlacement        *string `json:"mcpServerPlacement"`
 	MessagingChannelOverrides *map[string]struct {
 		Hidden *bool `json:"hidden,omitempty"`
 	} `json:"messagingChannelOverrides"`
@@ -141926,6 +142689,9 @@ type UpdateIntegrationSettingsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
+		AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+		AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+		AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 		AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 		AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 		AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -142025,6 +142791,7 @@ type UpdateIntegrationSettingsResponse struct {
 				Name             string   `json:"name"`
 			} `json:"tiers"`
 		} `json:"mcpRuntimeTiers"`
+		McpServerPlacement        *string `json:"mcpServerPlacement"`
 		MessagingChannelOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"messagingChannelOverrides"`
@@ -142133,6 +142900,9 @@ type UpdateIntegrationSettingsResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateIntegrationSettingsResponse) GetJSON200() *struct {
+	AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+	AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+	AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 	AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 	AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 	AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -142232,6 +143002,7 @@ func (r UpdateIntegrationSettingsResponse) GetJSON200() *struct {
 			Name             string   `json:"name"`
 		} `json:"tiers"`
 	} `json:"mcpRuntimeTiers"`
+	McpServerPlacement        *string `json:"mcpServerPlacement"`
 	MessagingChannelOverrides *map[string]struct {
 		Hidden *bool `json:"hidden,omitempty"`
 	} `json:"messagingChannelOverrides"`
@@ -142391,6 +143162,9 @@ type UpdateKnowledgeSettingsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
+		AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+		AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+		AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 		AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 		AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 		AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -142490,6 +143264,7 @@ type UpdateKnowledgeSettingsResponse struct {
 				Name             string   `json:"name"`
 			} `json:"tiers"`
 		} `json:"mcpRuntimeTiers"`
+		McpServerPlacement        *string `json:"mcpServerPlacement"`
 		MessagingChannelOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"messagingChannelOverrides"`
@@ -142598,6 +143373,9 @@ type UpdateKnowledgeSettingsResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateKnowledgeSettingsResponse) GetJSON200() *struct {
+	AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+	AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+	AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 	AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 	AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 	AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -142697,6 +143475,7 @@ func (r UpdateKnowledgeSettingsResponse) GetJSON200() *struct {
 			Name             string   `json:"name"`
 		} `json:"tiers"`
 	} `json:"mcpRuntimeTiers"`
+	McpServerPlacement        *string `json:"mcpServerPlacement"`
 	MessagingChannelOverrides *map[string]struct {
 		Hidden *bool `json:"hidden,omitempty"`
 	} `json:"messagingChannelOverrides"`
@@ -143524,6 +144303,9 @@ type UpdateMcpSettingsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
+		AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+		AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+		AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 		AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 		AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 		AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -143623,6 +144405,7 @@ type UpdateMcpSettingsResponse struct {
 				Name             string   `json:"name"`
 			} `json:"tiers"`
 		} `json:"mcpRuntimeTiers"`
+		McpServerPlacement        *string `json:"mcpServerPlacement"`
 		MessagingChannelOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"messagingChannelOverrides"`
@@ -143731,6 +144514,9 @@ type UpdateMcpSettingsResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateMcpSettingsResponse) GetJSON200() *struct {
+	AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+	AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+	AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 	AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 	AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 	AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -143830,6 +144616,7 @@ func (r UpdateMcpSettingsResponse) GetJSON200() *struct {
 			Name             string   `json:"name"`
 		} `json:"tiers"`
 	} `json:"mcpRuntimeTiers"`
+	McpServerPlacement        *string `json:"mcpServerPlacement"`
 	MessagingChannelOverrides *map[string]struct {
 		Hidden *bool `json:"hidden,omitempty"`
 	} `json:"messagingChannelOverrides"`
@@ -144156,6 +144943,9 @@ type UpdateSecuritySettingsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
+		AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+		AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+		AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 		AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 		AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 		AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -144255,6 +145045,7 @@ type UpdateSecuritySettingsResponse struct {
 				Name             string   `json:"name"`
 			} `json:"tiers"`
 		} `json:"mcpRuntimeTiers"`
+		McpServerPlacement        *string `json:"mcpServerPlacement"`
 		MessagingChannelOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"messagingChannelOverrides"`
@@ -144363,6 +145154,9 @@ type UpdateSecuritySettingsResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateSecuritySettingsResponse) GetJSON200() *struct {
+	AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+	AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+	AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 	AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 	AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 	AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -144462,6 +145256,7 @@ func (r UpdateSecuritySettingsResponse) GetJSON200() *struct {
 			Name             string   `json:"name"`
 		} `json:"tiers"`
 	} `json:"mcpRuntimeTiers"`
+	McpServerPlacement        *string `json:"mcpServerPlacement"`
 	MessagingChannelOverrides *map[string]struct {
 		Hidden *bool `json:"hidden,omitempty"`
 	} `json:"messagingChannelOverrides"`
@@ -144621,6 +145416,9 @@ type UpdateSkillsSettingsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
+		AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+		AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+		AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 		AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 		AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 		AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -144720,6 +145518,7 @@ type UpdateSkillsSettingsResponse struct {
 				Name             string   `json:"name"`
 			} `json:"tiers"`
 		} `json:"mcpRuntimeTiers"`
+		McpServerPlacement        *string `json:"mcpServerPlacement"`
 		MessagingChannelOverrides *map[string]struct {
 			Hidden *bool `json:"hidden,omitempty"`
 		} `json:"messagingChannelOverrides"`
@@ -144828,6 +145627,9 @@ type UpdateSkillsSettingsResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateSkillsSettingsResponse) GetJSON200() *struct {
+	AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+	AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+	AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 	AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 	AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 	AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -144927,6 +145729,7 @@ func (r UpdateSkillsSettingsResponse) GetJSON200() *struct {
 			Name             string   `json:"name"`
 		} `json:"tiers"`
 	} `json:"mcpRuntimeTiers"`
+	McpServerPlacement        *string `json:"mcpServerPlacement"`
 	MessagingChannelOverrides *map[string]struct {
 		Hidden *bool `json:"hidden,omitempty"`
 	} `json:"messagingChannelOverrides"`
@@ -145075,6 +145878,479 @@ func (r UpdateSkillsSettingsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateSkillsSettingsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateWorkloadPlacementResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+		AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+		AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
+		AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
+		AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
+		AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
+		AllowUnauthenticatedLlmProxyRequests bool               `json:"allowUnauthenticatedLlmProxyRequests"`
+		AnalyticsInstanceId                  openapi_types.UUID `json:"analyticsInstanceId"`
+		AnimateChatPlaceholders              bool               `json:"animateChatPlaceholders"`
+		AppName                              *string            `json:"appName"`
+		AutoRoutingEnabled                   bool               `json:"autoRoutingEnabled"`
+		BlockUnpricedModels                  bool               `json:"blockUnpricedModels"`
+		ChatErrorSupportMessage              *string            `json:"chatErrorSupportMessage"`
+		ChatLinks                            *[]struct {
+			Label string `json:"label"`
+			Url   string `json:"url"`
+		} `json:"chatLinks"`
+		ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+		ConnectionBaseUrls *[]struct {
+			Description string `json:"description"`
+			IsDefault   bool   `json:"isDefault"`
+			Url         string `json:"url"`
+			Visible     bool   `json:"visible"`
+		} `json:"connectionBaseUrls"`
+		ConnectionClientFutureProviders *map[string]bool `json:"connectionClientFutureProviders"`
+		ConnectionClientOrder           *[]string        `json:"connectionClientOrder"`
+		ConnectionClientProviderKeys    *map[string][]struct {
+			Provider         UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider `json:"provider"`
+			ProviderApiKeyId openapi_types.UUID                                                             `json:"providerApiKeyId"`
+		} `json:"connectionClientProviderKeys"`
+		ConnectionDefaultClientId                *string                                                       `json:"connectionDefaultClientId"`
+		ConnectionDefaultLlmProxyId              *openapi_types.UUID                                           `json:"connectionDefaultLlmProxyId"`
+		ConnectionDefaultMcpGatewayId            *openapi_types.UUID                                           `json:"connectionDefaultMcpGatewayId"`
+		ConnectionLlmProxyEnabled                bool                                                          `json:"connectionLlmProxyEnabled"`
+		ConnectionPageHidden                     bool                                                          `json:"connectionPageHidden"`
+		ConnectionPluginsEnabled                 bool                                                          `json:"connectionPluginsEnabled"`
+		ConnectionRuntimeHandoffEnabled          bool                                                          `json:"connectionRuntimeHandoffEnabled"`
+		ConnectionRuntimeHandoffInstructions     *string                                                       `json:"connectionRuntimeHandoffInstructions"`
+		ConnectionShownClientIds                 *[]string                                                     `json:"connectionShownClientIds"`
+		ConnectionShownProviders                 *[]string                                                     `json:"connectionShownProviders"`
+		ConnectionSkillsEnabled                  bool                                                          `json:"connectionSkillsEnabled"`
+		CreatedAt                                time.Time                                                     `json:"createdAt"`
+		CustomFont                               UpdateWorkloadPlacement200JSONResponseBodyCustomFont          `json:"customFont"`
+		DefaultAgentId                           *openapi_types.UUID                                           `json:"defaultAgentId"`
+		DefaultAutoRouterId                      *openapi_types.UUID                                           `json:"defaultAutoRouterId"`
+		DefaultEnvironmentDescription            *string                                                       `json:"defaultEnvironmentDescription"`
+		DefaultEnvironmentName                   *string                                                       `json:"defaultEnvironmentName"`
+		DefaultEnvironmentNamespace              *string                                                       `json:"defaultEnvironmentNamespace"`
+		DefaultEnvironmentTrustedImageRegistries *[]string                                                     `json:"defaultEnvironmentTrustedImageRegistries"`
+		DefaultEnvironmentValidationRegex        *string                                                       `json:"defaultEnvironmentValidationRegex"`
+		DefaultFastModelId                       *openapi_types.UUID                                           `json:"defaultFastModelId"`
+		DefaultLlmApiKeyId                       *openapi_types.UUID                                           `json:"defaultLlmApiKeyId"`
+		DefaultLlmModel                          *string                                                       `json:"defaultLlmModel"`
+		DefaultLlmProvider                       *UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
+		DefaultMemberRole                        *string                                                       `json:"defaultMemberRole"`
+		DefaultModelId                           *openapi_types.UUID                                           `json:"defaultModelId"`
+		DefaultModelPoolId                       *openapi_types.UUID                                           `json:"defaultModelPoolId"`
+		DefaultNetworkPolicy                     *struct {
+			AllowedCidrs   []string                                                                   `json:"allowedCidrs"`
+			AllowedDomains []string                                                                   `json:"allowedDomains"`
+			DomainPreset   UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPreset `json:"domainPreset"`
+			EgressMode     UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressMode   `json:"egressMode"`
+		} `json:"defaultNetworkPolicy"`
+		DefaultPersonalAgentAccessAllTools bool                                                                       `json:"defaultPersonalAgentAccessAllTools"`
+		DefaultSmartModelId                *openapi_types.UUID                                                        `json:"defaultSmartModelId"`
+		DefaultUserLimitCleanupInterval    *UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval `json:"defaultUserLimitCleanupInterval"`
+		DefaultUserLimitModel              *[]string                                                                  `json:"defaultUserLimitModel"`
+		DefaultUserLimitValue              *int                                                                       `json:"defaultUserLimitValue"`
+		DepartingMemberOwnerId             *string                                                                    `json:"departingMemberOwnerId"`
+		EmbeddingChatApiKeyId              *openapi_types.UUID                                                        `json:"embeddingChatApiKeyId"`
+		EmbeddingDimensions                *EmbeddingDimensions                                                       `json:"embeddingDimensions"`
+		EmbeddingModel                     *string                                                                    `json:"embeddingModel"`
+		Favicon                            *string                                                                    `json:"favicon"`
+		FileStorageBlobProviderId          *openapi_types.UUID                                                        `json:"fileStorageBlobProviderId"`
+		FirstRunSetupCompletedAt           *time.Time                                                                 `json:"firstRunSetupCompletedAt"`
+		FooterText                         *string                                                                    `json:"footerText"`
+		IacManagedLabel                    *struct {
+			Key   string `json:"key"`
+			Value string `json:"value"`
+		} `json:"iacManagedLabel"`
+		IconLogo                    *string                  `json:"iconLogo"`
+		IconLogoDark                *string                  `json:"iconLogoDark"`
+		Id                          string                   `json:"id"`
+		KbBm25B                     *float32                 `json:"kbBm25B"`
+		KbBm25K1                    *float32                 `json:"kbBm25K1"`
+		KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+		KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+		KnowledgeConnectorOverrides *map[string]struct {
+			Hidden *bool `json:"hidden,omitempty"`
+		} `json:"knowledgeConnectorOverrides"`
+		Logo                      *string `json:"logo"`
+		LogoDark                  *string `json:"logoDark"`
+		McpIdleHibernationEnabled bool    `json:"mcpIdleHibernationEnabled"`
+		McpRuntimeTiers           *struct {
+			Tiers []struct {
+				CpuLimit         *float32 `json:"cpuLimit"`
+				CpuRequest       float32  `json:"cpuRequest"`
+				MemoryLimitMiB   *int     `json:"memoryLimitMiB,omitempty"`
+				MemoryRequestMiB *int     `json:"memoryRequestMiB,omitempty"`
+				Name             string   `json:"name"`
+			} `json:"tiers"`
+		} `json:"mcpRuntimeTiers"`
+		McpServerPlacement        *string `json:"mcpServerPlacement"`
+		MessagingChannelOverrides *map[string]struct {
+			Hidden *bool `json:"hidden,omitempty"`
+		} `json:"messagingChannelOverrides"`
+		Metadata               *string `json:"metadata"`
+		ModelProviderOverrides *map[string]struct {
+			DisplayName *string `json:"displayName,omitempty"`
+			Hidden      *bool   `json:"hidden,omitempty"`
+			Plans       *struct {
+				ApiKey *struct {
+					Hidden *bool `json:"hidden,omitempty"`
+				} `json:"apiKey,omitempty"`
+				Enterprise *struct {
+					DisplayName *string `json:"displayName,omitempty"`
+					Hidden      *bool   `json:"hidden,omitempty"`
+				} `json:"enterprise,omitempty"`
+				Personal *struct {
+					DisplayName *string `json:"displayName,omitempty"`
+					Hidden      *bool   `json:"hidden,omitempty"`
+				} `json:"personal,omitempty"`
+			} `json:"plans,omitempty"`
+		} `json:"modelProviderOverrides"`
+		Name                            string              `json:"name"`
+		NewAppsDisabledByDefault        bool                `json:"newAppsDisabledByDefault"`
+		NewAppsLockedByDefault          bool                `json:"newAppsLockedByDefault"`
+		OauthAccessTokenLifetimeSeconds int                 `json:"oauthAccessTokenLifetimeSeconds"`
+		OcrChatApiKeyId                 *openapi_types.UUID `json:"ocrChatApiKeyId"`
+		OcrModel                        *string             `json:"ocrModel"`
+		OgDescription                   *string             `json:"ogDescription"`
+		OnboardingComplete              bool                `json:"onboardingComplete"`
+		OnboardingSurveyCompletedAt     *time.Time          `json:"onboardingSurveyCompletedAt"`
+		OnboardingWizard                *struct {
+			Label string `json:"label"`
+			Pages []struct {
+				Content string  `json:"content"`
+				Image   *string `json:"image,omitempty"`
+			} `json:"pages"`
+		} `json:"onboardingWizard"`
+		OnlineMcpCatalogEnabled   bool `json:"onlineMcpCatalogEnabled"`
+		OnlineSkillCatalogEnabled bool `json:"onlineSkillCatalogEnabled"`
+		PlaywrightMcpEnabled      bool `json:"playwrightMcpEnabled"`
+		PopularAgentOverrides     *map[string]struct {
+			Hidden   *bool `json:"hidden,omitempty"`
+			Position *int  `json:"position,omitempty"`
+		} `json:"popularAgentOverrides"`
+		RequireTwoFactor                bool                                            `json:"requireTwoFactor"`
+		RerankerChatApiKeyId            *openapi_types.UUID                             `json:"rerankerChatApiKeyId"`
+		RerankerModel                   *string                                         `json:"rerankerModel"`
+		SessionMaxAgeSeconds            *int                                            `json:"sessionMaxAgeSeconds"`
+		SkillMarketplaceAnonymousAccess bool                                            `json:"skillMarketplaceAnonymousAccess"`
+		SkillToolsEnabled               bool                                            `json:"skillToolsEnabled"`
+		SlimChatErrorUi                 bool                                            `json:"slimChatErrorUi"`
+		Slug                            string                                          `json:"slug"`
+		TelemetryEnabled                bool                                            `json:"telemetryEnabled"`
+		Theme                           UpdateWorkloadPlacement200JSONResponseBodyTheme `json:"theme"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *struct {
+		Error struct {
+			InternalCode *string                                             `json:"internal_code,omitempty"`
+			Message      string                                              `json:"message"`
+			Type         UpdateWorkloadPlacement400JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *struct {
+		Error struct {
+			InternalCode *string                                             `json:"internal_code,omitempty"`
+			Message      string                                              `json:"message"`
+			Type         UpdateWorkloadPlacement401JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *struct {
+		Error struct {
+			Details      *map[string]any                                     `json:"details,omitempty"`
+			InternalCode *string                                             `json:"internal_code,omitempty"`
+			Message      string                                              `json:"message"`
+			Type         UpdateWorkloadPlacement403JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *struct {
+		Error struct {
+			InternalCode *string                                             `json:"internal_code,omitempty"`
+			Message      string                                              `json:"message"`
+			Type         UpdateWorkloadPlacement404JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *struct {
+		Error struct {
+			InternalCode *string                                             `json:"internal_code,omitempty"`
+			Message      string                                              `json:"message"`
+			Type         UpdateWorkloadPlacement409JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *struct {
+		Error struct {
+			InternalCode *string                                             `json:"internal_code,omitempty"`
+			Message      string                                              `json:"message"`
+			Type         UpdateWorkloadPlacement500JSONResponseBodyErrorType `json:"type"`
+		} `json:"error"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateWorkloadPlacementResponse) GetJSON200() *struct {
+	AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+	AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+	AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
+	AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
+	AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
+	AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
+	AllowUnauthenticatedLlmProxyRequests bool               `json:"allowUnauthenticatedLlmProxyRequests"`
+	AnalyticsInstanceId                  openapi_types.UUID `json:"analyticsInstanceId"`
+	AnimateChatPlaceholders              bool               `json:"animateChatPlaceholders"`
+	AppName                              *string            `json:"appName"`
+	AutoRoutingEnabled                   bool               `json:"autoRoutingEnabled"`
+	BlockUnpricedModels                  bool               `json:"blockUnpricedModels"`
+	ChatErrorSupportMessage              *string            `json:"chatErrorSupportMessage"`
+	ChatLinks                            *[]struct {
+		Label string `json:"label"`
+		Url   string `json:"url"`
+	} `json:"chatLinks"`
+	ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+	ConnectionBaseUrls *[]struct {
+		Description string `json:"description"`
+		IsDefault   bool   `json:"isDefault"`
+		Url         string `json:"url"`
+		Visible     bool   `json:"visible"`
+	} `json:"connectionBaseUrls"`
+	ConnectionClientFutureProviders *map[string]bool `json:"connectionClientFutureProviders"`
+	ConnectionClientOrder           *[]string        `json:"connectionClientOrder"`
+	ConnectionClientProviderKeys    *map[string][]struct {
+		Provider         UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider `json:"provider"`
+		ProviderApiKeyId openapi_types.UUID                                                             `json:"providerApiKeyId"`
+	} `json:"connectionClientProviderKeys"`
+	ConnectionDefaultClientId                *string                                                       `json:"connectionDefaultClientId"`
+	ConnectionDefaultLlmProxyId              *openapi_types.UUID                                           `json:"connectionDefaultLlmProxyId"`
+	ConnectionDefaultMcpGatewayId            *openapi_types.UUID                                           `json:"connectionDefaultMcpGatewayId"`
+	ConnectionLlmProxyEnabled                bool                                                          `json:"connectionLlmProxyEnabled"`
+	ConnectionPageHidden                     bool                                                          `json:"connectionPageHidden"`
+	ConnectionPluginsEnabled                 bool                                                          `json:"connectionPluginsEnabled"`
+	ConnectionRuntimeHandoffEnabled          bool                                                          `json:"connectionRuntimeHandoffEnabled"`
+	ConnectionRuntimeHandoffInstructions     *string                                                       `json:"connectionRuntimeHandoffInstructions"`
+	ConnectionShownClientIds                 *[]string                                                     `json:"connectionShownClientIds"`
+	ConnectionShownProviders                 *[]string                                                     `json:"connectionShownProviders"`
+	ConnectionSkillsEnabled                  bool                                                          `json:"connectionSkillsEnabled"`
+	CreatedAt                                time.Time                                                     `json:"createdAt"`
+	CustomFont                               UpdateWorkloadPlacement200JSONResponseBodyCustomFont          `json:"customFont"`
+	DefaultAgentId                           *openapi_types.UUID                                           `json:"defaultAgentId"`
+	DefaultAutoRouterId                      *openapi_types.UUID                                           `json:"defaultAutoRouterId"`
+	DefaultEnvironmentDescription            *string                                                       `json:"defaultEnvironmentDescription"`
+	DefaultEnvironmentName                   *string                                                       `json:"defaultEnvironmentName"`
+	DefaultEnvironmentNamespace              *string                                                       `json:"defaultEnvironmentNamespace"`
+	DefaultEnvironmentTrustedImageRegistries *[]string                                                     `json:"defaultEnvironmentTrustedImageRegistries"`
+	DefaultEnvironmentValidationRegex        *string                                                       `json:"defaultEnvironmentValidationRegex"`
+	DefaultFastModelId                       *openapi_types.UUID                                           `json:"defaultFastModelId"`
+	DefaultLlmApiKeyId                       *openapi_types.UUID                                           `json:"defaultLlmApiKeyId"`
+	DefaultLlmModel                          *string                                                       `json:"defaultLlmModel"`
+	DefaultLlmProvider                       *UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
+	DefaultMemberRole                        *string                                                       `json:"defaultMemberRole"`
+	DefaultModelId                           *openapi_types.UUID                                           `json:"defaultModelId"`
+	DefaultModelPoolId                       *openapi_types.UUID                                           `json:"defaultModelPoolId"`
+	DefaultNetworkPolicy                     *struct {
+		AllowedCidrs   []string                                                                   `json:"allowedCidrs"`
+		AllowedDomains []string                                                                   `json:"allowedDomains"`
+		DomainPreset   UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPreset `json:"domainPreset"`
+		EgressMode     UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressMode   `json:"egressMode"`
+	} `json:"defaultNetworkPolicy"`
+	DefaultPersonalAgentAccessAllTools bool                                                                       `json:"defaultPersonalAgentAccessAllTools"`
+	DefaultSmartModelId                *openapi_types.UUID                                                        `json:"defaultSmartModelId"`
+	DefaultUserLimitCleanupInterval    *UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval `json:"defaultUserLimitCleanupInterval"`
+	DefaultUserLimitModel              *[]string                                                                  `json:"defaultUserLimitModel"`
+	DefaultUserLimitValue              *int                                                                       `json:"defaultUserLimitValue"`
+	DepartingMemberOwnerId             *string                                                                    `json:"departingMemberOwnerId"`
+	EmbeddingChatApiKeyId              *openapi_types.UUID                                                        `json:"embeddingChatApiKeyId"`
+	EmbeddingDimensions                *EmbeddingDimensions                                                       `json:"embeddingDimensions"`
+	EmbeddingModel                     *string                                                                    `json:"embeddingModel"`
+	Favicon                            *string                                                                    `json:"favicon"`
+	FileStorageBlobProviderId          *openapi_types.UUID                                                        `json:"fileStorageBlobProviderId"`
+	FirstRunSetupCompletedAt           *time.Time                                                                 `json:"firstRunSetupCompletedAt"`
+	FooterText                         *string                                                                    `json:"footerText"`
+	IacManagedLabel                    *struct {
+		Key   string `json:"key"`
+		Value string `json:"value"`
+	} `json:"iacManagedLabel"`
+	IconLogo                    *string                  `json:"iconLogo"`
+	IconLogoDark                *string                  `json:"iconLogoDark"`
+	Id                          string                   `json:"id"`
+	KbBm25B                     *float32                 `json:"kbBm25B"`
+	KbBm25K1                    *float32                 `json:"kbBm25K1"`
+	KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+	KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+	KnowledgeConnectorOverrides *map[string]struct {
+		Hidden *bool `json:"hidden,omitempty"`
+	} `json:"knowledgeConnectorOverrides"`
+	Logo                      *string `json:"logo"`
+	LogoDark                  *string `json:"logoDark"`
+	McpIdleHibernationEnabled bool    `json:"mcpIdleHibernationEnabled"`
+	McpRuntimeTiers           *struct {
+		Tiers []struct {
+			CpuLimit         *float32 `json:"cpuLimit"`
+			CpuRequest       float32  `json:"cpuRequest"`
+			MemoryLimitMiB   *int     `json:"memoryLimitMiB,omitempty"`
+			MemoryRequestMiB *int     `json:"memoryRequestMiB,omitempty"`
+			Name             string   `json:"name"`
+		} `json:"tiers"`
+	} `json:"mcpRuntimeTiers"`
+	McpServerPlacement        *string `json:"mcpServerPlacement"`
+	MessagingChannelOverrides *map[string]struct {
+		Hidden *bool `json:"hidden,omitempty"`
+	} `json:"messagingChannelOverrides"`
+	Metadata               *string `json:"metadata"`
+	ModelProviderOverrides *map[string]struct {
+		DisplayName *string `json:"displayName,omitempty"`
+		Hidden      *bool   `json:"hidden,omitempty"`
+		Plans       *struct {
+			ApiKey *struct {
+				Hidden *bool `json:"hidden,omitempty"`
+			} `json:"apiKey,omitempty"`
+			Enterprise *struct {
+				DisplayName *string `json:"displayName,omitempty"`
+				Hidden      *bool   `json:"hidden,omitempty"`
+			} `json:"enterprise,omitempty"`
+			Personal *struct {
+				DisplayName *string `json:"displayName,omitempty"`
+				Hidden      *bool   `json:"hidden,omitempty"`
+			} `json:"personal,omitempty"`
+		} `json:"plans,omitempty"`
+	} `json:"modelProviderOverrides"`
+	Name                            string              `json:"name"`
+	NewAppsDisabledByDefault        bool                `json:"newAppsDisabledByDefault"`
+	NewAppsLockedByDefault          bool                `json:"newAppsLockedByDefault"`
+	OauthAccessTokenLifetimeSeconds int                 `json:"oauthAccessTokenLifetimeSeconds"`
+	OcrChatApiKeyId                 *openapi_types.UUID `json:"ocrChatApiKeyId"`
+	OcrModel                        *string             `json:"ocrModel"`
+	OgDescription                   *string             `json:"ogDescription"`
+	OnboardingComplete              bool                `json:"onboardingComplete"`
+	OnboardingSurveyCompletedAt     *time.Time          `json:"onboardingSurveyCompletedAt"`
+	OnboardingWizard                *struct {
+		Label string `json:"label"`
+		Pages []struct {
+			Content string  `json:"content"`
+			Image   *string `json:"image,omitempty"`
+		} `json:"pages"`
+	} `json:"onboardingWizard"`
+	OnlineMcpCatalogEnabled   bool `json:"onlineMcpCatalogEnabled"`
+	OnlineSkillCatalogEnabled bool `json:"onlineSkillCatalogEnabled"`
+	PlaywrightMcpEnabled      bool `json:"playwrightMcpEnabled"`
+	PopularAgentOverrides     *map[string]struct {
+		Hidden   *bool `json:"hidden,omitempty"`
+		Position *int  `json:"position,omitempty"`
+	} `json:"popularAgentOverrides"`
+	RequireTwoFactor                bool                                            `json:"requireTwoFactor"`
+	RerankerChatApiKeyId            *openapi_types.UUID                             `json:"rerankerChatApiKeyId"`
+	RerankerModel                   *string                                         `json:"rerankerModel"`
+	SessionMaxAgeSeconds            *int                                            `json:"sessionMaxAgeSeconds"`
+	SkillMarketplaceAnonymousAccess bool                                            `json:"skillMarketplaceAnonymousAccess"`
+	SkillToolsEnabled               bool                                            `json:"skillToolsEnabled"`
+	SlimChatErrorUi                 bool                                            `json:"slimChatErrorUi"`
+	Slug                            string                                          `json:"slug"`
+	TelemetryEnabled                bool                                            `json:"telemetryEnabled"`
+	Theme                           UpdateWorkloadPlacement200JSONResponseBodyTheme `json:"theme"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateWorkloadPlacementResponse) GetJSON400() *struct {
+	Error struct {
+		InternalCode *string                                             `json:"internal_code,omitempty"`
+		Message      string                                              `json:"message"`
+		Type         UpdateWorkloadPlacement400JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateWorkloadPlacementResponse) GetJSON401() *struct {
+	Error struct {
+		InternalCode *string                                             `json:"internal_code,omitempty"`
+		Message      string                                              `json:"message"`
+		Type         UpdateWorkloadPlacement401JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateWorkloadPlacementResponse) GetJSON403() *struct {
+	Error struct {
+		Details      *map[string]any                                     `json:"details,omitempty"`
+		InternalCode *string                                             `json:"internal_code,omitempty"`
+		Message      string                                              `json:"message"`
+		Type         UpdateWorkloadPlacement403JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateWorkloadPlacementResponse) GetJSON404() *struct {
+	Error struct {
+		InternalCode *string                                             `json:"internal_code,omitempty"`
+		Message      string                                              `json:"message"`
+		Type         UpdateWorkloadPlacement404JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateWorkloadPlacementResponse) GetJSON409() *struct {
+	Error struct {
+		InternalCode *string                                             `json:"internal_code,omitempty"`
+		Message      string                                              `json:"message"`
+		Type         UpdateWorkloadPlacement409JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateWorkloadPlacementResponse) GetJSON500() *struct {
+	Error struct {
+		InternalCode *string                                             `json:"internal_code,omitempty"`
+		Message      string                                              `json:"message"`
+		Type         UpdateWorkloadPlacement500JSONResponseBodyErrorType `json:"type"`
+	} `json:"error"`
+} {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateWorkloadPlacementResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateWorkloadPlacementResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateWorkloadPlacementResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateWorkloadPlacementResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -163155,7 +164431,7 @@ func (c *ClientWithResponses) GetEnvironmentWithResponse(ctx context.Context, id
 // UpdateEnvironmentWithBodyWithResponse performs a PATCH /api/environments/{id} (the `UpdateEnvironment` operationId) request,
 // with any type of body and a specified content type.
 //
-// Update an environment's name, description, namespace, network policy, and restricted flag. When the namespace or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
+// Update an environment's name, description, namespace, node pool, network policy, and restricted flag. When the namespace, node pool or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
 //
 // Authentication:
 //
@@ -163177,7 +164453,7 @@ func (c *ClientWithResponses) UpdateEnvironmentWithBodyWithResponse(ctx context.
 // UpdateEnvironmentWithResponse performs a PATCH /api/environments/{id} (the `UpdateEnvironment` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Update an environment's name, description, namespace, network policy, and restricted flag. When the namespace or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
+// Update an environment's name, description, namespace, node pool, network policy, and restricted flag. When the namespace, node pool or network policy changes and the runtime is enabled, all MCP servers assigned to this environment are reconciled.
 //
 // Authentication:
 //
@@ -166194,6 +167470,48 @@ func (c *ClientWithResponses) UpdateSkillsSettingsWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseUpdateSkillsSettingsResponse(rsp)
+}
+
+// UpdateWorkloadPlacementWithBodyWithResponse performs a PATCH /api/organization/workload-placement (the `UpdateWorkloadPlacement` operationId) request,
+// with any type of body and a specified content type.
+//
+// Configure where the organization's pods run when nothing more specific says: the namespace and node pool for Agent Runtime pods, the node pool for privileged runs, and the node pool for self-hosted MCP servers. An Agent's own choice and its environment's come first. Omitted fields are left unchanged; null clears one. Changing the MCP server node pool restarts the MCP servers that follow it.
+//
+// Authentication:
+//
+// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+//
+// Authorization:
+//
+// [`environment:update`](/docs/reference/permissions#environment:update): Modify deployment environments, including the org default environment
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateWorkloadPlacementWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWorkloadPlacementResponse, error) {
+	rsp, err := c.UpdateWorkloadPlacementWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWorkloadPlacementResponse(rsp)
+}
+
+// UpdateWorkloadPlacementWithResponse performs a PATCH /api/organization/workload-placement (the `UpdateWorkloadPlacement` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Configure where the organization's pods run when nothing more specific says: the namespace and node pool for Agent Runtime pods, the node pool for privileged runs, and the node pool for self-hosted MCP servers. An Agent's own choice and its environment's come first. Omitted fields are left unchanged; null clears one. Changing the MCP server node pool restarts the MCP servers that follow it.
+//
+// Authentication:
+//
+// Required. Use an authenticated browser session or send your Archestra API key in the `Authorization` header.
+//
+// Authorization:
+//
+// [`environment:update`](/docs/reference/permissions#environment:update): Modify deployment environments, including the org default environment
+func (c *ClientWithResponses) UpdateWorkloadPlacementWithResponse(ctx context.Context, body UpdateWorkloadPlacementJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkloadPlacementResponse, error) {
+	rsp, err := c.UpdateWorkloadPlacement(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWorkloadPlacementResponse(rsp)
 }
 
 // CreatePluginWithBodyWithResponse performs a POST /api/plugins (the `CreatePlugin` operationId) request,
@@ -169484,6 +170802,8 @@ func ParseGetAgentsResponse(rsp *http.Response) (*GetAgentsResponse, error) {
 					Tier               *string                                                  `json:"tier,omitempty"`
 					TtlHours           *int                                                     `json:"ttlHours"`
 				} `json:"runtime"`
+				RuntimeNamespace      *string                               `json:"runtimeNamespace,omitempty"`
+				RuntimePlacement      *string                               `json:"runtimePlacement,omitempty"`
 				RuntimeSecretId       *openapi_types.UUID                   `json:"runtimeSecretId"`
 				SandboxAvailable      *bool                                 `json:"sandboxAvailable,omitempty"`
 				Scope                 GetAgents200JSONResponseBodyDataScope `json:"scope"`
@@ -169743,6 +171063,8 @@ func ParseCreateAgentResponse(rsp *http.Response) (*CreateAgentResponse, error) 
 				Tier               *string                                                `json:"tier,omitempty"`
 				TtlHours           *int                                                   `json:"ttlHours"`
 			} `json:"runtime"`
+			RuntimeNamespace      *string                             `json:"runtimeNamespace,omitempty"`
+			RuntimePlacement      *string                             `json:"runtimePlacement,omitempty"`
 			RuntimeSecretId       *openapi_types.UUID                 `json:"runtimeSecretId"`
 			SandboxAvailable      *bool                               `json:"sandboxAvailable,omitempty"`
 			Scope                 CreateAgent200JSONResponseBodyScope `json:"scope"`
@@ -171079,6 +172401,8 @@ func ParseGetAgentResponse(rsp *http.Response) (*GetAgentResponse, error) {
 				Tier               *string                                             `json:"tier,omitempty"`
 				TtlHours           *int                                                `json:"ttlHours"`
 			} `json:"runtime"`
+			RuntimeNamespace      *string                          `json:"runtimeNamespace,omitempty"`
+			RuntimePlacement      *string                          `json:"runtimePlacement,omitempty"`
 			RuntimeSecretId       *openapi_types.UUID              `json:"runtimeSecretId"`
 			SandboxAvailable      *bool                            `json:"sandboxAvailable,omitempty"`
 			Scope                 GetAgent200JSONResponseBodyScope `json:"scope"`
@@ -171323,6 +172647,8 @@ func ParseUpdateAgentResponse(rsp *http.Response) (*UpdateAgentResponse, error) 
 				Tier               *string                                                `json:"tier,omitempty"`
 				TtlHours           *int                                                   `json:"ttlHours"`
 			} `json:"runtime"`
+			RuntimeNamespace      *string                             `json:"runtimeNamespace,omitempty"`
+			RuntimePlacement      *string                             `json:"runtimePlacement,omitempty"`
 			RuntimeSecretId       *openapi_types.UUID                 `json:"runtimeSecretId"`
 			SandboxAvailable      *bool                               `json:"sandboxAvailable,omitempty"`
 			Scope                 UpdateAgent200JSONResponseBodyScope `json:"scope"`
@@ -178439,6 +179765,7 @@ func ParseListEnvironmentsResponse(rsp *http.Response) (*ListEnvironmentsRespons
 					EgressMode     ListEnvironments200JSONResponseBodyEnvironmentsNetworkPolicyEgressMode   `json:"egressMode"`
 				} `json:"networkPolicy"`
 				OrganizationId         string    `json:"organizationId"`
+				Placement              *string   `json:"placement"`
 				SortOrder              int       `json:"sortOrder"`
 				TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 				UpdatedAt              time.Time `json:"updatedAt"`
@@ -178569,6 +179896,7 @@ func ParseCreateEnvironmentResponse(rsp *http.Response) (*CreateEnvironmentRespo
 				EgressMode     CreateEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 			} `json:"networkPolicy"`
 			OrganizationId         string    `json:"organizationId"`
+			Placement              *string   `json:"placement"`
 			SortOrder              int       `json:"sortOrder"`
 			TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 			UpdatedAt              time.Time `json:"updatedAt"`
@@ -178923,6 +180251,7 @@ func ParseGetEnvironmentResponse(rsp *http.Response) (*GetEnvironmentResponse, e
 				EgressMode     GetEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 			} `json:"networkPolicy"`
 			OrganizationId         string    `json:"organizationId"`
+			Placement              *string   `json:"placement"`
 			SortOrder              int       `json:"sortOrder"`
 			TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 			UpdatedAt              time.Time `json:"updatedAt"`
@@ -179046,6 +180375,7 @@ func ParseUpdateEnvironmentResponse(rsp *http.Response) (*UpdateEnvironmentRespo
 				EgressMode     UpdateEnvironment200JSONResponseBodyNetworkPolicyEgressMode   `json:"egressMode"`
 			} `json:"networkPolicy"`
 			OrganizationId         string    `json:"organizationId"`
+			Placement              *string   `json:"placement"`
 			SortOrder              int       `json:"sortOrder"`
 			TrustedImageRegistries *[]string `json:"trustedImageRegistries"`
 			UpdatedAt              time.Time `json:"updatedAt"`
@@ -190283,6 +191613,9 @@ func ParseGetOrganizationResponse(rsp *http.Response) (*GetOrganizationResponse,
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+			AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+			AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 			AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 			AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 			AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -190382,6 +191715,7 @@ func ParseGetOrganizationResponse(rsp *http.Response) (*GetOrganizationResponse,
 					Name             string   `json:"name"`
 				} `json:"tiers"`
 			} `json:"mcpRuntimeTiers"`
+			McpServerPlacement        *string `json:"mcpServerPlacement"`
 			MessagingChannelOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"messagingChannelOverrides"`
@@ -190672,6 +192006,9 @@ func ParseUpdateAgentSettingsResponse(rsp *http.Response) (*UpdateAgentSettingsR
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+			AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+			AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 			AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 			AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 			AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -190771,6 +192108,7 @@ func ParseUpdateAgentSettingsResponse(rsp *http.Response) (*UpdateAgentSettingsR
 					Name             string   `json:"name"`
 				} `json:"tiers"`
 			} `json:"mcpRuntimeTiers"`
+			McpServerPlacement        *string `json:"mcpServerPlacement"`
 			MessagingChannelOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"messagingChannelOverrides"`
@@ -190931,6 +192269,9 @@ func ParseUpdateAppearanceSettingsResponse(rsp *http.Response) (*UpdateAppearanc
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+			AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+			AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 			AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 			AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 			AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -191030,6 +192371,7 @@ func ParseUpdateAppearanceSettingsResponse(rsp *http.Response) (*UpdateAppearanc
 					Name             string   `json:"name"`
 				} `json:"tiers"`
 			} `json:"mcpRuntimeTiers"`
+			McpServerPlacement        *string `json:"mcpServerPlacement"`
 			MessagingChannelOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"messagingChannelOverrides"`
@@ -191190,6 +192532,9 @@ func ParseUpdateAuthSettingsResponse(rsp *http.Response) (*UpdateAuthSettingsRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+			AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+			AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 			AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 			AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 			AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -191289,6 +192634,7 @@ func ParseUpdateAuthSettingsResponse(rsp *http.Response) (*UpdateAuthSettingsRes
 					Name             string   `json:"name"`
 				} `json:"tiers"`
 			} `json:"mcpRuntimeTiers"`
+			McpServerPlacement        *string `json:"mcpServerPlacement"`
 			MessagingChannelOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"messagingChannelOverrides"`
@@ -191449,6 +192795,9 @@ func ParseCompleteOnboardingResponse(rsp *http.Response) (*CompleteOnboardingRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+			AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+			AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 			AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 			AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 			AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -191548,6 +192897,7 @@ func ParseCompleteOnboardingResponse(rsp *http.Response) (*CompleteOnboardingRes
 					Name             string   `json:"name"`
 				} `json:"tiers"`
 			} `json:"mcpRuntimeTiers"`
+			McpServerPlacement        *string `json:"mcpServerPlacement"`
 			MessagingChannelOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"messagingChannelOverrides"`
@@ -191708,6 +193058,9 @@ func ParseUpdateConnectionSettingsResponse(rsp *http.Response) (*UpdateConnectio
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+			AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+			AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 			AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 			AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 			AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -191807,6 +193160,7 @@ func ParseUpdateConnectionSettingsResponse(rsp *http.Response) (*UpdateConnectio
 					Name             string   `json:"name"`
 				} `json:"tiers"`
 			} `json:"mcpRuntimeTiers"`
+			McpServerPlacement        *string `json:"mcpServerPlacement"`
 			MessagingChannelOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"messagingChannelOverrides"`
@@ -191967,6 +193321,9 @@ func ParseUpdateDefaultEnvironmentResponse(rsp *http.Response) (*UpdateDefaultEn
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+			AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+			AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 			AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 			AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 			AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -192066,6 +193423,7 @@ func ParseUpdateDefaultEnvironmentResponse(rsp *http.Response) (*UpdateDefaultEn
 					Name             string   `json:"name"`
 				} `json:"tiers"`
 			} `json:"mcpRuntimeTiers"`
+			McpServerPlacement        *string `json:"mcpServerPlacement"`
 			MessagingChannelOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"messagingChannelOverrides"`
@@ -192226,6 +193584,9 @@ func ParseUpdateIntegrationSettingsResponse(rsp *http.Response) (*UpdateIntegrat
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+			AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+			AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 			AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 			AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 			AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -192325,6 +193686,7 @@ func ParseUpdateIntegrationSettingsResponse(rsp *http.Response) (*UpdateIntegrat
 					Name             string   `json:"name"`
 				} `json:"tiers"`
 			} `json:"mcpRuntimeTiers"`
+			McpServerPlacement        *string `json:"mcpServerPlacement"`
 			MessagingChannelOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"messagingChannelOverrides"`
@@ -192485,6 +193847,9 @@ func ParseUpdateKnowledgeSettingsResponse(rsp *http.Response) (*UpdateKnowledgeS
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+			AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+			AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 			AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 			AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 			AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -192584,6 +193949,7 @@ func ParseUpdateKnowledgeSettingsResponse(rsp *http.Response) (*UpdateKnowledgeS
 					Name             string   `json:"name"`
 				} `json:"tiers"`
 			} `json:"mcpRuntimeTiers"`
+			McpServerPlacement        *string `json:"mcpServerPlacement"`
 			MessagingChannelOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"messagingChannelOverrides"`
@@ -193184,6 +194550,9 @@ func ParseUpdateMcpSettingsResponse(rsp *http.Response) (*UpdateMcpSettingsRespo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+			AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+			AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 			AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 			AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 			AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -193283,6 +194652,7 @@ func ParseUpdateMcpSettingsResponse(rsp *http.Response) (*UpdateMcpSettingsRespo
 					Name             string   `json:"name"`
 				} `json:"tiers"`
 			} `json:"mcpRuntimeTiers"`
+			McpServerPlacement        *string `json:"mcpServerPlacement"`
 			MessagingChannelOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"messagingChannelOverrides"`
@@ -193553,6 +194923,9 @@ func ParseUpdateSecuritySettingsResponse(rsp *http.Response) (*UpdateSecuritySet
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+			AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+			AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 			AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 			AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 			AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -193652,6 +195025,7 @@ func ParseUpdateSecuritySettingsResponse(rsp *http.Response) (*UpdateSecuritySet
 					Name             string   `json:"name"`
 				} `json:"tiers"`
 			} `json:"mcpRuntimeTiers"`
+			McpServerPlacement        *string `json:"mcpServerPlacement"`
 			MessagingChannelOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"messagingChannelOverrides"`
@@ -193812,6 +195186,9 @@ func ParseUpdateSkillsSettingsResponse(rsp *http.Response) (*UpdateSkillsSetting
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+			AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+			AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
 			AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
 			AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
 			AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
@@ -193911,6 +195288,7 @@ func ParseUpdateSkillsSettingsResponse(rsp *http.Response) (*UpdateSkillsSetting
 					Name             string   `json:"name"`
 				} `json:"tiers"`
 			} `json:"mcpRuntimeTiers"`
+			McpServerPlacement        *string `json:"mcpServerPlacement"`
 			MessagingChannelOverrides *map[string]struct {
 				Hidden *bool `json:"hidden,omitempty"`
 			} `json:"messagingChannelOverrides"`
@@ -194043,6 +195421,269 @@ func ParseUpdateSkillsSettingsResponse(rsp *http.Response) (*UpdateSkillsSetting
 				InternalCode *string                                          `json:"internal_code,omitempty"`
 				Message      string                                           `json:"message"`
 				Type         UpdateSkillsSettings500JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateWorkloadPlacementResponse parses an HTTP response from a UpdateWorkloadPlacementWithResponse call
+func ParseUpdateWorkloadPlacementResponse(rsp *http.Response) (*UpdateWorkloadPlacementResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateWorkloadPlacementResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			AgentRuntimeNamespace                *string            `json:"agentRuntimeNamespace"`
+			AgentRuntimePlacement                *string            `json:"agentRuntimePlacement"`
+			AgentRuntimePrivilegedPlacement      *string            `json:"agentRuntimePrivilegedPlacement"`
+			AgentRuntimeTiers                    *map[string]any    `json:"agentRuntimeTiers"`
+			AllowChatFileUploads                 bool               `json:"allowChatFileUploads"`
+			AllowToolAutoAssignment              bool               `json:"allowToolAutoAssignment"`
+			AllowUnauthenticatedLlmProxyRequests bool               `json:"allowUnauthenticatedLlmProxyRequests"`
+			AnalyticsInstanceId                  openapi_types.UUID `json:"analyticsInstanceId"`
+			AnimateChatPlaceholders              bool               `json:"animateChatPlaceholders"`
+			AppName                              *string            `json:"appName"`
+			AutoRoutingEnabled                   bool               `json:"autoRoutingEnabled"`
+			BlockUnpricedModels                  bool               `json:"blockUnpricedModels"`
+			ChatErrorSupportMessage              *string            `json:"chatErrorSupportMessage"`
+			ChatLinks                            *[]struct {
+				Label string `json:"label"`
+				Url   string `json:"url"`
+			} `json:"chatLinks"`
+			ChatPlaceholders   *[]string `json:"chatPlaceholders"`
+			ConnectionBaseUrls *[]struct {
+				Description string `json:"description"`
+				IsDefault   bool   `json:"isDefault"`
+				Url         string `json:"url"`
+				Visible     bool   `json:"visible"`
+			} `json:"connectionBaseUrls"`
+			ConnectionClientFutureProviders *map[string]bool `json:"connectionClientFutureProviders"`
+			ConnectionClientOrder           *[]string        `json:"connectionClientOrder"`
+			ConnectionClientProviderKeys    *map[string][]struct {
+				Provider         UpdateWorkloadPlacement200JSONResponseBodyConnectionClientProviderKeysProvider `json:"provider"`
+				ProviderApiKeyId openapi_types.UUID                                                             `json:"providerApiKeyId"`
+			} `json:"connectionClientProviderKeys"`
+			ConnectionDefaultClientId                *string                                                       `json:"connectionDefaultClientId"`
+			ConnectionDefaultLlmProxyId              *openapi_types.UUID                                           `json:"connectionDefaultLlmProxyId"`
+			ConnectionDefaultMcpGatewayId            *openapi_types.UUID                                           `json:"connectionDefaultMcpGatewayId"`
+			ConnectionLlmProxyEnabled                bool                                                          `json:"connectionLlmProxyEnabled"`
+			ConnectionPageHidden                     bool                                                          `json:"connectionPageHidden"`
+			ConnectionPluginsEnabled                 bool                                                          `json:"connectionPluginsEnabled"`
+			ConnectionRuntimeHandoffEnabled          bool                                                          `json:"connectionRuntimeHandoffEnabled"`
+			ConnectionRuntimeHandoffInstructions     *string                                                       `json:"connectionRuntimeHandoffInstructions"`
+			ConnectionShownClientIds                 *[]string                                                     `json:"connectionShownClientIds"`
+			ConnectionShownProviders                 *[]string                                                     `json:"connectionShownProviders"`
+			ConnectionSkillsEnabled                  bool                                                          `json:"connectionSkillsEnabled"`
+			CreatedAt                                time.Time                                                     `json:"createdAt"`
+			CustomFont                               UpdateWorkloadPlacement200JSONResponseBodyCustomFont          `json:"customFont"`
+			DefaultAgentId                           *openapi_types.UUID                                           `json:"defaultAgentId"`
+			DefaultAutoRouterId                      *openapi_types.UUID                                           `json:"defaultAutoRouterId"`
+			DefaultEnvironmentDescription            *string                                                       `json:"defaultEnvironmentDescription"`
+			DefaultEnvironmentName                   *string                                                       `json:"defaultEnvironmentName"`
+			DefaultEnvironmentNamespace              *string                                                       `json:"defaultEnvironmentNamespace"`
+			DefaultEnvironmentTrustedImageRegistries *[]string                                                     `json:"defaultEnvironmentTrustedImageRegistries"`
+			DefaultEnvironmentValidationRegex        *string                                                       `json:"defaultEnvironmentValidationRegex"`
+			DefaultFastModelId                       *openapi_types.UUID                                           `json:"defaultFastModelId"`
+			DefaultLlmApiKeyId                       *openapi_types.UUID                                           `json:"defaultLlmApiKeyId"`
+			DefaultLlmModel                          *string                                                       `json:"defaultLlmModel"`
+			DefaultLlmProvider                       *UpdateWorkloadPlacement200JSONResponseBodyDefaultLlmProvider `json:"defaultLlmProvider"`
+			DefaultMemberRole                        *string                                                       `json:"defaultMemberRole"`
+			DefaultModelId                           *openapi_types.UUID                                           `json:"defaultModelId"`
+			DefaultModelPoolId                       *openapi_types.UUID                                           `json:"defaultModelPoolId"`
+			DefaultNetworkPolicy                     *struct {
+				AllowedCidrs   []string                                                                   `json:"allowedCidrs"`
+				AllowedDomains []string                                                                   `json:"allowedDomains"`
+				DomainPreset   UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyDomainPreset `json:"domainPreset"`
+				EgressMode     UpdateWorkloadPlacement200JSONResponseBodyDefaultNetworkPolicyEgressMode   `json:"egressMode"`
+			} `json:"defaultNetworkPolicy"`
+			DefaultPersonalAgentAccessAllTools bool                                                                       `json:"defaultPersonalAgentAccessAllTools"`
+			DefaultSmartModelId                *openapi_types.UUID                                                        `json:"defaultSmartModelId"`
+			DefaultUserLimitCleanupInterval    *UpdateWorkloadPlacement200JSONResponseBodyDefaultUserLimitCleanupInterval `json:"defaultUserLimitCleanupInterval"`
+			DefaultUserLimitModel              *[]string                                                                  `json:"defaultUserLimitModel"`
+			DefaultUserLimitValue              *int                                                                       `json:"defaultUserLimitValue"`
+			DepartingMemberOwnerId             *string                                                                    `json:"departingMemberOwnerId"`
+			EmbeddingChatApiKeyId              *openapi_types.UUID                                                        `json:"embeddingChatApiKeyId"`
+			EmbeddingDimensions                *EmbeddingDimensions                                                       `json:"embeddingDimensions"`
+			EmbeddingModel                     *string                                                                    `json:"embeddingModel"`
+			Favicon                            *string                                                                    `json:"favicon"`
+			FileStorageBlobProviderId          *openapi_types.UUID                                                        `json:"fileStorageBlobProviderId"`
+			FirstRunSetupCompletedAt           *time.Time                                                                 `json:"firstRunSetupCompletedAt"`
+			FooterText                         *string                                                                    `json:"footerText"`
+			IacManagedLabel                    *struct {
+				Key   string `json:"key"`
+				Value string `json:"value"`
+			} `json:"iacManagedLabel"`
+			IconLogo                    *string                  `json:"iconLogo"`
+			IconLogoDark                *string                  `json:"iconLogoDark"`
+			Id                          string                   `json:"id"`
+			KbBm25B                     *float32                 `json:"kbBm25B"`
+			KbBm25K1                    *float32                 `json:"kbBm25K1"`
+			KbContextualRetrievalMode   *ContextualRetrievalMode `json:"kbContextualRetrievalMode"`
+			KeepMediaInLogs             bool                     `json:"keepMediaInLogs"`
+			KnowledgeConnectorOverrides *map[string]struct {
+				Hidden *bool `json:"hidden,omitempty"`
+			} `json:"knowledgeConnectorOverrides"`
+			Logo                      *string `json:"logo"`
+			LogoDark                  *string `json:"logoDark"`
+			McpIdleHibernationEnabled bool    `json:"mcpIdleHibernationEnabled"`
+			McpRuntimeTiers           *struct {
+				Tiers []struct {
+					CpuLimit         *float32 `json:"cpuLimit"`
+					CpuRequest       float32  `json:"cpuRequest"`
+					MemoryLimitMiB   *int     `json:"memoryLimitMiB,omitempty"`
+					MemoryRequestMiB *int     `json:"memoryRequestMiB,omitempty"`
+					Name             string   `json:"name"`
+				} `json:"tiers"`
+			} `json:"mcpRuntimeTiers"`
+			McpServerPlacement        *string `json:"mcpServerPlacement"`
+			MessagingChannelOverrides *map[string]struct {
+				Hidden *bool `json:"hidden,omitempty"`
+			} `json:"messagingChannelOverrides"`
+			Metadata               *string `json:"metadata"`
+			ModelProviderOverrides *map[string]struct {
+				DisplayName *string `json:"displayName,omitempty"`
+				Hidden      *bool   `json:"hidden,omitempty"`
+				Plans       *struct {
+					ApiKey *struct {
+						Hidden *bool `json:"hidden,omitempty"`
+					} `json:"apiKey,omitempty"`
+					Enterprise *struct {
+						DisplayName *string `json:"displayName,omitempty"`
+						Hidden      *bool   `json:"hidden,omitempty"`
+					} `json:"enterprise,omitempty"`
+					Personal *struct {
+						DisplayName *string `json:"displayName,omitempty"`
+						Hidden      *bool   `json:"hidden,omitempty"`
+					} `json:"personal,omitempty"`
+				} `json:"plans,omitempty"`
+			} `json:"modelProviderOverrides"`
+			Name                            string              `json:"name"`
+			NewAppsDisabledByDefault        bool                `json:"newAppsDisabledByDefault"`
+			NewAppsLockedByDefault          bool                `json:"newAppsLockedByDefault"`
+			OauthAccessTokenLifetimeSeconds int                 `json:"oauthAccessTokenLifetimeSeconds"`
+			OcrChatApiKeyId                 *openapi_types.UUID `json:"ocrChatApiKeyId"`
+			OcrModel                        *string             `json:"ocrModel"`
+			OgDescription                   *string             `json:"ogDescription"`
+			OnboardingComplete              bool                `json:"onboardingComplete"`
+			OnboardingSurveyCompletedAt     *time.Time          `json:"onboardingSurveyCompletedAt"`
+			OnboardingWizard                *struct {
+				Label string `json:"label"`
+				Pages []struct {
+					Content string  `json:"content"`
+					Image   *string `json:"image,omitempty"`
+				} `json:"pages"`
+			} `json:"onboardingWizard"`
+			OnlineMcpCatalogEnabled   bool `json:"onlineMcpCatalogEnabled"`
+			OnlineSkillCatalogEnabled bool `json:"onlineSkillCatalogEnabled"`
+			PlaywrightMcpEnabled      bool `json:"playwrightMcpEnabled"`
+			PopularAgentOverrides     *map[string]struct {
+				Hidden   *bool `json:"hidden,omitempty"`
+				Position *int  `json:"position,omitempty"`
+			} `json:"popularAgentOverrides"`
+			RequireTwoFactor                bool                                            `json:"requireTwoFactor"`
+			RerankerChatApiKeyId            *openapi_types.UUID                             `json:"rerankerChatApiKeyId"`
+			RerankerModel                   *string                                         `json:"rerankerModel"`
+			SessionMaxAgeSeconds            *int                                            `json:"sessionMaxAgeSeconds"`
+			SkillMarketplaceAnonymousAccess bool                                            `json:"skillMarketplaceAnonymousAccess"`
+			SkillToolsEnabled               bool                                            `json:"skillToolsEnabled"`
+			SlimChatErrorUi                 bool                                            `json:"slimChatErrorUi"`
+			Slug                            string                                          `json:"slug"`
+			TelemetryEnabled                bool                                            `json:"telemetryEnabled"`
+			Theme                           UpdateWorkloadPlacement200JSONResponseBodyTheme `json:"theme"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                             `json:"internal_code,omitempty"`
+				Message      string                                              `json:"message"`
+				Type         UpdateWorkloadPlacement400JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                             `json:"internal_code,omitempty"`
+				Message      string                                              `json:"message"`
+				Type         UpdateWorkloadPlacement401JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Details      *map[string]any                                     `json:"details,omitempty"`
+				InternalCode *string                                             `json:"internal_code,omitempty"`
+				Message      string                                              `json:"message"`
+				Type         UpdateWorkloadPlacement403JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                             `json:"internal_code,omitempty"`
+				Message      string                                              `json:"message"`
+				Type         UpdateWorkloadPlacement404JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                             `json:"internal_code,omitempty"`
+				Message      string                                              `json:"message"`
+				Type         UpdateWorkloadPlacement409JSONResponseBodyErrorType `json:"type"`
+			} `json:"error"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				InternalCode *string                                             `json:"internal_code,omitempty"`
+				Message      string                                              `json:"message"`
+				Type         UpdateWorkloadPlacement500JSONResponseBodyErrorType `json:"type"`
 			} `json:"error"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
