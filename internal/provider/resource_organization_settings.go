@@ -61,6 +61,7 @@ type OrganizationSettingsResourceModel struct {
 	DefaultFastModelId                       types.String         `tfsdk:"default_fast_model_id"`
 	DefaultSmartModelId                      types.String         `tfsdk:"default_smart_model_id"`
 	DefaultAutoRouterId                      types.String         `tfsdk:"default_auto_router_id"`
+	DefaultModelPoolId                       types.String         `tfsdk:"default_model_pool_id"`
 	DefaultMemberRole                        types.String         `tfsdk:"default_member_role"`
 	DepartingMemberOwnerId                   types.String         `tfsdk:"departing_member_owner_id"`
 	OnboardingWizard                         jsontypes.Normalized `tfsdk:"onboarding_wizard"`
@@ -865,6 +866,7 @@ func (r *OrganizationSettingsResource) readOrganization(ctx context.Context, dat
 	}
 }
 
-func (r *OrganizationSettingsResource) ModifyPlan(_ context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+func (r *OrganizationSettingsResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	preserveManagedNoopPlan(req, resp)
+	planOrganizationModelPool(ctx, req, resp)
 }

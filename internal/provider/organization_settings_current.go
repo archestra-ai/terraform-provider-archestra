@@ -7,6 +7,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/float64planmodifier"
@@ -36,6 +37,7 @@ func currentOrganizationAttributes() map[string]schema.Attribute {
 		"default_fast_model_id":                        schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Database ID of the faster model on `default_llm_api_key_id` used when an agent without its own `fast_model_id` forks a subagent on the `fast` tier."},
 		"default_smart_model_id":                       schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Database ID of the stronger model on `default_llm_api_key_id` used when an agent without its own `smart_model_id` forks a subagent on the `smart` tier."},
 		"default_auto_router_id":                       schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "ALPHA. `archestra_auto_router` ID that agents without their own model, key, pool or router run on; set null to clear. Requires auto routing to be enabled."},
+		"default_model_pool_id":                        schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, Validators: []validator.String{stringvalidator.ConflictsWith(path.MatchRoot("default_model_id"), path.MatchRoot("default_llm_api_key_id"), path.MatchRoot("default_auto_router_id"))}, MarkdownDescription: "`archestra_model_pool` ID that chats and agents without their own model, key, pool or router run on, failing over across its members. The API sets `default_model_id` and `default_llm_api_key_id` to one of the members; configure those two or `default_auto_router_id` instead to leave the pool."},
 		"default_member_role":                          schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Role assigned to new organization members."},
 		"departing_member_owner_id":                    schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, Validators: []validator.String{stringvalidator.LengthAtLeast(1)}, MarkdownDescription: "User ID of the member who receives a removed member's shared resources when the admin removing them picks no one; when unset or ineligible, the longest-standing admin receives them."},
 		"onboarding_wizard":                            schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, CustomType: jsontypes.NormalizedType{}, MarkdownDescription: "JSON configuration for onboarding wizard."},
@@ -117,6 +119,7 @@ func currentOrganizationSpecs(domain string) []AttrSpec {
 			{TFName: "default_fast_model_id", JSONName: "defaultFastModelId", Kind: Scalar},
 			{TFName: "default_smart_model_id", JSONName: "defaultSmartModelId", Kind: Scalar},
 			{TFName: "default_auto_router_id", JSONName: "defaultAutoRouterId", Kind: Scalar},
+			{TFName: "default_model_pool_id", JSONName: "defaultModelPoolId", Kind: Scalar},
 		}
 	case "auth-settings":
 		return []AttrSpec{
@@ -350,6 +353,16 @@ func flattenCurrentOrganizationSettings(data *OrganizationSettingsResourceModel,
 			}
 		}
 		data.DefaultAutoRouterId = types.StringPointerValue(value)
+	}
+	{
+		var value *string
+		if raw := values["defaultModelPoolId"]; len(raw) > 0 {
+			if err := json.Unmarshal(raw, &value); err != nil {
+				diags.AddError("Invalid Organization Response", "Unexpected type for defaultModelPoolId.")
+				return
+			}
+		}
+		data.DefaultModelPoolId = types.StringPointerValue(value)
 	}
 	{
 		var value *string

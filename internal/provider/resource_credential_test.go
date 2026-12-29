@@ -115,7 +115,7 @@ func TestAccRuntimeCredentialResource_AllowedHosts(t *testing.T) {
 
 // sshKeyMinimumAPIVersion is the first Archestra release with SSH key
 // credentials.
-const sshKeyMinimumAPIVersion = "1.6.0-rc.11"
+const sshKeyMinimumAPIVersion = "1.6.0-rc.10"
 
 func TestAccRuntimeCredentialResource_SSHKey(t *testing.T) {
 	key := acctest.RandomWithPrefix("tf-acc-cred-ssh")

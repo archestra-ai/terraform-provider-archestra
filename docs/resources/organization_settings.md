@@ -77,12 +77,15 @@ resource "archestra_organization_settings" "main" {
   # --- Guardrails ---
   # The annotator reads every tool call the guardrails policy sends to it, so
   # a small, fast model keeps its cost and latency down. The model is the id of
-  # an archestra_model data source.
+  # an archestra_model data source. To fail over between providers, set
+  # annotator_model_pool_id to an archestra_model_pool instead of these two.
   guardrails = {
     annotator_model_id       = data.archestra_model.annotator.id
     annotator_llm_api_key_id = archestra_model_provider.inline.id
   }
 
+  # To fail over between providers, set default_model_pool_id to an
+  # archestra_model_pool instead of the default model and its key.
   default_llm_api_key_id = archestra_model_provider.inline.id
   default_agent_id       = archestra_agent.support.id
 
@@ -175,6 +178,7 @@ resource "archestra_organization_settings" "main" {
 - `default_llm_api_key_id` (String) Default LLM API key ID for the organization
 - `default_member_role` (String) Role assigned to new organization members.
 - `default_model_id` (String) Database ID of the default discovered LLM model.
+- `default_model_pool_id` (String) `archestra_model_pool` ID that chats and agents without their own model, key, pool or router run on, failing over across its members. The API sets `default_model_id` and `default_llm_api_key_id` to one of the members; configure those two or `default_auto_router_id` instead to leave the pool.
 - `default_network_policy` (String) JSON configuration for default network policy.
 - `default_permissions` (Attributes) Default access policies from organization Settings. Manage each object type independently: omit a field to leave its policy unmanaged, or set [] to clear that type's direct organization-wide grants. Changing these policies affects existing and future objects. Organization-settings deletion leaves them intact. The API rejects any change, including [], that leaves a policy without a grant that includes manage-permissions. (see [below for nested schema](#nestedatt--default_permissions))
 - `default_personal_agent_access_all_tools` (Boolean) Whether new personal agents start with access to all tools.
@@ -628,6 +632,7 @@ Optional:
 
 - `annotator_llm_api_key_id` (String) ID of the provider key the annotator's model is reached through. Set together with `annotator_model_id`.
 - `annotator_model_id` (String) Database UUID of the model the guardrails annotator uses, the `id` of an `archestra_model`; unset follows the organization's default. Set together with `annotator_llm_api_key_id`.
+- `annotator_model_pool_id` (String) ID of the `archestra_model_pool` the annotator's calls fail over across, instead of a model and key. The pool needs an enabled member on a shared provider key.
 
 
 <a id="nestedatt--iac_managed_label"></a>
