@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.12.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.11.0...v4.12.0) (2026-12-29)
+
+
+### Features
+
+* add node pool and namespace settings to environments, agents and organization settings; sync platform API to 1.6.0-rc.11 ([#391](https://github.com/archestra-ai/terraform-provider-archestra/issues/391)) ([1ccb542](https://github.com/archestra-ai/terraform-provider-archestra/commit/1ccb5421400458b0e8467dc66026359a81134fc1))
+* run the organization default model and guardrails annotator on a model pool; sync platform API to 1.6.0-rc.10 ([#392](https://github.com/archestra-ai/terraform-provider-archestra/issues/392)) ([87404b3](https://github.com/archestra-ai/terraform-provider-archestra/commit/87404b31fa7ff01c422811b01d031cb08b0a5dec))
+
 ## [4.11.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.10.0...v4.11.0) (2026-12-25)
 
 
