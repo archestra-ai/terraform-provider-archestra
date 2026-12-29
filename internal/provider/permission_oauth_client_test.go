@@ -69,8 +69,9 @@ func TestAccPermissionsOAuthClientSubject(t *testing.T) {
 			config := func(permissions string) string {
 				return fmt.Sprintf(`
 resource "archestra_oauth_client" "test" {
-  name   = %[1]q
-  scopes = ["a2a"]
+  name                     = %[1]q
+  scopes                   = ["llm:proxy"]
+  include_future_providers = true
 }
 
 resource %[2]q "test" {
