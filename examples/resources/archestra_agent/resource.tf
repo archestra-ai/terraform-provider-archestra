@@ -99,6 +99,11 @@ resource "archestra_agent" "worker" {
   access_all_tools            = true
   missing_credential_behavior = "warn"
 
+  # Start this agent's runs on its own nodes. It keeps its environment's tools,
+  # knowledge and network policy. Omit both to follow the environment.
+  runtime_namespace = "archestra-untrusted"
+  runtime_placement = "untrusted"
+
   runtime = {
     image              = "registry.example.com/repo-worker:latest"
     command            = ["run-worker"]

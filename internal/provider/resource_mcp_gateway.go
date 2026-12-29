@@ -447,6 +447,8 @@ func (r *McpGatewayResource) KnownIntentionallySkipped() []string {
 		"slug", "tools", "users",
 		// Egress policy governs Agent Runtimes and Code Sandboxes; gateways run neither.
 		"networkPolicy",
+		// Where an agent's runs start; gateways start none.
+		"runtimeNamespace", "runtimePlacement",
 	}
 }
 
