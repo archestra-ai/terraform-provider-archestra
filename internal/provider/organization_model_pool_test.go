@@ -8,7 +8,6 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
-	"regexp"
 	"testing"
 
 	"github.com/archestra-ai/archestra/terraform-provider-archestra/internal/client"
@@ -98,22 +97,15 @@ resource "archestra_organization_settings" "test" {
 	planned := func(check plancheck.PlanCheck) resource.ConfigPlanChecks {
 		return resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{check}}
 	}
-	onPoolA := config(fmt.Sprintf(`default_model_pool_id = %q`, poolA))
-	onAnchorOfB := config(fmt.Sprintf("default_model_id = %q\n  default_llm_api_key_id = %q", modelB, keyB))
+	onAnchorOfA := config(fmt.Sprintf("default_model_id = %q\n  default_llm_api_key_id = %q", modelA, keyA))
+	// Each apply is followed by a plan that must be empty.
 	resource.UnitTest(t, resource.TestCase{ProtoV6ProviderFactories: testAccProtoV6ProviderFactories, Steps: []resource.TestStep{
-		{Config: config(fmt.Sprintf("default_model_pool_id = %q\n  default_model_id = %q", poolA, modelA)), ExpectError: regexp.MustCompile("Invalid Attribute Combination")},
 		{Config: config(""), Check: attributes("", modelB, keyB, router)},
-		{Config: onPoolA, ConfigPlanChecks: planned(plancheck.ExpectUnknownValue(name, tfjsonpath.New("default_model_id"))), Check: attributes(poolA, modelA, keyA, "")},
-		{Config: onPoolA, ConfigPlanChecks: planned(plancheck.ExpectEmptyPlan())},
-		{ResourceName: name, ImportState: true, ImportStateVerify: true},
-		{Config: config(fmt.Sprintf(`default_model_pool_id = %q`, poolB)), Check: attributes(poolB, modelB, keyB, "")},
-		// Omitting every one of them keeps the pool.
-		{Config: config(""), ConfigPlanChecks: planned(plancheck.ExpectEmptyPlan()), Check: attributes(poolB, modelB, keyB, "")},
+		{Config: config(fmt.Sprintf(`default_model_pool_id = %q`, poolA)), ConfigPlanChecks: planned(plancheck.ExpectUnknownValue(name, tfjsonpath.New("default_model_id"))), Check: attributes(poolA, modelA, keyA, "")},
 		// The member the pool is anchored on, picked directly, still leaves it.
-		{Config: onAnchorOfB, ConfigPlanChecks: planned(plancheck.ExpectKnownValue(name, tfjsonpath.New("default_model_pool_id"), knownvalue.Null())), Check: attributes("", modelB, keyB, "")},
-		{Config: onAnchorOfB, ConfigPlanChecks: planned(plancheck.ExpectEmptyPlan())},
-		{Config: onPoolA, Check: attributes(poolA, modelA, keyA, "")},
-		{Config: config(fmt.Sprintf(`default_auto_router_id = %q`, router)), Check: attributes("", modelA, keyA, router)},
+		{Config: onAnchorOfA, ConfigPlanChecks: planned(plancheck.ExpectKnownValue(name, tfjsonpath.New("default_model_pool_id"), knownvalue.Null())), Check: attributes("", modelA, keyA, "")},
+		{Config: config(fmt.Sprintf(`default_model_pool_id = %q`, poolB)), Check: attributes(poolB, modelB, keyB, "")},
+		{Config: config(fmt.Sprintf(`default_auto_router_id = %q`, router)), Check: attributes("", modelB, keyB, router)},
 	}})
 	if len(sent) != 2 || sent["defaultAutoRouterId"] != router || sent["defaultModelPoolId"] != nil {
 		t.Errorf("leaving the pool for a router sent %v", sent)

@@ -12,6 +12,8 @@ import (
 
 	fwresource "github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
+	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/acctest"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
@@ -177,6 +179,37 @@ func TestRuntimeCredentialAllowedHostsValidation(t *testing.T) {
 	for _, host := range []string{"API.example.com", "https://api.example.com", "api.example.com:443", "api.example.com/v1", "*", "localhost", "*.*.example.com"} {
 		if networkPolicyDomainRegexp.MatchString(host) {
 			t.Errorf("%q should be refused", host)
+		}
+	}
+}
+
+// Hosts removed from the configuration plan their default, so the update clears
+// them. A release without the setting has none to clear and plans no change.
+func TestRuntimeCredentialRemovedAllowedHostsPlan(t *testing.T) {
+	r := &RuntimeCredentialResource{}
+	var sr fwresource.SchemaResponse
+	r.Schema(t.Context(), fwresource.SchemaRequest{}, &sr)
+	kind := sr.Schema.Type().TerraformType(t.Context())
+	state := func(hosts string) tfsdk.State {
+		encoded, err := projectStateJSON([]byte(`{"id":"key","key":"key","name":"Key","allowed_hosts":`+hosts+`}`), kind)
+		if err != nil {
+			t.Fatal(err)
+		}
+		raw, err := (tfprotov6.RawState{JSON: encoded}).Unmarshal(kind)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return tfsdk.State{Schema: sr.Schema, Raw: raw}
+	}
+	for stored, wantUpdate := range map[string]bool{`["api.example.com"]`: true, `[]`: false, `null`: false} {
+		prior, plan := state(stored), tfsdk.Plan(state(`[]`))
+		resp := fwresource.ModifyPlanResponse{Plan: plan}
+		r.ModifyPlan(t.Context(), fwresource.ModifyPlanRequest{State: prior, Plan: plan, Config: tfsdk.Config(state(`null`))}, &resp)
+		if resp.Diagnostics.HasError() {
+			t.Fatal(resp.Diagnostics)
+		}
+		if update := !resp.Plan.Raw.Equal(prior.Raw); update != wantUpdate {
+			t.Errorf("stored hosts %s: planned an update %t, want %t", stored, update, wantUpdate)
 		}
 	}
 }
