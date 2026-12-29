@@ -52,12 +52,15 @@ resource "archestra_organization_settings" "main" {
   # --- Guardrails ---
   # The annotator reads every tool call the guardrails policy sends to it, so
   # a small, fast model keeps its cost and latency down. The model is the id of
-  # an archestra_model data source.
+  # an archestra_model data source. To fail over between providers, set
+  # annotator_model_pool_id to an archestra_model_pool instead of these two.
   guardrails = {
     annotator_model_id       = data.archestra_model.annotator.id
     annotator_llm_api_key_id = archestra_model_provider.inline.id
   }
 
+  # To fail over between providers, set default_model_pool_id to an
+  # archestra_model_pool instead of the default model and its key.
   default_llm_api_key_id = archestra_model_provider.inline.id
   default_agent_id       = archestra_agent.support.id
 

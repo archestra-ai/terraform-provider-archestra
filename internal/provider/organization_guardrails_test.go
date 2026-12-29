@@ -23,7 +23,7 @@ import (
 // The model and the key always travel together, an empty block clears both,
 // and an omitted block neither reads nor writes.
 func TestGuardrailsSettingsCalls(t *testing.T) {
-	const model, key = "11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"
+	const model, key, pool = "11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222", "33333333-3333-4333-8333-333333333333"
 	stored := `{"annotatorModelId":null,"annotatorLlmApiKeyId":null}`
 	calls := 0
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
@@ -45,13 +45,14 @@ func TestGuardrailsSettingsCalls(t *testing.T) {
 	}
 	r := &OrganizationSettingsResource{client: api}
 	ctx := context.Background()
-	block := tftypes.Object{AttributeTypes: map[string]tftypes.Type{"annotator_model_id": tftypes.String, "annotator_llm_api_key_id": tftypes.String}}
+	block := tftypes.Object{AttributeTypes: map[string]tftypes.Type{"annotator_model_id": tftypes.String, "annotator_llm_api_key_id": tftypes.String, "annotator_model_pool_id": tftypes.String}}
 	root := tftypes.Object{AttributeTypes: map[string]tftypes.Type{guardrailsAttribute: block}}
 	plan := func(value any) tftypes.Value {
 		return tftypes.NewValue(root, map[string]tftypes.Value{guardrailsAttribute: tftypes.NewValue(block, value)})
 	}
-	pinned := plan(map[string]tftypes.Value{"annotator_model_id": tftypes.NewValue(tftypes.String, model), "annotator_llm_api_key_id": tftypes.NewValue(tftypes.String, key)})
-	cleared := plan(map[string]tftypes.Value{"annotator_model_id": tftypes.NewValue(tftypes.String, nil), "annotator_llm_api_key_id": tftypes.NewValue(tftypes.String, nil)})
+	pinned := plan(map[string]tftypes.Value{"annotator_model_id": tftypes.NewValue(tftypes.String, model), "annotator_llm_api_key_id": tftypes.NewValue(tftypes.String, key), "annotator_model_pool_id": tftypes.NewValue(tftypes.String, nil)})
+	cleared := plan(map[string]tftypes.Value{"annotator_model_id": tftypes.NewValue(tftypes.String, nil), "annotator_llm_api_key_id": tftypes.NewValue(tftypes.String, nil), "annotator_model_pool_id": tftypes.NewValue(tftypes.String, nil)})
+	pooled := plan(map[string]tftypes.Value{"annotator_model_id": tftypes.NewValue(tftypes.String, nil), "annotator_llm_api_key_id": tftypes.NewValue(tftypes.String, nil), "annotator_model_pool_id": tftypes.NewValue(tftypes.String, pool)})
 	unmanaged := plan(nil)
 
 	var diags diag.Diagnostics
@@ -66,7 +67,7 @@ func TestGuardrailsSettingsCalls(t *testing.T) {
 	if diags.HasError() || stored != fmt.Sprintf(`{"annotatorModelId":%q,"annotatorLlmApiKeyId":%q}`, model, key) {
 		t.Fatalf("pinned body %s, diags %v", stored, diags)
 	}
-	data.Guardrails = types.ObjectValueMust(guardrailsAttrTypes, map[string]attr.Value{"annotator_model_id": types.StringUnknown(), "annotator_llm_api_key_id": types.StringUnknown()})
+	data.Guardrails = types.ObjectValueMust(guardrailsAttrTypes, map[string]attr.Value{"annotator_model_id": types.StringUnknown(), "annotator_llm_api_key_id": types.StringUnknown(), "annotator_model_pool_id": types.StringUnknown()})
 	r.readGuardrails(ctx, &data, &diags)
 	if got := data.Guardrails.Attributes(); diags.HasError() || !got["annotator_model_id"].Equal(types.StringValue(model)) || !got["annotator_llm_api_key_id"].Equal(types.StringValue(key)) {
 		t.Fatalf("read %v, diags %v", data.Guardrails, diags)
@@ -85,6 +86,17 @@ func TestGuardrailsSettingsCalls(t *testing.T) {
 	r.readGuardrails(ctx, &data, &diags)
 	if got := data.Guardrails.Attributes(); diags.HasError() || !got["annotator_model_id"].IsNull() || !got["annotator_llm_api_key_id"].IsNull() {
 		t.Fatalf("read after clearing %v, diags %v", data.Guardrails, diags)
+	}
+
+	r.applyGuardrails(ctx, pooled, cleared, &diags)
+	if diags.HasError() || stored != fmt.Sprintf(`{"annotatorModelId":null,"annotatorLlmApiKeyId":null,"annotatorModelPoolId":%q}`, pool) {
+		t.Fatalf("pooled body %s, diags %v", stored, diags)
+	}
+	// The API answers with the member it anchored the pool on.
+	stored = fmt.Sprintf(`{"annotatorModelId":%q,"annotatorLlmApiKeyId":%q,"annotatorModelPoolId":%q}`, model, key, pool)
+	r.readGuardrails(ctx, &data, &diags)
+	if got := data.Guardrails.Attributes(); diags.HasError() || !got["annotator_model_id"].IsNull() || !got["annotator_llm_api_key_id"].IsNull() || !got["annotator_model_pool_id"].Equal(types.StringValue(pool)) {
+		t.Fatalf("read of a pool %v, diags %v", data.Guardrails, diags)
 	}
 }
 

@@ -63,7 +63,7 @@ Terraform resource exposed by Crossplane. The added links are:
 | MCP Server | Owning team → Team |
 | BatteryInstall | Governed catalog → RegistryEntry |
 | OAuthClient | Model pool grants → ModelPool |
-| Organization Settings | Default agent → Agent; primary/embedding/OCR/reranker provider keys → ModelProvider; default/fast/smart models → Model; default connection gateway → Gateway |
+| Organization Settings | Default agent → Agent; primary/embedding/OCR/reranker provider keys → ModelProvider; default/fast/smart models → Model; default and guardrails annotator model pools → ModelPool; default connection gateway → Gateway |
 | Every resource with `permissions` | Grant `teamId` → Team; grant `serviceAccountId` → ServiceAccount |
 | Limit | `teamId` → Team; `virtualKeyId` → VirtualKey; `agentId` → Agent; `environmentId` → Environment; `llmOauthClientId` → OAuthClient |
 | VirtualKey | Model pool grants → ModelPool |

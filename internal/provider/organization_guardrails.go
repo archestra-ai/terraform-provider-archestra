@@ -25,6 +25,7 @@ const guardrailsAttribute = "guardrails"
 var guardrailsAttrTypes = map[string]attr.Type{
 	"annotator_model_id":       types.StringType,
 	"annotator_llm_api_key_id": types.StringType,
+	"annotator_model_pool_id":  types.StringType,
 }
 
 func guardrailsSettingsAttribute() schema.SingleNestedAttribute {
@@ -42,6 +43,14 @@ func guardrailsSettingsAttribute() schema.SingleNestedAttribute {
 				Validators:          []validator.String{stringvalidator.AlsoRequires(path.MatchRelative().AtParent().AtName("annotator_model_id"))},
 				MarkdownDescription: "ID of the provider key the annotator's model is reached through. Set together with `annotator_model_id`.",
 			},
+			"annotator_model_pool_id": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{stringvalidator.ConflictsWith(
+					path.MatchRelative().AtParent().AtName("annotator_model_id"),
+					path.MatchRelative().AtParent().AtName("annotator_llm_api_key_id"),
+				)},
+				MarkdownDescription: "ID of the `archestra_model_pool` the annotator's calls fail over across, instead of a model and key. The pool needs an enabled member on a shared provider key.",
+			},
 		},
 	}
 }
@@ -49,6 +58,9 @@ func guardrailsSettingsAttribute() schema.SingleNestedAttribute {
 type guardrailsSettingsWire struct {
 	AnnotatorModelId     *string `json:"annotatorModelId"`
 	AnnotatorLlmApiKeyId *string `json:"annotatorLlmApiKeyId"`
+	// Left out when unset: a model and key sent without it leave the pool, and
+	// older releases refuse the unknown field.
+	AnnotatorModelPoolId *string `json:"annotatorModelPoolId,omitempty"`
 }
 
 func (r *OrganizationSettingsResource) readGuardrails(ctx context.Context, data *OrganizationSettingsResourceModel, diags *diag.Diagnostics) {
@@ -70,9 +82,15 @@ func (r *OrganizationSettingsResource) readGuardrails(ctx context.Context, data 
 		diags.AddError("Invalid guardrails settings response", err.Error())
 		return
 	}
+	// The API stores one of the pool's members as the model and key. They are
+	// derived, so only the pool is reported.
+	if wire.AnnotatorModelPoolId != nil {
+		wire.AnnotatorModelId, wire.AnnotatorLlmApiKeyId = nil, nil
+	}
 	object, d := types.ObjectValue(guardrailsAttrTypes, map[string]attr.Value{
 		"annotator_model_id":       types.StringPointerValue(wire.AnnotatorModelId),
 		"annotator_llm_api_key_id": types.StringPointerValue(wire.AnnotatorLlmApiKeyId),
+		"annotator_model_pool_id":  types.StringPointerValue(wire.AnnotatorModelPoolId),
 	})
 	diags.Append(d...)
 	data.Guardrails = object
@@ -86,7 +104,7 @@ func (r *OrganizationSettingsResource) applyGuardrails(ctx context.Context, plan
 		return
 	}
 	var wire guardrailsSettingsWire
-	for name, target := range map[string]**string{"annotator_model_id": &wire.AnnotatorModelId, "annotator_llm_api_key_id": &wire.AnnotatorLlmApiKeyId} {
+	for name, target := range map[string]**string{"annotator_model_id": &wire.AnnotatorModelId, "annotator_llm_api_key_id": &wire.AnnotatorLlmApiKeyId, "annotator_model_pool_id": &wire.AnnotatorModelPoolId} {
 		value := lookupOrNull(desired, name)
 		if !value.IsKnown() || value.IsNull() {
 			continue

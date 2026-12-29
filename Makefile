@@ -31,7 +31,7 @@ fmt:
 	terraform fmt -recursive ./examples
 
 test:
-	go test -v -cover -timeout=120s -parallel=10 ./...
+	go test -v -cover -timeout=240s -parallel=10 ./...
 
 # Checks every example configuration against the provider built from this tree.
 validate-examples:

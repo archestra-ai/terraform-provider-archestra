@@ -102,6 +102,7 @@ var useStateForUnknownAllowlist = map[string]map[string]string{
 		"default_fast_model_id",
 		"default_smart_model_id",
 		"default_auto_router_id",
+		"default_model_pool_id",
 		"default_member_role",
 		"departing_member_owner_id",
 		"iac_managed_label",

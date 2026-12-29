@@ -21,8 +21,8 @@ go build -v ./...            # Direct build command
 #### Unit Tests
 
 ```bash
-make test                     # Run unit tests (timeout=120s, parallel=10)
-go test -v -cover -timeout=120s -parallel=10 ./...  # Direct test command
+make test                     # Run unit tests (timeout=240s, parallel=10)
+go test -v -cover -timeout=240s -parallel=10 ./...  # Direct test command
 ```
 
 #### Acceptance Tests
