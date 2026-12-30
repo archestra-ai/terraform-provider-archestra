@@ -310,7 +310,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -325,7 +325,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -340,7 +340,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -355,7 +355,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -370,7 +370,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -385,7 +385,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -400,7 +400,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -415,7 +415,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -430,7 +430,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -445,7 +445,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -460,7 +460,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -475,7 +475,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -490,7 +490,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -505,7 +505,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -520,7 +520,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -535,7 +535,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -550,7 +550,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -565,7 +565,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -580,7 +580,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -595,7 +595,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
@@ -610,7 +610,7 @@ Optional:
 
 - `service_account_id` (String) Service account to grant access to, such as `archestra_service_account.example.id`. Replaces `subject_type` and `subject_id`.
 - `subject_id` (String) Principal ID; use * for the organization principal.
-- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `role` or `organization`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
+- `subject_type` (String) Principal type: `user`, `team`, `serviceAccount`, `oauthClient`, `role` or `organization`. Only agents and knowledge bases, connectors and files accept `oauthClient`. Set with `subject_id`, or leave both out and set `team_id` or `service_account_id`.
 - `team_id` (String) Team to grant access to, such as `archestra_team.example.id`. Replaces `subject_type` and `subject_id`.
 
 
