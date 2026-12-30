@@ -33,7 +33,7 @@ type EnvironmentResourceModel struct {
 	Name                   types.String      `tfsdk:"name"`
 	Description            types.String      `tfsdk:"description"`
 	Namespace              types.String      `tfsdk:"namespace"`
-	Placement              types.String      `tfsdk:"node_pool"`
+	NodePool               types.String      `tfsdk:"node_pool"`
 	ValidationRegex        types.String      `tfsdk:"validation_regex"`
 	TrustedImageRegistries types.List        `tfsdk:"trusted_image_registries"`
 	NetworkPolicy          types.Object      `tfsdk:"network_policy"`
@@ -52,7 +52,7 @@ var environmentAttrSpec = []AttrSpec{
 	{TFName: "name", JSONName: "name", Kind: Scalar},
 	{TFName: "description", JSONName: "description", Kind: Scalar},
 	{TFName: "namespace", JSONName: "namespace", Kind: Scalar},
-	{TFName: "node_pool", JSONName: "placement", Kind: Scalar},
+	{TFName: "node_pool", JSONName: "nodePool", Kind: Scalar},
 	{TFName: "validation_regex", JSONName: "validationRegex", Kind: Scalar},
 	{TFName: "trusted_image_registries", JSONName: "trustedImageRegistries", Kind: List},
 	{TFName: "labels", JSONName: "labels", Kind: Set, Children: []AttrSpec{{TFName: "key", JSONName: "key", Kind: Scalar}, {TFName: "value", JSONName: "value", Kind: Scalar}}},
@@ -261,7 +261,7 @@ func (r *EnvironmentResource) refresh(ctx context.Context, data *EnvironmentReso
 	data.Name = types.StringValue(wire.Name)
 	data.Description = types.StringPointerValue(wire.Description)
 	data.Namespace = types.StringPointerValue(wire.Namespace)
-	data.Placement = types.StringPointerValue(wire.Placement)
+	data.NodePool = types.StringPointerValue(wire.NodePool)
 	data.ValidationRegex = types.StringPointerValue(wire.ValidationRegex)
 	data.OrganizationID = types.StringValue(wire.OrganizationId)
 	data.SortOrder = types.Int64Value(int64(wire.SortOrder))

@@ -176,19 +176,19 @@ func currentOrganizationSpecs(domain string) []AttrSpec {
 			{TFName: "default_environment_validation_regex", JSONName: "validationRegex", Kind: Scalar},
 			{TFName: "default_environment_trusted_image_registries", JSONName: "trustedImageRegistries", Kind: Scalar, Encoder: organizationJSONSetting},
 		}
-	case "workload-placement":
+	case "kubernetes-defaults":
 		return []AttrSpec{
 			{TFName: "agent_runtime_namespace", JSONName: "agentRuntimeNamespace", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
-			{TFName: "agent_runtime_node_pool", JSONName: "agentRuntimePlacement", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
-			{TFName: "agent_runtime_privileged_node_pool", JSONName: "agentRuntimePrivilegedPlacement", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
-			{TFName: "mcp_server_node_pool", JSONName: "mcpServerPlacement", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
+			{TFName: "agent_runtime_node_pool", JSONName: "agentRuntimeNodePool", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
+			{TFName: "agent_runtime_privileged_node_pool", JSONName: "agentRuntimePrivilegedNodePool", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
+			{TFName: "mcp_server_node_pool", JSONName: "mcpServerNodePool", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
 		}
 	}
 	return nil
 }
 func allCurrentOrganizationSpecs() []AttrSpec {
 	var result []AttrSpec
-	for _, domain := range []string{"mcp-settings", "skills-settings", "security-settings", "knowledge-settings", "agent-settings", "auth-settings", "appearance-settings", "connection-settings", "integration-settings", "default-environment", "workload-placement"} {
+	for _, domain := range []string{"mcp-settings", "skills-settings", "security-settings", "knowledge-settings", "agent-settings", "auth-settings", "appearance-settings", "connection-settings", "integration-settings", "default-environment", "kubernetes-defaults"} {
 		result = append(result, currentOrganizationSpecs(domain)...)
 	}
 	return result
@@ -790,9 +790,9 @@ func flattenCurrentOrganizationSettings(data *OrganizationSettingsResourceModel,
 		target *types.String
 	}{
 		{"agentRuntimeNamespace", &data.AgentRuntimeNamespace},
-		{"agentRuntimePlacement", &data.AgentRuntimePlacement},
-		{"agentRuntimePrivilegedPlacement", &data.AgentRuntimePrivilegedPlacement},
-		{"mcpServerPlacement", &data.McpServerPlacement},
+		{"agentRuntimeNodePool", &data.AgentRuntimeNodePool},
+		{"agentRuntimePrivilegedNodePool", &data.AgentRuntimePrivilegedNodePool},
+		{"mcpServerNodePool", &data.McpServerNodePool},
 	} {
 		raw, ok := values[field.json]
 		if !ok {

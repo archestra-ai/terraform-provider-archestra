@@ -17,16 +17,16 @@ import (
 
 // kubernetesDefaultsMinimumAPIVersion is the first Archestra release with the
 // organization's Kubernetes defaults and an agent's own namespace and node pool.
-const kubernetesDefaultsMinimumAPIVersion = "1.6.0-rc.11"
+const kubernetesDefaultsMinimumAPIVersion = "1.6.0-rc.13"
 
 // No default of its own (null) reads as "", and "" is sent back as null; a
 // response without the setting leaves it null.
 func TestOrganizationKubernetesDefaultsMapping(t *testing.T) {
 	fields := map[string]func(*OrganizationSettingsResourceModel) types.String{
-		"agentRuntimeNamespace":           func(d *OrganizationSettingsResourceModel) types.String { return d.AgentRuntimeNamespace },
-		"agentRuntimePlacement":           func(d *OrganizationSettingsResourceModel) types.String { return d.AgentRuntimePlacement },
-		"agentRuntimePrivilegedPlacement": func(d *OrganizationSettingsResourceModel) types.String { return d.AgentRuntimePrivilegedPlacement },
-		"mcpServerPlacement":              func(d *OrganizationSettingsResourceModel) types.String { return d.McpServerPlacement },
+		"agentRuntimeNamespace":          func(d *OrganizationSettingsResourceModel) types.String { return d.AgentRuntimeNamespace },
+		"agentRuntimeNodePool":           func(d *OrganizationSettingsResourceModel) types.String { return d.AgentRuntimeNodePool },
+		"agentRuntimePrivilegedNodePool": func(d *OrganizationSettingsResourceModel) types.String { return d.AgentRuntimePrivilegedNodePool },
+		"mcpServerNodePool":              func(d *OrganizationSettingsResourceModel) types.String { return d.McpServerNodePool },
 	}
 	for field, read := range fields {
 		for body, want := range map[string]types.String{
@@ -42,7 +42,7 @@ func TestOrganizationKubernetesDefaultsMapping(t *testing.T) {
 			}
 		}
 	}
-	for _, spec := range currentOrganizationSpecs("workload-placement") {
+	for _, spec := range currentOrganizationSpecs("kubernetes-defaults") {
 		if !spec.OmitOnNull || spec.Encoder == nil || spec.Encoder("") != nil || spec.Encoder("pool-a") != "pool-a" {
 			t.Errorf(`%s must omit an unset value, send "" as null and keep a name`, spec.TFName)
 		}
@@ -77,19 +77,19 @@ func TestAccOrganizationSettingsKubernetesDefaults(t *testing.T) {
 		{Config: config("tf-acceptance"), Check: resource.TestCheckResourceAttr(name, attribute, "tf-acceptance")},
 		{Config: config("tf-acceptance"), ConfigPlanChecks: empty},
 		{ResourceName: name, ImportState: true, ImportStateVerify: true},
-		{Config: config("tf-undeclared"), ExpectError: regexp.MustCompile(`workload-placement settings`)},
+		{Config: config("tf-undeclared"), ExpectError: regexp.MustCompile(`kubernetes-defaults settings`)},
 		{Config: config(""), ConfigPlanChecks: update, Check: resource.TestCheckResourceAttr(name, attribute, "")},
 		{Config: config(""), ConfigPlanChecks: empty},
 	}})
 }
 
-func TestAccAgentResource_RuntimePlacement(t *testing.T) {
+func TestAccAgentResource_RuntimeNodePool(t *testing.T) {
 	const name = "archestra_agent.test"
-	config := func(placement string) string {
+	config := func(nodePool string) string {
 		return fmt.Sprintf(`resource "archestra_agent" "test" {
   name = "tf-acc-agent-runtime-node-pool"
   %s
-}`, placement)
+}`, nodePool)
 	}
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { kubernetesDefaultsPreCheck(t) },

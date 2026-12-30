@@ -89,9 +89,9 @@ type OrganizationSettingsResourceModel struct {
 	KnowledgeConnectorOverrides              jsontypes.Normalized `tfsdk:"knowledge_connector_overrides"`
 	PopularAgentOverrides                    jsontypes.Normalized `tfsdk:"popular_agent_overrides"`
 	AgentRuntimeNamespace                    types.String         `tfsdk:"agent_runtime_namespace"`
-	AgentRuntimePlacement                    types.String         `tfsdk:"agent_runtime_node_pool"`
-	AgentRuntimePrivilegedPlacement          types.String         `tfsdk:"agent_runtime_privileged_node_pool"`
-	McpServerPlacement                       types.String         `tfsdk:"mcp_server_node_pool"`
+	AgentRuntimeNodePool                     types.String         `tfsdk:"agent_runtime_node_pool"`
+	AgentRuntimePrivilegedNodePool           types.String         `tfsdk:"agent_runtime_privileged_node_pool"`
+	McpServerNodePool                        types.String         `tfsdk:"mcp_server_node_pool"`
 	DefaultEnvironmentName                   types.String         `tfsdk:"default_environment_name"`
 	DefaultEnvironmentNamespace              types.String         `tfsdk:"default_environment_namespace"`
 	McpServerNamespace                       types.String         `tfsdk:"mcp_server_namespace"`
@@ -634,8 +634,8 @@ func (r *OrganizationSettingsResource) applySettings(ctx context.Context, plan, 
 			}
 			return response.StatusCode(), response.Body, nil
 		}},
-		{"workload-placement", currentOrganizationSpecs("workload-placement"), func(body io.Reader) (int, []byte, error) {
-			response, err := r.client.UpdateWorkloadPlacementWithBodyWithResponse(ctx, "application/json", body)
+		{"kubernetes-defaults", currentOrganizationSpecs("kubernetes-defaults"), func(body io.Reader) (int, []byte, error) {
+			response, err := r.client.UpdateKubernetesDefaultsWithBodyWithResponse(ctx, "application/json", body)
 			if err != nil {
 				return 0, nil, err
 			}

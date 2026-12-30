@@ -94,7 +94,7 @@ type AgentResourceModel struct {
 	SmartModelId              types.String       `tfsdk:"smart_model_id"`
 	EnvironmentId             types.String       `tfsdk:"environment_id"`
 	RuntimeNamespace          types.String       `tfsdk:"runtime_namespace"`
-	RuntimePlacement          types.String       `tfsdk:"runtime_node_pool"`
+	RuntimeNodePool           types.String       `tfsdk:"runtime_node_pool"`
 	Runtime                   *AgentRuntimeModel `tfsdk:"runtime"`
 }
 
@@ -595,7 +595,7 @@ func (r *AgentResource) flattenAgentResponse(ctx context.Context, data *AgentRes
 	optionalUUIDFromAPI(&data.SmartModelId, resp.SmartModelId)
 	optionalStringFromAPI(&data.EnvironmentId, resp.EnvironmentId)
 	data.RuntimeNamespace = types.StringPointerValue(resp.RuntimeNamespace)
-	data.RuntimePlacement = types.StringPointerValue(resp.RuntimePlacement)
+	data.RuntimeNodePool = types.StringPointerValue(resp.RuntimeNodePool)
 	data.Runtime = runtimeFromResponse(ctx, body, diags)
 	data.SubagentLoadBalancing = subagentLoadBalancingFromResponse(body, data.SubagentLoadBalancing, diags)
 }
@@ -688,7 +688,7 @@ var agentAttrSpec = append(append(agentRelationshipAttrSpecs(), AttrSpec{TFName:
 	// accessAllTools / missingCredentialBehavior are non-nullable optionals on
 	// the backend zod (columns with defaults) — null would 400, so removal
 	// means "stop managing". modelId / fastModelId / smartModelId /
-	// environmentId / runtimeNamespace / runtimePlacement are nullable columns
+	// environmentId / runtimeNamespace / runtimeNodePool are nullable columns
 	// and accept an explicit null to clear.
 	{TFName: "access_all_tools", JSONName: "accessAllTools", Kind: Scalar, OmitOnNull: true},
 	{TFName: "missing_credential_behavior", JSONName: "missingCredentialBehavior", Kind: Scalar, OmitOnNull: true},
@@ -697,7 +697,7 @@ var agentAttrSpec = append(append(agentRelationshipAttrSpecs(), AttrSpec{TFName:
 	{TFName: "smart_model_id", JSONName: "smartModelId", Kind: Scalar},
 	{TFName: "environment_id", JSONName: "environmentId", Kind: Scalar},
 	{TFName: "runtime_namespace", JSONName: "runtimeNamespace", Kind: Scalar},
-	{TFName: "runtime_node_pool", JSONName: "runtimePlacement", Kind: Scalar},
+	{TFName: "runtime_node_pool", JSONName: "runtimeNodePool", Kind: Scalar},
 	{
 		TFName: "runtime", JSONName: "runtime", Kind: AtomicObject,
 		Children: runtimeAttrSpec,

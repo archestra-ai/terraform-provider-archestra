@@ -179,7 +179,7 @@ type EnvironmentDataSourceModel struct {
 	Name        types.String `tfsdk:"name"`
 	Description types.String `tfsdk:"description"`
 	Namespace   types.String `tfsdk:"namespace"`
-	Placement   types.String `tfsdk:"node_pool"`
+	NodePool    types.String `tfsdk:"node_pool"`
 }
 
 func (d *EnvironmentDataSource) Metadata(ctx context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
@@ -237,6 +237,6 @@ func (d *EnvironmentDataSource) Read(ctx context.Context, req datasource.ReadReq
 	data.ID = types.StringValue(environment.Id.String())
 	data.Description = types.StringPointerValue(environment.Description)
 	data.Namespace = types.StringPointerValue(environment.Namespace)
-	data.Placement = types.StringPointerValue(environment.Placement)
+	data.NodePool = types.StringPointerValue(environment.NodePool)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 }
