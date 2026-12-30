@@ -84,7 +84,7 @@ output "support_tools" {
 - `resolved_llm_provider_key_name` (String) Server-reported resolved llm provider key name.
 - `runtime` (Attributes) Dedicated runtime used for interactive, delegated, and long-running work. Requires an Agent Runtime backend on the platform (e.g. the Kubernetes orchestrator). (see [below for nested schema](#nestedatt--runtime))
 - `runtime_namespace` (String) Kubernetes namespace this agent's runs start in, one of the namespaces the deployment lists. Omit to follow the agent's environment, then the organization's `agent_runtime_namespace`. The agent keeps its environment's tools, knowledge and network policy.
-- `runtime_placement` (String) Name of a node pool the deployment declares, for this agent's runs. Omit to follow the agent's environment, then the organization's `agent_runtime_placement`. The agent keeps its environment's tools, knowledge and network policy.
+- `runtime_node_pool` (String) Name of a node pool the deployment declares, for this agent's runs. Omit to follow the agent's environment, then the organization's `agent_runtime_node_pool`. The agent keeps its environment's tools, knowledge and network policy.
 - `sandbox_available` (Boolean) Server-reported sandbox available.
 - `skill_policy_hidden_allowed_count` (Number) Allowed skill references hidden or unavailable to the current caller.
 - `skill_policy_hidden_excluded_count` (Number) Excluded skill references hidden or unavailable to the current caller.

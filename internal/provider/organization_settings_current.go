@@ -65,11 +65,12 @@ func currentOrganizationAttributes() map[string]schema.Attribute {
 		"knowledge_connector_overrides":                schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, CustomType: jsontypes.NormalizedType{}, MarkdownDescription: "JSON configuration for knowledge connector overrides."},
 		"popular_agent_overrides":                      schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, CustomType: jsontypes.NormalizedType{}, MarkdownDescription: "JSON configuration for popular agent overrides."},
 		"agent_runtime_namespace":                      schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, Validators: []validator.String{stringvalidator.LengthAtMost(63)}, MarkdownDescription: "Kubernetes namespace agent runs start in when neither the agent nor its environment names one; one of the namespaces the deployment lists. `\"\"` follows `default_environment_namespace`."},
-		"agent_runtime_placement":                      schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, Validators: []validator.String{stringvalidator.LengthAtMost(63)}, MarkdownDescription: "Name of a node pool the deployment declares, for agent runs when neither the agent nor its environment names one. `\"\"` leaves scheduling to the cluster."},
-		"agent_runtime_privileged_placement":           schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, Validators: []validator.String{stringvalidator.LengthAtMost(63)}, MarkdownDescription: "Name of a node pool for runs of agents with privileged mode on, when neither the agent nor its environment names one. The pool must allow privileged runs. `\"\"` uses `agent_runtime_placement`."},
-		"mcp_server_placement":                         schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, Validators: []validator.String{stringvalidator.LengthAtMost(63)}, MarkdownDescription: "Name of a node pool the deployment declares, for self-hosted MCP servers whose environment names none. `\"\"` schedules them like the platform. Changing it restarts those MCP servers."},
+		"agent_runtime_node_pool":                      schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, Validators: []validator.String{stringvalidator.LengthAtMost(63)}, MarkdownDescription: "Name of a node pool the deployment declares, for agent runs when neither the agent nor its environment names one. `\"\"` leaves scheduling to the cluster."},
+		"agent_runtime_privileged_node_pool":           schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, Validators: []validator.String{stringvalidator.LengthAtMost(63)}, MarkdownDescription: "Name of a node pool for runs of agents with privileged mode on, when neither the agent nor its environment names one. The pool must allow privileged runs. `\"\"` uses `agent_runtime_node_pool`."},
+		"mcp_server_node_pool":                         schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, Validators: []validator.String{stringvalidator.LengthAtMost(63)}, MarkdownDescription: "Name of a node pool the deployment declares, for self-hosted MCP servers whose environment names none. `\"\"` schedules them like the platform. Changing it restarts those MCP servers."},
 		"default_environment_name":                     schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Name of the default deployment environment."},
-		"default_environment_namespace":                schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Kubernetes namespace self-hosted MCP servers and code sandboxes start in when their environment names none; one of the namespaces the deployment lists. Changing it restarts those MCP servers."},
+		"mcp_server_namespace":                         schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Kubernetes namespace self-hosted MCP servers and code sandboxes start in when their environment names none; one of the namespaces the deployment lists. Changing it restarts those MCP servers."},
+		"default_environment_namespace":                schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, DeprecationMessage: "Use mcp_server_namespace, which sets the same value.", MarkdownDescription: "Use `mcp_server_namespace`, which sets the same value. Set one of the two, not both."},
 		"default_environment_description":              schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Description of the default deployment environment."},
 		"default_network_policy":                       schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, CustomType: jsontypes.NormalizedType{}, MarkdownDescription: "JSON configuration for default network policy."},
 		"default_environment_validation_regex":         schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}, MarkdownDescription: "Validation expression for default-environment deployment names."},
@@ -166,6 +167,9 @@ func currentOrganizationSpecs(domain string) []AttrSpec {
 	case "default-environment":
 		return []AttrSpec{
 			{TFName: "default_environment_name", JSONName: "name", Kind: Scalar},
+			{TFName: "mcp_server_namespace", JSONName: "namespace", Kind: Scalar},
+			// The earlier name of mcp_server_namespace. planMcpServerNamespace
+			// gives the two one planned value, so both write the same field.
 			{TFName: "default_environment_namespace", JSONName: "namespace", Kind: Scalar},
 			{TFName: "default_environment_description", JSONName: "description", Kind: Scalar},
 			{TFName: "default_network_policy", JSONName: "networkPolicy", Kind: Scalar, Encoder: organizationJSONSetting},
@@ -175,9 +179,9 @@ func currentOrganizationSpecs(domain string) []AttrSpec {
 	case "workload-placement":
 		return []AttrSpec{
 			{TFName: "agent_runtime_namespace", JSONName: "agentRuntimeNamespace", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
-			{TFName: "agent_runtime_placement", JSONName: "agentRuntimePlacement", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
-			{TFName: "agent_runtime_privileged_placement", JSONName: "agentRuntimePrivilegedPlacement", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
-			{TFName: "mcp_server_placement", JSONName: "mcpServerPlacement", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
+			{TFName: "agent_runtime_node_pool", JSONName: "agentRuntimePlacement", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
+			{TFName: "agent_runtime_privileged_node_pool", JSONName: "agentRuntimePrivilegedPlacement", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
+			{TFName: "mcp_server_node_pool", JSONName: "mcpServerPlacement", Kind: Scalar, OmitOnNull: true, Encoder: emptyStringAsNull},
 		}
 	}
 	return nil
@@ -652,6 +656,7 @@ func flattenCurrentOrganizationSettings(data *OrganizationSettingsResourceModel,
 			}
 		}
 		data.DefaultEnvironmentNamespace = types.StringPointerValue(value)
+		data.McpServerNamespace = types.StringPointerValue(value)
 	}
 	{
 		var value *string

@@ -102,7 +102,7 @@ resource "archestra_agent" "worker" {
   # Start this agent's runs on its own nodes. It keeps its environment's tools,
   # knowledge and network policy. Omit both to follow the environment.
   runtime_namespace = "archestra-untrusted"
-  runtime_placement = "untrusted"
+  runtime_node_pool = "untrusted"
 
   runtime = {
     image              = "registry.example.com/repo-worker:latest"

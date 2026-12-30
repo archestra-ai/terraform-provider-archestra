@@ -94,7 +94,7 @@ type AgentResourceModel struct {
 	SmartModelId              types.String       `tfsdk:"smart_model_id"`
 	EnvironmentId             types.String       `tfsdk:"environment_id"`
 	RuntimeNamespace          types.String       `tfsdk:"runtime_namespace"`
-	RuntimePlacement          types.String       `tfsdk:"runtime_placement"`
+	RuntimePlacement          types.String       `tfsdk:"runtime_node_pool"`
 	Runtime                   *AgentRuntimeModel `tfsdk:"runtime"`
 }
 
@@ -223,10 +223,10 @@ func (r *AgentResource) Schema(_ context.Context, _ resource.SchemaRequest, resp
 				Validators:          []validator.String{stringvalidator.LengthBetween(1, 63)},
 				MarkdownDescription: "Kubernetes namespace this agent's runs start in, one of the namespaces the deployment lists. Omit to follow the agent's environment, then the organization's `agent_runtime_namespace`. The agent keeps its environment's tools, knowledge and network policy.",
 			},
-			"runtime_placement": schema.StringAttribute{
+			"runtime_node_pool": schema.StringAttribute{
 				Optional:            true,
 				Validators:          []validator.String{stringvalidator.LengthBetween(1, 63)},
-				MarkdownDescription: "Name of a node pool the deployment declares, for this agent's runs. Omit to follow the agent's environment, then the organization's `agent_runtime_placement`. The agent keeps its environment's tools, knowledge and network policy.",
+				MarkdownDescription: "Name of a node pool the deployment declares, for this agent's runs. Omit to follow the agent's environment, then the organization's `agent_runtime_node_pool`. The agent keeps its environment's tools, knowledge and network policy.",
 			},
 			"runtime":               runtimeSchema(),
 			"built_in_agent_config": schema.StringAttribute{Computed: true, MarkdownDescription: "Server-owned built-in agent metadata as JSON."},
@@ -697,7 +697,7 @@ var agentAttrSpec = append(append(agentRelationshipAttrSpecs(), AttrSpec{TFName:
 	{TFName: "smart_model_id", JSONName: "smartModelId", Kind: Scalar},
 	{TFName: "environment_id", JSONName: "environmentId", Kind: Scalar},
 	{TFName: "runtime_namespace", JSONName: "runtimeNamespace", Kind: Scalar},
-	{TFName: "runtime_placement", JSONName: "runtimePlacement", Kind: Scalar},
+	{TFName: "runtime_node_pool", JSONName: "runtimePlacement", Kind: Scalar},
 	{
 		TFName: "runtime", JSONName: "runtime", Kind: AtomicObject,
 		Children: runtimeAttrSpec,

@@ -35,4 +35,4 @@ output "production_environment_id" {
 - `description` (String) Description of the environment.
 - `id` (String) Environment ID.
 - `namespace` (String) Kubernetes namespace of the environment, when it has its own.
-- `placement` (String) Node pool of the environment, when it has its own.
+- `node_pool` (String) Node pool of the environment, when it has its own.

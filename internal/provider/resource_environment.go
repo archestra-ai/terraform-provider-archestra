@@ -33,7 +33,7 @@ type EnvironmentResourceModel struct {
 	Name                   types.String      `tfsdk:"name"`
 	Description            types.String      `tfsdk:"description"`
 	Namespace              types.String      `tfsdk:"namespace"`
-	Placement              types.String      `tfsdk:"placement"`
+	Placement              types.String      `tfsdk:"node_pool"`
 	ValidationRegex        types.String      `tfsdk:"validation_regex"`
 	TrustedImageRegistries types.List        `tfsdk:"trusted_image_registries"`
 	NetworkPolicy          types.Object      `tfsdk:"network_policy"`
@@ -52,7 +52,7 @@ var environmentAttrSpec = []AttrSpec{
 	{TFName: "name", JSONName: "name", Kind: Scalar},
 	{TFName: "description", JSONName: "description", Kind: Scalar},
 	{TFName: "namespace", JSONName: "namespace", Kind: Scalar},
-	{TFName: "placement", JSONName: "placement", Kind: Scalar},
+	{TFName: "node_pool", JSONName: "placement", Kind: Scalar},
 	{TFName: "validation_regex", JSONName: "validationRegex", Kind: Scalar},
 	{TFName: "trusted_image_registries", JSONName: "trustedImageRegistries", Kind: List},
 	{TFName: "labels", JSONName: "labels", Kind: Set, Children: []AttrSpec{{TFName: "key", JSONName: "key", Kind: Scalar}, {TFName: "value", JSONName: "value", Kind: Scalar}}},
@@ -77,7 +77,7 @@ func (r *EnvironmentResource) Schema(_ context.Context, _ resource.SchemaRequest
 		"name":                     schema.StringAttribute{Required: true, Validators: []validator.String{stringvalidator.LengthBetween(1, 50)}},
 		"description":              schema.StringAttribute{Optional: true, Validators: []validator.String{stringvalidator.LengthAtMost(500)}},
 		"namespace":                schema.StringAttribute{Optional: true, MarkdownDescription: "Existing Kubernetes namespace; changing it can redeploy assigned servers."},
-		"placement":                schema.StringAttribute{Optional: true, Validators: []validator.String{stringvalidator.LengthBetween(1, 63)}, MarkdownDescription: "Name of a node pool declared by the deployment, whose nodes run the environment's Agent Runtime and MCP server pods; changing it can redeploy assigned servers."},
+		"node_pool":                schema.StringAttribute{Optional: true, Validators: []validator.String{stringvalidator.LengthBetween(1, 63)}, MarkdownDescription: "Name of a node pool declared by the deployment, whose nodes run the environment's Agent Runtime and MCP server pods; changing it can redeploy assigned servers."},
 		"validation_regex":         schema.StringAttribute{Optional: true, MarkdownDescription: "JavaScript regular expression for validating MCP configuration values."},
 		"trusted_image_registries": schema.ListAttribute{Optional: true, ElementType: types.StringType, MarkdownDescription: "Trusted container registry prefixes. Null or an empty list disables the registry restriction."},
 		"labels":                   schema.SetNestedAttribute{Optional: true, NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{"key": schema.StringAttribute{Required: true}, "value": schema.StringAttribute{Required: true}}}},
