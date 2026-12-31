@@ -60793,7 +60793,9 @@ type UpdateAppearanceSettings500JSONResponseBodyErrorType string
 // UpdateAuthSettingsJSONBody defines body for UpdateAuthSettings for application/json ContentType.
 type UpdateAuthSettingsJSONBody struct {
 	// DefaultMemberRole One or more organization role identifiers, separated by commas
-	DefaultMemberRole      *string `json:"defaultMemberRole,omitempty"`
+	DefaultMemberRole *string `json:"defaultMemberRole,omitempty"`
+
+	// DepartingMemberOwnerId User id of the member who becomes the owner of what a removed user or deleted service account shared with others, unless whoever removes them names another new owner. When unset, or when this member cannot take over, the person removing them becomes the owner, or else the organization's longest-standing admin.
 	DepartingMemberOwnerId *string `json:"departingMemberOwnerId,omitempty"`
 	IacManagedLabel        *struct {
 		Key   string `json:"key"`
@@ -63274,6 +63276,12 @@ type CreateServiceAccount409JSONResponseBodyErrorType string
 
 // CreateServiceAccount500JSONResponseBodyErrorType defines model for CreateServiceAccount500JSONResponseBody.Error.Type.
 type CreateServiceAccount500JSONResponseBodyErrorType string
+
+// DeleteServiceAccountParams defines parameters for DeleteServiceAccount.
+type DeleteServiceAccountParams struct {
+	// NewOwnerId User ID of the active member who becomes the owner of what the service account created (agents, MCP gateways, skills, plugins, MCP registry entries, apps, remote agents, teams), of the projects it owns, and of the scheduled tasks and webhook triggers that run as it, which are paused. When left out, the organization's configured new owner takes over; with none configured, you; and when a service account makes the request, the organization's longest-standing admin.
+	NewOwnerId *string `form:"newOwnerId,omitempty" json:"newOwnerId,omitempty"`
+}
 
 // DeleteServiceAccount400JSONResponseBodyErrorType defines model for DeleteServiceAccount400JSONResponseBody.Error.Type.
 type DeleteServiceAccount400JSONResponseBodyErrorType string
@@ -76508,7 +76516,7 @@ type ClientInterface interface {
 
 	// DeleteServiceAccount performs a DELETE /api/service-accounts/{id} (the `DeleteServiceAccount` operationId) request.
 	//
-	// Delete an organization service account
+	// Delete an organization service account. What it created, and the projects it owns, move to `newOwnerId`.
 	//
 	// Authentication:
 	//
@@ -76517,7 +76525,7 @@ type ClientInterface interface {
 	// Authorization:
 	//
 	// None (no additional RBAC permission required)
-	DeleteServiceAccount(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteServiceAccount(ctx context.Context, id openapi_types.UUID, params *DeleteServiceAccountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetServiceAccount performs a GET /api/service-accounts/{id} (the `GetServiceAccount` operationId) request.
 	//
@@ -84686,7 +84694,7 @@ func (c *Client) CreateServiceAccount(ctx context.Context, body CreateServiceAcc
 
 // DeleteServiceAccount performs a DELETE /api/service-accounts/{id} (the `DeleteServiceAccount` operationId) request.
 //
-// # Delete an organization service account
+// Delete an organization service account. What it created, and the projects it owns, move to `newOwnerId`.
 //
 // Authentication:
 //
@@ -84695,8 +84703,8 @@ func (c *Client) CreateServiceAccount(ctx context.Context, body CreateServiceAcc
 // Authorization:
 //
 // None (no additional RBAC permission required)
-func (c *Client) DeleteServiceAccount(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteServiceAccountRequest(c.Server, id)
+func (c *Client) DeleteServiceAccount(ctx context.Context, id openapi_types.UUID, params *DeleteServiceAccountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteServiceAccountRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -96137,7 +96145,7 @@ func NewCreateServiceAccountRequestWithBody(server string, contentType string, b
 }
 
 // NewDeleteServiceAccountRequest constructs an http.Request for the DeleteServiceAccount method
-func NewDeleteServiceAccountRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+func NewDeleteServiceAccountRequest(server string, id openapi_types.UUID, params *DeleteServiceAccountParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -96160,6 +96168,33 @@ func NewDeleteServiceAccountRequest(server string, id openapi_types.UUID) (*http
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.NewOwnerId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "newOwnerId", *params.NewOwnerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
@@ -103207,7 +103242,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteServiceAccountWithResponse performs a DELETE /api/service-accounts/{id} (the `DeleteServiceAccount` operationId) request.
 	//
-	// Delete an organization service account
+	// Delete an organization service account. What it created, and the projects it owns, move to `newOwnerId`.
 	//
 	// Authentication:
 	//
@@ -103218,7 +103253,7 @@ type ClientWithResponsesInterface interface {
 	// None (no additional RBAC permission required)
 	//
 	// Returns a wrapper object for the known response body format(s).
-	DeleteServiceAccountWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteServiceAccountResponse, error)
+	DeleteServiceAccountWithResponse(ctx context.Context, id openapi_types.UUID, params *DeleteServiceAccountParams, reqEditors ...RequestEditorFn) (*DeleteServiceAccountResponse, error)
 
 	// GetServiceAccountWithResponse performs a GET /api/service-accounts/{id} (the `GetServiceAccount` operationId) request.
 	//
@@ -168422,7 +168457,7 @@ func (c *ClientWithResponses) CreateServiceAccountWithResponse(ctx context.Conte
 
 // DeleteServiceAccountWithResponse performs a DELETE /api/service-accounts/{id} (the `DeleteServiceAccount` operationId) request.
 //
-// # Delete an organization service account
+// Delete an organization service account. What it created, and the projects it owns, move to `newOwnerId`.
 //
 // Authentication:
 //
@@ -168433,8 +168468,8 @@ func (c *ClientWithResponses) CreateServiceAccountWithResponse(ctx context.Conte
 // None (no additional RBAC permission required)
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) DeleteServiceAccountWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteServiceAccountResponse, error) {
-	rsp, err := c.DeleteServiceAccount(ctx, id, reqEditors...)
+func (c *ClientWithResponses) DeleteServiceAccountWithResponse(ctx context.Context, id openapi_types.UUID, params *DeleteServiceAccountParams, reqEditors ...RequestEditorFn) (*DeleteServiceAccountResponse, error) {
+	rsp, err := c.DeleteServiceAccount(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
