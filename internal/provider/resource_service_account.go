@@ -63,7 +63,9 @@ func (r *ServiceAccountResource) Metadata(_ context.Context, req resource.Metada
 
 func (r *ServiceAccountResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Non-human organization identity with a role and explicit permission grants; credentials are managed separately with archestra_service_account_api_key.",
+		MarkdownDescription: "Non-human organization identity with a role and explicit permission grants; credentials are managed separately with archestra_service_account_api_key.\n\n" +
+			"Destroying the account moves what it created and the projects it owns to the organization's `departing_member_owner_id`; without one, to the person whose API key Terraform uses, or to the longest-standing admin when that key belongs to a service account. " +
+			"Scheduled tasks and webhook triggers that run as the account move too, paused. The API refuses the deletion when there is something to move and the caller holds less access than the account.",
 		Attributes: map[string]schema.Attribute{
 			"permissions": initialGrantsAttribute(),
 			"team_id":     schema.StringAttribute{Optional: true, MarkdownDescription: "Owning team; remove this field to return to organization ownership.", Validators: []validator.String{stringvalidator.LengthAtLeast(1)}},

@@ -70,6 +70,32 @@ If the old key was leaked, skip step 1's "stage" sequence — revoke
 immediately, then mint and configure the new key. A short outage on
 in-flight applies is preferable to extended exposure.
 
+## Objects created by a service account
+
+When the provider acts as a service account, with its API key or with
+workload identity, Archestra gives the account full access to each object
+it creates. An object's `permissions`, when set, is the complete list of
+its additional grants, so the provider removes that access again unless the
+list names the account. An account whose role does not reach every object of
+the type then can no longer read, update or delete the object. Omit
+`permissions`, or name the account in it:
+
+```hcl
+resource "archestra_agent" "example" {
+  name = "example"
+
+  permissions = [
+    {
+      service_account_id = "00000000-0000-0000-0000-000000000000" # the account Terraform uses
+      actions            = ["read", "use", "update", "delete", "manage-permissions"]
+    },
+  ]
+}
+```
+
+Naming a service account in `permissions` needs the `serviceAccount:read`
+permission.
+
 ## Workload identity
 
 With workload identity, a CI job or Kubernetes workload holds no API key.

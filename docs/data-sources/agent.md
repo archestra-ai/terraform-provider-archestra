@@ -74,7 +74,7 @@ output "support_tools" {
 - `llm_provider_requires_per_user_credential` (Boolean) Server-reported llm provider requires per user credential.
 - `missing_credential_behavior` (String) What happens when a caller lacks a connection the agent's tools need: `allow` (fail only at invocation, default), `warn` (surface missing connections up front), or `block` (agent unusable until connected)
 - `model_id` (String) Database UUID of the pinned LLM model row (`dbId` from `/api/llm-models/available`) — not the provider-facing model name, which is `llm_model`
-- `model_pool_id` (String) Model pool used for the agent; the API resolves its model and provider key.
+- `model_pool_id` (String) Model pool used for the agent; the API resolves its model and provider key. An agent with `runtime` set needs a pool whose enabled members its runtime can all run, and a runtime that does not fix the connection itself; the API refuses any other pool.
 - `network_policy` (Attributes) Current egress override; null when the agent inherits its environment's policy. (see [below for nested schema](#nestedatt--network_policy))
 - `permissions` (Attributes Set) Current additional direct sharing grants; owner and inherited access are excluded. (see [below for nested schema](#nestedatt--permissions))
 - `progressive_subagent_loading` (Boolean) Whether manually assigned subagents stay behind `search_tools` and `run_tool` instead of each being listed as its own tool.

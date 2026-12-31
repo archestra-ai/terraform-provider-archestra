@@ -180,7 +180,7 @@ resource "archestra_agent" "worker" {
 - `llm_model` (String) Model ID used for LLM calls
 - `missing_credential_behavior` (String) What happens when a caller lacks a connection the agent's tools need: `allow` (fail only at invocation, default), `warn` (surface missing connections up front), or `block` (agent unusable until connected)
 - `model_id` (String) Database UUID of the pinned LLM model row (`dbId` from `/api/llm-models/available`) — not the provider-facing model name, which is `llm_model`
-- `model_pool_id` (String) Model pool used for the agent; the API resolves its model and provider key.
+- `model_pool_id` (String) Model pool used for the agent; the API resolves its model and provider key. An agent with `runtime` set needs a pool whose enabled members its runtime can all run, and a runtime that does not fix the connection itself; the API refuses any other pool.
 - `network_policy` (Attributes) Egress override for this agent's Agent Runtime and Code Sandbox. Omit to inherit the environment's policy; removing it later returns the agent to that policy. (see [below for nested schema](#nestedatt--network_policy))
 - `permissions` (Attributes Set) Additional direct sharing grants on this object. Applied atomically on creation and reconciled in place thereafter. Omit to preserve current grants; set [] to clear additional grants. The owner's existing grant is preserved automatically; inherited access and ownership remain managed by Archestra. (see [below for nested schema](#nestedatt--permissions))
 - `progressive_subagent_loading` (Boolean) Whether manually assigned subagents stay behind `search_tools` and `run_tool` instead of each being listed as its own tool.
