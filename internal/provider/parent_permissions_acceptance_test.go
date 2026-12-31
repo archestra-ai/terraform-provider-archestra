@@ -91,7 +91,7 @@ func TestAccParentPermissionsServiceAccount(t *testing.T) {
 	}
 	var secret string
 	t.Cleanup(func() {
-		deleted, err := admin.DeleteServiceAccountWithResponse(context.Background(), account.JSON200.Id)
+		deleted, err := admin.DeleteServiceAccountWithResponse(context.Background(), account.JSON200.Id, nil)
 		if err != nil || (deleted.StatusCode() != 200 && deleted.StatusCode() != 404) {
 			t.Error("delete service-account fixture", err)
 			return

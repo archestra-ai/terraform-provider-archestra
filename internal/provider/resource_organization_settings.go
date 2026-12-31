@@ -89,11 +89,12 @@ type OrganizationSettingsResourceModel struct {
 	KnowledgeConnectorOverrides              jsontypes.Normalized `tfsdk:"knowledge_connector_overrides"`
 	PopularAgentOverrides                    jsontypes.Normalized `tfsdk:"popular_agent_overrides"`
 	AgentRuntimeNamespace                    types.String         `tfsdk:"agent_runtime_namespace"`
-	AgentRuntimePlacement                    types.String         `tfsdk:"agent_runtime_placement"`
-	AgentRuntimePrivilegedPlacement          types.String         `tfsdk:"agent_runtime_privileged_placement"`
-	McpServerPlacement                       types.String         `tfsdk:"mcp_server_placement"`
+	AgentRuntimeNodePool                     types.String         `tfsdk:"agent_runtime_node_pool"`
+	AgentRuntimePrivilegedNodePool           types.String         `tfsdk:"agent_runtime_privileged_node_pool"`
+	McpServerNodePool                        types.String         `tfsdk:"mcp_server_node_pool"`
 	DefaultEnvironmentName                   types.String         `tfsdk:"default_environment_name"`
 	DefaultEnvironmentNamespace              types.String         `tfsdk:"default_environment_namespace"`
+	McpServerNamespace                       types.String         `tfsdk:"mcp_server_namespace"`
 	DefaultEnvironmentDescription            types.String         `tfsdk:"default_environment_description"`
 	DefaultNetworkPolicy                     jsontypes.Normalized `tfsdk:"default_network_policy"`
 	DefaultEnvironmentValidationRegex        types.String         `tfsdk:"default_environment_validation_regex"`
@@ -633,8 +634,8 @@ func (r *OrganizationSettingsResource) applySettings(ctx context.Context, plan, 
 			}
 			return response.StatusCode(), response.Body, nil
 		}},
-		{"workload-placement", currentOrganizationSpecs("workload-placement"), func(body io.Reader) (int, []byte, error) {
-			response, err := r.client.UpdateWorkloadPlacementWithBodyWithResponse(ctx, "application/json", body)
+		{"kubernetes-defaults", currentOrganizationSpecs("kubernetes-defaults"), func(body io.Reader) (int, []byte, error) {
+			response, err := r.client.UpdateKubernetesDefaultsWithBodyWithResponse(ctx, "application/json", body)
 			if err != nil {
 				return 0, nil, err
 			}
@@ -880,4 +881,31 @@ func (r *OrganizationSettingsResource) readOrganization(ctx context.Context, dat
 func (r *OrganizationSettingsResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	preserveManagedNoopPlan(req, resp)
 	planOrganizationModelPool(ctx, req, resp)
+	planMcpServerNamespace(ctx, req, resp)
+}
+
+// planMcpServerNamespace gives mcp_server_namespace and its earlier name,
+// default_environment_namespace, one planned value: whichever the
+// configuration sets. Setting both to different values is an error.
+func planMcpServerNamespace(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	if resp.Diagnostics.HasError() || req.Plan.Raw.IsNull() {
+		return
+	}
+	current, earlier := path.Root("mcp_server_namespace"), path.Root("default_environment_namespace")
+	var configured, configuredEarlier types.String
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, current, &configured)...)
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, earlier, &configuredEarlier)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	switch {
+	case configured.IsNull() && configuredEarlier.IsNull():
+	case configuredEarlier.IsNull():
+		resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, earlier, configured)...)
+	case configured.IsNull():
+		resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, current, configuredEarlier)...)
+	case !configured.IsUnknown() && !configuredEarlier.IsUnknown() && !configured.Equal(configuredEarlier):
+		resp.Diagnostics.AddAttributeError(current, "Conflicting MCP server namespace",
+			"mcp_server_namespace and default_environment_namespace set the same value and differ. Remove default_environment_namespace.")
+	}
 }

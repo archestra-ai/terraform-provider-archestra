@@ -179,7 +179,7 @@ type EnvironmentDataSourceModel struct {
 	Name        types.String `tfsdk:"name"`
 	Description types.String `tfsdk:"description"`
 	Namespace   types.String `tfsdk:"namespace"`
-	Placement   types.String `tfsdk:"placement"`
+	NodePool    types.String `tfsdk:"node_pool"`
 }
 
 func (d *EnvironmentDataSource) Metadata(ctx context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
@@ -194,7 +194,7 @@ func (d *EnvironmentDataSource) Schema(ctx context.Context, req datasource.Schem
 			"name":        schema.StringAttribute{Required: true, MarkdownDescription: "Exact name of the environment."},
 			"description": schema.StringAttribute{Computed: true, MarkdownDescription: "Description of the environment."},
 			"namespace":   schema.StringAttribute{Computed: true, MarkdownDescription: "Kubernetes namespace of the environment, when it has its own."},
-			"placement":   schema.StringAttribute{Computed: true, MarkdownDescription: "Node pool of the environment, when it has its own."},
+			"node_pool":   schema.StringAttribute{Computed: true, MarkdownDescription: "Node pool of the environment, when it has its own."},
 		},
 	}
 }
@@ -237,6 +237,6 @@ func (d *EnvironmentDataSource) Read(ctx context.Context, req datasource.ReadReq
 	data.ID = types.StringValue(environment.Id.String())
 	data.Description = types.StringPointerValue(environment.Description)
 	data.Namespace = types.StringPointerValue(environment.Namespace)
-	data.Placement = types.StringPointerValue(environment.Placement)
+	data.NodePool = types.StringPointerValue(environment.NodePool)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 }

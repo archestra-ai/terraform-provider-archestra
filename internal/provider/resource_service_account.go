@@ -361,7 +361,7 @@ func (r *ServiceAccountResource) Delete(ctx context.Context, req resource.Delete
 		return
 	}
 
-	apiResp, err := r.client.DeleteServiceAccountWithResponse(ctx, id)
+	apiResp, err := r.client.DeleteServiceAccountWithResponse(ctx, id, nil)
 	if err != nil {
 		resp.Diagnostics.AddError("API Error", fmt.Sprintf("Unable to delete service account: %s", err))
 		return

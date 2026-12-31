@@ -169,7 +169,7 @@ output-options:
     - updateConnectionSettings
     - updateIntegrationSettings
     - updateDefaultEnvironment
-    - updateWorkloadPlacement
+    - updateKubernetesDefaults
     - createHook
     - updateHook
     - deleteHook

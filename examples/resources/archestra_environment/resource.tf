@@ -3,9 +3,9 @@ resource "archestra_environment" "staging" {
   description = "Staging deployments"
 
   # A node pool the deployment declares under
-  # archestra.orchestrator.kubernetes.nodePlacements in its Helm values. Leave
+  # archestra.orchestrator.kubernetes.nodePools in its Helm values. Leave
   # it out to run on the deployment's default nodes.
-  placement = "untrusted"
+  node_pool = "untrusted"
 
   trusted_image_registries = ["ghcr.io/example"]
   labels                   = [{ key = "stage", value = "staging" }]

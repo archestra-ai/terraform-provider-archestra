@@ -48,7 +48,7 @@ func TestAccTeamResourceWithServiceAccountKey(t *testing.T) {
 		t.Fatalf("create service account: %v %s", err, account.Body)
 	}
 	t.Cleanup(func() {
-		if _, err := admin.DeleteServiceAccountWithResponse(context.Background(), account.JSON200.Id); err != nil {
+		if _, err := admin.DeleteServiceAccountWithResponse(context.Background(), account.JSON200.Id, nil); err != nil {
 			t.Errorf("delete service account: %v", err)
 		}
 	})

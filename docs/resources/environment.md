@@ -18,9 +18,9 @@ resource "archestra_environment" "staging" {
   description = "Staging deployments"
 
   # A node pool the deployment declares under
-  # archestra.orchestrator.kubernetes.nodePlacements in its Helm values. Leave
+  # archestra.orchestrator.kubernetes.nodePools in its Helm values. Leave
   # it out to run on the deployment's default nodes.
-  placement = "untrusted"
+  node_pool = "untrusted"
 
   trusted_image_registries = ["ghcr.io/example"]
   labels                   = [{ key = "stage", value = "staging" }]
@@ -54,8 +54,8 @@ resource "archestra_environment" "staging" {
 - `labels` (Attributes Set) (see [below for nested schema](#nestedatt--labels))
 - `namespace` (String) Existing Kubernetes namespace; changing it can redeploy assigned servers.
 - `network_policy` (Attributes) Explicit egress policy. Removing it restores inherited policy. Runtime capabilities determine enforcement. (see [below for nested schema](#nestedatt--network_policy))
+- `node_pool` (String) Name of a node pool declared by the deployment, whose nodes run the environment's Agent Runtime and MCP server pods; changing it can redeploy assigned servers.
 - `permissions` (Attributes Set) Additional direct sharing grants. Applied after the parent identity exists, then reconciled in place. Omit to preserve grants; [] clears additional grants while retaining the owner's existing access. (see [below for nested schema](#nestedatt--permissions))
-- `placement` (String) Name of a node pool declared by the deployment, whose nodes run the environment's Agent Runtime and MCP server pods; changing it can redeploy assigned servers.
 - `trusted_image_registries` (List of String) Trusted container registry prefixes. Null or an empty list disables the registry restriction.
 - `validation_regex` (String) JavaScript regular expression for validating MCP configuration values.
 

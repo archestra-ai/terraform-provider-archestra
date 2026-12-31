@@ -114,7 +114,8 @@ resource "archestra_organization_settings" "main" {
   # Used when neither the agent nor its environment names a namespace or node
   # pool. The names come from the deployment's Helm values.
   agent_runtime_namespace            = "archestra-runs"
-  agent_runtime_placement            = "agent-runtime"
-  agent_runtime_privileged_placement = "agent-runtime-privileged"
-  mcp_server_placement               = "mcp-servers"
+  mcp_server_namespace               = "archestra-tools"
+  agent_runtime_node_pool            = "agent-runtime"
+  agent_runtime_privileged_node_pool = "agent-runtime-privileged"
+  mcp_server_node_pool               = "mcp-servers"
 }

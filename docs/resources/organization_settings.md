@@ -139,9 +139,10 @@ resource "archestra_organization_settings" "main" {
   # Used when neither the agent nor its environment names a namespace or node
   # pool. The names come from the deployment's Helm values.
   agent_runtime_namespace            = "archestra-runs"
-  agent_runtime_placement            = "agent-runtime"
-  agent_runtime_privileged_placement = "agent-runtime-privileged"
-  mcp_server_placement               = "mcp-servers"
+  mcp_server_namespace               = "archestra-tools"
+  agent_runtime_node_pool            = "agent-runtime"
+  agent_runtime_privileged_node_pool = "agent-runtime-privileged"
+  mcp_server_node_pool               = "mcp-servers"
 }
 ```
 
@@ -151,8 +152,8 @@ resource "archestra_organization_settings" "main" {
 ### Optional
 
 - `agent_runtime_namespace` (String) Kubernetes namespace agent runs start in when neither the agent nor its environment names one; one of the namespaces the deployment lists. `""` follows `default_environment_namespace`.
-- `agent_runtime_placement` (String) Name of a node pool the deployment declares, for agent runs when neither the agent nor its environment names one. `""` leaves scheduling to the cluster.
-- `agent_runtime_privileged_placement` (String) Name of a node pool for runs of agents with privileged mode on, when neither the agent nor its environment names one. The pool must allow privileged runs. `""` uses `agent_runtime_placement`.
+- `agent_runtime_node_pool` (String) Name of a node pool the deployment declares, for agent runs when neither the agent nor its environment names one. `""` leaves scheduling to the cluster.
+- `agent_runtime_privileged_node_pool` (String) Name of a node pool for runs of agents with privileged mode on, when neither the agent nor its environment names one. The pool must allow privileged runs. `""` uses `agent_runtime_node_pool`.
 - `allow_chat_file_uploads` (Boolean) Whether to allow file uploads in chat
 - `allow_tool_auto_assignment` (Boolean) Whether new tools can be assigned automatically.
 - `allow_unauthenticated_llm_proxy_requests` (Boolean) Whether the LLM proxy accepts requests without an Archestra credential.
@@ -182,7 +183,7 @@ resource "archestra_organization_settings" "main" {
 - `default_auto_router_id` (String) ALPHA. `archestra_auto_router` ID that agents without their own model, key, pool or router run on; set null to clear. Requires auto routing to be enabled.
 - `default_environment_description` (String) Description of the default deployment environment.
 - `default_environment_name` (String) Name of the default deployment environment.
-- `default_environment_namespace` (String) Kubernetes namespace self-hosted MCP servers and code sandboxes start in when their environment names none; one of the namespaces the deployment lists. Changing it restarts those MCP servers.
+- `default_environment_namespace` (String, Deprecated) Use `mcp_server_namespace`, which sets the same value. Set one of the two, not both.
 - `default_environment_trusted_image_registries` (String) JSON configuration for default environment trusted image registries.
 - `default_environment_validation_regex` (String) Validation expression for default-environment deployment names.
 - `default_fast_model_id` (String) Database ID of the faster model on `default_llm_api_key_id` used when an agent without its own `fast_model_id` forks a subagent on the `fast` tier.
@@ -216,7 +217,8 @@ resource "archestra_organization_settings" "main" {
 - `logo` (String) Base64 encoded logo image for the organization
 - `logo_dark` (String) Base64 encoded dark mode logo image for the organization
 - `mcp_idle_hibernation_enabled` (Boolean) Whether idle MCP deployments can hibernate.
-- `mcp_server_placement` (String) Name of a node pool the deployment declares, for self-hosted MCP servers whose environment names none. `""` schedules them like the platform. Changing it restarts those MCP servers.
+- `mcp_server_namespace` (String) Kubernetes namespace self-hosted MCP servers and code sandboxes start in when their environment names none; one of the namespaces the deployment lists. Changing it restarts those MCP servers.
+- `mcp_server_node_pool` (String) Name of a node pool the deployment declares, for self-hosted MCP servers whose environment names none. `""` schedules them like the platform. Changing it restarts those MCP servers.
 - `messaging_channel_overrides` (String) JSON configuration for messaging channel overrides.
 - `model_provider_overrides` (String) JSON configuration for model provider overrides.
 - `new_apps_disabled_by_default` (Boolean) Whether new apps start disabled.

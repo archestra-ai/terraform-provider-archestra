@@ -46,44 +46,44 @@ func TestAccEnvironmentResourceOmittedLabels(t *testing.T) {
 	}})
 }
 
-// environmentPlacementMinimumAPIVersion is the first Archestra release where an
+// environmentNodePoolMinimumAPIVersion is the first Archestra release where an
 // environment can name a node pool.
-const environmentPlacementMinimumAPIVersion = "1.6.0-rc.11"
+const environmentNodePoolMinimumAPIVersion = "1.6.0-rc.13"
 
 // The stack declares the tf-acceptance node pool in .github/values-ci.yaml.
-func TestAccEnvironmentResource_Placement(t *testing.T) {
-	config := func(placement string) string {
+func TestAccEnvironmentResource_NodePool(t *testing.T) {
+	config := func(nodePool string) string {
 		return fmt.Sprintf(`resource "archestra_environment" "test" {
-name="tf-environment-placement"
+name="tf-environment-node-pool"
 %s
 }
 data "archestra_environment" "test" {
 name=archestra_environment.test.name
-}`, placement)
+}`, nodePool)
 	}
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
-			if !testAccAPIVersionAtLeast(t, environmentPlacementMinimumAPIVersion) {
-				t.Skipf("environment node pools need Archestra %s or later", environmentPlacementMinimumAPIVersion)
+			if !testAccAPIVersionAtLeast(t, environmentNodePoolMinimumAPIVersion) {
+				t.Skipf("environment node pools need Archestra %s or later", environmentNodePoolMinimumAPIVersion)
 			}
 		},
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
-			{Config: config(`placement="tf-acceptance"`), Check: resource.ComposeTestCheckFunc(
-				resource.TestCheckResourceAttr("archestra_environment.test", "placement", "tf-acceptance"),
-				resource.TestCheckResourceAttr("data.archestra_environment.test", "placement", "tf-acceptance"),
+			{Config: config(`node_pool="tf-acceptance"`), Check: resource.ComposeTestCheckFunc(
+				resource.TestCheckResourceAttr("archestra_environment.test", "node_pool", "tf-acceptance"),
+				resource.TestCheckResourceAttr("data.archestra_environment.test", "node_pool", "tf-acceptance"),
 			)},
 			{ResourceName: "archestra_environment.test", ImportState: true, ImportStateVerify: true},
-			{Config: config(`placement="tf-acceptance"`), PlanOnly: true},
-			{Config: config(`placement="tf-undeclared"`), ExpectError: regexp.MustCompile(`Environment Update Failed`)},
+			{Config: config(`node_pool="tf-acceptance"`), PlanOnly: true},
+			{Config: config(`node_pool="tf-undeclared"`), ExpectError: regexp.MustCompile(`Environment Update Failed`)},
 			// Removing the attribute returns the environment to the default nodes in place.
 			{
 				Config:           config(""),
 				ConfigPlanChecks: resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction("archestra_environment.test", plancheck.ResourceActionUpdate)}},
 				Check: resource.ComposeTestCheckFunc(
-					resource.TestCheckNoResourceAttr("archestra_environment.test", "placement"),
-					resource.TestCheckNoResourceAttr("data.archestra_environment.test", "placement"),
+					resource.TestCheckNoResourceAttr("archestra_environment.test", "node_pool"),
+					resource.TestCheckNoResourceAttr("data.archestra_environment.test", "node_pool"),
 				),
 			},
 			{Config: config(""), PlanOnly: true},
