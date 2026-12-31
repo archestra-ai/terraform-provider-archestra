@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.13.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.12.0...v4.13.0) (2026-12-31)
+
+
+### Features
+
+* grant agents and knowledge resources to OAuth clients ([#394](https://github.com/archestra-ai/terraform-provider-archestra/issues/394)) ([29a1861](https://github.com/archestra-ai/terraform-provider-archestra/commit/29a1861b3f56541a373f24afdd5441b69f2a15c5))
+* name node pool attributes node_pool and add mcp_server_namespace; sync platform API to 1.6.0-rc.13 ([#396](https://github.com/archestra-ai/terraform-provider-archestra/issues/396)) ([2b7b0a0](https://github.com/archestra-ai/terraform-provider-archestra/commit/2b7b0a0dc3faabd7798cd030b75920b45bd78048))
+
+
+### Bug Fixes
+
+* document who takes over what a deleted service account created, and model pools for Agent Runtime agents ([#398](https://github.com/archestra-ai/terraform-provider-archestra/issues/398)) ([d89a40e](https://github.com/archestra-ai/terraform-provider-archestra/commit/d89a40e36c69f3927a47d6ddfa336085cfc85666))
+
 ## [4.12.0](https://github.com/archestra-ai/terraform-provider-archestra/compare/v4.11.0...v4.12.0) (2026-12-29)
 
 
