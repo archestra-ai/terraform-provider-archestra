@@ -1,0 +1,32 @@
+name: PR Title Linter
+
+# In a workflow of its own because it is the only pull request check that an
+# edit of the title or description must re-run. on-pull-request.yml does not
+# run on edits: Release Please pushes its branch and edits the PR description
+# at the same moment, and a second run there cancelled the first and left its
+# required checks failed on the PR.
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - reopened
+      - synchronize
+
+permissions: {}
+
+concurrency:
+  group: "pr-title-linter-${{ github.event.pull_request.number || github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  # The rules live in archestra-ai/.github (actions/lint-pr-title/commitlint.config.js).
+  lint-pr-title:
+    name: PR Title Linter
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Lint PR title
+        uses: archestra-ai/.github/actions/lint-pr-title@v1.54.0
