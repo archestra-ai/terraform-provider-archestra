@@ -13,7 +13,7 @@ import (
 
 func currentAgentAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
-		"model_pool_id":                             schema.StringAttribute{Optional: true, MarkdownDescription: "Model pool used for the agent; the API resolves its model and provider key.", Validators: []validator.String{stringvalidator.ConflictsWith(path.MatchRoot("model_id"), path.MatchRoot("llm_api_key_id"), path.MatchRoot("llm_model"))}},
+		"model_pool_id":                             schema.StringAttribute{Optional: true, MarkdownDescription: "Model pool used for the agent; the API resolves its model and provider key. An agent with `runtime` set needs a pool whose enabled members its runtime can all run, and a runtime that does not fix the connection itself; the API refuses any other pool.", Validators: []validator.String{stringvalidator.ConflictsWith(path.MatchRoot("model_id"), path.MatchRoot("llm_api_key_id"), path.MatchRoot("llm_model"))}},
 		"auto_router_id":                            schema.StringAttribute{Optional: true, MarkdownDescription: "ALPHA. `archestra_auto_router` the agent runs on instead of a fixed model, key or pool. Requires auto routing to be enabled; Agent Runtime and built-in agents cannot use one.", Validators: []validator.String{stringvalidator.ConflictsWith(path.MatchRoot("model_id"), path.MatchRoot("llm_api_key_id"), path.MatchRoot("llm_model"), path.MatchRoot("model_pool_id"))}},
 		"author_email":                              schema.StringAttribute{Computed: true, MarkdownDescription: "Server-reported author email."},
 		"created_by":                                schema.StringAttribute{Computed: true, MarkdownDescription: "Creator identity metadata as JSON."},

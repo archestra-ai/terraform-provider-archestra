@@ -4,11 +4,14 @@ page_title: "archestra_service_account Resource - archestra"
 subcategory: ""
 description: |-
   Non-human organization identity with a role and explicit permission grants; credentials are managed separately with archestra_service_account_api_key.
+  Destroying the account moves what it created and the projects it owns to the organization's departing_member_owner_id; without one, to the person whose API key this provider uses, or to the longest-standing admin when that key belongs to a service account. Scheduled tasks and webhook triggers that run as the account move too, paused. The API refuses the deletion when there is something to move and the caller holds less access than the account.
 ---
 
 # archestra_service_account (Resource)
 
 Non-human organization identity with a role and explicit permission grants; credentials are managed separately with archestra_service_account_api_key.
+
+Destroying the account moves what it created and the projects it owns to the organization's `departing_member_owner_id`; without one, to the person whose API key this provider uses, or to the longest-standing admin when that key belongs to a service account. Scheduled tasks and webhook triggers that run as the account move too, paused. The API refuses the deletion when there is something to move and the caller holds less access than the account.
 
 ## Example Usage
 
