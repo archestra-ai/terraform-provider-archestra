@@ -200,12 +200,19 @@ jobs:
           chmod +x "$RUNNER_TEMP/up"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
 
+      - name: Put retry on PATH
+        uses: archestra-ai/.github/actions/retry@v2.2.0
+
       - name: Add Marketplace assets to the staged package
         id: package
         env:
           PACKAGE: ghcr.io/archestra-ai/ci/provider-archestra:v${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
+          # GHCR can answer "not found" for a package it has just accepted.
+          # Wait here, where nothing reads the output: retry writes its
+          # warnings to stdout, which the reads below save to files.
+          retry docker buildx imagetools inspect "$PACKAGE"
           docker buildx imagetools inspect --raw "$PACKAGE" > "$RUNNER_TEMP/marketplace-source.json"
           up xpkg append --extensions-root=crossplane/marketplace --destination="$PACKAGE" "$PACKAGE"
           docker buildx imagetools inspect --raw "$PACKAGE" > "$RUNNER_TEMP/marketplace-destination.json"
